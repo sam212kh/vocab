@@ -20,8 +20,11 @@ import { useListenRepeat } from '../composables/useListenRepeat'
 import { useHardWordsStore } from '../stores/hardWords'
 
 import HardWordButton from '../components/vocabulary/HardWordButton.vue'
+import { useLocale } from '../services/locale'
 
 type RepeatMode = 'lesson' | 'hard'
+
+const { t, isPersian } = useLocale()
 
 /*
 |--------------------------------------------------------------------------
@@ -202,10 +205,9 @@ async function loadAllHardWords() {
             err
         )
 
-        error.value =
-            err instanceof Error
-                ? err.message
-                : 'Failed to load hard words'
+        error.value = err instanceof Error
+            ? err.message
+            : t('listenRepeat.errors.hardWords')
     } finally {
         loading.value = false
     }
@@ -283,10 +285,9 @@ async function loadSelectedLesson() {
             err
         )
 
-        error.value =
-            err instanceof Error
-                ? err.message
-                : 'Failed to load lesson'
+        error.value = err instanceof Error
+            ? err.message
+            : t('listenRepeat.errors.lesson')
     } finally {
         loading.value = false
     }
@@ -326,8 +327,7 @@ onMounted(async () => {
     } catch (err) {
         console.error(err)
 
-        error.value =
-            'Failed to load courses'
+        error.value = t('listenRepeat.errors.courses')
     }
 })
 
@@ -335,18 +335,18 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div>
+    <div :dir="isPersian ? 'rtl' : 'ltr'">
         <!-- =========================================================
              Header
         ========================================================== -->
 
         <div class="mb-8">
             <h1>
-                Listen & Repeat
+                {{ t('listenRepeat.title') }}
             </h1>
 
             <p class="mt-2 text-gray-500">
-                Listen to each word three times and repeat it.
+                {{ t('listenRepeat.description') }}
             </p>
         </div>
 
@@ -369,7 +369,7 @@ onMounted(async () => {
             <label
                 class="mb-2 block text-sm font-medium"
             >
-                Repeat Mode
+                {{ t('listenRepeat.modeLabel') }}
             </label>
 
             <div
@@ -396,7 +396,7 @@ onMounted(async () => {
                             <div
                                 class="font-semibold"
                             >
-                                Lesson Words
+                                {{ t('listenRepeat.lessonWords') }}
                             </div>
 
                             <div
@@ -407,7 +407,7 @@ onMounted(async () => {
                                         : 'text-gray-500'
                                 "
                             >
-                                Repeat words from a selected lesson
+                                {{ t('listenRepeat.lessonWordsDescription') }}
                             </div>
                         </div>
                     </div>
@@ -439,13 +439,13 @@ onMounted(async () => {
                                         : 'text-gray-900'
                                 "
                             >
-                                Hard Words
+                                {{ t('listenRepeat.hardWords') }}
                             </div>
 
                             <div
                                 class="mt-1 text-sm text-gray-500"
                             >
-                                Repeat all your hard words
+                                {{ t('listenRepeat.hardWordsDescription') }}
                             </div>
                         </div>
                     </div>
@@ -468,7 +468,7 @@ onMounted(async () => {
                 <label
                     class="mb-2 block text-sm font-medium"
                 >
-                    Course
+                    {{ t('listenRepeat.course') }}
                 </label>
 
                 <select
@@ -477,7 +477,7 @@ onMounted(async () => {
                     @change="changeCourse"
                 >
                     <option value="">
-                        Select a course
+                        {{ t('listenRepeat.selectCourse') }}
                     </option>
 
                     <option
@@ -496,7 +496,7 @@ onMounted(async () => {
                 <label
                     class="mb-2 block text-sm font-medium"
                 >
-                    Lesson
+                    {{ t('listenRepeat.lesson') }}
                 </label>
 
                 <select
@@ -510,7 +510,7 @@ onMounted(async () => {
                     "
                 >
                     <option value="">
-                        Select a lesson
+                        {{ t('listenRepeat.selectLesson') }}
                     </option>
 
                     <option
@@ -539,14 +539,13 @@ onMounted(async () => {
                     <p
                         class="font-semibold text-yellow-800"
                     >
-                        Hard Words
+                        {{ t('listenRepeat.hardWords') }}
                     </p>
 
                     <p
                         class="mt-1 text-sm text-yellow-700"
                     >
-                        Repeating all your hard words
-                        from all courses and lessons.
+                        {{ t('listenRepeat.repeatingHardWords') }}
                     </p>
                 </div>
 
@@ -562,7 +561,7 @@ onMounted(async () => {
                     <div
                         class="text-xs text-yellow-600"
                     >
-                        words
+                        {{ t('listenRepeat.words') }}
                     </div>
                 </div>
             </div>
@@ -571,9 +570,9 @@ onMounted(async () => {
                 v-if="hardWordsLoaded && allHardWords.length < hardWordsStore.hardWords.length"
                 class="mt-3 border-t border-yellow-200 pt-3 text-sm text-yellow-700"
             >
-                {{ allHardWords.length }} of {{ hardWordsStore.hardWords.length }} have audio and examples available to repeat here — the rest were saved from content that isn't in the vocabulary library (e.g. a reading or listening passage), so there's nothing to play for them on this screen. They're still saved — see
-                <RouterLink to="/hard-words" class="font-semibold underline">Hard Words Practice</RouterLink>
-                for the complete list.
+                {{ t('listenRepeat.hardAvailability', { available: allHardWords.length, total: hardWordsStore.hardWords.length }) }}
+                <RouterLink to="/hard-words" class="font-semibold underline">{{ t('listenRepeat.hardWordsPractice') }}</RouterLink>
+                {{ t('listenRepeat.hardAvailabilityEnd') }}
             </p>
         </div>
 
@@ -586,14 +585,14 @@ onMounted(async () => {
             class="py-12 text-center text-gray-500"
         >
             <div class="text-lg">
-                Loading...
+                {{ t('listenRepeat.loading') }}
             </div>
 
             <p
                 v-if="mode === 'hard'"
                 class="mt-2 text-sm"
             >
-                Loading all your hard words...
+                {{ t('listenRepeat.loadingHardWords') }}
             </p>
         </div>
 
@@ -609,10 +608,7 @@ onMounted(async () => {
                 class="mb-2 flex items-center justify-between text-sm text-gray-500"
             >
                 <span>
-                    Word
-                    {{ currentNumber }}
-                    of
-                    {{ total }}
+                    {{ t('listenRepeat.position', { current: currentNumber, total }) }}
                 </span>
 
                 <span>
@@ -681,8 +677,8 @@ onMounted(async () => {
                 >
                     {{
                         mode === 'hard'
-                            ? 'Hard Words'
-                            : 'Lesson Words'
+                            ? t('listenRepeat.hardWords')
+                            : t('listenRepeat.lessonWords')
                     }}
                 </p>
 
@@ -691,10 +687,7 @@ onMounted(async () => {
                 <p
                     class="mt-3 text-sm text-gray-400"
                 >
-                    Word
-                    {{ currentIndex + 1 }}
-                    /
-                    {{ playableWords.length }}
+                    {{ t('listenRepeat.position', { current: currentIndex + 1, total: playableWords.length }) }}
                 </p>
 
                 <!-- Word -->
@@ -707,25 +700,17 @@ onMounted(async () => {
 
                 <!-- Meaning -->
 
-                <p
-                    v-if="currentMeanings.length <= 1"
-                    class="mt-3 text-lg text-gray-600"
-                >
-                    {{ currentMeanings[0]?.text ?? currentWord.meaning }}
-                </p>
-
                 <div
-                    v-else
-                    class="fa-text mt-3 space-y-1 text-lg text-gray-600"
+                    class="fa-text mt-3 text-lg text-gray-600"
                     lang="fa"
                 >
-                    <p v-for="entry in currentMeanings" :key="entry.text">{{ entry.text }}</p>
+                    {{ currentMeanings.map(entry => entry.text).join(' - ') || currentWord.meaning }}
                 </div>
 
                 <details v-if="currentWord.examples?.length" class="mt-4 text-left group">
                     <summary class="inline-flex min-h-11 cursor-pointer items-center gap-1 text-sm font-medium text-accent-ink select-none">
                         <span class="transition group-open:rotate-90">›</span>
-                        <span>Examples</span>
+                        <span>{{ t('listenRepeat.examples') }}</span>
                     </summary>
                     <ul class="mt-2 space-y-3 border-t border-gray-100 pt-3">
                         <li v-for="(example, index) in currentWord.examples" :key="index">
@@ -747,7 +732,7 @@ onMounted(async () => {
                             'word'
                         "
                     >
-                        Playing word...
+                        {{ t('listenRepeat.playingWord') }}
                     </span>
 
                     <span
@@ -756,7 +741,7 @@ onMounted(async () => {
                             'meaning'
                         "
                     >
-                        🇮🇷 Playing meaning...
+                        {{ t('listenRepeat.playingMeaning') }}
                     </span>
                 </div>
 
@@ -765,10 +750,7 @@ onMounted(async () => {
                 <p
                     class="mt-6 text-sm text-gray-400"
                 >
-                    Repeat
-                    {{ repeatCount }}
-                    /
-                    3
+                    {{ t('listenRepeat.repeatCount', { current: repeatCount }) }}
                 </p>
 
                 <!-- Controls -->
@@ -783,7 +765,7 @@ onMounted(async () => {
                         class="rounded-lg border px-4 py-2 hover:bg-gray-50"
                         @click="previous"
                     >
-                        ← Previous
+                        ← {{ t('listenRepeat.previous') }}
                     </button>
 
                     <!-- Play -->
@@ -794,7 +776,7 @@ onMounted(async () => {
                         class="btn-primary"
                         @click="start"
                     >
-                        ▶ Play
+                        ▶ {{ t('listenRepeat.play') }}
                     </button>
 
                     <!-- Stop -->
@@ -805,7 +787,7 @@ onMounted(async () => {
                         class="rounded-lg bg-red-600 px-6 py-2 text-white hover:bg-red-700"
                         @click="stop"
                     >
-                        ■ Stop
+                        ■ {{ t('listenRepeat.stop') }}
                     </button>
 
                     <!-- Next -->
@@ -815,7 +797,7 @@ onMounted(async () => {
                         class="rounded-lg border px-4 py-2 hover:bg-gray-50"
                         @click="next"
                     >
-                        Next →
+                        {{ t('listenRepeat.next') }} →
                     </button>
 
                     <!-- Repeat -->
@@ -825,7 +807,7 @@ onMounted(async () => {
                         class="rounded-lg border px-4 py-2 hover:bg-gray-50"
                         @click="repeatCurrent"
                     >
-                        ↻ Repeat
+                        ↻ {{ t('listenRepeat.repeat') }}
                     </button>
 
                     <!-- Hard Word -->
@@ -867,15 +849,13 @@ onMounted(async () => {
             <h2
                 class="mt-4 text-lg font-semibold text-gray-700"
             >
-                No hard words
+                {{ t('listenRepeat.noHardWords') }}
             </h2>
 
             <p
                 class="mx-auto mt-2 max-w-md text-sm text-gray-500"
             >
-                You don't have any hard words yet.
-                Click the button next to a word
-                to add it to your Hard Words.
+                {{ t('listenRepeat.noHardWordsDescription') }}
             </p>
 
             <button
@@ -885,7 +865,7 @@ onMounted(async () => {
                     changeMode('lesson')
                 "
             >
-                Back to Lesson Words
+                {{ t('listenRepeat.backToLessonWords') }}
             </button>
         </div>
 
@@ -906,15 +886,15 @@ onMounted(async () => {
             </div>
 
             <h2 class="mt-4 text-lg font-semibold text-gray-700">
-                {{ hardWordsStore.hardWords.length }} hard word{{ hardWordsStore.hardWords.length === 1 ? '' : 's' }} saved — none have audio here
+                {{ t('listenRepeat.noPlayableHardWordsTitle', { count: hardWordsStore.hardWords.length }) }}
             </h2>
 
             <p class="mx-auto mt-2 max-w-md text-sm text-gray-500">
-                They were saved from content that isn't part of the vocabulary library (for example a reading or listening passage), so this screen has no example sentence or audio to repeat for them. Nothing was lost — see them all in Hard Words Practice.
+                {{ t('listenRepeat.noPlayableHardWordsDescription') }}
             </p>
 
             <RouterLink to="/hard-words" class="btn-primary mt-6 inline-block">
-                Open Hard Words Practice
+                {{ t('listenRepeat.openHardWordsPractice') }}
             </RouterLink>
         </div>
 
@@ -929,7 +909,7 @@ onMounted(async () => {
             "
             class="surface px-6 py-12 text-center text-gray-500"
         >
-            Select a course and lesson to start.
+            {{ t('listenRepeat.selectToStart') }}
         </div>
     </div>
 </template>

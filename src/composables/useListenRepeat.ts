@@ -32,6 +32,8 @@ export function useListenRepeat(
     >('idle')
 
     const maxRepeats = 3
+    const persianMeaningGapMs = 120
+    const postMeaningPauseMs = 500
 
     const total = computed(() => {
         return words.value.length
@@ -126,14 +128,14 @@ export function useListenRepeat(
 
             if (!isPlaying.value) return
 
-            await delay(400)
+            await delay(persianMeaningGapMs)
         }
 
         if (!isPlaying.value) {
             return
         }
 
-        await delay(1000)
+        await delay(postMeaningPauseMs)
 
         if (!isPlaying.value) {
             return
