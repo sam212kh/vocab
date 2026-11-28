@@ -205,9 +205,7 @@ async function loadAllHardWords() {
             err
         )
 
-        error.value = err instanceof Error
-            ? err.message
-            : t('listenRepeat.errors.hardWords')
+        error.value = t('listenRepeat.errors.hardWords')
     } finally {
         loading.value = false
     }
@@ -285,9 +283,7 @@ async function loadSelectedLesson() {
             err
         )
 
-        error.value = err instanceof Error
-            ? err.message
-            : t('listenRepeat.errors.lesson')
+        error.value = t('listenRepeat.errors.lesson')
     } finally {
         loading.value = false
     }
