@@ -1,0 +1,338 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+
+import AppIcon from '../ui/AppIcon.vue'
+import HardWordButton from './HardWordButton.vue'
+import SoundLab from './SoundLab.vue'
+
+import { useMemoryLabSession } from '../../composables/useMemoryLabSession'
+import { useSpeakingPractice } from '../../composables/useSpeakingPractice'
+import { getSpeechRate, speakAsync, stop as stopSpeech } from '../../services/speech'
+import { SESSION_MODE_WORD_COUNT } from '../../services/hardWordsSession'
+import { SELF_ASSESSMENT_OPTIONS } from '../../services/memoryTechniques'
+import { useLocale } from '../../services/locale'
+
+import type { SessionMode } from '../../services/hardWordsSession'
+import type { SelfAssessment } from '../../services/memoryTechniques'
+import type { Word } from '../../types/vocabulary'
+
+const props = defineProps<{ words: Word[] }>()
+
+const { t } = useLocale()
+
+const SLOW_RATE = 0.6
+
+type StepId = 'recall' | 'listen' | 'repeat' | 'meaning-recall' | 'context' | 'independent-use' | 'result'
+const STEPS: StepId[] = ['recall', 'listen', 'repeat', 'meaning-recall', 'context', 'independent-use', 'result']
+
+const session = useMemoryLabSession(props.words)
+const speaking = useSpeakingPractice()
+
+const stepIndex = ref(0)
+const currentStep = computed<StepId>(() => STEPS[stepIndex.value])
+
+const revealed = ref(false)
+const isPlayingAudio = ref(false)
+const meaningInputs = ref<string[]>([])
+const meaningResult = ref<{ matchedByInput: boolean[]; allCorrect: boolean } | null>(null)
+const sentenceInput = ref('')
+const sentenceResult = ref<boolean | null>(null)
+const repeatRecorded = ref(false)
+
+const SELECTABLE_MODES: SessionMode[] = ['quick', 'standard', 'intensive']
+
+function resetWordState() {
+    revealed.value = false
+    meaningInputs.value = Array(session.currentMeaningTarget.value.expectedCount || 1).fill('')
+    meaningResult.value = null
+    sentenceInput.value = ''
+    sentenceResult.value = null
+    repeatRecorded.value = false
+    speaking.reset()
+}
+
+function startSession(mode: SessionMode) {
+    session.startSession(mode, SESSION_MODE_WORD_COUNT[mode])
+    stepIndex.value = 0
+    resetWordState()
+}
+
+watch(session.currentWord, () => resetWordState())
+
+function nextStep() {
+    if (stepIndex.value < STEPS.length - 1) stepIndex.value++
+}
+
+/* Step 1 — Recall */
+const recallInstruction = computed(() => {
+    switch (session.currentTechnique.value) {
+        case 'reverse-recall': return t('memoryLab.recall.reverse')
+        case 'audio-recall': return t('memoryLab.recall.audio')
+        case 'context-recall': return t('memoryLab.recall.context')
+        case 'sentence-production': return t('memoryLab.recall.sentenceProduction')
+        default: return t('memoryLab.recall.active')
+    }
+})
+
+/* Step 2 — Listen */
+async function playWord(rate: number) {
+    if (!session.currentWord.value) return
+    isPlayingAudio.value = true
+    await speakAsync(session.currentWord.value.word, 'en-US', { rate })
+    isPlayingAudio.value = false
+}
+
+function pauseAudio() {
+    stopSpeech()
+    isPlayingAudio.value = false
+}
+
+/* Step 3 — Repeat */
+async function startRepeatAttempt() {
+    await speaking.startListening()
+    if (speaking.transcript.value) {
+        session.recordRepeatAttempt(speaking.confidence.value || null)
+        repeatRecorded.value = true
+    }
+}
+
+const transcriptLooksLikeWord = computed(() => {
+    if (!session.currentWord.value || !speaking.transcript.value) return null
+    return speaking.transcript.value.trim().toLowerCase() === session.currentWord.value.word.trim().toLowerCase()
+})
+
+/* Step 4 — Meaning Recall */
+function submitMeaning() {
+    meaningResult.value = session.submitMeaningRecall(meaningInputs.value)
+}
+
+/* Step 5 — Context */
+const contextExample = computed(() => session.currentWord.value?.examples?.[0] ?? null)
+
+const highlightedExample = computed(() => {
+    const word = session.currentWord.value
+    const example = contextExample.value
+    if (!word || !example) return ''
+
+    const pattern = new RegExp(`(${escapeRegExp(word.word)})`, 'i')
+    return example.english.replace(pattern, '<mark>$1</mark>')
+})
+
+function escapeRegExp(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/* Step 6 — Independent Use */
+function submitSentence() {
+    sentenceResult.value = session.submitSentenceProduction(sentenceInput.value)
+}
+
+function skipSentence() {
+    sentenceResult.value = null
+    nextStep()
+}
+
+/* Step 7 — Memory Result */
+function chooseAssessment(assessment: SelfAssessment) {
+    session.recordSelfAssessment(assessment)
+    session.nextWord()
+    stepIndex.value = 0
+}
+</script>
+
+<template>
+    <div class="space-y-6">
+        <!-- Session picker -->
+        <div v-if="!session.started.value" class="surface space-y-4 p-6 text-center">
+            <h2 class="text-lg font-semibold text-gray-900">{{ t('memoryLab.chooseMode') }}</h2>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <button
+                    v-for="mode in SELECTABLE_MODES"
+                    :key="mode"
+                    type="button"
+                    class="rounded-xl border border-gray-200 bg-white p-4 text-left transition hover:border-accent/50 hover:bg-accent-soft"
+                    @click="startSession(mode)"
+                >
+                    <div class="font-semibold text-gray-900">{{ t(`memoryLab.mode.${mode}.title`) }}</div>
+                    <div class="mt-1 text-sm text-gray-500">{{ t(`memoryLab.mode.${mode}.description`) }}</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Session complete -->
+        <div v-else-if="session.sessionComplete.value" class="surface space-y-4 p-8 text-center">
+            <div class="text-4xl">🎉</div>
+            <h2 class="text-lg font-semibold text-gray-900">{{ t('memoryLab.sessionComplete') }}</h2>
+            <button type="button" class="btn-primary" @click="session.started.value = false">{{ t('memoryLab.newSession') }}</button>
+        </div>
+
+        <!-- Active session -->
+        <div v-else-if="session.currentWord.value" class="space-y-4">
+            <div class="flex items-center justify-between text-sm text-gray-500">
+                <span>{{ t('memoryLab.position', { current: session.position.value + 1, total: session.sessionLength.value }) }}</span>
+                <span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">{{ t(`memoryLab.technique.${session.currentTechnique.value}`) }}</span>
+            </div>
+
+            <div class="h-1.5 overflow-hidden rounded-full bg-gray-200">
+                <div class="h-full rounded-full bg-accent transition-all duration-300" :style="{ width: `${((session.position.value) / Math.max(1, session.sessionLength.value)) * 100}%` }" />
+            </div>
+
+            <div class="mx-auto max-w-xl rounded-2xl border bg-white p-6 text-center shadow-sm sm:p-8">
+                <p class="text-xs font-medium uppercase tracking-wide text-gray-400">{{ t(`memoryLab.step.${currentStep}`) }}</p>
+
+                <!-- Step 1: Recall -->
+                <section v-if="currentStep === 'recall'" class="mt-4 space-y-4">
+                    <p class="text-sm text-gray-500">{{ recallInstruction }}</p>
+
+                    <template v-if="session.currentTechnique.value === 'reverse-recall'">
+                        <div class="fa-text text-lg text-gray-700" lang="fa">{{ session.currentMeanings.value.map(m => m.text).join(' - ') }}</div>
+                        <h2 v-if="revealed" class="text-3xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h2>
+                    </template>
+                    <template v-else-if="session.currentTechnique.value === 'audio-recall'">
+                        <button type="button" class="btn-primary" @click="playWord(getSpeechRate())">▶ {{ t('memoryLab.listen.play') }}</button>
+                        <h2 v-if="revealed" class="text-3xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h2>
+                    </template>
+                    <template v-else-if="session.currentTechnique.value === 'context-recall'">
+                        <p v-if="contextExample" class="wrap-anywhere text-lg text-gray-800" dir="ltr" lang="en" v-html="highlightedExample" />
+                        <div v-if="revealed" class="fa-text mt-2 text-gray-600" lang="fa">{{ session.currentMeanings.value.map(m => m.text).join(' - ') }}</div>
+                    </template>
+                    <template v-else>
+                        <h2 class="text-3xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h2>
+                        <div v-if="revealed" class="fa-text text-gray-600" lang="fa">{{ session.currentMeanings.value.map(m => m.text).join(' - ') }}</div>
+                    </template>
+
+                    <button v-if="!revealed" type="button" class="btn-ghost" @click="revealed = true">{{ t('memoryLab.reveal') }}</button>
+                    <div>
+                        <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
+                    </div>
+                </section>
+
+                <!-- Step 2: Listen -->
+                <section v-else-if="currentStep === 'listen'" class="mt-4 space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h3>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" class="rounded-lg border px-4 py-2 hover:bg-gray-50" :disabled="isPlayingAudio" @click="playWord(getSpeechRate())">▶ {{ t('memoryLab.listen.normal') }}</button>
+                        <button type="button" class="rounded-lg border px-4 py-2 hover:bg-gray-50" :disabled="isPlayingAudio" @click="playWord(SLOW_RATE)">🐢 {{ t('memoryLab.listen.slow') }}</button>
+                        <button type="button" class="rounded-lg border px-4 py-2 hover:bg-gray-50" :disabled="isPlayingAudio" @click="playWord(getSpeechRate())">↻ {{ t('memoryLab.listen.replay') }}</button>
+                        <button type="button" class="rounded-lg border px-4 py-2 hover:bg-gray-50" @click="pauseAudio">⏸ {{ t('memoryLab.listen.pause') }}</button>
+                    </div>
+                    <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
+                </section>
+
+                <!-- Step 3: Repeat -->
+                <section v-else-if="currentStep === 'repeat'" class="mt-4 space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h3>
+                    <p class="text-sm text-gray-500">{{ t('memoryLab.repeat.instruction') }}</p>
+
+                    <template v-if="speaking.isSupported">
+                        <button type="button" class="btn-primary" :disabled="speaking.isListening.value" @click="startRepeatAttempt">
+                            🎤 {{ speaking.isListening.value ? t('memoryLab.repeat.listening') : t('memoryLab.repeat.start') }}
+                        </button>
+                        <p v-if="speaking.transcript.value" class="text-sm text-gray-600">
+                            {{ t('memoryLab.repeat.heard', { transcript: speaking.transcript.value }) }}
+                            <span v-if="transcriptLooksLikeWord === true" class="text-green-700">· {{ t('memoryLab.repeat.transcriptMatch') }}</span>
+                            <span v-else-if="transcriptLooksLikeWord === false" class="text-gray-500">· {{ t('memoryLab.repeat.transcriptDifferent') }}</span>
+                        </p>
+                        <p class="text-xs text-gray-400">{{ t('memoryLab.repeat.disclaimer') }}</p>
+                    </template>
+                    <p v-else class="text-sm text-gray-500">{{ t('memoryLab.repeat.unsupported') }}</p>
+
+                    <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
+                </section>
+
+                <!-- Step 4: Meaning Recall -->
+                <section v-else-if="currentStep === 'meaning-recall'" class="mt-4 space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h3>
+                    <p class="text-sm text-gray-500">
+                        {{ session.currentMeaningTarget.value.expectedCount > 1
+                            ? t('memoryLab.meaningRecall.promptMany', { count: session.currentMeaningTarget.value.expectedCount })
+                            : t('memoryLab.meaningRecall.promptOne') }}
+                    </p>
+
+                    <div v-if="!meaningResult" class="space-y-2">
+                        <input
+                            v-for="(_, index) in meaningInputs"
+                            :key="index"
+                            v-model="meaningInputs[index]"
+                            type="text"
+                            class="field fa-text w-full"
+                            dir="rtl"
+                            lang="fa"
+                            :placeholder="t('memoryLab.meaningRecall.placeholder', { n: index + 1 })"
+                        />
+                        <button type="button" class="btn-primary" @click="submitMeaning">{{ t('memoryLab.meaningRecall.submit') }}</button>
+                    </div>
+
+                    <div v-else class="space-y-2">
+                        <p :class="meaningResult.allCorrect ? 'text-green-700' : 'text-amber-700'" class="text-sm font-medium">
+                            {{ meaningResult.allCorrect ? t('memoryLab.meaningRecall.allCorrect') : t('memoryLab.meaningRecall.someMissed') }}
+                        </p>
+                        <p class="label">{{ t('memoryLab.meaningRecall.everyMeaning') }}</p>
+                        <ul class="fa-text space-y-1 text-gray-700" lang="fa" dir="rtl">
+                            <li v-for="meaning in session.currentMeanings.value" :key="meaning.text">{{ meaning.text }}</li>
+                        </ul>
+                        <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
+                    </div>
+                </section>
+
+                <!-- Step 5: Context -->
+                <section v-else-if="currentStep === 'context'" class="mt-4 space-y-4 text-left" dir="ltr">
+                    <template v-if="contextExample">
+                        <p class="wrap-anywhere text-lg text-gray-900" lang="en" v-html="highlightedExample" />
+                        <p class="fa-text wrap-anywhere text-gray-600" lang="fa" dir="rtl">{{ contextExample.persian }}</p>
+                    </template>
+                    <p v-else class="text-sm text-gray-500">{{ t('memoryLab.context.none') }}</p>
+                    <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
+                </section>
+
+                <!-- Step 6: Independent Use -->
+                <section v-else-if="currentStep === 'independent-use'" class="mt-4 space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h3>
+                    <p class="text-sm text-gray-500">{{ t('memoryLab.independentUse.prompt') }}</p>
+
+                    <div v-if="sentenceResult === null" class="space-y-2">
+                        <textarea v-model="sentenceInput" rows="2" class="field w-full" dir="ltr" lang="en" :placeholder="t('memoryLab.independentUse.placeholder')" />
+                        <div class="flex justify-center gap-3">
+                            <button type="button" class="btn-primary" @click="submitSentence">{{ t('memoryLab.independentUse.submit') }}</button>
+                            <button type="button" class="btn-ghost" @click="skipSentence">{{ t('memoryLab.skip') }}</button>
+                        </div>
+                    </div>
+                    <div v-else class="space-y-2">
+                        <p :class="sentenceResult ? 'text-green-700' : 'text-amber-700'" class="text-sm font-medium">
+                            {{ sentenceResult ? t('memoryLab.independentUse.used') : t('memoryLab.independentUse.notUsed') }}
+                        </p>
+                        <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
+                    </div>
+                </section>
+
+                <!-- Step 7: Memory Result -->
+                <section v-else-if="currentStep === 'result'" class="mt-4 space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h3>
+                    <p class="text-sm text-gray-500">{{ t('memoryLab.result.prompt') }}</p>
+                    <div class="grid grid-cols-1 gap-2">
+                        <button
+                            v-for="assessment in SELF_ASSESSMENT_OPTIONS"
+                            :key="assessment"
+                            type="button"
+                            class="rounded-lg border border-gray-200 px-4 py-2.5 text-sm hover:bg-gray-50"
+                            @click="chooseAssessment(assessment)"
+                        >
+                            {{ t(`memoryLab.assessment.${assessment}`) }}
+                        </button>
+                    </div>
+                </section>
+
+                <div v-if="currentStep !== 'result'" class="mt-6 flex items-center justify-center border-t border-gray-100 pt-4">
+                    <HardWordButton
+                        :word-id="session.currentWord.value.word"
+                        :meaning="session.currentWord.value.meaning"
+                        :meanings="session.currentMeanings.value.map(m => m.text)"
+                        :source="{ module: 'memory-lab', courseId: session.currentWord.value.courseId, lessonId: session.currentWord.value.lessonId }"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <SoundLab />
+    </div>
+</template>

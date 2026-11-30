@@ -37,3 +37,4 @@ ai-service/.assessment-state/
 /.qa-screenshots/
 .*
 tests
+*.test.*
