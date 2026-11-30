@@ -5,7 +5,7 @@ import { describeActivity, recentActivity, relativeTime } from './recentActivity
 import type { PerformanceEvent } from '../types/performance'
 
 function event(overrides: Partial<PerformanceEvent>): PerformanceEvent {
-    return { id: 'e', skill: 'writing', activityId: 'x', lessonId: null, timestamp: 1000, difficulty: null, result: 'correct', attemptCount: 1, timeSpent: null, errorCategories: [], confidence: null, ...overrides }
+    return { id: 'e', skill: 'writing', activityId: 'x', lessonId: null, timestamp: 1000, difficulty: null, result: 'correct', attemptCount: 1, timeSpent: null, errorCategories: [], confidence: null, ...overrides, context: overrides.context ?? null }
 }
 
 describe('describeActivity', () => {

@@ -23,6 +23,7 @@ export function evidenceForInterviewAnswer(input: InterviewEvidenceInput): Recor
 
     const activityId = `career-${input.questionId}`
 
+    /* Every career-module question is professional-context content by definition — see docs/SKILL_PROFILE_CONTEXT_MODEL.md. */
     if (input.answerMode === 'voice') {
         events.push({
             skill: 'speaking',
@@ -30,6 +31,7 @@ export function evidenceForInterviewAnswer(input: InterviewEvidenceInput): Recor
             lessonId: input.questionId,
             result: 'correct',
             confidence: input.voiceConfidence,
+            context: 'professional',
         })
     }
 
@@ -41,6 +43,7 @@ export function evidenceForInterviewAnswer(input: InterviewEvidenceInput): Recor
         lessonId: input.questionId,
         result: issues.length ? 'incorrect' : 'correct',
         errorCategories: issues.length ? ['grammar'] : [],
+        context: 'professional',
     })
 
     return events

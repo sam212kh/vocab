@@ -33,6 +33,13 @@ export function evidenceForTurn(input: TurnEvidenceInput): RecordPerformanceInpu
 
     const activityId = `conversation-${input.mode}`
 
+    /*
+     * Every conversation scenario currently in the app (real-life +
+     * immersive) is domain-tagged 'general'/'travel' — everyday content.
+     * There is no professional-conversation source yet, so this is an
+     * accurate constant today, not a guess; it must become conditional the
+     * day a professional-context conversation scenario is added.
+     */
     if (input.inputMethod === 'voice') {
         events.push({
             skill: 'speaking',
@@ -40,6 +47,7 @@ export function evidenceForTurn(input: TurnEvidenceInput): RecordPerformanceInpu
             lessonId: input.scenarioId,
             result: 'correct',
             confidence: input.voiceConfidence,
+            context: 'everyday',
         })
     }
 
@@ -54,6 +62,7 @@ export function evidenceForTurn(input: TurnEvidenceInput): RecordPerformanceInpu
             lessonId: input.scenarioId,
             result: errorCorrections.length ? 'incorrect' : 'correct',
             errorCategories: errorCorrections.map(performanceCategoryFor),
+            context: 'everyday',
         })
     }
 

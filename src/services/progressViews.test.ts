@@ -94,7 +94,7 @@ describe('progress overview from real sessions', () => {
 })
 
 describe('insights come from evidence and explain themselves', () => {
-    const event = (skill: PerformanceEvent['skill'], daysAgo: number, ok: boolean): PerformanceEvent => ({ id: `${skill}${daysAgo}${ok}${Math.random()}`, skill, activityId: 'x', lessonId: null, timestamp: NOW - daysAgo * DAY_MS, difficulty: null, result: ok ? 'correct' : 'incorrect', attemptCount: 1, timeSpent: null, errorCategories: [], confidence: null })
+    const event = (skill: PerformanceEvent['skill'], daysAgo: number, ok: boolean): PerformanceEvent => ({ id: `${skill}${daysAgo}${ok}${Math.random()}`, skill, activityId: 'x', lessonId: null, timestamp: NOW - daysAgo * DAY_MS, difficulty: null, result: ok ? 'correct' : 'incorrect', attemptCount: 1, timeSpent: null, errorCategories: [], confidence: null, context: null })
     const many = (skill: PerformanceEvent['skill'], count: number, rate: number, base = 1) => Array.from({ length: count }, (_, i) => event(skill, base + (i % 4), Math.floor((i + 1) * rate + 1e-9) > Math.floor(i * rate + 1e-9)))
 
     it('too little evidence → ONE honest "not enough yet" message, never an invented insight', () => {

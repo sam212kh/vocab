@@ -1,4 +1,4 @@
-import type { SkillName } from './skillProfile'
+import type { LearningContext, SkillName } from './skillProfile'
 
 export type ErrorCategory =
     | 'grammar'
@@ -32,10 +32,14 @@ export interface PerformanceEvent {
     errorCategories: ErrorCategory[]
     /** Recognizer confidence etc., 0-1; null when not applicable. */
     confidence: number | null
+    /** Everyday vs professional, when the source content supports the distinction; null otherwise — never guessed from the learner's goal. */
+    context: LearningContext | null
 }
 
 export interface SkillPerformanceSummary {
     skill: SkillName
+    /** Set when this summary was filtered to one track; absent for the all-context summary. */
+    context?: LearningContext
     totalEvents: number
     correct: number
     incorrect: number

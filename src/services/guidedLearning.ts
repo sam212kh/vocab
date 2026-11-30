@@ -1,5 +1,6 @@
 import { meaningRecallTarget } from './meaningRecall'
 import { lexKey } from './evidenceBridge'
+import { EVIDENCE_STAGES } from '../types/evidence'
 
 import type { ItemSummary } from '../types/evidence'
 import type { Word, WordProgress } from '../types/vocabulary'
@@ -29,6 +30,18 @@ function attempted(progress: WordProgress | undefined): boolean {
     return !!progress && (progress.status !== 'new' || progress.correctAnswers > 0 || progress.wrongAnswers > 0)
 }
 
+/**
+ * True when the learner already has real evidence of this word from
+ * ANYWHERE in the app (SRS review, another course, a journey, ...) —
+ * at least 'recognized' on the evidence ladder, which requires several
+ * independent correct answers (evidenceEngine.ts), not one lucky guess.
+ * Lets a learner skip a lesson's Learn/Practice steps for words they've
+ * already demonstrably learned elsewhere, instead of re-grinding them.
+ */
+function masteredElsewhere(summary: ItemSummary | null): boolean {
+    return !!summary?.ladderStage && EVIDENCE_STAGES.indexOf(summary.ladderStage) >= EVIDENCE_STAGES.indexOf('recognized')
+}
+
 function hasContext(summary: ItemSummary | null, context: string): boolean {
     return !!summary?.history.some(entry => entry.ctx === context && entry.mode !== 'view')
 }
@@ -46,9 +59,12 @@ export function guidedStepStatuses(
     const eligible = eligibleForMeaningRecall(words)
     const allIntroduced = words.length > 0 && words.every(word => {
         const summary = evidenceFor(lexKey(word.word))
-        return summary?.stages.exposed.satisfied === true || attempted(progressByWord.get(word.word.trim().toLowerCase()))
+        return summary?.stages.exposed.satisfied === true || attempted(progressByWord.get(word.word.trim().toLowerCase())) || masteredElsewhere(summary)
     })
-    const allPractised = words.length > 0 && words.every(word => attempted(progressByWord.get(word.word.trim().toLowerCase())))
+    const allPractised = words.length > 0 && words.every(word => {
+        const summary = evidenceFor(lexKey(word.word))
+        return attempted(progressByWord.get(word.word.trim().toLowerCase())) || masteredElsewhere(summary)
+    })
     const allMeaningsRecalled = eligible.length > 0 && eligible.every(word => hasContext(evidenceFor(lexKey(word.word)), 'meaning-recall'))
 
     return GUIDED_STEPS.map(step => ({

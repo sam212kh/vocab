@@ -4,7 +4,7 @@ import { defineStore } from 'pinia'
 import { createVersionedRepository } from '../persistence/versionedStorage'
 
 import { SKILL_NAMES } from '../types/skillProfile'
-import type { SkillName } from '../types/skillProfile'
+import type { LearningContext, SkillName } from '../types/skillProfile'
 import type {
     ErrorCategory,
     PerformanceEvent,
@@ -35,6 +35,7 @@ export interface RecordPerformanceInput {
     timeSpent?: number | null
     errorCategories?: ErrorCategory[]
     confidence?: number | null
+    context?: LearningContext | null
 }
 
 export const usePerformanceStore = defineStore('performance', () => {
@@ -57,6 +58,7 @@ export const usePerformanceStore = defineStore('performance', () => {
             timeSpent: input.timeSpent ?? null,
             errorCategories: input.errorCategories ?? [],
             confidence: input.confidence ?? null,
+            context: input.context ?? null,
         }
 
         events.value.push(event)
@@ -70,8 +72,10 @@ export const usePerformanceStore = defineStore('performance', () => {
         return event
     }
 
-    function summarizeSkill(skill: SkillName): SkillPerformanceSummary {
-        const skillEvents = events.value.filter(event => event.skill === skill)
+    function summarizeSkill(skill: SkillName, context?: LearningContext): SkillPerformanceSummary {
+        const skillEvents = events.value.filter(
+            event => event.skill === skill && (context === undefined || event.context === context)
+        )
 
         const correct = skillEvents.filter(event => event.result === 'correct').length
         const incorrect = skillEvents.length - correct
@@ -93,6 +97,7 @@ export const usePerformanceStore = defineStore('performance', () => {
 
         return {
             skill,
+            ...(context ? { context } : {}),
             totalEvents: skillEvents.length,
             correct,
             incorrect,
@@ -107,7 +112,12 @@ export const usePerformanceStore = defineStore('performance', () => {
     }
 
     function summarizeAll(): SkillPerformanceSummary[] {
-        return SKILL_NAMES.map(summarizeSkill)
+        return SKILL_NAMES.map(skill => summarizeSkill(skill))
+    }
+
+    /** Per-skill summary restricted to one track — e.g. "is professional speaking weak" independent of everyday speaking. */
+    function summarizeAllByContext(context: LearningContext): SkillPerformanceSummary[] {
+        return SKILL_NAMES.map(skill => summarizeSkill(skill, context))
     }
 
     function recentMistakes(limit = 10): PerformanceEvent[] {
@@ -131,6 +141,7 @@ export const usePerformanceStore = defineStore('performance', () => {
         record,
         summarizeSkill,
         summarizeAll,
+        summarizeAllByContext,
         recentMistakes,
         clear,
     }
@@ -141,12 +152,15 @@ function migrateStored(raw: unknown, _storedVersion: number | null): Performance
         return []
     }
 
-    return raw.filter(
-        (item): item is PerformanceEvent =>
-            !!item &&
-            typeof item === 'object' &&
-            typeof (item as PerformanceEvent).id === 'string' &&
-            typeof (item as PerformanceEvent).activityId === 'string' &&
-            typeof (item as PerformanceEvent).skill === 'string'
-    )
+    return raw
+        .filter(
+            (item): item is PerformanceEvent =>
+                !!item &&
+                typeof item === 'object' &&
+                typeof (item as PerformanceEvent).id === 'string' &&
+                typeof (item as PerformanceEvent).activityId === 'string' &&
+                typeof (item as PerformanceEvent).skill === 'string'
+        )
+        /* Pre-context events have no `context` field — absence, not evidence of "general". */
+        .map(item => ({ ...item, context: item.context === 'everyday' || item.context === 'professional' ? item.context : null }))
 }

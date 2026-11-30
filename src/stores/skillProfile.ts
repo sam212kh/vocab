@@ -7,11 +7,14 @@ import { CEFR_LEVELS } from '../types/cefr'
 import type { CefrLevel } from '../types/cefr'
 
 import {
+    LEARNING_CONTEXTS,
     SKILL_NAMES,
     createDefaultSkillProfile,
 } from '../types/skillProfile'
 
 import type {
+    LearningContext,
+    ProficiencyEstimate,
     ProficiencySource,
     SkillName,
     SkillProfile,
@@ -44,8 +47,12 @@ export const useSkillProfileStore = defineStore(
          * "verified" automatically. Skills are independent: calling this for
          * "speaking" has no effect on any other skill's level.
          */
-        function selfReportLevel(skill: SkillName, level: CefrLevel, options: { silent?: boolean } = {}) {
-            recordEstimate(skill, level, 'self-reported', SELF_REPORTED_CONFIDENCE)
+        function selfReportLevel(
+            skill: SkillName,
+            level: CefrLevel,
+            options: { silent?: boolean; context?: LearningContext } = {}
+        ) {
+            recordEstimate(skill, level, 'self-reported', SELF_REPORTED_CONFIDENCE, undefined, options.context)
 
             if (!options.silent) useToastStore().push(`${skill} updated to ${level} (self-reported).`, 'success')
         }
@@ -62,9 +69,10 @@ export const useSkillProfileStore = defineStore(
             skill: SkillName,
             level: CefrLevel,
             confidence: number,
-            notes?: string
+            notes?: string,
+            context?: LearningContext
         ) {
-            recordEstimate(skill, level, 'observed', confidence, notes)
+            recordEstimate(skill, level, 'observed', confidence, notes, context)
         }
 
         /**
@@ -74,28 +82,40 @@ export const useSkillProfileStore = defineStore(
             skill: SkillName,
             level: CefrLevel,
             confidence: number,
-            notes?: string
+            notes?: string,
+            context?: LearningContext
         ) {
-            recordEstimate(skill, level, 'verified', confidence, notes)
+            recordEstimate(skill, level, 'verified', confidence, notes, context)
         }
 
+        /**
+         * `context` omitted → writes the general (untracked) estimate, exactly
+         * as before contexts existed. `context` given → writes ONLY that
+         * track's estimate; `current` and the other track are untouched, so a
+         * professional-context result never bleeds into the everyday read (or
+         * vice versa).
+         */
         function recordEstimate(
             skill: SkillName,
             level: CefrLevel,
             source: ProficiencySource,
             confidence: number,
-            notes?: string
+            notes?: string,
+            context?: LearningContext
         ) {
             const now = Date.now()
 
             const state = profile.value.skills[skill]
+            const estimate = { level, source, confidence, recordedAt: now }
 
             const nextState: SkillState = {
                 ...state,
-                current: { level, source, confidence, recordedAt: now },
+                ...(context
+                    ? { contexts: { ...state.contexts, [context]: estimate } }
+                    : { current: estimate }),
                 history: [
                     ...state.history,
-                    { skill, level, source, confidence, recordedAt: now, notes },
+                    { skill, level, source, confidence, recordedAt: now, notes, ...(context ? { context } : {}) },
                 ],
             }
 
@@ -198,6 +218,7 @@ function sanitizeSkillState(skill: SkillName, raw: unknown): SkillState | null {
     return {
         skill,
         current: sanitizeEstimate(value.current),
+        contexts: sanitizeContexts(value.contexts),
         history: Array.isArray(value.history)
             ? value.history
                 .map(sanitizeAssessmentResult(skill))
@@ -250,8 +271,28 @@ function sanitizeAssessmentResult(skill: SkillName) {
             confidence: typeof value.confidence === 'number' ? value.confidence : SELF_REPORTED_CONFIDENCE,
             recordedAt: typeof value.recordedAt === 'number' ? value.recordedAt : Date.now(),
             notes: typeof value.notes === 'string' ? value.notes : undefined,
+            ...(isLearningContext(value.context) ? { context: value.context } : {}),
         }
     }
+}
+
+/** Old profiles (pre-context) have no `contexts` field at all — that's not evidence of zero, it's absence of the field, so every track starts explicitly null. */
+function sanitizeContexts(raw: unknown): Record<LearningContext, ProficiencyEstimate | null> {
+    const result: Record<LearningContext, ProficiencyEstimate | null> = { everyday: null, professional: null }
+
+    if (!raw || typeof raw !== 'object') return result
+
+    const value = raw as Record<string, unknown>
+
+    for (const context of LEARNING_CONTEXTS) {
+        result[context] = sanitizeEstimate(value[context])
+    }
+
+    return result
+}
+
+function isLearningContext(value: unknown): value is LearningContext {
+    return value === 'everyday' || value === 'professional'
 }
 
 function isCefrLevel(value: unknown): value is CefrLevel {

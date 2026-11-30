@@ -27,7 +27,7 @@ function ledger(key: string, mode: EvidenceMode, obs: { t: number; ok: boolean }
 function events(skill: PerformanceEvent['skill'], obs: { t: number; ok: boolean }[], categories: PerformanceEvent['errorCategories'] = []): PerformanceEvent[] {
     return obs.map((o, i) => ({
         id: `${skill}${i}`, skill, activityId: 'x', lessonId: null, timestamp: o.t, difficulty: null,
-        result: o.ok ? 'correct' : 'incorrect', attemptCount: 1, timeSpent: null, errorCategories: o.ok ? [] : categories, confidence: null,
+        result: o.ok ? 'correct' : 'incorrect', attemptCount: 1, timeSpent: null, errorCategories: o.ok ? [] : categories, confidence: null, context: null,
     }))
 }
 

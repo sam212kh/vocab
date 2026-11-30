@@ -16,8 +16,8 @@ const progress = (wordId: string): WordProgress => ({
     nextReviewAt: null, practicePriority: 0, easeFactor: 2.5, intervalDays: 1,
 })
 
-const summary = (contexts: string[]): ItemSummary => ({
-    key: 'lex:approach', kind: 'word', ladderStage: 'exposed', stage: 'exposed',
+const summary = (contexts: string[], ladderStage: ItemSummary['ladderStage'] = 'exposed'): ItemSummary => ({
+    key: 'lex:approach', kind: 'word', ladderStage, stage: ladderStage,
     stages: { exposed: { satisfied: true, qualifyingSuccesses: 0, distinctDays: 1, distinctContexts: 1, missing: [] }, recognized: { satisfied: false, qualifyingSuccesses: 0, distinctDays: 0, distinctContexts: 0, missing: [] }, recalled: { satisfied: false, qualifyingSuccesses: 0, distinctDays: 0, distinctContexts: 0, missing: [] }, produced: { satisfied: false, qualifyingSuccesses: 0, distinctDays: 0, distinctContexts: 0, missing: [] }, applied: { satisfied: false, qualifyingSuccesses: 0, distinctDays: 0, distinctContexts: 0, missing: [] } },
     evidenceCount: contexts.length, lastObservedAt: Date.now(), firstSeenAt: Date.now(), independentSuccesses: 0,
     assistedSuccesses: 0, unverifiedSuccesses: 0, confidence: 0, strength: 'insufficient', conflicting: false,
@@ -46,6 +46,33 @@ describe('guidedLearning', () => {
         const recalled = guidedStepStatuses(words, [progress('approach')], () => summary(['meaning-recall']))
         expect(nextGuidedStep(recalled)).toBeNull()
         expect(lessonComplete(recalled)).toBe(true)
+    })
+
+    describe('mastery already demonstrated elsewhere', () => {
+        it('a word already at "recognized" or higher elsewhere skips Learn/Practice with zero in-lesson attempts', () => {
+            const words = [word({ synonyms: [] })] // no meaning-recall step for this word
+
+            const statuses = guidedStepStatuses(words, [], () => summary([], 'recognized'))
+
+            expect(nextGuidedStep(statuses)).toBeNull()
+            expect(lessonComplete(statuses)).toBe(true)
+        })
+
+        it('mere exposure elsewhere ("exposed" stage) does NOT skip Practice — a single lucky view is not mastery', () => {
+            const words = [word({ synonyms: [] })]
+
+            const statuses = guidedStepStatuses(words, [], () => summary([], 'exposed'))
+
+            expect(nextGuidedStep(statuses)?.id).toBe('practice')
+        })
+
+        it('with zero evidence anywhere, the lesson still requires Learn then Practice as before', () => {
+            const words = [word({ synonyms: [] })]
+
+            const statuses = guidedStepStatuses(words, [], () => null)
+
+            expect(nextGuidedStep(statuses)?.id).toBe('learn')
+        })
     })
 })
 

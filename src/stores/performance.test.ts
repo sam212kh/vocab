@@ -71,6 +71,39 @@ describe('performance store', () => {
         expect(second.events[0].activityId).toBe('remote-1')
     })
 
+    it('events with no context tag summarize as context-less (not "general")', () => {
+        const store = usePerformanceStore()
+
+        const event = store.record({ skill: 'speaking', activityId: 'free-talk', result: 'correct' })
+
+        expect(event.context).toBeNull()
+    })
+
+    it('summarizeAllByContext isolates professional evidence from everyday evidence for the same skill', () => {
+        const store = usePerformanceStore()
+
+        store.record({ skill: 'speaking', activityId: 'career-1', result: 'correct', context: 'professional' })
+        store.record({ skill: 'speaking', activityId: 'career-2', result: 'incorrect', context: 'professional' })
+        store.record({ skill: 'speaking', activityId: 'chat-1', result: 'correct', context: 'everyday' })
+
+        const professional = store.summarizeAllByContext('professional').find(s => s.skill === 'speaking')!
+        const everyday = store.summarizeAllByContext('everyday').find(s => s.skill === 'speaking')!
+
+        expect(professional.totalEvents).toBe(2)
+        expect(professional.accuracy).toBe(50)
+        expect(everyday.totalEvents).toBe(1)
+        expect(everyday.accuracy).toBe(100)
+    })
+
+    it('the all-context summary still includes every event regardless of context tag', () => {
+        const store = usePerformanceStore()
+
+        store.record({ skill: 'speaking', activityId: 'career-1', result: 'correct', context: 'professional' })
+        store.record({ skill: 'speaking', activityId: 'chat-1', result: 'correct', context: 'everyday' })
+
+        expect(store.summarizeSkill('speaking').totalEvents).toBe(2)
+    })
+
     it('recentMistakes returns newest-first incorrect events only', () => {
         const store = usePerformanceStore()
 

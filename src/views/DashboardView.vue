@@ -10,6 +10,7 @@ import StateBlock from '../components/ui/StateBlock.vue'
 import { useWordProgressStore } from '../stores/wordProgress'
 import { useHardWordsStore } from '../stores/hardWords'
 import { useLearnerProfileStore } from '../stores/learnerProfile'
+import { useSkillProfileStore } from '../stores/skillProfile'
 import { useGrammarProgressStore } from '../stores/grammarProgress'
 import { usePerformanceStore } from '../stores/performance'
 import { useMistakesStore } from '../stores/mistakes'
@@ -20,6 +21,7 @@ import { useConversationsStore } from '../stores/conversations'
 import { useGamificationStore } from '../stores/gamification'
 
 import { buildDailyRecommendation } from '../services/learningRecommendation'
+import { selectInitialLesson } from '../services/lessonSelection'
 import { recentActivity, relativeTime } from '../services/recentActivity'
 import { useLocale } from '../services/locale'
 import { computeStreak } from '../services/streak'
@@ -31,6 +33,7 @@ import { useToastStore } from '../stores/toast'
 const wordProgressStore = useWordProgressStore()
 const hardWordsStore = useHardWordsStore()
 const learnerProfileStore = useLearnerProfileStore()
+const skillProfileStore = useSkillProfileStore()
 const grammarProgressStore = useGrammarProgressStore()
 const performanceStore = usePerformanceStore()
 const mistakesStore = useMistakesStore()
@@ -181,14 +184,23 @@ const activeJourney = computed(() => {
 
 const lastLesson = computed(() => positionStore.last)
 
-/* One primary curriculum action. The existing bookmark resumes the exact
- * expression; a new learner starts at the first real A1 lesson. */
-const continueLearningRoute = computed(() => {
-    const lesson = lastLesson.value
-    return lesson
-        ? `/courses/${lesson.courseId}/lessons/${lesson.lessonId}?w=${lesson.index + 1}`
-        : '/courses/oxford-elementary/lessons/oxford-elementary-01'
-})
+/*
+ * One primary curriculum action, chosen by actual evidence rather than a
+ * hardcoded first lesson — see services/lessonSelection.ts. A bookmark
+ * resumes exactly; otherwise a verified or self-reported level picks a
+ * course (never a specific lesson — CourseView's own mastery-aware unlock
+ * logic decides which lesson within it is next); with no signal at all the
+ * learner gets an explicit choice instead of a silent guess.
+ */
+const initialLessonDecision = computed(() =>
+    selectInitialLesson({
+        lastPosition: lastLesson.value,
+        skillProfile: skillProfileStore.profile,
+        selfReportedLevel: learnerProfileStore.profile.selfReportedLevel,
+    })
+)
+
+const continueLearningRoute = computed(() => initialLessonDecision.value.route)
 
 const lastLessonLink = computed(() => {
     const lesson = lastLesson.value
@@ -283,9 +295,10 @@ const QUICK = [
                         :to="continueLearningRoute"
                         class="btn btn-lg mt-6 bg-white !text-[#243350] shadow-sm hover:bg-gray-100"
                     >
-                        {{ lastLesson ? t('dashboard.continueLearning') : t('dashboard.startFirstLesson') }}
+                        {{ lastLesson ? t('dashboard.continueLearning') : initialLessonDecision.kind === 'choice-needed' ? t('dashboard.chooseStartingPoint') : t('dashboard.startFirstLesson') }}
                         <AppIcon name="chevron-right" :size="18" />
                     </RouterLink>
+                    <p v-if="!lastLesson" class="mt-2 text-xs text-white/60">{{ initialLessonDecision.reason }}</p>
                 </div>
             </div>
         </section>
