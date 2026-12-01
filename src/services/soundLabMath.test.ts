@@ -9,6 +9,7 @@ import {
     MIN_FREQUENCY_HZ,
     MIN_PULSE_RATE_HZ,
     NOISE_COLORS,
+    PULSE_RATE_PRESETS,
     clampFrequency,
     clampPulseRate,
     clampVolumePercent,
@@ -97,6 +98,20 @@ describe('clampPulseRate — isochronic pulse safety', () => {
 
     it('falls back to the default for garbage input', () => {
         expect(clampPulseRate(NaN)).toBe(DEFAULT_PULSE_RATE_HZ)
+    })
+})
+
+describe('pulse-rate presets — named after marketing terms, not clinical claims', () => {
+    it('every preset value is a valid, in-range pulse rate', () => {
+        for (const preset of PULSE_RATE_PRESETS) {
+            expect(clampPulseRate(preset.hz)).toBe(preset.hz)
+        }
+    })
+
+    it('no preset label claims to treat or cure anything', () => {
+        for (const preset of PULSE_RATE_PRESETS) {
+            expect(preset.label.toLowerCase()).not.toMatch(/cure|treat|fix|heal/)
+        }
     })
 })
 

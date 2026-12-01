@@ -168,7 +168,19 @@ onUnmounted(() => {
 
                 <div v-if="soundLab.toneType.value === 'isochronic'">
                     <p class="label mb-2">{{ t('memoryLab.soundLab.pulseRate') }}</p>
-                    <div class="flex items-center gap-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button
+                            v-for="preset in PULSE_RATE_PRESETS"
+                            :key="preset.hz"
+                            type="button"
+                            class="chip"
+                            :aria-pressed="soundLab.pulseRateHz.value === preset.hz"
+                            @click="soundLab.setPulseRate(preset.hz)"
+                        >
+                            {{ preset.label }}
+                        </button>
+                    </div>
+                    <div class="mt-3 flex items-center gap-3">
                         <input
                             type="range"
                             :min="MIN_PULSE_RATE_HZ"
@@ -181,6 +193,7 @@ onUnmounted(() => {
                         />
                         <span class="w-16 shrink-0 text-right text-sm tabular-nums text-gray-600" dir="ltr">{{ soundLab.pulseRateHz.value }} Hz</span>
                     </div>
+                    <p class="mt-1 text-xs text-gray-400">{{ t('memoryLab.soundLab.pulseRatePresetsDisclaimer') }}</p>
                 </div>
 
                 <div v-if="soundLab.toneType.value !== 'ambient'">
