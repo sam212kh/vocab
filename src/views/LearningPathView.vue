@@ -11,13 +11,18 @@ import { useJourneyStore } from '../stores/journey'
 import { useSkillProfileStore } from '../stores/skillProfile'
 import { PLACEMENT_SKILLS } from '../services/placementSummary'
 import { useLocale } from '../services/locale'
+import { loadGrammarManifest } from '../services/grammarContent'
+import { nextGrammarLesson } from '../services/grammarCurriculum'
+import { useGrammarProgressStore } from '../stores/grammarProgress'
 
 const router = useRouter()
 const journeyStore = useJourneyStore()
 const skillProfileStore = useSkillProfileStore()
 const { t } = useLocale()
+const grammarProgressStore = useGrammarProgressStore()
 
 const courses = ref<CourseManifest[]>([])
+const grammarManifest = ref<Awaited<ReturnType<typeof loadGrammarManifest>> | null>(null)
 
 onMounted(async () => {
     try {
@@ -25,7 +30,16 @@ onMounted(async () => {
     } catch {
         courses.value = []
     }
+    try {
+        grammarManifest.value = await loadGrammarManifest()
+    } catch {
+        grammarManifest.value = null
+    }
 })
+
+const nextGrammar = computed(() => grammarManifest.value
+    ? nextGrammarLesson(grammarManifest.value, grammarProgressStore.progress, skillProfileStore.profile)
+    : undefined)
 
 /*
  * Same availableSources set journeyContent.ts actually produces today
@@ -86,6 +100,13 @@ function bandsOf(label: string | undefined): string[] {
             <h2 class="mt-1 text-lg font-semibold text-gray-900">{{ guidedCourse.title }}</h2>
             <p class="mt-1 text-sm text-gray-500">{{ t('roadmap.guidedDescription') }}</p>
             <RouterLink :to="`/courses/${guidedCourse.id}`" class="btn-secondary mt-4">{{ t('roadmap.openLessons') }}</RouterLink>
+        </section>
+
+        <section v-if="nextGrammar" class="surface border-practice-200 bg-practice-50 p-5 sm:p-6" :aria-label="t('roadmap.grammarNext')">
+            <p class="label">{{ t('roadmap.grammarNext') }}</p>
+            <h2 class="mt-1 text-lg font-semibold text-gray-900">{{ nextGrammar.title }}</h2>
+            <p class="mt-1 text-sm text-gray-600">{{ t('roadmap.grammarReason') }}</p>
+            <button type="button" class="btn-primary mt-4" @click="router.push('/grammar')">{{ t('roadmap.openGrammar') }}</button>
         </section>
 
         <section class="surface p-5 sm:p-6" :aria-label="t('roadmap.cefrView')">

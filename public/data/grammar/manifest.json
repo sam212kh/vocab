@@ -2,6 +2,54 @@
   "version": 1,
   "topics": [
     {
+      "id": "there-is-there-are",
+      "title": "There Is and There Are",
+      "titlePersian": "There is و There are",
+      "category": "Foundations",
+      "cefrLevel": "A1",
+      "skillTags": ["grammar"],
+      "difficulty": 1,
+      "learningObjectives": [{"id":"tia-describe","text":"Describe what exists in a place","textPersian":"توضیح بده در یک مکان چه چیزهایی وجود دارد"}],
+      "estimatedDuration": 10,
+      "file": "./there-is-there-are.json"
+    },
+    {
+      "id": "present-continuous",
+      "title": "Present Continuous",
+      "titlePersian": "حال استمراری",
+      "category": "Tenses",
+      "cefrLevel": "A2",
+      "skillTags": ["grammar"],
+      "difficulty": 2,
+      "learningObjectives": [{"id":"pc-now","text":"Describe actions happening now and temporary situations","textPersian":"کارهای در حال انجام و موقعیت‌های موقت را توصیف کن"}],
+      "estimatedDuration": 10,
+      "file": "./present-continuous.json"
+    },
+    {
+      "id": "countable-uncountable",
+      "title": "Countable and Uncountable Nouns",
+      "titlePersian": "اسم‌های قابل شمارش و غیرقابل شمارش",
+      "category": "Nouns and quantity",
+      "cefrLevel": "A2",
+      "skillTags": ["grammar"],
+      "difficulty": 2,
+      "learningObjectives": [{"id":"cu-quantity","text":"Choose quantity words for countable and uncountable nouns","textPersian":"برای اسم‌های قابل شمارش و غیرقابل شمارش واژهٔ مقدار مناسب انتخاب کن"}],
+      "estimatedDuration": 10,
+      "file": "./countable-uncountable.json"
+    },
+    {
+      "id": "reported-speech",
+      "title": "Reported Speech for Everyday Updates",
+      "titlePersian": "گفتار غیرمستقیم برای گزارش‌های روزمره",
+      "category": "Sentence Structure",
+      "cefrLevel": "B1",
+      "skillTags": ["grammar"],
+      "difficulty": 3,
+      "learningObjectives": [{"id":"rs-report","text":"Report what someone said in a message or meeting","textPersian":"حرف دیگران را در پیام یا جلسه گزارش کن"}],
+      "estimatedDuration": 12,
+      "file": "./reported-speech.json"
+    },
+    {
       "id": "present-simple",
       "title": "Present Simple",
       "titlePersian": "حال ساده",

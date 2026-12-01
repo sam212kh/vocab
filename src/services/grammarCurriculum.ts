@@ -1,4 +1,6 @@
 import type { GrammarManifest, GrammarTopicManifest } from '../types/grammar'
+import type { GrammarTopicProgress } from '../stores/grammarProgress'
+import type { SkillProfile } from '../types/skillProfile'
 
 export type GrammarLessonStage =
     | 'meaning'
@@ -18,6 +20,7 @@ export interface GrammarCurriculumEntry {
     prerequisiteIds: string[]
     objectiveIds: string[]
     stages: GrammarLessonStage[]
+    rationale: string
 }
 
 /**
@@ -38,6 +41,7 @@ export function buildGrammarCurriculum(manifest: GrammarManifest): GrammarCurric
             typeof objective === 'string' ? objective : objective.id,
         ),
         stages: ['meaning', 'usage', 'pattern', 'examples', 'guided', 'independent', 'transfer', 'review'],
+        rationale: `Builds on ${index === 0 ? 'your current grammar starting point' : ordered[index - 1].title}.`,
     }))
 }
 
@@ -74,6 +78,20 @@ export function curriculumEntry(
 
 export function exerciseStage(type: string): 'guided' | 'independent' | 'transfer' {
     if (type === 'multiple-choice' || type === 'matching' || type === 'sentence-ordering') return 'guided'
-    if (type === 'translation' || type === 'short-answer' || type === 'grammar-correction') return 'independent'
+    if (type === 'translation' || type === 'short-answer' || type === 'grammar-correction' || type === 'sentence-construction') return 'independent'
     return 'transfer'
+}
+
+/** Chooses a next lesson without changing placement or locking any module. */
+export function nextGrammarLesson(
+    manifest: GrammarManifest,
+    progress: GrammarTopicProgress[],
+    profile?: SkillProfile | null,
+): GrammarTopicManifest | undefined {
+    const ordered = orderTopics(manifest.topics)
+    const level = profile?.skills.grammar.current?.level
+    const eligible = level ? ordered.filter(topic => topic.cefrLevel === level || !topic.cefrLevel || topic.cefrLevel <= level) : ordered
+    const pool = eligible.length ? eligible : ordered
+    const incomplete = pool.find(topic => progress.find(item => item.topicId === topic.id)?.status !== 'mastered')
+    return incomplete ?? pool[0]
 }

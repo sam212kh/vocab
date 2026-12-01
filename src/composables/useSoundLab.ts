@@ -19,6 +19,7 @@ export {
     MIN_FREQUENCY_HZ,
     MIN_PULSE_RATE_HZ,
     NOISE_COLORS,
+    PULSE_RATE_PRESETS,
     SOUND_LAB_PRESETS,
 } from '../services/soundLabMath'
 export type { NoiseColor, ToneType } from '../services/soundLabMath'

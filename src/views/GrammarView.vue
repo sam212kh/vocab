@@ -228,6 +228,24 @@ onMounted(async () => {
                 <h2 class="font-display text-2xl font-semibold text-gray-900 sm:text-3xl">{{ activeTopic.title }}</h2>
                 <p class="mt-4 text-[1.05rem] leading-8 text-gray-800" dir="ltr" lang="en">{{ activeTopic.explanation }}</p>
                 <p v-if="activeTopic.explanationPersian" class="fa-text mt-4 rounded-2xl bg-gray-50 p-4 text-gray-700" lang="fa">{{ activeTopic.explanationPersian }}</p>
+                <div v-if="activeTopic.pattern" class="mt-5 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-2xl border border-practice-200 bg-practice-50 p-4">
+                        <p class="label">{{ t('grammar.sentencePattern') }}</p>
+                        <p class="mt-2 text-lg font-semibold text-gray-900" dir="ltr">{{ activeTopic.pattern.structure }}</p>
+                        <p class="mt-2 text-sm text-gray-700">{{ activeTopic.pattern.meaning }}</p>
+                        <p v-if="activeTopic.pattern.meaningPersian" class="fa-text mt-1 text-sm text-gray-600" lang="fa">{{ activeTopic.pattern.meaningPersian }}</p>
+                    </div>
+                    <div class="rounded-2xl border border-gray-200 bg-white p-4">
+                        <p class="label">{{ t('grammar.realSituation') }}</p>
+                        <p class="mt-2 text-sm text-gray-800">{{ activeTopic.pattern.situation }}</p>
+                        <p v-if="activeTopic.pattern.situationPersian" class="fa-text mt-1 text-sm text-gray-600" lang="fa">{{ activeTopic.pattern.situationPersian }}</p>
+                    </div>
+                </div>
+                <div v-if="activeTopic.pattern?.compareWith" class="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
+                    <p class="font-semibold text-amber-900">{{ t('grammar.comparePattern') }}: <span dir="ltr">{{ activeTopic.pattern.compareWith.pattern }}</span></p>
+                    <p class="mt-1 text-amber-800">{{ activeTopic.pattern.compareWith.difference }}</p>
+                    <p v-if="activeTopic.pattern.compareWith.differencePersian" class="fa-text mt-1 text-amber-800" lang="fa">{{ activeTopic.pattern.compareWith.differencePersian }}</p>
+                </div>
                 <div v-if="activeManifest?.learningObjectives?.length" class="mt-5 rounded-2xl border border-accent/20 bg-accent-soft p-4">
                     <p class="label">{{ t('grammar.communicationGoal') }}</p>
                     <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
@@ -262,6 +280,7 @@ onMounted(async () => {
             </section>
 
             <button type="button" class="btn-primary btn-lg w-full" @click="startExercises">{{ t('grammar.startExercises', { count: String(activeTopic.exercises.length) }) }}</button>
+            <p class="text-center text-sm text-gray-500">{{ t('grammar.learnBeforePractice') }}</p>
         </div>
 
         <!-- EXERCISES -->

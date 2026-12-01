@@ -30,7 +30,7 @@ export interface Issue {
 type Obj = Record<string, unknown>
 
 const BANDS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-const EXERCISE_TYPES = ['multiple-choice', 'fill-blank', 'translation', 'sentence-ordering', 'matching', 'short-answer', 'listening-comprehension', 'dictation', 'grammar-correction', 'reading-comprehension', 'writing-response']
+const EXERCISE_TYPES = ['multiple-choice', 'fill-blank', 'translation', 'sentence-ordering', 'matching', 'short-answer', 'listening-comprehension', 'dictation', 'grammar-correction', 'sentence-construction', 'reading-comprehension', 'writing-response']
 const SKILLS = ['vocabulary', 'grammar', 'listening', 'speaking', 'reading', 'writing', 'pronunciation']
 const PERSIAN = /[؀-ۿ]/
 const LATIN = /[A-Za-z]/
@@ -398,6 +398,11 @@ function validateExerciseBody(raw: Obj, type: string, where: string, error: (cod
             accepted()
             break
 
+        case 'sentence-construction':
+            if (!str(raw.prompt)) error('prompt-missing', where, 'No prompt.')
+            accepted()
+            break
+
         case 'grammar-correction':
             if (!str(raw.incorrectSentence)) error('incorrect-sentence-missing', where, 'No incorrectSentence.')
             accepted()
@@ -460,7 +465,7 @@ function validateTypedExtras(raw: Obj, type: string, where: string, error: (code
     }
 
     if (raw.hint !== undefined && !str(raw.hint)) error('hint-invalid', where, 'hint must be non-empty text.')
-    if (raw.hint !== undefined && !['fill-blank', 'translation', 'short-answer', 'grammar-correction'].includes(type)) error('hint-unsupported', where, `${type} exercises do not offer hints.`)
+    if (raw.hint !== undefined && !['fill-blank', 'translation', 'short-answer', 'grammar-correction', 'sentence-construction'].includes(type)) error('hint-unsupported', where, `${type} exercises do not offer hints.`)
 }
 
 function validateSecondaryAreas(content: RepoContent, issues: Issue[]) {

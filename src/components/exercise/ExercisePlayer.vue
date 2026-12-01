@@ -80,7 +80,7 @@ const isChoiceType = computed(() =>
 )
 
 const isTextType = computed(() =>
-    ['fill-blank', 'translation', 'short-answer', 'dictation', 'grammar-correction'].includes(
+    ['fill-blank', 'translation', 'short-answer', 'dictation', 'grammar-correction', 'sentence-construction'].includes(
         props.exercise.type
     )
 )
@@ -240,6 +240,15 @@ function submitMatching() {
                 </span>
             </p>
 
+            <div v-else-if="exercise.type === 'sentence-construction'" class="text-lg">
+                <p class="font-medium">{{ exercise.prompt }}</p>
+                <p v-if="exercise.situation" class="mt-2 text-sm text-gray-500">{{ exercise.situation }}</p>
+                <p v-if="exercise.promptPersian" class="fa-text mt-2 text-sm text-gray-500" lang="fa">{{ exercise.promptPersian }}</p>
+                <div v-if="exercise.scaffolds?.length" class="mt-3 flex flex-wrap justify-center gap-2 text-sm">
+                    <span v-for="scaffold in exercise.scaffolds" :key="scaffold" class="rounded-lg bg-practice-50 px-2 py-1 text-practice-800">{{ scaffold }}</span>
+                </div>
+            </div>
+
             <p v-else-if="exercise.type === 'sentence-ordering'" class="text-lg text-gray-600">
                 Put the words in the correct order.
             </p>
@@ -282,7 +291,7 @@ function submitMatching() {
                 autocomplete="off"
                 :placeholder="exercise.type === 'grammar-correction'
                     ? 'Type the corrected sentence...'
-                    : 'Type your answer...'"
+                    : exercise.type === 'sentence-construction' ? 'Write your own sentence...' : 'Type your answer...'"
                 class="field w-full border-work-line text-center text-lg focus:border-practice-500 focus:ring-practice-500/20"
             />
             <button

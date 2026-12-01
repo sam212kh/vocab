@@ -22,6 +22,29 @@ export interface GrammarExample {
     note?: string
 }
 
+export type GrammarTransferMode = 'speaking' | 'writing' | 'conversation'
+
+export interface GrammarPattern {
+    id: string
+    structure: string
+    situation: string
+    situationPersian?: string
+    meaning: string
+    meaningPersian?: string
+    compareWith?: { pattern: string; difference: string; differencePersian?: string }
+}
+
+export interface GrammarTransferTask {
+    id: string
+    mode: GrammarTransferMode
+    situation: string
+    situationPersian?: string
+    prompt: string
+    promptPersian?: string
+    targetPatternId: string
+    targetExpressions?: string[]
+}
+
 export interface GrammarTopic {
     id: string
     title: string
@@ -29,5 +52,8 @@ export interface GrammarTopic {
     explanation: string
     explanationPersian?: string
     examples: GrammarExample[]
+    /** Practical teaching contract. Older content may omit this and uses a safe fallback. */
+    pattern?: GrammarPattern
+    transfers?: GrammarTransferTask[]
     exercises: Exercise[]
 }

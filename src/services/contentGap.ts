@@ -158,7 +158,7 @@ export type TopicIssue =
     | 'exercise-without-objective'
 
 const RECOGNITION_TYPES = ['multiple-choice', 'listening-comprehension', 'reading-comprehension', 'matching', 'sentence-ordering']
-const SENTENCE_TYPES = ['translation', 'short-answer', 'grammar-correction', 'writing-response']
+const SENTENCE_TYPES = ['translation', 'short-answer', 'grammar-correction', 'sentence-construction', 'writing-response']
 /** A dictation of at least this many words is typing a whole sentence, not a word or phrase. */
 export const SENTENCE_DICTATION_WORDS = 4
 

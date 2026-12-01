@@ -36,6 +36,18 @@ export function clampPulseRate(hz: number): number {
     return Math.min(MAX_PULSE_RATE_HZ, Math.max(MIN_PULSE_RATE_HZ, Math.round(hz)))
 }
 
+/**
+ * Pulse-rate presets named after popular (not clinically established)
+ * marketing terms for isochronic/binaural-beat frequencies. These are
+ * plain data, same as `SOUND_LAB_PRESETS` — no claim of treating ADHD,
+ * fixing "brain fog", or any other condition is made anywhere in code;
+ * the UI disclaimer next to them says so explicitly.
+ */
+export const PULSE_RATE_PRESETS = [
+    { label: 'Focus / "ADHD" (14 Hz)', hz: 14 },
+    { label: 'Clarity / "Brain fog" (10 Hz)', hz: 10 },
+] as const
+
 /** Ceiling on actual gain regardless of what the UI's 0-100 slider shows — "conservative volume limits", never "excessively loud". */
 export const MAX_GAIN = 0.25
 

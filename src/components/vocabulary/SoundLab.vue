@@ -7,6 +7,7 @@ import {
     MAX_PULSE_RATE_HZ,
     MIN_PULSE_RATE_HZ,
     NOISE_COLORS,
+    PULSE_RATE_PRESETS,
     SOUND_LAB_PRESETS,
 } from '../../composables/useSoundLab'
 import { shouldDuckForSpeech } from '../../services/soundLabMath'

@@ -95,10 +95,12 @@ export function evidenceFromJourney(record: JourneyRecordLike, extras: JourneyEx
 
 const CHOICE_TYPES = new Set(['multiple-choice', 'listening-comprehension', 'reading-comprehension', 'matching', 'sentence-ordering'])
 /** Open-ended typed answers: a miss can be a valid wording we did not list, so it is not held against the learner. */
-const OPEN_TYPED = new Set(['translation', 'short-answer'])
+const OPEN_TYPED = new Set(['translation', 'short-answer', 'sentence-construction'])
 
 export function exerciseEvidenceMode(type: Exercise['type']): EvidenceMode | null {
     if (type === 'writing-response') return null
+
+    if (type === 'sentence-construction') return 'production'
 
     return CHOICE_TYPES.has(type) ? 'recognition' : 'recall'
 }

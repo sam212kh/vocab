@@ -40,7 +40,8 @@ export function validateAnswer(
         case 'translation':
         case 'short-answer':
         case 'dictation':
-        case 'grammar-correction': {
+        case 'grammar-correction':
+        case 'sentence-construction': {
             const accepted = exercise.acceptedAnswers
             const expected = accepted[0] ?? ''
 

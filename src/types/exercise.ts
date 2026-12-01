@@ -19,8 +19,21 @@ export type ExerciseType =
     | 'listening-comprehension'
     | 'dictation'
     | 'grammar-correction'
+    | 'sentence-construction'
     | 'reading-comprehension'
     | 'writing-response'
+
+export type GrammarErrorTag =
+    | 'tense'
+    | 'auxiliary'
+    | 'wordOrder'
+    | 'agreement'
+    | 'article'
+    | 'preposition'
+    | 'gerundInfinitive'
+    | 'conditional'
+    | 'passive'
+    | 'other'
 
 export interface ExerciseBase {
     id: string
@@ -37,6 +50,7 @@ export interface ExerciseBase {
     /** Shown after answering, regardless of correctness. */
     explanation?: string
     explanationPersian?: string
+    errorTags?: GrammarErrorTag[]
 }
 
 /** Optional help and feedback for exercises the learner answers by typing. */
@@ -128,6 +142,15 @@ export interface GrammarCorrectionExercise extends ExerciseBase, TypedExtras {
     acceptedAnswers: string[]
 }
 
+export interface SentenceConstructionExercise extends ExerciseBase, TypedExtras {
+    type: 'sentence-construction'
+    prompt: string
+    promptPersian?: string
+    situation?: string
+    scaffolds?: string[]
+    acceptedAnswers: string[]
+}
+
 export interface ReadingComprehensionExercise extends ExerciseBase {
     type: 'reading-comprehension'
     prompt: string
@@ -162,6 +185,7 @@ export type Exercise =
     | ListeningComprehensionExercise
     | DictationExercise
     | GrammarCorrectionExercise
+    | SentenceConstructionExercise
     | ReadingComprehensionExercise
     | WritingResponseExercise
 
