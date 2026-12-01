@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onUnmounted, ref } from 'vue'
+import { onUnmounted, ref, watch } from 'vue'
 
 import AppIcon from '../ui/AppIcon.vue'
 import {
@@ -31,6 +31,26 @@ function resumeAfterSpeech() {
 }
 
 defineExpose({ pauseForSpeech, resumeAfterSpeech })
+
+/*
+ * Mobile browsers often suspend the AudioContext the instant
+ * speechSynthesis starts talking, as if it had taken over the device's
+ * one audio session — independent of our own gain-based duck/unduck.
+ * With "Keep playing during word pronunciation too" on, there is no
+ * duck to reverse, so this timer actively resumes the context a few
+ * times a second for as long as both are true, recovering the tone as
+ * fast as possible instead of leaving it silenced for good.
+ */
+let keepAliveTimer: ReturnType<typeof setInterval> | null = null
+
+watch([() => soundLab.isPlaying.value, allowSimultaneousPlayback], ([playing, allow]) => {
+    if (playing && allow) {
+        if (!keepAliveTimer) keepAliveTimer = setInterval(() => soundLab.resumeIfSuspended(), 200)
+    } else if (keepAliveTimer) {
+        clearInterval(keepAliveTimer)
+        keepAliveTimer = null
+    }
+})
 
 /* Experiment-tracking fields — entirely subjective, never scored. */
 const feltFocused = ref<boolean | null>(null)
@@ -71,6 +91,7 @@ function saveObservation() {
 }
 
 onUnmounted(() => {
+    if (keepAliveTimer) clearInterval(keepAliveTimer)
     if (soundLab.isPlaying.value) handleStop()
 })
 </script>

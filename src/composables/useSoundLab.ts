@@ -327,6 +327,19 @@ export function useSoundLab() {
         applyVolume()
     }
 
+    /**
+     * Mobile browsers commonly treat `speechSynthesis.speak()` as taking
+     * over the device's one audio session and silently suspend any running
+     * `AudioContext` for its duration — nothing in THIS composable changed
+     * gain or stopped the source, the OS/browser did. When the learner has
+     * opted into simultaneous playback there is no gain-based duck to
+     * reverse, so the only way to keep the tone audible is to actively
+     * resume the context. Cheap and a no-op when already running.
+     */
+    function resumeIfSuspended() {
+        if (context && context.state === 'suspended') void context.resume().catch(() => {})
+    }
+
     function resetToDefault() {
         setFrequency(DEFAULT_FREQUENCY_HZ)
         setVolume(DEFAULT_VOLUME_PERCENT)
@@ -359,6 +372,7 @@ export function useSoundLab() {
         stop,
         duck,
         unduck,
+        resumeIfSuspended,
         resetToDefault,
     }
 }
