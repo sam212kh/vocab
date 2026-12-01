@@ -7,8 +7,10 @@ import SoundLab from './SoundLab.vue'
 
 import { useMemoryLabSession } from '../../composables/useMemoryLabSession'
 import { useSpeakingPractice } from '../../composables/useSpeakingPractice'
+import { useListenRepeat } from '../../composables/useListenRepeat'
 import { getSpeechRate, speakAsync, stop as stopSpeech } from '../../services/speech'
 import { playPersianPronunciation, stopPersianPronunciation } from '../../services/persianPronunciation'
+import { getMeanings } from '../../services/vocabularyMeanings'
 import { SESSION_MODE_WORD_COUNT } from '../../services/hardWordsSession'
 import { SELF_ASSESSMENT_OPTIONS } from '../../services/memoryTechniques'
 import { useLocale } from '../../services/locale'
@@ -41,6 +43,34 @@ const sentenceResult = ref<boolean | null>(null)
 const repeatRecorded = ref(false)
 
 const SELECTABLE_MODES: SessionMode[] = ['quick', 'standard', 'intensive']
+
+/* Just Listen — no steps, no quizzes, no self-assessment. Reuses the exact
+   passive playback loop from Listen & Repeat lesson mode (`useListenRepeat`):
+   English x3, then every Persian meaning in order, then the next word. */
+const justListening = ref(false)
+const listenRepeatWords = computed(() => props.words)
+const listenRepeat = useListenRepeat(listenRepeatWords)
+const justListenCurrentWord = computed(() => listenRepeatWords.value[listenRepeat.currentIndex.value] ?? null)
+
+function startJustListening() {
+    justListening.value = true
+}
+
+function exitJustListening() {
+    listenRepeat.stop()
+    justListening.value = false
+}
+
+const soundLabRef = ref<InstanceType<typeof SoundLab> | null>(null)
+
+/* The passive player's "speaking" window spans the whole continuous loop
+   (English + every meaning + the gap before the next word), not just a
+   single utterance — ducking for its full duration is the simple, safe
+   choice here rather than re-deriving per-utterance timing. */
+watch(listenRepeat.isPlaying, playing => {
+    if (playing) soundLabRef.value?.pauseForSpeech()
+    else soundLabRef.value?.resumeAfterSpeech()
+})
 
 function resetWordState() {
     revealed.value = false
@@ -118,6 +148,11 @@ function stopMeaningsPlayback() {
     stopPersianPronunciation()
 }
 
+watch([isPlayingAudio, isPlayingMeanings], ([audio, meanings]) => {
+    if (audio || meanings) soundLabRef.value?.pauseForSpeech()
+    else soundLabRef.value?.resumeAfterSpeech()
+})
+
 /* Step 3 — Repeat */
 async function startRepeatAttempt() {
     await speaking.startListening()
@@ -173,13 +208,40 @@ function chooseAssessment(assessment: SelfAssessment) {
 onUnmounted(() => {
     pauseAudio()
     stopMeaningsPlayback()
+    listenRepeat.stop()
 })
 </script>
 
 <template>
     <div class="space-y-6">
+        <!-- Just Listen — passive playback, no steps, no quizzes -->
+        <div v-if="justListening" class="surface space-y-4 p-6 text-center">
+            <div class="flex items-center justify-between text-sm text-gray-500">
+                <button type="button" class="btn-ghost text-sm" @click="exitJustListening">← {{ t('memoryLab.justListen.back') }}</button>
+                <span>{{ t('memoryLab.position', { current: listenRepeat.currentNumber.value, total: listenRepeat.total.value }) }}</span>
+            </div>
+
+            <div class="h-1.5 overflow-hidden rounded-full bg-gray-200">
+                <div class="h-full rounded-full bg-accent transition-all duration-300" :style="{ width: `${listenRepeat.progressPercent.value}%` }" />
+            </div>
+
+            <template v-if="justListenCurrentWord">
+                <h2 class="text-3xl font-bold text-gray-900">{{ justListenCurrentWord.word }}</h2>
+                <div class="fa-text text-lg text-gray-600" lang="fa" dir="rtl">
+                    {{ getMeanings(justListenCurrentWord).map(m => m.text).join(' - ') }}
+                </div>
+            </template>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" class="rounded-lg border px-4 py-2 hover:bg-gray-50" @click="listenRepeat.previous">⏮ {{ t('memoryLab.justListen.previous') }}</button>
+                <button v-if="!listenRepeat.isPlaying.value" type="button" class="btn-primary" @click="listenRepeat.start">▶ {{ t('memoryLab.listen.play') }}</button>
+                <button v-else type="button" class="rounded-lg bg-red-600 px-6 py-2 text-white hover:bg-red-700" @click="listenRepeat.stop">⏸ {{ t('memoryLab.listen.pause') }}</button>
+                <button type="button" class="rounded-lg border px-4 py-2 hover:bg-gray-50" @click="listenRepeat.next">⏭ {{ t('memoryLab.justListen.next') }}</button>
+            </div>
+        </div>
+
         <!-- Session picker -->
-        <div v-if="!session.started.value" class="surface space-y-4 p-6 text-center">
+        <div v-else-if="!session.started.value" class="surface space-y-4 p-6 text-center">
             <h2 class="text-lg font-semibold text-gray-900">{{ t('memoryLab.chooseMode') }}</h2>
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <button
@@ -193,6 +255,7 @@ onUnmounted(() => {
                     <div class="mt-1 text-sm text-gray-500">{{ t(`memoryLab.mode.${mode}.description`) }}</div>
                 </button>
             </div>
+            <button type="button" class="btn-ghost text-sm" @click="startJustListening">{{ t('memoryLab.justListen.start') }}</button>
         </div>
 
         <!-- Session complete -->
@@ -373,6 +436,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <SoundLab />
+        <SoundLab ref="soundLabRef" />
     </div>
 </template>

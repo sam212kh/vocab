@@ -2,7 +2,14 @@
 import { onUnmounted, ref } from 'vue'
 
 import AppIcon from '../ui/AppIcon.vue'
-import { useSoundLab, SOUND_LAB_PRESETS } from '../../composables/useSoundLab'
+import {
+    useSoundLab,
+    MAX_PULSE_RATE_HZ,
+    MIN_PULSE_RATE_HZ,
+    NOISE_COLORS,
+    SOUND_LAB_PRESETS,
+} from '../../composables/useSoundLab'
+import { shouldDuckForSpeech } from '../../services/soundLabMath'
 import { useMemoryLabHistoryStore } from '../../stores/memoryLabHistory'
 import { useLocale } from '../../services/locale'
 
@@ -12,6 +19,18 @@ const historyStore = useMemoryLabHistoryStore()
 
 const open = ref(false)
 const sessionStartedAt = ref<number | null>(null)
+const allowSimultaneousPlayback = ref(false)
+
+/** Called by the parent around any English/Persian TTS playback — ducks the tone unless the learner opted into overlap. */
+function pauseForSpeech() {
+    if (shouldDuckForSpeech(soundLab.isPlaying.value, allowSimultaneousPlayback.value)) soundLab.duck()
+}
+
+function resumeAfterSpeech() {
+    soundLab.unduck()
+}
+
+defineExpose({ pauseForSpeech, resumeAfterSpeech })
 
 /* Experiment-tracking fields — entirely subjective, never scored. */
 const feltFocused = ref<boolean | null>(null)
@@ -41,6 +60,7 @@ function saveObservation() {
 
     historyStore.recordExperiment({
         frequencyHz: soundLab.frequencyHz.value,
+        toneType: soundLab.toneType.value,
         durationSeconds,
         feltFocused: feltFocused.value,
         wordsRememberedIndependently: wordsRemembered.value,
@@ -78,6 +98,70 @@ onUnmounted(() => {
 
             <template v-else>
                 <div>
+                    <p class="label mb-2">{{ t('memoryLab.soundLab.toneType') }}</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button
+                            type="button"
+                            class="chip"
+                            :aria-pressed="soundLab.toneType.value === 'continuous'"
+                            @click="soundLab.setToneType('continuous')"
+                        >
+                            {{ t('memoryLab.soundLab.toneType.continuous') }}
+                        </button>
+                        <button
+                            type="button"
+                            class="chip"
+                            :aria-pressed="soundLab.toneType.value === 'isochronic'"
+                            @click="soundLab.setToneType('isochronic')"
+                        >
+                            {{ t('memoryLab.soundLab.toneType.isochronic') }}
+                        </button>
+                        <button
+                            type="button"
+                            class="chip"
+                            :aria-pressed="soundLab.toneType.value === 'ambient'"
+                            @click="soundLab.setToneType('ambient')"
+                        >
+                            {{ t('memoryLab.soundLab.toneType.ambient') }}
+                        </button>
+                    </div>
+                </div>
+
+                <div v-if="soundLab.toneType.value === 'ambient'">
+                    <p class="label mb-2">{{ t('memoryLab.soundLab.noiseColor') }}</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button
+                            v-for="color in NOISE_COLORS"
+                            :key="color"
+                            type="button"
+                            class="chip"
+                            :aria-pressed="soundLab.noiseColor.value === color"
+                            @click="soundLab.setNoiseColor(color)"
+                        >
+                            {{ t(`memoryLab.soundLab.noiseColor.${color}`) }}
+                        </button>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-400">{{ t('memoryLab.soundLab.ambientDisclaimer') }}</p>
+                </div>
+
+                <div v-if="soundLab.toneType.value === 'isochronic'">
+                    <p class="label mb-2">{{ t('memoryLab.soundLab.pulseRate') }}</p>
+                    <div class="flex items-center gap-3">
+                        <input
+                            type="range"
+                            :min="MIN_PULSE_RATE_HZ"
+                            :max="MAX_PULSE_RATE_HZ"
+                            step="1"
+                            :value="soundLab.pulseRateHz.value"
+                            class="w-full"
+                            :aria-label="t('memoryLab.soundLab.pulseRate')"
+                            @input="soundLab.setPulseRate(Number(($event.target as HTMLInputElement).value))"
+                        />
+                        <span class="w-16 shrink-0 text-right text-sm tabular-nums text-gray-600" dir="ltr">{{ soundLab.pulseRateHz.value }} Hz</span>
+                    </div>
+                </div>
+
+                <div v-if="soundLab.toneType.value !== 'ambient'">
                     <p class="label mb-2">{{ t('memoryLab.soundLab.frequency') }}</p>
                     <div class="flex flex-wrap gap-2">
                         <button
@@ -137,6 +221,11 @@ onUnmounted(() => {
                 </div>
 
                 <p v-if="soundLab.error.value" class="text-sm text-red-600">{{ soundLab.error.value }}</p>
+
+                <label class="flex items-center gap-2 text-sm text-gray-600">
+                    <input v-model="allowSimultaneousPlayback" type="checkbox" />
+                    {{ t('memoryLab.soundLab.allowSimultaneous') }}
+                </label>
 
                 <p class="text-xs text-gray-400">{{ t('memoryLab.soundLab.disclaimer') }}</p>
 

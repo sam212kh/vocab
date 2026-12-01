@@ -34,6 +34,8 @@ export interface WordSelfAssessmentEntry {
  */
 export interface SoundLabExperimentEntry {
     frequencyHz: number
+    /** Absent on entries recorded before tone types existed — treat as 'continuous'. */
+    toneType?: 'continuous' | 'isochronic' | 'ambient'
     durationSeconds: number
     feltFocused: boolean | null
     wordsRememberedIndependently: number | null

@@ -17,7 +17,13 @@ export const MAX_FREQUENCY_HZ = 2000
 export const DEFAULT_FREQUENCY_HZ = 432
 export const DEFAULT_VOLUME_PERCENT = 30
 
-export type ToneType = 'continuous' | 'isochronic'
+export type ToneType = 'continuous' | 'isochronic' | 'ambient'
+
+export type NoiseColor = 'rain' | 'ocean' | 'wind'
+
+/** Procedurally generated locally (filtered noise) — never a recording, never fetched. */
+export const NOISE_COLORS: NoiseColor[] = ['rain', 'ocean', 'wind']
+export const DEFAULT_NOISE_COLOR: NoiseColor = 'rain'
 
 /** Typical isochronic pulse range — below ~1Hz reads as separate clicks, above ~40Hz blurs into a buzz. */
 export const MIN_PULSE_RATE_HZ = 1

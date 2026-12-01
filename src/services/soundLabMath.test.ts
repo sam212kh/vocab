@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+    DEFAULT_NOISE_COLOR,
+    DEFAULT_PULSE_RATE_HZ,
     MAX_FREQUENCY_HZ,
     MAX_GAIN,
+    MAX_PULSE_RATE_HZ,
     MIN_FREQUENCY_HZ,
+    MIN_PULSE_RATE_HZ,
+    NOISE_COLORS,
     clampFrequency,
+    clampPulseRate,
     clampVolumePercent,
     gainFromVolumePercent,
     shouldDuckForSpeech,
@@ -71,5 +77,35 @@ describe('shouldDuckForSpeech — no interference with TTS playback', () => {
     it('never ducks when the tone was not playing in the first place', () => {
         expect(shouldDuckForSpeech(false, false)).toBe(false)
         expect(shouldDuckForSpeech(false, true)).toBe(false)
+    })
+})
+
+describe('clampPulseRate — isochronic pulse safety', () => {
+    it('keeps an in-range rate unchanged (rounded)', () => {
+        expect(clampPulseRate(10)).toBe(10)
+        expect(clampPulseRate(4.6)).toBe(5)
+    })
+
+    it('clamps below the minimum instead of allowing separated clicks', () => {
+        expect(clampPulseRate(-5)).toBe(MIN_PULSE_RATE_HZ)
+        expect(clampPulseRate(0)).toBe(MIN_PULSE_RATE_HZ)
+    })
+
+    it('clamps above the maximum instead of allowing a buzz', () => {
+        expect(clampPulseRate(999)).toBe(MAX_PULSE_RATE_HZ)
+    })
+
+    it('falls back to the default for garbage input', () => {
+        expect(clampPulseRate(NaN)).toBe(DEFAULT_PULSE_RATE_HZ)
+    })
+})
+
+describe('ambient noise presets', () => {
+    it('lists exactly Rain, Ocean, and Wind — never a recorded/fetched clip', () => {
+        expect(NOISE_COLORS).toEqual(['rain', 'ocean', 'wind'])
+    })
+
+    it('defaults to a listed color', () => {
+        expect(NOISE_COLORS).toContain(DEFAULT_NOISE_COLOR)
     })
 })
