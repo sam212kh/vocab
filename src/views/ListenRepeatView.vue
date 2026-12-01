@@ -20,6 +20,7 @@ import { useListenRepeat } from '../composables/useListenRepeat'
 import { useHardWordsStore } from '../stores/hardWords'
 
 import HardWordButton from '../components/vocabulary/HardWordButton.vue'
+import HardWordsMemoryLab from '../components/vocabulary/HardWordsMemoryLab.vue'
 import { useLocale } from '../services/locale'
 
 type RepeatMode = 'lesson' | 'hard'
@@ -593,11 +594,21 @@ onMounted(async () => {
         </div>
 
         <!-- =========================================================
-             Progress
+             HARD WORDS MODE — Memory Lab (own progress/word UI)
+        ========================================================== -->
+
+        <HardWordsMemoryLab
+            v-else-if="mode === 'hard' && playableWords.length"
+            :words="playableWords"
+        />
+
+        <!-- =========================================================
+             Progress (lesson mode only — Hard Words mode has its own
+             progress UI inside HardWordsMemoryLab)
         ========================================================== -->
 
         <div
-            v-else-if="playableWords.length"
+            v-else-if="mode === 'lesson' && playableWords.length"
             class="mb-6"
         >
             <div
@@ -635,6 +646,7 @@ onMounted(async () => {
         <div
             v-if="
                 !loading &&
+                mode === 'lesson' &&
                 currentWord
             "
             class="mx-auto max-w-2xl"
@@ -642,20 +654,10 @@ onMounted(async () => {
             <div
                 class="rounded-2xl border bg-white p-8 text-center shadow-sm"
             >
-                <!-- Source lesson -->
+                <!-- Source lesson (this card is lesson-mode only — Hard Words mode uses HardWordsMemoryLab) -->
 
                 <p
-                    v-if="
-                        mode === 'hard' &&
-                        currentWord.lessonId
-                    "
-                    class="text-sm text-gray-400"
-                >
-                    {{ currentWord.lessonId }}
-                </p>
-
-                <p
-                    v-else-if="lesson"
+                    v-if="lesson"
                     class="text-sm text-gray-400"
                 >
                     {{ lesson.title }}
@@ -663,19 +665,8 @@ onMounted(async () => {
 
                 <!-- Mode -->
 
-                <p
-                    class="mt-2 text-xs font-medium uppercase tracking-wide"
-                    :class="
-                        mode === 'hard'
-                            ? 'text-yellow-600'
-                            : 'text-gray-400'
-                    "
-                >
-                    {{
-                        mode === 'hard'
-                            ? t('listenRepeat.hardWords')
-                            : t('listenRepeat.lessonWords')
-                    }}
+                <p class="mt-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                    {{ t('listenRepeat.lessonWords') }}
                 </p>
 
                 <!-- Number -->
@@ -873,7 +864,8 @@ onMounted(async () => {
             v-else-if="
                 !loading &&
                 mode === 'hard' &&
-                hardWordsStore.hardWords.length > 0
+                hardWordsStore.hardWords.length > 0 &&
+                !playableWords.length
             "
             class="surface px-6 py-12 text-center text-gray-500"
         >

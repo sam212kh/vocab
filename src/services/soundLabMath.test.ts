@@ -7,6 +7,7 @@ import {
     clampFrequency,
     clampVolumePercent,
     gainFromVolumePercent,
+    shouldDuckForSpeech,
 } from './soundLabMath'
 
 describe('clampFrequency', () => {
@@ -55,5 +56,20 @@ describe('gainFromVolumePercent — the actual safety ceiling', () => {
     it('out-of-range input is clamped before scaling, never producing a gain above the ceiling', () => {
         expect(gainFromVolumePercent(500)).toBe(MAX_GAIN)
         expect(gainFromVolumePercent(-500)).toBe(0)
+    })
+})
+
+describe('shouldDuckForSpeech — no interference with TTS playback', () => {
+    it('ducks the tone while speech plays, by default', () => {
+        expect(shouldDuckForSpeech(true, false)).toBe(true)
+    })
+
+    it('does not duck once the learner explicitly allows simultaneous playback', () => {
+        expect(shouldDuckForSpeech(true, true)).toBe(false)
+    })
+
+    it('never ducks when the tone was not playing in the first place', () => {
+        expect(shouldDuckForSpeech(false, false)).toBe(false)
+        expect(shouldDuckForSpeech(false, true)).toBe(false)
     })
 })

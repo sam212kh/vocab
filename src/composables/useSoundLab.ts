@@ -44,6 +44,7 @@ export function isWebAudioSupported(): boolean {
 export function useSoundLab() {
     const isSupported = isWebAudioSupported()
     const isPlaying = ref(false)
+    const isDucked = ref(false)
     const frequencyHz = ref(DEFAULT_FREQUENCY_HZ)
     const volumePercent = ref(DEFAULT_VOLUME_PERCENT)
     const error = ref('')
@@ -131,6 +132,21 @@ export function useSoundLab() {
         gainNode = null
         context = null
         isPlaying.value = false
+        isDucked.value = false
+    }
+
+    /** Mutes the tone (oscillator kept running) without touching `isPlaying` — used to yield to English/Persian TTS. */
+    function duck() {
+        if (!isPlaying.value || isDucked.value || !gainNode || !context) return
+        isDucked.value = true
+        gainNode.gain.setTargetAtTime(0, context.currentTime, 0.05)
+    }
+
+    /** Restores the tone to its set volume after TTS playback ends. */
+    function unduck() {
+        if (!isDucked.value || !gainNode || !context) return
+        isDucked.value = false
+        gainNode.gain.setTargetAtTime(gainFromVolumePercent(volumePercent.value), context.currentTime, 0.05)
     }
 
     function resetToDefault() {

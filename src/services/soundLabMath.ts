@@ -17,6 +17,19 @@ export const MAX_FREQUENCY_HZ = 2000
 export const DEFAULT_FREQUENCY_HZ = 432
 export const DEFAULT_VOLUME_PERCENT = 30
 
+export type ToneType = 'continuous' | 'isochronic'
+
+/** Typical isochronic pulse range — below ~1Hz reads as separate clicks, above ~40Hz blurs into a buzz. */
+export const MIN_PULSE_RATE_HZ = 1
+export const MAX_PULSE_RATE_HZ = 40
+export const DEFAULT_PULSE_RATE_HZ = 10
+
+export function clampPulseRate(hz: number): number {
+    if (!Number.isFinite(hz)) return DEFAULT_PULSE_RATE_HZ
+
+    return Math.min(MAX_PULSE_RATE_HZ, Math.max(MIN_PULSE_RATE_HZ, Math.round(hz)))
+}
+
 /** Ceiling on actual gain regardless of what the UI's 0-100 slider shows — "conservative volume limits", never "excessively loud". */
 export const MAX_GAIN = 0.25
 
@@ -35,4 +48,13 @@ export function clampVolumePercent(percent: number): number {
 /** The ONLY place a volume percentage becomes an actual gain value — always within [0, MAX_GAIN]. */
 export function gainFromVolumePercent(percent: number): number {
     return (clampVolumePercent(percent) / 100) * MAX_GAIN
+}
+
+/**
+ * "Do not play tones during English pronunciation playback unless the user
+ * explicitly enables simultaneous playback" — the tone must duck whenever
+ * speech is playing, unless the learner opted into overlap.
+ */
+export function shouldDuckForSpeech(isTonePlaying: boolean, allowSimultaneousPlayback: boolean): boolean {
+    return isTonePlaying && !allowSimultaneousPlayback
 }

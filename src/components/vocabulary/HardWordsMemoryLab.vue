@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 
 import AppIcon from '../ui/AppIcon.vue'
 import HardWordButton from './HardWordButton.vue'
@@ -8,6 +8,7 @@ import SoundLab from './SoundLab.vue'
 import { useMemoryLabSession } from '../../composables/useMemoryLabSession'
 import { useSpeakingPractice } from '../../composables/useSpeakingPractice'
 import { getSpeechRate, speakAsync, stop as stopSpeech } from '../../services/speech'
+import { playPersianPronunciation, stopPersianPronunciation } from '../../services/persianPronunciation'
 import { SESSION_MODE_WORD_COUNT } from '../../services/hardWordsSession'
 import { SELF_ASSESSMENT_OPTIONS } from '../../services/memoryTechniques'
 import { useLocale } from '../../services/locale'
@@ -49,6 +50,7 @@ function resetWordState() {
     sentenceResult.value = null
     repeatRecorded.value = false
     speaking.reset()
+    stopMeaningsPlayback()
 }
 
 function startSession(mode: SessionMode) {
@@ -85,6 +87,35 @@ async function playWord(rate: number) {
 function pauseAudio() {
     stopSpeech()
     isPlayingAudio.value = false
+}
+
+const isPlayingMeanings = ref(false)
+const MEANING_GAP_MS = 350
+
+/** Every displayed meaning, spoken in the exact same order shown on screen, with a pause between — same rule `useListenRepeat.ts` already follows for lesson mode. */
+async function playAllMeanings() {
+    if (isPlayingMeanings.value) return
+
+    isPlayingMeanings.value = true
+
+    for (const entry of session.currentMeanings.value) {
+        if (!isPlayingMeanings.value) break
+
+        try {
+            await playPersianPronunciation(entry.text)
+        } catch {
+            /* some meanings may not have a Persian recording — move on, don't stall. */
+        }
+
+        await new Promise(resolve => setTimeout(resolve, MEANING_GAP_MS))
+    }
+
+    isPlayingMeanings.value = false
+}
+
+function stopMeaningsPlayback() {
+    isPlayingMeanings.value = false
+    stopPersianPronunciation()
 }
 
 /* Step 3 — Repeat */
@@ -138,6 +169,11 @@ function chooseAssessment(assessment: SelfAssessment) {
     session.nextWord()
     stepIndex.value = 0
 }
+
+onUnmounted(() => {
+    pauseAudio()
+    stopMeaningsPlayback()
+})
 </script>
 
 <template>
@@ -202,6 +238,7 @@ function chooseAssessment(assessment: SelfAssessment) {
                     </template>
 
                     <button v-if="!revealed" type="button" class="btn-ghost" @click="revealed = true">{{ t('memoryLab.reveal') }}</button>
+                    <button v-else type="button" class="btn-ghost text-sm" :disabled="isPlayingMeanings" @click="playAllMeanings">🔊 {{ t('memoryLab.playMeanings') }}</button>
                     <div>
                         <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
                     </div>
@@ -271,7 +308,10 @@ function chooseAssessment(assessment: SelfAssessment) {
                         <ul class="fa-text space-y-1 text-gray-700" lang="fa" dir="rtl">
                             <li v-for="meaning in session.currentMeanings.value" :key="meaning.text">{{ meaning.text }}</li>
                         </ul>
-                        <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
+                        <button type="button" class="btn-ghost text-sm" :disabled="isPlayingMeanings" @click="playAllMeanings">🔊 {{ t('memoryLab.playMeanings') }}</button>
+                        <div>
+                            <button type="button" class="btn-primary" @click="nextStep">{{ t('memoryLab.continue') }}</button>
+                        </div>
                     </div>
                 </section>
 
