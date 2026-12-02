@@ -1,4 +1,5 @@
 import type { LabLesson, LabManifest, LabModuleManifest, LabScenario, LabScenarioManifestEntry } from '../types/engineeringLab'
+import type { PromptChallenge, PromptChallengeManifestEntry } from '../types/promptWorkshop'
 
 /** Per-session cache, same pattern as careerContent.ts. */
 let manifestPromise: Promise<LabModuleManifest[]> | null = null
@@ -117,6 +118,67 @@ export function loadScenario(entry: Pick<LabScenarioManifestEntry, 'id' | 'file'
     })
 
     scenarioCache.set(file, pending)
+
+    return pending
+}
+
+/* ---------------- prompt workshop challenges ---------------- */
+
+let promptManifestPromise: Promise<PromptChallengeManifestEntry[]> | null = null
+const challengeCache = new Map<string, Promise<PromptChallenge>>()
+
+export function clearPromptChallengeCache(): void {
+    promptManifestPromise = null
+    challengeCache.clear()
+}
+
+export function loadPromptManifest(): Promise<PromptChallengeManifestEntry[]> {
+    if (!promptManifestPromise) {
+        promptManifestPromise = (async () => {
+            const response = await fetch(`${BASE}/prompts/manifest.json`)
+
+            if (!response.ok) throw new Error(`Could not load prompt challenges (${response.status})`)
+
+            const manifest = (await response.json()) as { version: number; challenges: PromptChallengeManifestEntry[] }
+
+            if (!manifest || !Array.isArray(manifest.challenges)) throw new Error('Invalid prompt challenge manifest format')
+
+            return manifest.challenges
+        })().catch(error => {
+            promptManifestPromise = null
+            throw error
+        })
+    }
+
+    return promptManifestPromise
+}
+
+export function loadPromptChallenge(entry: Pick<PromptChallengeManifestEntry, 'id' | 'file'>): Promise<PromptChallenge> {
+    if (!entry.file) return Promise.reject(new Error(`Challenge ${entry.id} has no content yet`))
+
+    const file = entry.file.replace(/^\.\//, '').replace(/^\//, '')
+    const cached = challengeCache.get(file)
+
+    if (cached) return cached
+
+    const pending = (async () => {
+        const response = await fetch(`${BASE}/prompts/${file}`)
+
+        if (!response.ok) throw new Error(`Failed to load challenge ${entry.id} (${response.status})`)
+
+        const raw = (await response.json()) as PromptChallenge
+
+        if (!raw || typeof raw !== 'object' || !Array.isArray(raw.dimensions) || !raw.dimensions.length) {
+            throw new Error(`Invalid challenge format: ${entry.id}`)
+        }
+
+        return raw
+    })().catch(error => {
+        challengeCache.delete(file)
+        throw error
+    })
+
+    challengeCache.set(file, pending)
 
     return pending
 }

@@ -18,6 +18,9 @@ const TRACKS = ['communication', 'technical', 'interview', 'prompting', 'ai-dev'
 const STATUSES = ['live', 'planned']
 const ROLES = ['teammate', 'manager', 'interviewer', 'product-manager', 'client', 'reviewer']
 const EXPECTATIONS = ['clarify', 'hypothesis', 'investigate', 'solution', 'respond-objection', 'explain', 'compare']
+const PROMPT_DIMENSIONS = ['goal', 'context', 'specificity', 'constraints', 'acceptance', 'scope', 'format', 'examples', 'edge-cases', 'verification']
+const PROMPT_LEVELS = ['foundation', 'practitioner', 'advanced']
+const LADDER_TIERS = ['vague', 'structured', 'context-rich', 'specified', 'agent-workflow']
 
 export function validateLabContent(content: RepoContent): Issue[] {
     const issues: Issue[] = []
@@ -29,12 +32,14 @@ export function validateLabContent(content: RepoContent): Issue[] {
     /* Scenarios are validated independently: a repo may ship either, both, or neither. */
     if (manifest === undefined) {
         validateScenarios(content, error)
+        validatePromptChallenges(content, error)
         return issues
     }
 
     if (!isObj(manifest) || !Array.isArray(manifest.modules)) {
         error('lab-manifest-invalid', manifestPath, 'Manifest must be an object with a "modules" array.')
         validateScenarios(content, error)
+        validatePromptChallenges(content, error)
         return issues
     }
 
@@ -60,6 +65,7 @@ export function validateLabContent(content: RepoContent): Issue[] {
     }
 
     validateScenarios(content, error)
+    validatePromptChallenges(content, error)
 
     return issues
 }
@@ -198,6 +204,103 @@ function validateLesson(lesson: unknown, path: string, moduleId: string, error: 
             for (const target of Array.isArray(task.targetExpressions) ? task.targetExpressions : []) {
                 if (!teach.some(expression => isObj(expression) && expression.english === target)) error('lab-task-target', where, `Task targets "${String(target)}", which this lesson never teaches.`)
             }
+        }
+    }
+}
+
+/**
+ * Prompt Workshop content. The rules that matter pedagogically:
+ * - a live challenge must carry a reference prompt, because the learner is promised one after submitting;
+ * - every reference note must be a reason, so revealing teaches rather than just displays;
+ * - a challenge may only name dimensions the evaluator actually judges, or the learner is
+ *   scored on something the gateway will silently drop.
+ */
+function validatePromptChallenges(content: RepoContent, error: (code: string, path: string, message: string) => void) {
+    const manifestPath = 'engineering-lab/prompts/manifest.json'
+    const manifest = content.json[manifestPath]
+
+    if (manifest === undefined) return
+
+    if (!isObj(manifest) || !Array.isArray(manifest.challenges)) {
+        error('prompt-manifest-invalid', manifestPath, 'Prompt manifest must be an object with a "challenges" array.')
+        return
+    }
+
+    const ids = new Set<string>()
+
+    for (const [index, raw] of manifest.challenges.entries()) {
+        const where = `${manifestPath}#challenges[${index}]`
+
+        if (!isObj(raw) || !nonEmpty(raw.id)) { error('prompt-challenge-id', where, 'Challenge needs an id.'); continue }
+        if (ids.has(raw.id)) error('prompt-challenge-duplicate', where, `Duplicate challenge id "${raw.id}".`)
+        ids.add(raw.id)
+
+        if (!STATUSES.includes(raw.status as string)) error('prompt-challenge-status', where, 'Status must be live or planned.')
+        if (!PROMPT_LEVELS.includes(raw.level as string)) error('prompt-challenge-level', where, 'Level must be foundation, practitioner or advanced.')
+        if (!nonEmpty(raw.title) || !nonEmpty(raw.titlePersian) || !PERSIAN.test(String(raw.titlePersian))) error('prompt-challenge-title', where, 'Needs title and a Persian titlePersian.')
+
+        if (raw.status !== 'live') continue
+        if (!nonEmpty(raw.file)) { error('prompt-challenge-file', where, 'Live challenge needs a file.'); continue }
+
+        const path = `engineering-lab/prompts/${String(raw.file).replace(/^\.\//, '')}`
+
+        validatePromptChallenge(content.json[path], path, raw.id, error)
+    }
+}
+
+function validatePromptChallenge(challenge: unknown, path: string, id: string, error: (code: string, path: string, message: string) => void) {
+    if (!isObj(challenge)) { error('prompt-challenge-missing', path, `Challenge file for "${id}" is missing or not valid JSON.`); return }
+
+    if (!nonEmpty(challenge.brief) || !nonEmpty(challenge.briefPersian) || !PERSIAN.test(String(challenge.briefPersian))) {
+        error('prompt-brief', path, 'Challenge needs a brief and a Persian briefPersian.')
+    }
+
+    const context = Array.isArray(challenge.context) ? challenge.context : []
+    const contextPersian = Array.isArray(challenge.contextPersian) ? challenge.contextPersian : []
+
+    if (!context.length || !context.every(nonEmpty)) error('prompt-context', path, 'Challenge needs non-empty context facts the learner may use.')
+    if (contextPersian.length !== context.length) error('prompt-context-persian', path, 'Every context fact needs a Persian line.')
+
+    const dimensions = Array.isArray(challenge.dimensions) ? challenge.dimensions : []
+
+    if (!dimensions.length) error('prompt-dimensions-empty', path, 'Challenge must name at least one dimension to judge.')
+
+    for (const dimension of dimensions) {
+        if (!PROMPT_DIMENSIONS.includes(dimension as string)) {
+            error('prompt-dimension-unknown', path, `Unknown dimension "${String(dimension)}": the evaluator would drop it.`)
+        }
+    }
+
+    const reference = isObj(challenge.reference) ? challenge.reference : null
+
+    if (!reference || !nonEmpty(reference.prompt)) {
+        error('prompt-reference-missing', path, 'A live challenge must carry the reference prompt shown after the learner submits.')
+        return
+    }
+
+    const notes = Array.isArray(reference.notes) ? reference.notes : []
+    const notesPersian = Array.isArray(reference.notesPersian) ? reference.notesPersian : []
+
+    if (!notes.length || !notes.every(nonEmpty)) error('prompt-reference-notes', path, 'The reference prompt needs notes explaining WHY each part is there.')
+    if (notesPersian.length !== notes.length) error('prompt-reference-notes-persian', path, 'Every reference note needs a Persian line.')
+
+    if (challenge.ladder !== undefined) {
+        const ladder = Array.isArray(challenge.ladder) ? challenge.ladder : []
+
+        if (!ladder.length) { error('prompt-ladder-empty', path, 'A ladder, when present, needs rungs.'); return }
+
+        const seen = new Set<string>()
+
+        for (const [index, rung] of ladder.entries()) {
+            const where = `${path}#ladder[${index}]`
+
+            if (!isObj(rung) || !LADDER_TIERS.includes(rung.tier as string)) { error('prompt-ladder-tier', where, `Tier must be one of: ${LADDER_TIERS.join(', ')}.`); continue }
+            if (seen.has(rung.tier as string)) error('prompt-ladder-duplicate', where, `Duplicate ladder tier "${String(rung.tier)}".`)
+            seen.add(rung.tier as string)
+
+            if (!nonEmpty(rung.prompt)) error('prompt-ladder-prompt', where, 'Each rung needs the prompt it illustrates.')
+            if (!nonEmpty(rung.gap)) error('prompt-ladder-gap', where, 'Each rung must say what it adds that the rung below lacked.')
+            if (!nonEmpty(rung.gapPersian) || !PERSIAN.test(String(rung.gapPersian))) error('prompt-ladder-gap-persian', where, 'Each rung needs a Persian gap line.')
         }
     }
 }

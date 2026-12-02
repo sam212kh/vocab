@@ -1,0 +1,87 @@
+{
+  "id": "laravel-endpoint",
+  "title": "Create a Laravel API endpoint",
+  "titlePersian": "ساخت یک نقطهٔ پایانی API در لاراول",
+  "level": "foundation",
+  "status": "live",
+  "cefrLevel": "B1",
+  "domainTags": [
+    "technical"
+  ],
+  "estimatedDuration": 12,
+  "brief": "You want an AI coding agent to add a new endpoint that returns the orders belonging to the signed-in customer. Write the instruction you would give it.",
+  "briefPersian": "می‌خواهید یک عامل برنامه‌نویس هوش مصنوعی نقطهٔ پایانی تازه‌ای بسازد که سفارش‌های مشتری واردشده را برگرداند. دستوری را که به او می‌دهید بنویسید.",
+  "context": [
+    "The project is a Laravel 11 API with Sanctum token authentication already in place.",
+    "Order and Customer models exist; an order belongs to one customer.",
+    "Existing endpoints live in routes/api.php and return JSON through API resources.",
+    "The team requires a feature test for every new endpoint."
+  ],
+  "contextPersian": [
+    "پروژه یک API لاراول ۱۱ است که احراز هویت توکنی Sanctum از پیش در آن فعال است.",
+    "مدل‌های Order و Customer وجود دارند؛ هر سفارش به یک مشتری تعلق دارد.",
+    "نقطه‌های پایانی موجود در routes/api.php هستند و JSON را از طریق API resource برمی‌گردانند.",
+    "تیم برای هر نقطهٔ پایانی تازه یک feature test لازم دارد."
+  ],
+  "dimensions": [
+    "goal",
+    "context",
+    "specificity",
+    "constraints",
+    "acceptance",
+    "scope",
+    "format",
+    "verification"
+  ],
+  "reference": {
+    "prompt": "Add a GET /api/orders endpoint to this Laravel 11 API that returns the orders belonging to the authenticated customer.\n\nContext:\n- Auth is Sanctum; the customer is available via auth()->user().\n- Order belongs to Customer; use the existing relation rather than a raw query.\n- Follow the existing pattern in routes/api.php and return the result through an API resource, like the endpoints already there.\n\nRequirements:\n- Paginate at 20 per page.\n- Return only the authenticated customer's orders. A customer must never see another customer's order.\n- Do not change the existing Order model's public methods or any current endpoint.\n\nDone when:\n- A feature test covers (a) an authenticated customer sees only their own orders, (b) an unauthenticated request gets 401.\n- `php artisan test` passes.\n\nShow me the plan and the files you intend to touch before you write any code.",
+    "notes": [
+      "States the outcome in one line before any detail, so the goal cannot be misread.",
+      "Supplies the framework version, the auth mechanism and the existing relation — context the agent cannot guess.",
+      "Names the security constraint explicitly; 'only their own orders' is the thing most likely to go wrong silently.",
+      "Protects existing behaviour by naming what must NOT change.",
+      "Gives acceptance criteria as tests, so 'done' is checkable rather than a matter of opinion.",
+      "Asks for a plan first, which lets you catch a wrong approach before any code exists."
+    ],
+    "notesPersian": [
+      "نتیجه را پیش از هر جزئیاتی در یک خط بیان می‌کند تا هدف بدفهمیده نشود.",
+      "نسخهٔ فریم‌ورک، سازوکار احراز هویت و رابطهٔ موجود را می‌دهد؛ زمینه‌ای که عامل نمی‌تواند حدس بزند.",
+      "محدودیت امنیتی را صریح نام می‌برد؛ «فقط سفارش‌های خودش» همان چیزی است که بیشترین احتمال خرابی خاموش را دارد.",
+      "با نام بردن از آنچه نباید تغییر کند، رفتار موجود را حفظ می‌کند.",
+      "معیارهای پذیرش را به شکل تست می‌دهد، پس «انجام‌شده» قابل بررسی است نه سلیقه‌ای.",
+      "ابتدا نقشه می‌خواهد، تا پیش از نوشتن کد بتوانید رویکرد غلط را بگیرید."
+    ]
+  },
+  "ladder": [
+    {
+      "tier": "vague",
+      "prompt": "add an orders endpoint",
+      "gap": "No framework, no auth rule, no definition of done. The agent must guess every decision that matters.",
+      "gapPersian": "نه فریم‌ورک، نه قاعدهٔ احراز هویت، نه تعریف اتمام. عامل باید هر تصمیم مهم را حدس بزند."
+    },
+    {
+      "tier": "structured",
+      "prompt": "Add a GET /api/orders endpoint to our Laravel API that returns the signed-in customer's orders, paginated.",
+      "gap": "Adds the goal and the shape, but still no codebase context: the agent does not know the auth mechanism or the existing patterns.",
+      "gapPersian": "هدف و شکل را اضافه می‌کند، اما هنوز زمینهٔ کدبیس ندارد: عامل سازوکار احراز هویت و الگوهای موجود را نمی‌داند."
+    },
+    {
+      "tier": "context-rich",
+      "prompt": "Add a GET /api/orders endpoint to this Laravel 11 API. Auth is Sanctum; Order belongs to Customer. Follow the existing routes/api.php pattern and return an API resource. Paginate at 20.",
+      "gap": "Now the agent can write plausible code — but nothing says what must not change, and nothing defines when it is finished.",
+      "gapPersian": "حالا عامل می‌تواند کد محتمل بنویسد — اما چیزی نمی‌گوید چه چیزی نباید تغییر کند و چیزی اتمام کار را تعریف نمی‌کند."
+    },
+    {
+      "tier": "specified",
+      "prompt": "[the context-rich prompt] + Do not change the Order model's public methods or any existing endpoint. Done when a feature test proves a customer sees only their own orders and an unauthenticated request gets 401, and `php artisan test` passes.",
+      "gap": "Checkable and safe. The remaining gap is process: the agent still writes code before you have seen its approach.",
+      "gapPersian": "قابل بررسی و ایمن. شکاف باقی‌مانده فرایندی است: عامل هنوز پیش از دیدن رویکردش توسط شما کد می‌نویسد."
+    },
+    {
+      "tier": "agent-workflow",
+      "prompt": "[the specified prompt] + Show me the plan and the files you intend to touch before writing any code. After the change, run the tests and show me the diff.",
+      "gap": "Adds review points before and after the edit, so a wrong approach costs a sentence instead of a rewrite.",
+      "gapPersian": "نقاط بازبینی را پیش و پس از ویرایش اضافه می‌کند، پس رویکرد غلط به‌جای بازنویسی، هزینهٔ یک جمله دارد."
+    }
+  ]
+}

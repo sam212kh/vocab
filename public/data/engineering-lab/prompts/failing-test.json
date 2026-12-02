@@ -1,0 +1,54 @@
+{
+  "id": "failing-test",
+  "title": "Investigate a failing test",
+  "titlePersian": "بررسی یک تست شکست‌خورده",
+  "level": "practitioner",
+  "status": "live",
+  "cefrLevel": "B2",
+  "domainTags": [
+    "technical"
+  ],
+  "estimatedDuration": 12,
+  "brief": "One test started failing on CI but passes on your machine. Write the instruction that would get an AI agent to investigate it properly instead of guessing at a fix.",
+  "briefPersian": "یک تست روی CI شکست می‌خورد اما روی دستگاه شما قبول می‌شود. دستوری بنویسید که عامل هوش مصنوعی را وادار کند به‌جای حدس زدن راه‌حل، درست بررسی کند.",
+  "context": [
+    "The failing test is OrderExportTest::test_export_includes_todays_orders.",
+    "It passes locally and fails on CI with 'Failed asserting that 0 matches expected 3'.",
+    "CI runs in UTC; the developer machines are on Asia/Tehran.",
+    "The test suite was last green four days ago; the test itself has not been edited."
+  ],
+  "contextPersian": [
+    "تست شکست‌خورده OrderExportTest::test_export_includes_todays_orders است.",
+    "به‌صورت محلی قبول می‌شود و روی CI با پیام 'Failed asserting that 0 matches expected 3' شکست می‌خورد.",
+    "CI با UTC اجرا می‌شود؛ دستگاه‌های توسعه‌دهندگان روی Asia/Tehran هستند.",
+    "مجموعهٔ تست آخرین بار چهار روز پیش سبز بود؛ خود تست ویرایش نشده است."
+  ],
+  "dimensions": [
+    "goal",
+    "context",
+    "specificity",
+    "constraints",
+    "scope",
+    "verification",
+    "edge-cases"
+  ],
+  "reference": {
+    "prompt": "OrderExportTest::test_export_includes_todays_orders passes locally but fails on CI with \"Failed asserting that 0 matches expected 3\".\n\nWhat I know:\n- CI runs in UTC, our machines run Asia/Tehran.\n- The suite was green four days ago and the test file has not been edited since.\n\nWhat I want:\n- Find the cause. Do not change the test or the code yet.\n- Tell me which specific line makes the result depend on the machine's timezone, and quote it.\n- Give me at least two candidate explanations and say which one the evidence supports, and why.\n\nConstraints:\n- Treat 'make the test pass' as the wrong goal. I want to know why it broke.\n- If you cannot tell from the code alone, say exactly what extra information you need.\n\nThen propose a fix and tell me how I would verify it on CI, not just locally.",
+    "notes": [
+      "Separates investigation from repair: the instruction forbids editing until the cause is known.",
+      "Names the misleading success condition out loud — 'make the test pass' is the failure mode being guarded against.",
+      "Demands the evidence be quoted from the actual code, which makes a fabricated explanation visible.",
+      "Asks for competing explanations, so a confident single guess is not accepted as diagnosis.",
+      "Gives the agent an honest exit: say what is missing rather than invent it.",
+      "Requires a verification route that reproduces the real failure environment."
+    ],
+    "notesPersian": [
+      "بررسی را از تعمیر جدا می‌کند: دستور تا پیش از دانستن علت، ویرایش را ممنوع می‌کند.",
+      "شرط موفقیت گمراه‌کننده را صریح نام می‌برد — «تست را قبول کن» همان حالت خرابی است که از آن محافظت می‌شود.",
+      "می‌خواهد شواهد از کد واقعی نقل شود، که توضیح ساختگی را آشکار می‌کند.",
+      "توضیح‌های رقیب می‌خواهد، پس یک حدس تک و مطمئن به‌عنوان تشخیص پذیرفته نمی‌شود.",
+      "به عامل راه خروج صادقانه می‌دهد: بگوید چه چیزی کم است به‌جای آنکه بسازد.",
+      "مسیر راستی‌آزمایی می‌خواهد که محیط خرابی واقعی را بازتولید کند."
+    ]
+  }
+}

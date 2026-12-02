@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "challenges": [
+    {
+      "id": "laravel-endpoint",
+      "title": "Create a Laravel API endpoint",
+      "titlePersian": "ساخت یک نقطهٔ پایانی API در لاراول",
+      "level": "foundation",
+      "status": "live",
+      "file": "laravel-endpoint.json",
+      "cefrLevel": "B1",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 12
+    },
+    {
+      "id": "failing-test",
+      "title": "Investigate a failing test",
+      "titlePersian": "بررسی یک تست شکست‌خورده",
+      "level": "practitioner",
+      "status": "live",
+      "file": "failing-test.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 12
+    },
+    {
+      "id": "safe-refactor",
+      "title": "Refactor a service without changing behaviour",
+      "titlePersian": "بازآرایی یک سرویس بدون تغییر رفتار",
+      "level": "practitioner",
+      "status": "live",
+      "file": "safe-refactor.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 12
+    },
+    {
+      "id": "slow-query",
+      "title": "Optimize a slow SQL query",
+      "titlePersian": "بهینه‌سازی یک کوئری کند SQL",
+      "level": "practitioner",
+      "status": "live",
+      "file": "slow-query.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 12
+    }
+  ]
+}

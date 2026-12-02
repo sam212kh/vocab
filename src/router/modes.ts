@@ -18,7 +18,7 @@ function startsWithPath(path: string, base: string): boolean {
 }
 
 export function modeForPath(path: string): SectionMode {
-    if (startsWithPath(path, '/career-english') || startsWithPath(path, '/engineering-lab')) return 'career'
+    if (startsWithPath(path, '/career-english') || startsWithPath(path, '/engineering-lab') || startsWithPath(path, '/prompt-workshop')) return 'career'
     if (PRACTICE_PATHS.some(base => startsWithPath(path, base))) return 'practice'
     if (LEARN_PATHS.some(base => startsWithPath(path, base))) return 'learn'
 

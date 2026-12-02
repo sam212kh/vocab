@@ -1,0 +1,54 @@
+{
+  "id": "safe-refactor",
+  "title": "Refactor a service without changing behaviour",
+  "titlePersian": "بازآرایی یک سرویس بدون تغییر رفتار",
+  "level": "practitioner",
+  "status": "live",
+  "cefrLevel": "B2",
+  "domainTags": [
+    "technical"
+  ],
+  "estimatedDuration": 12,
+  "brief": "A 400-line service class needs breaking up. Write the instruction that makes it safe — the one thing you cannot afford is a behaviour change nobody notices.",
+  "briefPersian": "یک کلاس سرویس ۴۰۰ خطی باید تجزیه شود. دستوری بنویسید که این کار را ایمن کند — تنها چیزی که نمی‌توانید بپذیرید، تغییر رفتاری است که کسی متوجهش نشود.",
+  "context": [
+    "InvoiceService handles tax calculation, PDF rendering and email delivery in one class.",
+    "It is called from three controllers and two queued jobs.",
+    "Test coverage on this class is partial: tax calculation is tested, delivery is not.",
+    "Invoices are financial records, so a silent change in output is worse than a crash."
+  ],
+  "contextPersian": [
+    "کلاس InvoiceService محاسبهٔ مالیات، تولید PDF و ارسال ایمیل را در یک کلاس انجام می‌دهد.",
+    "از سه کنترلر و دو job صف‌شده فراخوانی می‌شود.",
+    "پوشش تست این کلاس ناقص است: محاسبهٔ مالیات تست دارد، ارسال ندارد.",
+    "فاکتورها سوابق مالی هستند، پس تغییر خاموش در خروجی بدتر از خطای آشکار است."
+  ],
+  "dimensions": [
+    "goal",
+    "context",
+    "constraints",
+    "acceptance",
+    "scope",
+    "verification",
+    "edge-cases"
+  ],
+  "reference": {
+    "prompt": "Split InvoiceService into separate tax, rendering and delivery responsibilities. The public behaviour must not change at all.\n\nContext:\n- Called from three controllers and two queued jobs.\n- Tax calculation has tests; delivery does not.\n- These are financial records: a silent change in output is worse than a crash.\n\nHard constraints:\n- No change to any output: the same input must produce a byte-identical invoice.\n- Keep InvoiceService's existing public method signatures as a façade so no caller has to change in this step.\n- Do not fix bugs you find along the way. List them separately instead.\n\nBecause coverage is partial, do this first: write characterisation tests that capture the CURRENT behaviour of delivery, including the case where the email address is missing. Only refactor once those pass against the untouched code.\n\nDone when:\n- The new tests pass before and after the refactor, unchanged.\n- `php artisan test` passes.\n- You show me the diff and confirm no public signature changed.",
+    "notes": [
+      "Puts the real risk first: the goal is 'behaviour must not change', not 'make it tidy'.",
+      "Orders the work — characterisation tests before refactoring — because untested code cannot be refactored safely.",
+      "Names the untested path (missing email address) so the agent does not only test the happy path.",
+      "Forbids opportunistic bug fixes, which are the usual way a refactor smuggles in a behaviour change.",
+      "Keeps a façade so the blast radius stays inside one class in this step.",
+      "Defines done as 'the same tests pass unchanged before and after', which is the only proof behaviour held."
+    ],
+    "notesPersian": [
+      "خطر واقعی را اول می‌گذارد: هدف «رفتار نباید تغییر کند» است، نه «مرتبش کن».",
+      "ترتیب کار را تعیین می‌کند — تست‌های توصیفی پیش از بازآرایی — چون کد بدون تست را نمی‌توان ایمن بازآرایی کرد.",
+      "مسیر بدون تست (نبودِ نشانی ایمیل) را نام می‌برد تا عامل فقط مسیر خوش‌بینانه را تست نکند.",
+      "رفع اشکال فرصت‌طلبانه را ممنوع می‌کند، که راه معمول ورود پنهانی تغییر رفتار در بازآرایی است.",
+      "یک نما نگه می‌دارد تا دامنهٔ اثر در این گام درون یک کلاس بماند.",
+      "اتمام را «همان تست‌ها پیش و پس، بدون تغییر، قبول شوند» تعریف می‌کند؛ تنها اثبات حفظ رفتار."
+    ]
+  }
+}

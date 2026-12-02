@@ -433,3 +433,41 @@ export interface GatewayLabScenarioResponse {
 export function sendLabScenarioTurn(payload: LabScenarioTurnRequest): Promise<GatewayLabScenarioResponse> {
     return postJson<GatewayLabScenarioResponse>('/lab-scenario-turn', payload, 'turn')
 }
+
+/* ---------------- Prompt Engineering Workshop ---------------- */
+
+export interface PromptEvaluationResult {
+    schemaVersion: 'prompt-eval-v1'
+    dimensions: {
+        id: string
+        verdict: 'met' | 'partly' | 'missing' | 'cannot-judge'
+        /** Exact words from the learner's prompt. Empty unless the verdict is met/partly. */
+        quote: string
+        why: string
+        whyPersian: string
+    }[]
+    improved: string
+    nextStep: string
+    nextStepPersian: string
+    needsHumanCheck: boolean
+}
+
+export interface PromptEvaluationRequest {
+    challenge: { brief: string; context: string[] }
+    learnerPrompt: string
+    /** Only these dimensions are judged; the challenge decides which apply. */
+    dimensions: string[]
+    explanationLanguage: 'english' | 'persian' | 'bilingual'
+    provider?: 'ollama' | 'cloud'
+    model?: string
+    allowFallback: boolean
+}
+
+export interface GatewayPromptEvaluationResponse {
+    evaluation: PromptEvaluationResult
+    meta: GatewayEvaluationResponse['meta']
+}
+
+export function sendPromptEvaluation(payload: PromptEvaluationRequest): Promise<GatewayPromptEvaluationResponse> {
+    return postJson<GatewayPromptEvaluationResponse>('/evaluate-prompt', payload, 'evaluation')
+}

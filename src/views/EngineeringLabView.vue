@@ -134,6 +134,15 @@ const title = (module: LabModuleManifest) => (isPersian.value ? module.titlePers
                 </ul>
             </section>
 
+            <section aria-labelledby="lab-workshop">
+                <h2 id="lab-workshop" class="text-lg font-semibold text-gray-900">{{ t('lab.pw.heading') }}</h2>
+                <p class="mt-1 text-sm text-gray-600">{{ t('lab.pw.intro') }}</p>
+                <RouterLink to="/prompt-workshop" class="mt-3 flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-3 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30">
+                    <span class="font-medium text-gray-900">{{ t('lab.pw.heading') }}</span>
+                    <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
+                </RouterLink>
+            </section>
+
             <section v-if="scenarios.length" aria-labelledby="lab-scenarios">
                 <h2 id="lab-scenarios" class="text-lg font-semibold text-gray-900">{{ t('lab.sc.heading') }}</h2>
                 <p class="mt-1 text-sm text-gray-600">{{ t('lab.sc.intro') }}</p>

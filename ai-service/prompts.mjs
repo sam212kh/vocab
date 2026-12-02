@@ -670,3 +670,76 @@ How to behave:
     promptVersion: LAB_SCENARIO_PROMPT_VERSION,
   }
 }
+
+/* ---------------- prompt engineering workshop ---------------- */
+
+export const PROMPT_EVAL_PROMPT_VERSION = 'prompt-eval-v1'
+
+export const PROMPT_DIMENSION_VERDICTS = ['met', 'partly', 'missing', 'cannot-judge']
+
+/**
+ * The ten dimensions, phrased as questions about whether ANOTHER PARTY COULD ACT on the
+ * instruction. Deliberately not phrased as keywords: a prompt that says "be specific" is
+ * not specific, and a prompt that never says "context" can be rich in it.
+ */
+export const PROMPT_DIMENSIONS = {
+  goal: 'Goal — is the desired outcome stated plainly enough that a reader could not build the wrong thing?',
+  context: 'Context — is the background a reader would otherwise have to guess (stack, versions, existing patterns, current state) actually supplied?',
+  specificity: 'Specificity — are the requirements concrete, or do they rely on words like "better", "clean" or "fast" that each reader would resolve differently?',
+  constraints: 'Constraints — is it clear what must NOT change, or what limits apply?',
+  acceptance: 'Acceptance criteria — is "done" checkable by someone other than the author?',
+  scope: 'Scope — is the work bounded to something a reader could finish and a reviewer could review?',
+  format: 'Output format — is the shape of the expected result stated when the shape matters?',
+  examples: 'Examples — where the requirement is hard to state in the abstract, is an example or reference given?',
+  'edge-cases': 'Edge cases — are failure modes, empty states or exceptional inputs named rather than left implied?',
+  verification: 'Verification — does the author say how they will check the result, rather than accepting it as given?',
+}
+
+const PROMPT_EVAL_SCHEMA = `Respond with ONLY a single JSON object, no markdown fences:
+{
+  "dimensions": [
+    {
+      "id": string,          // one of the dimension ids you were asked to judge
+      "verdict": "met" | "partly" | "missing" | "cannot-judge",
+      "quote": string,       // for "met" or "partly": the EXACT words from the learner's prompt that earn it. "" for "missing".
+      "why": string,         // one sentence, concrete
+      "whyPersian": string
+    }
+  ],
+  "improved": string,        // the learner's OWN prompt rewritten with its gaps filled. Keep their task and their intent.
+  "nextStep": string,        // the single most valuable thing to add next, one sentence
+  "nextStepPersian": string
+}`
+
+export function buildPromptEvaluationPrompt({ challenge, learnerPrompt, dimensions, explanationLanguage }) {
+  const asked = dimensions.map(id => `- ${id}: ${PROMPT_DIMENSIONS[id]}`).join('\n')
+
+  const system = [
+    `You are evaluating how well a software engineer instructed an AI coding agent. You are judging REQUIREMENT COMMUNICATION, not English, and not whether the prompt uses fashionable prompt-engineering vocabulary.
+
+The task they were writing a prompt for:
+${challenge.brief}
+
+Background they were given and could legitimately use:
+${challenge.context.map(fact => `- ${fact}`).join('\n')}
+
+Judge ONLY these dimensions:
+${asked}
+
+Rules you must follow:
+- For "met" or "partly", "quote" MUST be the learner's exact words, copied from their prompt. Never paraphrase into the quote. If you cannot quote them, the verdict is "missing" or "cannot-judge".
+- "missing" means the prompt genuinely lacks it. "cannot-judge" is for when the dimension does not meaningfully apply to what they wrote.
+- Do NOT reward length, politeness, or phrases like "you are an expert". A short prompt that an agent could act on beats a long one it could not.
+- Do NOT penalise imperfect English. Grammar mistakes are judged elsewhere; here, only ask whether the requirement is communicated.
+- "improved" must be a rewrite of THEIR prompt for THEIR task, preserving their approach where it works. Do not substitute the model answer.
+- Never invent facts about their codebase beyond the background above.`,
+    PROMPT_EVAL_SCHEMA,
+    explanationLanguage === 'english' ? 'Set every Persian field to "".' : 'Fill the Persian fields with clear Persian (Farsi).',
+  ].join('\n\n')
+
+  return {
+    system,
+    user: `The learner's prompt:\n"""\n${learnerPrompt}\n"""\n\nEvaluate it.`,
+    promptVersion: PROMPT_EVAL_PROMPT_VERSION,
+  }
+}

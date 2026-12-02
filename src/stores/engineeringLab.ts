@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { createVersionedRepository } from '../persistence/versionedStorage'
 
 import type { LabScenarioState, LabTurn } from '../types/engineeringLab'
+import type { PromptAttemptState } from '../types/promptWorkshop'
 
 /**
  * Navigation/resume state ONLY. What the learner knows lives in the evidence ledger;
@@ -27,6 +28,8 @@ export interface LabState {
     drafts: Record<string, string>
     /** Scenario transcripts, so a simulation can be left and resumed. Capped — localStorage is small. */
     scenarios: Record<string, LabScenarioState>
+    /** Prompt Workshop attempts. `submissions` is what unlocks the reference prompt, so it is persisted. */
+    prompts: Record<string, PromptAttemptState>
 }
 
 export const LAB_STORAGE_KEY = 'english-upgrade-engineering-lab'
@@ -36,6 +39,9 @@ const MAX_DRAFT_LENGTH = 4000
 const MAX_SCENARIOS = 12
 const MAX_TURNS = 60
 const MAX_TURN_LENGTH = 4000
+const MAX_PROMPT_ATTEMPTS = 12
+const MAX_SUBMISSIONS = 8
+const MAX_PROMPT_LENGTH = 8000
 
 function sanitizeTurn(raw: unknown): LabTurn | null {
     if (!raw || typeof raw !== 'object') return null
@@ -78,8 +84,34 @@ function sanitizeScenario(raw: unknown): LabScenarioState | null {
     }
 }
 
+/**
+ * A corrupt or hand-edited attempt must not silently unlock the reference prompt, so a
+ * submission list that cannot be read is treated as "no submissions yet" — the learner
+ * writes first. `revealedAt` survives: once seen, it stays seen.
+ */
+function sanitizePromptAttempt(raw: unknown): PromptAttemptState | null {
+    if (!raw || typeof raw !== 'object') return null
+
+    const value = raw as Partial<PromptAttemptState>
+
+    if (typeof value.challengeId !== 'string' || !value.challengeId) return null
+
+    const submissions = (Array.isArray(value.submissions) ? value.submissions : [])
+        .filter((item): item is { text: string; at: number } =>
+            !!item && typeof item === 'object' && typeof item.text === 'string' && !!item.text.trim() && typeof item.at === 'number')
+        .slice(-MAX_SUBMISSIONS)
+        .map(item => ({ text: item.text.slice(0, MAX_PROMPT_LENGTH), at: item.at }))
+
+    return {
+        challengeId: value.challengeId,
+        draft: typeof value.draft === 'string' ? value.draft.slice(0, MAX_PROMPT_LENGTH) : '',
+        submissions,
+        revealedAt: typeof value.revealedAt === 'number' ? value.revealedAt : null,
+    }
+}
+
 export function migrateLabState(raw: unknown): LabState {
-    const empty: LabState = { modules: {}, last: null, drafts: {}, scenarios: {} }
+    const empty: LabState = { modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {} }
 
     if (!raw || typeof raw !== 'object') return empty
 
@@ -108,13 +140,21 @@ export function migrateLabState(raw: unknown): LabState {
         if (sanitized) scenarios[id] = sanitized
     }
 
-    return { modules, last, drafts, scenarios }
+    const prompts: Record<string, PromptAttemptState> = {}
+
+    for (const [id, attempt] of Object.entries(value.prompts ?? {})) {
+        const sanitized = sanitizePromptAttempt(attempt)
+
+        if (sanitized) prompts[id] = sanitized
+    }
+
+    return { modules, last, drafts, scenarios, prompts }
 }
 
 const repository = createVersionedRepository<LabState>({
     key: LAB_STORAGE_KEY,
     version: LAB_STORAGE_VERSION,
-    defaultValue: () => ({ modules: {}, last: null, drafts: {}, scenarios: {} }),
+    defaultValue: () => ({ modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {} }),
     migrate: migrateLabState,
 })
 
@@ -181,10 +221,28 @@ export const useEngineeringLabStore = defineStore('engineeringLab', () => {
         save()
     }
 
-    function clear() {
-        state.value = { modules: {}, last: null, drafts: {}, scenarios: {} }
+    function promptAttempt(challengeId: string): PromptAttemptState | null {
+        return state.value.prompts[challengeId] ?? null
+    }
+
+    function savePromptAttempt(next: PromptAttemptState) {
+        state.value.prompts[next.challengeId] = {
+            ...next,
+            draft: next.draft.slice(0, MAX_PROMPT_LENGTH),
+            submissions: next.submissions.slice(-MAX_SUBMISSIONS),
+        }
+
+        const ids = Object.keys(state.value.prompts)
+
+        for (const old of ids.slice(0, Math.max(0, ids.length - MAX_PROMPT_ATTEMPTS))) delete state.value.prompts[old]
+
         save()
     }
 
-    return { state, visit, completeStep, stepsDone, draftFor, setDraft, scenarioState, saveScenario, resetScenario, clear }
+    function clear() {
+        state.value = { modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {} }
+        save()
+    }
+
+    return { state, visit, completeStep, stepsDone, draftFor, setDraft, scenarioState, saveScenario, resetScenario, promptAttempt, savePromptAttempt, clear }
 })

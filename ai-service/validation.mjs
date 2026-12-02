@@ -1,4 +1,4 @@
-import { EVALUATION_DIMENSIONS, LAB_STEP_STATUSES, LAB_TECHNICAL_VERDICTS, MISTAKE_CATEGORIES, SENTENCE_DIMENSIONS } from './prompts.mjs'
+import { EVALUATION_DIMENSIONS, LAB_STEP_STATUSES, LAB_TECHNICAL_VERDICTS, MISTAKE_CATEGORIES, PROMPT_DIMENSION_VERDICTS, PROMPT_DIMENSIONS, SENTENCE_DIMENSIONS } from './prompts.mjs'
 
 /**
  * Request + model-response validation. The model's output is untrusted
@@ -1277,6 +1277,109 @@ export function validateLabScenarioResponse(raw, ctx) {
       reply,
       stepStatus,
       technical: { verdict, wrong: verdict === 'cannot-judge' ? [] : wrong },
+    },
+  }
+}
+
+/* ---------------- prompt engineering workshop ---------------- */
+
+export const PROMPT_EVAL_SCHEMA_VERSION = 'prompt-eval-v1'
+
+const PROMPT_LIMITS = { context: 10, contextChars: 400, brief: 1200, quote: 400, why: 600, improved: 4000, dimensions: 10 }
+
+export function validatePromptEvaluationRequest(body, config) {
+  if (!body || typeof body !== 'object') return { ok: false, errors: ['Body must be a JSON object'] }
+
+  const challenge = body.challenge && typeof body.challenge === 'object' ? body.challenge : null
+  const errors = []
+
+  const learnerPrompt = str(body.learnerPrompt, config.maxSubmissionChars + 1)
+
+  if (!challenge || !str(challenge.brief)) errors.push('challenge.brief is required')
+  if (!learnerPrompt) errors.push('learnerPrompt is required')
+  if (learnerPrompt && [...learnerPrompt].length > config.maxSubmissionChars) {
+    errors.push(`learnerPrompt exceeds ${config.maxSubmissionChars} characters`)
+  }
+
+  const dimensions = (Array.isArray(body.dimensions) ? body.dimensions : [])
+    .filter(id => typeof id === 'string' && Object.hasOwn(PROMPT_DIMENSIONS, id))
+    .slice(0, PROMPT_LIMITS.dimensions)
+
+  if (!dimensions.length) errors.push('dimensions must name at least one known dimension')
+  if (body.provider !== undefined && !['ollama', 'cloud'].includes(body.provider)) errors.push('provider must be "ollama" or "cloud"')
+
+  if (errors.length) return { ok: false, errors }
+
+  return {
+    ok: true,
+    value: {
+      challenge: {
+        brief: str(challenge.brief, PROMPT_LIMITS.brief),
+        context: stringList(challenge.context, PROMPT_LIMITS.context, PROMPT_LIMITS.contextChars),
+      },
+      learnerPrompt,
+      dimensions: [...new Set(dimensions)],
+      explanationLanguage: ['english', 'persian', 'bilingual'].includes(body.explanationLanguage) ? body.explanationLanguage : 'bilingual',
+      provider: body.provider,
+      model: typeof body.model === 'string' && body.model.length <= 100 ? body.model : undefined,
+    },
+  }
+}
+
+/**
+ * Prompt evaluation validation. Same contract as the rest of the Lab: a judgement the model
+ * cannot anchor in the learner's own words is not recorded as a judgement.
+ *
+ * - A dimension that was not asked for is dropped (the challenge decides what applies).
+ * - "met"/"partly" whose quote is not actually in the learner's prompt becomes "cannot-judge" —
+ *   the model is praising or faulting text that does not exist.
+ * - Every asked dimension appears exactly once, defaulting to "cannot-judge": a silent omission
+ *   must not read as a pass.
+ */
+export function validatePromptEvaluationResponse(raw, ctx) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { ok: false, errors: ['response is not a JSON object'] }
+  }
+
+  const asked = new Set(ctx?.dimensions ?? [])
+  const seen = new Map()
+
+  for (const item of Array.isArray(raw.dimensions) ? raw.dimensions : []) {
+    if (!item || typeof item !== 'object') continue
+    if (!asked.has(item.id) || seen.has(item.id)) continue
+
+    let verdict = PROMPT_DIMENSION_VERDICTS.includes(item.verdict) ? item.verdict : 'cannot-judge'
+    let quote = str(item.quote, PROMPT_LIMITS.quote)
+
+    if (verdict === 'met' || verdict === 'partly') {
+      if (!quote || !quotesAnswer(quote, ctx?.learnerPrompt ?? '')) {
+        verdict = 'cannot-judge'
+        quote = ''
+      }
+    } else {
+      quote = ''
+    }
+
+    seen.set(item.id, { id: item.id, verdict, quote, why: str(item.why, PROMPT_LIMITS.why), whyPersian: str(item.whyPersian, PROMPT_LIMITS.why) })
+  }
+
+  const dimensions = (ctx?.dimensions ?? []).map(
+    id => seen.get(id) ?? { id, verdict: 'cannot-judge', quote: '', why: '', whyPersian: '' },
+  )
+
+  const judged = dimensions.filter(item => item.verdict !== 'cannot-judge').length
+
+  return {
+    ok: true,
+    errors: [],
+    value: {
+      schemaVersion: PROMPT_EVAL_SCHEMA_VERSION,
+      dimensions,
+      improved: str(raw.improved, PROMPT_LIMITS.improved),
+      nextStep: str(raw.nextStep, PROMPT_LIMITS.why),
+      nextStepPersian: str(raw.nextStepPersian, PROMPT_LIMITS.why),
+      /* Fewer than half the asked dimensions anchored: the learner should not lean on this. */
+      needsHumanCheck: judged * 2 < dimensions.length,
     },
   }
 }

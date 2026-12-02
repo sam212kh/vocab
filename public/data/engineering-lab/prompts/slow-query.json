@@ -1,0 +1,54 @@
+{
+  "id": "slow-query",
+  "title": "Optimize a slow SQL query",
+  "titlePersian": "بهینه‌سازی یک کوئری کند SQL",
+  "level": "practitioner",
+  "status": "live",
+  "cefrLevel": "B2",
+  "domainTags": [
+    "technical"
+  ],
+  "estimatedDuration": 12,
+  "brief": "A report query takes 40 seconds. Write the instruction that gets you a diagnosis and a justified fix — not a rewritten query you cannot evaluate.",
+  "briefPersian": "یک کوئری گزارش ۴۰ ثانیه طول می‌کشد. دستوری بنویسید که تشخیص و راه‌حل مستدل بگیرید — نه کوئری بازنویسی‌شده‌ای که نتوانید ارزیابی‌اش کنید.",
+  "context": [
+    "The monthly revenue report joins orders, order_items and customers over a date range.",
+    "orders has about four million rows and grows by roughly ten thousand a day.",
+    "There is an index on orders.created_at but none on order_items.order_id.",
+    "The report runs once a day, but writes to orders happen constantly."
+  ],
+  "contextPersian": [
+    "گزارش درآمد ماهانه جدول‌های orders، order_items و customers را روی یک بازهٔ تاریخ join می‌کند.",
+    "جدول orders حدود چهار میلیون سطر دارد و روزانه حدود ده هزار سطر رشد می‌کند.",
+    "روی orders.created_at ایندکس هست اما روی order_items.order_id نیست.",
+    "گزارش روزی یک بار اجرا می‌شود، اما نوشتن در orders پیوسته رخ می‌دهد."
+  ],
+  "dimensions": [
+    "goal",
+    "context",
+    "specificity",
+    "constraints",
+    "acceptance",
+    "verification",
+    "edge-cases"
+  ],
+  "reference": {
+    "prompt": "The monthly revenue report query takes about 40 seconds. I want to understand why before I change anything.\n\nContext:\n- It joins orders, order_items and customers over a date range.\n- orders has ~4M rows, growing ~10k/day. order_items has no index on order_id; orders.created_at is indexed.\n- The report runs once a day. Writes to orders happen constantly.\n\nWhat I want, in this order:\n1. Read the query and tell me which part you expect to dominate the cost, and why.\n2. Tell me what EXPLAIN output would confirm or refute that — what exactly should I look for.\n3. Only then propose changes, each with its cost, not just its benefit.\n\nConstraints:\n- The result set must stay identical. Do not change what the report returns.\n- For any index you suggest, state the write cost, since this table is written to constantly.\n- Do not suggest caching as a way to avoid explaining the slowness.\n\nFinish with how I would measure whether the change actually helped, against a realistic data volume rather than a local copy.",
+    "notes": [
+      "Asks for a prediction before the fix, which exposes whether the reasoning is real or improvised after the fact.",
+      "Requires naming the evidence (EXPLAIN) that would REFUTE the hypothesis, not just support it.",
+      "Demands the cost of each suggestion, because an index on a write-heavy table is a trade, not a free win.",
+      "Protects correctness: the result set must stay identical, which is easy to break while optimising.",
+      "Blocks the common escape hatch of caching over an unexplained problem.",
+      "Requires measurement at realistic volume, since this class of bug is invisible on small local data."
+    ],
+    "notesPersian": [
+      "پیش از راه‌حل پیش‌بینی می‌خواهد، که آشکار می‌کند استدلال واقعی است یا پس از واقعه ساخته شده.",
+      "می‌خواهد شواهدی (EXPLAIN) نام برده شود که فرضیه را رد کند، نه فقط تأیید.",
+      "هزینهٔ هر پیشنهاد را می‌خواهد، چون ایندکس روی جدول پرنوشت یک معامله است نه سود رایگان.",
+      "درستی را حفظ می‌کند: مجموعهٔ نتیجه باید یکسان بماند، که هنگام بهینه‌سازی به‌راحتی می‌شکند.",
+      "راه فرار رایج یعنی کش کردن روی مسئلهٔ توضیح‌داده‌نشده را می‌بندد.",
+      "اندازه‌گیری در حجم واقعی را لازم می‌داند، چون این دسته از اشکال روی دادهٔ کوچک محلی نامرئی است."
+    ]
+  }
+}

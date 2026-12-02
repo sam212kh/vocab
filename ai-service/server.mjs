@@ -10,6 +10,7 @@ import {
   buildInterviewAnswerPrompt,
   buildLabAnswerPrompt,
   buildLabScenarioPrompt,
+  buildPromptEvaluationPrompt,
   buildRepairPrompt,
   buildSentenceEvaluationPrompt,
   buildSummaryPrompt,
@@ -31,6 +32,8 @@ import {
   validateLabAnswerResponse,
   validateLabScenarioRequest,
   validateLabScenarioResponse,
+  validatePromptEvaluationRequest,
+  validatePromptEvaluationResponse,
   validateSentenceEvaluationRequest,
   validateSentenceEvaluationResponse,
   validateSummaryResponse,
@@ -639,6 +642,48 @@ async function handleLabScenarioTurn(req, res) {
   })
 }
 
+async function handlePromptEvaluation(req, res) {
+  const body = await readBody(req, res)
+  if (body === null) return
+
+  const validation = validatePromptEvaluationRequest(body, config)
+
+  if (!validation.ok) {
+    return reply(res, 400, { error: validation.errors.join('; ') })
+  }
+
+  const request = validation.value
+  const prompt = buildPromptEvaluationPrompt(request)
+  const started = Date.now()
+
+  const outcome = await runGeneration(res, {
+    body,
+    requestedProvider: request.provider,
+    requestedModel: request.model,
+    prompt,
+    maxTokens: 2500,
+    /* Evaluation, not conversation: keep it repeatable. */
+    temperature: 0.2,
+    validate: raw => validatePromptEvaluationResponse(raw, { learnerPrompt: request.learnerPrompt, dimensions: request.dimensions }),
+  })
+
+  if (!outcome) return
+
+  log('ai.evaluate-prompt.ok', {
+    provider: outcome.provider.id,
+    durationMs: Date.now() - started,
+    promptChars: request.learnerPrompt.length,
+    asked: request.dimensions.length,
+    judged: outcome.value.dimensions.filter(item => item.verdict !== 'cannot-judge').length,
+    needsHumanCheck: outcome.value.needsHumanCheck,
+  })
+
+  reply(res, 200, {
+    evaluation: outcome.value,
+    meta: meta(outcome, prompt.promptVersion, started),
+  })
+}
+
 async function handleEvaluateSentence(req, res) {
   const body = await readBody(req, res)
   if (body === null) return
@@ -689,6 +734,7 @@ const POST_ROUTES = new Map([
   ['/api/ai/evaluate-sentence', handleEvaluateSentence],
   ['/api/ai/lab-evaluate-answer', handleLabAnswer],
   ['/api/ai/lab-scenario-turn', handleLabScenarioTurn],
+  ['/api/ai/evaluate-prompt', handlePromptEvaluation],
 ])
 
 const server = createServer(async (req, res) => {

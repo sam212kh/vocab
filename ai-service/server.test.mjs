@@ -1163,3 +1163,110 @@ test('lab-scenario: a negative verdict whose every claim was fabricated records 
   /* The character still replies: honesty about the verdict must not break the conversation. */
   assert.ok(body.turn.reply.length > 0)
 })
+
+/* ---------------- prompt engineering workshop ---------------- */
+
+const LEARNER_PROMPT = 'Add a GET /api/orders endpoint to our Laravel 11 API. Auth is Sanctum. Only return the signed-in customer orders. Dont change the Order model. Done when a feature test pass.'
+
+const PROMPT_CHALLENGE = {
+  brief: 'Instruct an AI coding agent to add an endpoint returning the signed-in customer\'s orders.',
+  context: ['The project is a Laravel 11 API with Sanctum.', 'Order belongs to Customer.'],
+}
+
+function promptResponse(over = {}) {
+  return JSON.stringify({
+    dimensions: [
+      { id: 'goal', verdict: 'met', quote: 'Add a GET /api/orders endpoint', why: 'The outcome is stated in one line.', whyPersian: 'نتیجه در یک خط بیان شده.' },
+      { id: 'constraints', verdict: 'met', quote: 'Dont change the Order model', why: 'Names what must not change.', whyPersian: 'آنچه نباید تغییر کند را نام می‌برد.' },
+      { id: 'verification', verdict: 'missing', quote: '', why: 'No way to check the result is described.', whyPersian: 'راهی برای بررسی نتیجه گفته نشده.' },
+    ],
+    improved: 'Add a GET /api/orders endpoint to this Laravel 11 API...',
+    nextStep: 'Say how you will verify the result.',
+    nextStepPersian: 'بگویید چگونه نتیجه را بررسی می‌کنید.',
+    ...over,
+  })
+}
+
+function postPrompt(over = {}) {
+  return post('/api/ai/evaluate-prompt', {
+    challenge: PROMPT_CHALLENGE,
+    learnerPrompt: LEARNER_PROMPT,
+    dimensions: ['goal', 'constraints', 'verification'],
+    ...over,
+  })
+}
+
+test('evaluate-prompt: judges only the dimensions the challenge asked for', async () => {
+  process.env.AI_TEST_RESPONSE = promptResponse()
+
+  const response = await postPrompt()
+  const body = await response.json()
+
+  assert.equal(response.status, 200)
+  assert.equal(body.meta.promptVersion, 'prompt-eval-v1')
+  assert.deepEqual(body.evaluation.dimensions.map(item => item.id), ['goal', 'constraints', 'verification'])
+  assert.equal(body.evaluation.dimensions[0].verdict, 'met')
+  assert.equal(body.evaluation.dimensions[2].verdict, 'missing')
+  assert.equal(body.evaluation.needsHumanCheck, false)
+})
+
+test('evaluate-prompt: a dimension the model volunteered uninvited is dropped', async () => {
+  process.env.AI_TEST_RESPONSE = promptResponse({
+    dimensions: [
+      { id: 'goal', verdict: 'met', quote: 'Add a GET /api/orders endpoint', why: 'ok', whyPersian: '' },
+      { id: 'examples', verdict: 'missing', quote: '', why: 'no examples', whyPersian: '' },
+    ],
+  })
+
+  const ids = (await (await postPrompt()).json()).evaluation.dimensions.map(item => item.id)
+
+  assert.ok(!ids.includes('examples'))
+  assert.equal(ids.length, 3)
+})
+
+test('evaluate-prompt: praise for words the learner never wrote is not recorded', async () => {
+  process.env.AI_TEST_RESPONSE = promptResponse({
+    dimensions: [
+      { id: 'goal', verdict: 'met', quote: 'with comprehensive acceptance criteria and rollback plan', why: 'invented', whyPersian: '' },
+      { id: 'constraints', verdict: 'partly', quote: 'Dont change the Order model', why: 'real', whyPersian: '' },
+      { id: 'verification', verdict: 'missing', quote: '', why: 'absent', whyPersian: '' },
+    ],
+  })
+
+  const dims = (await (await postPrompt()).json()).evaluation.dimensions
+
+  assert.equal(dims.find(item => item.id === 'goal').verdict, 'cannot-judge')
+  assert.equal(dims.find(item => item.id === 'goal').quote, '')
+  /* A quote the learner really wrote survives untouched. */
+  assert.equal(dims.find(item => item.id === 'constraints').verdict, 'partly')
+})
+
+test('evaluate-prompt: a dimension the model skipped defaults to cannot-judge, never to a pass', async () => {
+  process.env.AI_TEST_RESPONSE = promptResponse({ dimensions: [] })
+
+  const body = await (await postPrompt()).json()
+
+  assert.equal(body.evaluation.dimensions.length, 3)
+  assert.ok(body.evaluation.dimensions.every(item => item.verdict === 'cannot-judge'))
+  assert.equal(body.evaluation.needsHumanCheck, true)
+})
+
+test('evaluate-prompt: rejects an empty prompt and an unknown dimension list', async () => {
+  process.env.AI_TEST_RESPONSE = promptResponse()
+
+  assert.equal((await postPrompt({ learnerPrompt: '   ' })).status, 400)
+  assert.equal((await postPrompt({ dimensions: ['vibes'] })).status, 400)
+})
+
+test('evaluate-prompt: an over-long prompt is rejected rather than truncated', async () => {
+  process.env.AI_TEST_RESPONSE = promptResponse()
+
+  /* Just over maxSubmissionChars: the validator rejects it instead of silently clipping. */
+  const long = await postPrompt({ learnerPrompt: 'x'.repeat(8001) })
+
+  assert.equal(long.status, 400)
+  assert.match((await long.json()).error, /exceeds/)
+
+  /* Far over: the body-size guard rejects it earlier still. */
+  assert.equal((await postPrompt({ learnerPrompt: 'x'.repeat(100000) })).status, 413)
+})
