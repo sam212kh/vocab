@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { guidedStepStatuses, eligibleForMeaningRecall, lessonComplete, nextGuidedStep } from './guidedLearning'
+import { findNextLesson, guidedStepStatuses, eligibleForMeaningRecall, lessonComplete, nextGuidedStep } from './guidedLearning'
 
 import type { ItemSummary } from '../types/evidence'
 import type { Word, WordProgress } from '../types/vocabulary'
@@ -46,6 +46,31 @@ describe('guidedLearning', () => {
         const recalled = guidedStepStatuses(words, [progress('approach')], () => summary(['meaning-recall']))
         expect(nextGuidedStep(recalled)).toBeNull()
         expect(lessonComplete(recalled)).toBe(true)
+    })
+
+    describe('findNextLesson — advancing to the next lesson in course order', () => {
+        const lessons = [{ id: 'batch-01' }, { id: 'batch-02' }, { id: 'batch-03' }]
+
+        it('finishing a middle lesson advances to the following one', () => {
+            expect(findNextLesson(lessons, 'batch-01')?.id).toBe('batch-02')
+            expect(findNextLesson(lessons, 'batch-02')?.id).toBe('batch-03')
+        })
+
+        it('finishing the last lesson in the course returns null — never a hardcoded fallback lesson', () => {
+            expect(findNextLesson(lessons, 'batch-03')).toBeNull()
+        })
+
+        it('a single-lesson course has no next lesson', () => {
+            expect(findNextLesson([{ id: 'only' }], 'only')).toBeNull()
+        })
+
+        it('a lesson id absent from the course (stale/bad route) returns null rather than guessing', () => {
+            expect(findNextLesson(lessons, 'does-not-exist')).toBeNull()
+        })
+
+        it('an empty course returns null', () => {
+            expect(findNextLesson([], 'batch-01')).toBeNull()
+        })
     })
 
     describe('mastery already demonstrated elsewhere', () => {

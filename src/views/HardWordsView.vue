@@ -16,6 +16,7 @@ import {
 
 import { loadManifest } from '../services/vocabulary'
 import { resolveFullHardWords } from '../services/hardWordsLookup'
+import { getMeanings } from '../services/vocabularyMeanings'
 import type { Word } from '../types/vocabulary'
 
 import SpeechButton from '../components/ui/SpeechButton.vue'
@@ -125,6 +126,20 @@ const currentEnrichedWord = computed<Word | null>(() => {
     }
 
     return enrichedWords.value.get(currentWord.value.word.trim().toLowerCase()) ?? null
+})
+
+/**
+ * When a saved hard word can't be resolved to full lesson content
+ * (`currentEnrichedWord` null), there's no `synonyms` data to add — but the
+ * saved `meaning` string itself may still contain multiple senses
+ * (`؛`/`;`-separated). Splitting it is still strictly better than showing
+ * the raw, undivided string, and uses the exact same authoritative source
+ * as every other route instead of a one-off display shortcut.
+ */
+const currentUnenrichedMeanings = computed(() => {
+    if (!currentWord.value || currentEnrichedWord.value) return []
+
+    return getMeanings({ meaning: currentWord.value.meaning, synonyms: [] })
 })
 
 const currentProgress = computed(() => {
@@ -527,7 +542,7 @@ function removeCurrentWord() {
                         <p
                             class="mt-5 text-lg text-gray-600"
                         >
-                            {{ currentWord.meaning }}
+                            {{ currentUnenrichedMeanings.length ? currentUnenrichedMeanings.map(m => m.text).join(' - ') : currentWord.meaning }}
                         </p>
 
                         <SpeechButton

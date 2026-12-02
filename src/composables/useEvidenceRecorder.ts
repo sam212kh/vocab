@@ -24,9 +24,15 @@ export function useEvidenceRecorder() {
             ledger.expose(lexKey(text), kind, ctx)
         },
 
-        /** Vocabulary retrieval completed in a named lesson activity. */
-        recordVocabularyRecall(text: string, correct: boolean, ctx: 'practice' | 'meaning-recall') {
-            ledger.record({ key: lexKey(text), kind: 'word', mode: 'recall', ok: correct, independent: true, verified: true, ctx, skill: 'vocabulary' })
+        /**
+         * Vocabulary retrieval completed in a named lesson activity.
+         * `independent` defaults true (the normal case — solved with no
+         * answer shown). Pass `false` specifically for a post-reveal
+         * confirmation recall, so an assisted correction is never recorded
+         * as independent mastery.
+         */
+        recordVocabularyRecall(text: string, correct: boolean, ctx: 'practice' | 'meaning-recall', independent = true) {
+            ledger.record({ key: lexKey(text), kind: 'word', mode: 'recall', ok: correct, independent, verified: true, ctx, skill: 'vocabulary' })
         },
 
         /** Grammar topic exercises. Choice items are recognition; typed ones are recall. */

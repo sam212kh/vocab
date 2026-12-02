@@ -15,7 +15,7 @@ import { useLearningPositionStore } from '../stores/learningPosition'
 import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
 import { useWordProgressStore } from '../stores/wordProgress'
 import { useLearningEvidenceStore } from '../stores/learningEvidence'
-import { guidedStepStatuses, lessonComplete, nextGuidedStep } from '../services/guidedLearning'
+import { findNextLesson, guidedStepStatuses, lessonComplete, nextGuidedStep } from '../services/guidedLearning'
 
 import type { LessonManifest, Word } from '../types/vocabulary'
 
@@ -54,10 +54,7 @@ const guidedStatuses = computed(() => guidedStepStatuses(
 const nextGuided = computed(() => nextGuidedStep(guidedStatuses.value))
 const guidedComplete = computed(() => lessonComplete(guidedStatuses.value))
 const currentGuided = computed(() => nextGuided.value ?? guidedStatuses.value.at(-1) ?? null)
-const nextLesson = computed(() => {
-    const index = courseLessons.value.findIndex(item => item.id === lessonId.value)
-    return index >= 0 ? courseLessons.value[index + 1] ?? null : null
-})
+const nextLesson = computed(() => findNextLesson(courseLessons.value, lessonId.value))
 
 const stats = computed(() => ({
     studied: lessonProgress.value.studiedWords,

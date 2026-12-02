@@ -17,6 +17,18 @@ function word(english: string, due = false): RetrievalItem {
     return { english, persian: 'x', courseId: 'c', lessonId: 'l', due }
 }
 
+function wordWithMeanings(english: string): RetrievalItem {
+    return {
+        english,
+        persian: 'شفافیت',
+        synonyms: [{ word: 'clearness', meaning: 'روشنی' }, { word: 'precision', meaning: 'دقت' }],
+        example: { english: `I need ${english}.`, persian: 'به آن نیاز دارم.' },
+        courseId: 'c',
+        lessonId: 'l',
+        due: false,
+    }
+}
+
 function theme(id: string, expressions: string[] = ['put the kettle on', 'let it steep']): ThemeCandidate {
     return {
         id,
@@ -163,6 +175,22 @@ describe('planJourney', () => {
         const plan = planJourney(input({ themes: [theme('making-tea')], speakingEnabled: false }))
 
         expect(plan.activities.some(a => a.kind === 'speaking')).toBe(false)
+    })
+
+    it('new-material-intro forwards every verified meaning and the example — never truncates to one Persian gloss', () => {
+        const plan = planJourney(input({
+            newWords: [wordWithMeanings('clarity')],
+            evidence: { introduced: [], stages: {}, retentionDue: [], gaps: [], transfer: { task: null, reason: 'no-content' } },
+        }))
+
+        const intro = plan.activities.find(a => a.kind === 'new-material-intro')!
+        expect(intro).toBeDefined()
+
+        const item = intro.introItems!.find(i => i.english === 'clarity')!
+        expect(item.persian).toBe('شفافیت')
+        expect(item.synonyms).toEqual([{ word: 'clearness', meaning: 'روشنی' }, { word: 'precision', meaning: 'دقت' }])
+        expect(item.example).toBe('I need clarity.')
+        expect(item.examplePersian).toBe('به آن نیاز دارم.')
     })
 
     it('Real-Life / Career are optional: vocabulary-only input still produces a plan', () => {

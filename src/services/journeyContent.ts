@@ -121,6 +121,8 @@ export async function loadEssentialContentSnapshot(
             const retrieval: RetrievalItem = {
                 english: word.word,
                 persian: word.meaning,
+                synonyms: word.synonyms,
+                example: word.examples?.[0],
                 courseId: word.courseId,
                 lessonId: word.lessonId,
                 due: needed.has(`${word.courseId}:${word.lessonId}`),
@@ -169,6 +171,8 @@ export async function loadContentSnapshot(
                 wordIndex.set(word.word.trim().toLowerCase(), {
                     english: word.word,
                     persian: word.meaning,
+                    synonyms: word.synonyms,
+                    example: word.examples?.[0],
                     courseId: word.courseId,
                     lessonId: word.lessonId,
                     due: true,
@@ -188,6 +192,8 @@ export async function loadContentSnapshot(
                 newWords.push({
                     english: word.word,
                     persian: word.meaning,
+                    synonyms: word.synonyms,
+                    example: word.examples?.[0],
                     courseId: word.courseId,
                     lessonId: word.lessonId,
                     due: false,

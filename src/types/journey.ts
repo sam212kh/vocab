@@ -2,6 +2,7 @@ import type { Exercise } from './exercise'
 import type { SkillName } from './skillProfile'
 import type { TransferLearn } from './transfer'
 import type { IntegratedUnit } from './integrated'
+import type { Example, SynonymSense } from './vocabulary'
 
 /**
  * Daily Learning Journey domain types.
@@ -44,8 +45,19 @@ export type JourneyActivityKind =
 export interface RetrievalItem {
     /** The English target (also the SRS word key). */
     english: string
-    /** Persian prompt shown to the learner. */
+    /** Persian prompt shown to the learner — the single recall question, never the full meaning list. */
     persian: string
+    /**
+     * Every other verified Persian sense beyond `persian` (from the source
+     * Word's `synonyms`), carried along so the post-answer reveal can show
+     * the complete meaning set via `getMeanings()` — the recall PROMPT stays
+     * one question, but what the learner is taught afterward must not be
+     * truncated to it. Absent/empty for non-vocabulary (expression-sourced)
+     * retrieval items that only ever had one gloss.
+     */
+    synonyms?: SynonymSense[]
+    /** First verified example sentence for this word, if the source content has one. Never fabricated. */
+    example?: Example
     courseId: string
     lessonId: string
     /** true = due in SRS; false = new/theme item. */
@@ -66,6 +78,8 @@ export interface ConstructionPrompt {
 export interface IntroItem {
     english: string
     persian: string
+    /** Every other verified Persian sense beyond `persian` — see `RetrievalItem.synonyms`. Absent for non-vocabulary (expression-sourced) items. */
+    synonyms?: SynonymSense[]
     example?: string
     examplePersian?: string
 }

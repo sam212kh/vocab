@@ -10,6 +10,7 @@ import WordMeaningsBlock from '../components/learn/WordMeaningsBlock.vue'
 
 import { loadLesson, loadManifest } from '../services/vocabulary'
 import { answersMatch } from '../services/textMatch'
+import { decideRecallAttempt } from '../services/recallAttempt'
 import { useWordProgressStore } from '../stores/wordProgress'
 import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
 
@@ -32,6 +33,14 @@ const error = ref('')
 const started = ref(false)
 const results = ref<('correct' | 'wrong')[]>([])
 const missed = ref<{ word: Word; answer: string }[]>([])
+
+/* Active recall correction: a wrong answer must be retried, not just shown.
+   See services/recallAttempt.ts for the actual decision logic. */
+const MAX_ATTEMPTS_BEFORE_REVEAL = 2
+const attemptsUsed = ref(0)
+const awaitingFinalRecall = ref(false)
+const finalRecallCorrect = ref<boolean | null>(null)
+const retryMessage = ref(false)
 
 const answerInput = ref<HTMLInputElement | null>(null)
 const continueButton = ref<HTMLButtonElement | null>(null)

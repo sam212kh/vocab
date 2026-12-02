@@ -82,3 +82,17 @@ export function lessonComplete(statuses: GuidedStepStatus[]): boolean {
     return statuses.filter(step => step.required && step.eligible).every(step => step.completed)
 }
 
+/**
+ * The next lesson in course order after `currentLessonId`, or `null` at the
+ * course's last lesson (or if the current lesson isn't in `courseLessons` at
+ * all) — `LessonView.vue`'s "Continue to the next lesson" CTA falls back to
+ * "Learning complete" in that case rather than ever guessing a fallback
+ * lesson. No hardcoded unit/lesson id anywhere in this lookup.
+ */
+export function findNextLesson<T extends { id: string }>(courseLessons: T[], currentLessonId: string): T | null {
+    const index = courseLessons.findIndex(lesson => lesson.id === currentLessonId)
+    if (index < 0) return null
+
+    return courseLessons[index + 1] ?? null
+}
+

@@ -316,7 +316,13 @@ export function planJourney(input: PlannerInput): JourneyPlan {
                     estimatedMinutes: MINUTES.intro,
                     reason: 'Nothing is due for review, so today introduces a few new words — look and listen before recalling them.',
                     sourceId: 'new-words-intro',
-                    introItems: unseen.map(word => ({ english: word.english, persian: word.persian })),
+                    introItems: unseen.map(word => ({
+                        english: word.english,
+                        persian: word.persian,
+                        synonyms: word.synonyms,
+                        example: word.example?.english,
+                        examplePersian: word.example?.persian,
+                    })),
                 })
             }
         }

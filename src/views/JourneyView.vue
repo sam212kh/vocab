@@ -43,6 +43,8 @@ import { useLocale } from '../services/locale'
 
 import ExercisePlayer from '../components/exercise/ExercisePlayer.vue'
 import SpeechButton from '../components/ui/SpeechButton.vue'
+import WordMeaningsBlock from '../components/learn/WordMeaningsBlock.vue'
+import { getMeanings } from '../services/vocabularyMeanings'
 import SentenceFeedback from '../components/journey/SentenceFeedback.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import RoadmapTimeline from '../components/journey/RoadmapTimeline.vue'
@@ -60,6 +62,7 @@ import type {
 } from '../types/journey'
 import type { ExerciseResult } from '../types/exercise'
 import type { SentenceEvaluation } from '../types/sentenceEvaluation'
+import type { SynonymSense } from '../types/vocabulary'
 
 const router = useRouter()
 
@@ -134,6 +137,15 @@ function activityReason(activity: JourneyActivity): string {
     if (!isPersian.value) return activity.reason
 
     return t(`journey.activity.${activity.kind}`)
+}
+
+/**
+ * Every verified Persian sense for an intro/retrieval item — never just
+ * the single prompt string. Expression-sourced items (no `synonyms` data)
+ * correctly fall back to their one real gloss, not a fabricated list.
+ */
+function introMeanings(intro: { persian: string; synonyms?: SynonymSense[] }) {
+    return getMeanings({ meaning: intro.persian, synonyms: intro.synonyms ?? [] })
 }
 
 function objectiveText(objective: string): string {
@@ -849,7 +861,7 @@ const FLOW = [
                             <div class="flex items-start gap-2">
                                 <div class="min-w-0 flex-1">
                                     <p class="font-display wrap-anywhere text-xl font-semibold text-gray-900" dir="ltr" lang="en">{{ intro.english }}</p>
-                                    <p class="fa-text text-gray-600" lang="fa">{{ intro.persian }}</p>
+                                    <p class="fa-text text-gray-600" lang="fa">{{ introMeanings(intro).map(m => m.text).join(' - ') }}</p>
                                     <p v-if="intro.example" class="mt-2 text-sm text-gray-700" dir="ltr" lang="en">{{ intro.example }}</p>
                                     <p v-if="intro.examplePersian" class="fa-text text-sm text-gray-500" lang="fa">{{ intro.examplePersian }}</p>
                                 </div>
@@ -891,6 +903,18 @@ const FLOW = [
                             <p class="mt-2 text-xs text-gray-500">{{ t('journey.correctAnswer') }}</p>
                             <p class="font-medium text-gray-800">{{ currentItem.english }} <SpeechButton :text="currentItem.english" lang="en-US" /></p>
                         </div>
+
+                        <!-- The prompt above asked for ONE English word; what the learner is taught here is the word's COMPLETE verified meaning set — the two are different concepts and must not share one truncated field. -->
+                        <div class="mt-3 border-t border-gray-100 pt-3 text-left">
+                            <WordMeaningsBlock
+                                :word="currentItem.english"
+                                :meaning="currentItem.persian"
+                                :synonyms="currentItem.synonyms"
+                                :examples="currentItem.example ? [currentItem.example] : []"
+                                :show-audio="false"
+                            />
+                        </div>
+
                         <button type="button" class="btn-primary btn-lg mt-4 w-full" @click="nextRetrieval">
                             {{ t('journey.next') }}
                         </button>
