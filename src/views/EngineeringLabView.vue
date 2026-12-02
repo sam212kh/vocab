@@ -40,10 +40,13 @@ async function load() {
 
         /* Scenarios are optional content: a failure there must not blank the whole page. */
         try {
-            const all = (await loadScenarioManifest()).filter(entry => entry.status === 'live' || preview)
+            const all = await loadScenarioManifest()
+            const visible = (entry: LabScenarioManifestEntry) => entry.status === 'live' || preview
 
-            scenarios.value = all.filter(entry => !!entry.file && (entry.kind ?? 'simulation') === 'simulation')
-            interviews.value = all.filter(entry => entry.kind === 'interview')
+            scenarios.value = all.filter(entry => !!entry.file && (entry.kind ?? 'simulation') === 'simulation' && visible(entry))
+            /* Interviews keep their planned entries: the eight types are the roadmap, shown as
+             * unwritten rather than hidden, so the list does not look arbitrarily short. */
+            interviews.value = all.filter(entry => entry.kind === 'interview' && (visible(entry) || !entry.file))
 
             const withFiles = [...scenarios.value, ...interviews.value.filter(entry => !!entry.file)]
             const counts = await Promise.all(withFiles.map(async entry => [entry.id, (await loadScenario(entry)).steps.length] as const))
@@ -88,12 +91,16 @@ const tracks = computed(() =>
         .filter(track => track.modules.length > 0),
 )
 
-/** Simulation progress is evidence-shaped too: goals reached unaided, not steps clicked through. */
+/**
+ * Simulation progress is evidence-shaped too: goals reached unaided, not steps clicked through.
+ * Before a first attempt there is nothing to report, so the row says how long it is instead of
+ * repeating the section's own description under every item.
+ */
 function scenarioProgressLabel(id: string): string {
     const state = lab.scenarioState(id)
     const total = scenarioSteps.value[id] ?? 0
 
-    if (!state) return t('lab.sc.intro')
+    if (!state) return total ? t('lab.sc.steps', { n: n(total) }) : ''
 
     return t('lab.sc.doneSummary', { met: n(state.metSteps.length), total: n(total) })
 }
@@ -138,6 +145,15 @@ const title = (module: LabModuleManifest) => (isPersian.value ? module.titlePers
                         </RouterLink>
                     </li>
                 </ul>
+            </section>
+
+            <section aria-labelledby="lab-profile">
+                <h2 id="lab-profile" class="text-lg font-semibold text-gray-900">{{ t('lab.pr.heading') }}</h2>
+                <p class="mt-1 text-sm text-gray-600">{{ t('lab.pr.intro') }}</p>
+                <RouterLink to="/engineering-lab/profile" class="mt-3 flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-3 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30">
+                    <span class="font-medium text-gray-900">{{ t('lab.pr.heading') }}</span>
+                    <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
+                </RouterLink>
             </section>
 
             <section aria-labelledby="lab-daily">

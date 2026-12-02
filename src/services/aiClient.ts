@@ -57,6 +57,11 @@ export interface GatewayEvaluationResponse {
         durationMs: number
         fallbackUsed: boolean
         warnings: string[]
+        usage: {
+            promptTokens: number | null
+            completionTokens: number | null
+            totalTokens: number | null
+        }
     }
 }
 
@@ -69,6 +74,9 @@ export type AIClientErrorCode =
     | 'provider-error'
     | 'empty-response'
     | 'invalid-model-output'
+    | 'not-configured'
+    | 'gateway-unavailable'
+    | 'model-not-configured'
     | 'bad-request'
     | 'gateway-unreachable'
 
@@ -470,4 +478,107 @@ export interface GatewayPromptEvaluationResponse {
 
 export function sendPromptEvaluation(payload: PromptEvaluationRequest): Promise<GatewayPromptEvaluationResponse> {
     return postJson<GatewayPromptEvaluationResponse>('/evaluate-prompt', payload, 'evaluation')
+}
+
+/* ---------------- model catalog + routing (read-only) ---------------- */
+
+export interface AIModelEntry {
+    id: string
+    /** Grouping only — the app never routes by family. */
+    family: string
+    free: boolean
+    capabilities: ('chat' | 'decision')[]
+}
+
+export interface AIFeatureRoute {
+    feature: string
+    capability: 'chat' | 'decision' | null
+    /** Resolved server-side. The client never chooses, and never hardcodes, a model id. */
+    model: string | null
+    family?: string
+    fallback?: string | null
+    fallbackBlockedReason?: string | null
+    maxTokens?: number
+    timeoutMs?: number
+    inCatalog?: boolean | null
+    error?: string
+}
+
+export interface AIModelsResponse {
+    catalogAvailable: boolean
+    detail: string | null
+    models: AIModelEntry[]
+    routing: AIFeatureRoute[]
+    decisions: { configured: boolean; model: string | null }
+}
+
+export async function fetchAIModels(): Promise<AIModelsResponse> {
+    const response = await request('/models', undefined, 15000)
+
+    if (!response.ok) {
+        let detail = `AI service returned HTTP ${response.status}`
+        try {
+            const body = await response.json() as { error?: string; code?: AIClientErrorCode }
+            detail = body.error ?? detail
+            throw new AIClientError(body.code ?? 'gateway-unreachable', detail)
+        } catch (error) {
+            if (error instanceof AIClientError) throw error
+            throw new AIClientError('gateway-unreachable', detail)
+        }
+    }
+
+    return (await response.json()) as AIModelsResponse
+}
+
+/* ---------------- decisions (JEV) ---------------- */
+
+export type DecisionQuestionType = 'noul' | 'choice' | 'number' | 'text'
+
+export interface DecisionQuestion {
+    type: DecisionQuestionType
+    instructions: string
+    /** Required for `choice`: the only answers that will be accepted. */
+    criteria?: Record<string, string>
+}
+
+export interface DecisionRequest {
+    /** What the learner did, as plain text. Never a prompt — this API is not conversational. */
+    state: string
+    questions: Record<string, DecisionQuestion>
+}
+
+export interface DecisionAnswer {
+    /**
+     * For a `noul` question this is which side of 0.5 the probability fell on — read
+     * `probability` and `confidence` before acting on it. A 0.51 answer is a coin toss,
+     * and `confidence` (|2p - 1|) is what tells you so.
+     */
+    value: string | number | boolean | null
+    /** 0..1, how far from a coin toss. Null when the model stated none. */
+    confidence: number | null
+    /** `noul` only: the raw probability the model returned. */
+    probability?: number | null
+    /** `choice` only: the model's distribution over the offered options. */
+    probabilities?: Record<string, number> | null
+}
+
+export interface DecisionResult {
+    answers: Record<string, DecisionAnswer>
+    /** Questions the model did not answer. Never filled in with a default. */
+    missing: string[]
+    complete: boolean
+}
+
+export interface GatewayDecisionResponse {
+    decision: DecisionResult
+    meta: { model: string; capability: 'decision'; durationMs: number }
+}
+
+/**
+ * Structured classification via the decision model. Separate from every chat call in this
+ * file: the request body is not interchangeable, and a failure here returns no answers
+ * rather than prose that would be mistaken for one.
+ */
+export function sendDecision(payload: DecisionRequest): Promise<GatewayDecisionResponse> {
+    return postJson<GatewayDecisionResponse>('/decision', payload, 'decision')
 }

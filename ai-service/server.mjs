@@ -38,6 +38,8 @@ import {
   validateSentenceEvaluationResponse,
   validateSummaryResponse,
 } from './validation.mjs'
+import { createDecisionClient, validateDecisionRequest } from './decisions.mjs'
+import { createModelCatalog, familyOf, fallbackFor, resolveFeature, FEATURES } from './models.mjs'
 import { createAssessmentModule } from './assessment/routes.mjs'
 
 const { config, problems } = loadConfig()
@@ -68,12 +70,30 @@ function log(event, fields = {}) {
 }
 
 function reply(res, status, body) {
+  if (body && body.error && !body.code) {
+    const codeByStatus = { 400: 'bad-request', 403: 'origin-not-allowed', 404: 'not-found', 413: 'request-too-large', 429: 'rate-limited' }
+    body = { ...body, code: codeByStatus[status] ?? (status >= 500 ? 'internal-error' : 'request-failed') }
+  }
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
   })
   res.end(JSON.stringify(body))
+}
+
+function replyError(res, status, code, message, extra = {}) {
+  return reply(res, status, { error: message, code, ...extra })
+}
+
+function normalizeUsage(usage) {
+  const promptTokens = Number.isFinite(usage?.promptTokens) ? usage.promptTokens : null
+  const completionTokens = Number.isFinite(usage?.completionTokens) ? usage.completionTokens : null
+  const totalTokens = Number.isFinite(usage?.totalTokens)
+    ? usage.totalTokens
+    : promptTokens !== null && completionTokens !== null ? promptTokens + completionTokens : null
+
+  return { promptTokens, completionTokens, totalTokens }
 }
 
 function allowedOrigin(req, res) {
@@ -117,7 +137,7 @@ async function readBody(req, res) {
     raw += chunk
 
     if (Buffer.byteLength(raw) > config.maxBodyBytes) {
-      reply(res, 413, { error: 'Request body is too large' })
+      replyError(res, 413, 'request-too-large', 'Request body is too large')
       return null
     }
   }
@@ -125,7 +145,7 @@ async function readBody(req, res) {
   try {
     return JSON.parse(raw)
   } catch {
-    reply(res, 400, { error: 'Invalid JSON body' })
+    replyError(res, 400, 'invalid-json', 'Invalid JSON body')
     return null
   }
 }
@@ -134,7 +154,7 @@ function providerErrorResponse(res, error, providerId) {
   const map = {
     unreachable: [503, `The ${providerId} provider is not reachable`],
     timeout: [504, 'The AI provider timed out'],
-    'model-unavailable': [503, error.message],
+    'model-unavailable': [503, 'The selected AI model is unavailable'],
     auth: [503, 'Cloud API credentials were rejected — check the server configuration'],
     'rate-limited': [429, 'The AI provider rate limit was reached — try again shortly'],
     'provider-error': [502, 'The AI provider returned an error'],
@@ -154,14 +174,65 @@ function providerErrorResponse(res, error, providerId) {
  * null on failure; returns { provider, response, value, warnings,
  * fallbackUsed, attempt } on success.
  */
-async function runGeneration(res, { body, requestedProvider, requestedModel, prompt, validate, maxTokens = 4000, temperature = 0.4 }) {
+async function runGeneration(res, { body, requestedProvider, requestedModel, prompt, validate, maxTokens = 4000, temperature = 0.4, feature }) {
   let provider = registry.resolve(requestedProvider)
-  let model = requestedModel ?? registry.modelFor(provider.id)
   let fallbackUsed = false
+  if (!provider || !provider.configured()) {
+    replyError(res, 503, 'not-configured', 'The selected AI provider is not configured on this server')
+    return null
+  }
+
+  let catalog = null
+  if (provider.id === 'cloud') {
+    try {
+      catalog = await modelCatalog.get()
+    } catch {
+      log('ai.models.unavailable', { feature, code: 'gateway-unavailable' })
+      replyError(res, 503, 'gateway-unavailable', 'The AI Gateway is unavailable. Try again later.')
+      return null
+    }
+  }
+
+  /**
+   * Per-feature routing. `feature` names a job ("grammar", "vocabulary", ...), and the
+   * model behind it is configuration — no component ever names a model id. A feature with
+   * no configured model falls back to the provider's default, which is the behaviour every
+   * endpoint had before routing existed.
+   *
+   * A chat endpoint can only ever resolve a chat route: FEATURE_CAPABILITY makes a
+   * decision feature throw here rather than have its request built for the wrong API.
+   */
+  let route = null
+
+  if (feature) {
+    try {
+      route = resolveFeature(feature, config.routing, catalog)
+
+      if (route.capability !== 'chat') {
+        log('ai.routing.rejected', { feature, capability: route.capability })
+        replyError(res, 500, 'routing-error', 'The configured AI capability cannot serve this request')
+        return null
+      }
+    } catch (error) {
+      log('ai.routing.failed', { feature, code: error.code ?? 'routing-error' })
+      replyError(res, 503, error.code === 'not-in-catalog' ? 'model-unavailable' : error.code ?? 'routing-error',
+        error.code === 'not-configured' ? 'This AI feature is not configured on the server' : 'This AI feature is not currently available')
+      return null
+    }
+  }
+
+  let model = requestedModel ?? route?.model ?? registry.modelFor(provider.id)
+  const effectiveMaxTokens = route?.maxTokens ?? maxTokens
+  const effectiveTimeoutMs = route?.timeoutMs ?? config.requestTimeoutMs
 
   const allowedModels = registry.modelsFor(provider.id)
   if (requestedModel && allowedModels.length && !allowedModels.includes(requestedModel)) {
-    reply(res, 400, { error: `Model "${requestedModel}" is not configured for provider "${provider.id}"` })
+    replyError(res, 400, 'model-not-configured', `Model "${requestedModel}" is not configured for provider "${provider.id}"`)
+    return null
+  }
+
+  if (provider.id === 'cloud' && !catalog.some(entry => entry.id === model)) {
+    replyError(res, 503, 'model-unavailable', 'The selected AI model is not available in the Gateway catalog')
     return null
   }
 
@@ -170,8 +241,8 @@ async function runGeneration(res, { body, requestedProvider, requestedModel, pro
     user: prompt.user,
     model,
     temperature,
-    maxTokens,
-    timeoutMs: config.requestTimeoutMs,
+    maxTokens: effectiveMaxTokens,
+    timeoutMs: effectiveTimeoutMs,
     json: true,
   })
 
@@ -181,11 +252,41 @@ async function runGeneration(res, { body, requestedProvider, requestedModel, pro
     response = await provider.generate(generationOptions())
   } catch (error) {
     if (!(error instanceof AIProviderError)) {
-      log('ai.unexpected.error', { message: error.message })
+      log('ai.unexpected.error', { code: 'internal-error' })
       reply(res, 500, { error: 'Internal evaluation error' })
       return null
     }
 
+    /* A configured model-level fallback is tried first, within the same provider: a
+     * different model is a smaller change than a different provider. Only allowed when it
+     * shares the primary's capability and does not cross from a free model to a paid one. */
+    if (route && config.routing[feature]) {
+      const modelFallback = fallbackFor(config.routing[feature], catalog, { allowPaidFallback: config.allowPaidFallback })
+
+      if (modelFallback.allowed) {
+        log('ai.model.fallback', { feature, from: model, to: modelFallback.model, code: error.code })
+        model = modelFallback.model
+        fallbackUsed = true
+
+        try {
+          response = await provider.generate(generationOptions())
+        } catch (modelFallbackError) {
+          if (!(modelFallbackError instanceof AIProviderError)) {
+            log('ai.unexpected.error', { code: 'internal-error' })
+            reply(res, 500, { error: 'Internal evaluation error' })
+            return null
+          }
+
+          providerErrorResponse(res, modelFallbackError, provider.id)
+          return null
+        }
+      } else if (modelFallback.reason !== 'no-fallback') {
+        log('ai.model.fallback.blocked', { feature, reason: modelFallback.reason })
+      }
+    }
+
+    /* Only if no model-level fallback already produced a response. */
+    if (!response) {
     /* Explicit, configured fallback only — never silent. */
     const fallback = config.fallbackProvider && body.allowFallback === true
       ? registry.get(config.fallbackProvider)
@@ -207,10 +308,11 @@ async function runGeneration(res, { body, requestedProvider, requestedModel, pro
       if (fallbackError instanceof AIProviderError) {
         providerErrorResponse(res, fallbackError, provider.id)
       } else {
-        log('ai.unexpected.error', { message: fallbackError.message })
+        log('ai.unexpected.error', { code: 'internal-error' })
         reply(res, 500, { error: 'Internal evaluation error' })
       }
       return null
+    }
     }
   }
 
@@ -265,18 +367,20 @@ async function runGeneration(res, { body, requestedProvider, requestedModel, pro
     warnings: result.errors,
     fallbackUsed,
     attempt,
+    modelAlias: model,
+    feature,
   }
 }
 
 function meta(outcome, promptVersion, started) {
   return {
     provider: outcome.provider.id,
-    model: outcome.response.model,
+    model: outcome.modelAlias,
     promptVersion,
     durationMs: Date.now() - started,
     fallbackUsed: outcome.fallbackUsed,
     warnings: outcome.warnings,
-    usage: outcome.response.usage ?? null,
+    usage: normalizeUsage(outcome.response.usage),
   }
 }
 
@@ -303,6 +407,7 @@ async function handleEvaluateWriting(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'writing',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -315,7 +420,7 @@ async function handleEvaluateWriting(req, res) {
 
   log('ai.evaluation.ok', {
     provider: outcome.provider.id,
-    model: outcome.response.model,
+    model: outcome.modelAlias,
     durationMs: Date.now() - started,
     textChars: request.text.length,
     sentences: outcome.value.sentences.length,
@@ -349,6 +454,7 @@ async function handleChat(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'conversation',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -361,7 +467,7 @@ async function handleChat(req, res) {
 
   log('ai.chat.ok', {
     provider: outcome.provider.id,
-    model: outcome.response.model,
+    model: outcome.modelAlias,
     mode: request.mode,
     feedbackMode: request.feedbackMode,
     durationMs: Date.now() - started,
@@ -401,6 +507,7 @@ async function handleSummary(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'reading_analysis',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -441,6 +548,7 @@ async function handleAssist(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'vocabulary',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -460,6 +568,150 @@ async function handleAssist(req, res) {
   })
 }
 
+/**
+ * Model catalog, straight from the Gateway's GET /v1/models. Cached, so opening AI Settings
+ * does not re-poll the Gateway, and never required to serve a learner: if this fails, every
+ * feature still runs on its configured model.
+ */
+const modelCatalog = createModelCatalog({
+  ttlMs: config.modelCatalogTtlMs,
+  fetchCatalog: async () => {
+    const provider = registry.get('cloud')
+
+    if (!provider?.configured()) throw new Error('gateway not configured')
+
+    const health = await provider.healthCheck()
+
+    if (!health.available) throw new Error(health.detail ?? 'gateway unavailable')
+
+    const { parseCatalog } = await import('./models.mjs')
+
+    return parseCatalog({ data: (health.models ?? []).map(id => (typeof id === 'string' ? { id } : id)) })
+  },
+})
+
+const decisionClient = createDecisionClient(config)
+
+async function handleModels(_req, res) {
+  let catalog = null
+  let detail = null
+
+  try {
+    catalog = await modelCatalog.get()
+  } catch (error) {
+    detail = 'The model catalog could not be fetched from the gateway'
+      log('ai.models.unavailable', { code: 'gateway-unavailable' })
+  }
+
+  /* What each feature is actually routed to, so an operator can see the mapping without
+   * reading the environment, and the UI never needs a hardcoded model id. */
+  const routing = FEATURES.map(feature => {
+    try {
+      const featureCatalog = config.routing[feature]?.capability === 'chat' ? catalog : null
+      const resolved = resolveFeature(feature, config.routing, featureCatalog)
+      const fallback = fallbackFor(config.routing[feature], catalog, { allowPaidFallback: config.allowPaidFallback })
+
+      return {
+        feature,
+        capability: resolved.capability,
+        model: resolved.capability === 'chat' ? resolved.model : null,
+        family: resolved.capability === 'chat' ? familyOf(resolved.model) : null,
+        fallback: resolved.capability === 'chat' && fallback.allowed ? fallback.model : null,
+        fallbackBlockedReason: fallback.allowed ? null : fallback.reason,
+        maxTokens: resolved.maxTokens,
+        timeoutMs: resolved.timeoutMs,
+        /* GET /v1/models is the CHAT catalog — confirmed 2026-12-03: it lists no decision
+         * model, and /decisions/models does not exist. So a decision model cannot be
+         * checked against it, and reporting false would be wrong, not merely unhelpful. */
+        inCatalog: resolved.capability !== 'chat' ? null : catalog ? catalog.some(entry => entry.id === resolved.model) : null,
+      }
+    } catch (error) {
+      /* Same shape as the success case, so a consumer never has to special-case it.
+       * `error: 'not-configured'` is the normal state for a decision feature with no
+       * model set — it is a gap in configuration, not a failure. */
+      return {
+        feature,
+        capability: config.routing[feature]?.capability ?? null,
+        model: null,
+        family: null,
+        fallback: null,
+        fallbackBlockedReason: null,
+        maxTokens: config.routing[feature]?.maxTokens ?? null,
+        timeoutMs: config.routing[feature]?.timeoutMs ?? null,
+        inCatalog: null,
+        error: error.code ?? 'unresolved',
+      }
+    }
+  })
+
+  reply(res, 200, {
+    catalogAvailable: catalog !== null,
+    detail,
+    models: (catalog ?? [])
+      .filter(entry => config.cloud.models.includes(entry.id))
+      .map(entry => ({ id: entry.id, family: familyOf(entry.id), free: entry.free, capabilities: entry.capabilities.filter(capability => capability === 'chat') })),
+    routing,
+    decisions: { configured: decisionClient.configured(), model: null },
+  })
+}
+
+/**
+ * Server-side proxy for the Decisions API (JEV). The browser posts a state plus typed
+ * questions here; the credential never leaves this process. Kept strictly apart from chat:
+ * this route cannot reach Chat Completions, and no chat route can reach Decisions.
+ */
+async function handleDecision(req, res) {
+  const body = await readBody(req, res)
+  if (body === null) return
+
+  const validation = validateDecisionRequest(body)
+
+  if (!validation.ok) return reply(res, 400, { error: validation.errors.join('; ') })
+
+  if (!decisionClient.configured()) {
+    return reply(res, 503, { error: 'The decisions API is not configured on this server', code: 'not-configured' })
+  }
+
+  const route = config.routing.assessment
+  const model = route?.primary || config.decisions.model
+
+  if (!model) return reply(res, 503, { error: 'No decision model is configured', code: 'not-configured' })
+
+  const started = Date.now()
+
+  try {
+    const outcome = await decisionClient.decide({
+      model,
+      state: validation.value.state,
+      questions: validation.value.questions,
+      timeoutMs: route?.timeoutMs ?? config.requestTimeoutMs,
+    })
+
+    log('ai.decision.ok', {
+      model: 'configured-decision-model',
+      durationMs: Date.now() - started,
+      questions: Object.keys(validation.value.questions).length,
+      complete: outcome.complete,
+    })
+
+    return reply(res, 200, {
+      decision: { answers: outcome.answers, missing: outcome.missing, complete: outcome.complete },
+      meta: { model: 'configured-decision-model', capability: 'decision', durationMs: outcome.durationMs },
+    })
+  } catch (error) {
+    const code = error?.code ?? 'provider-error'
+
+    log('ai.decision.failed', { code, durationMs: Date.now() - started })
+
+    /* No silent fallback to a chat model: the two APIs are not interchangeable, and a
+     * prose answer dressed up as a classification would be acted on as if it were one. */
+    return reply(res, code === 'auth' ? 502 : code === 'rate-limited' ? 429 : code === 'timeout' ? 504 : 502, {
+      error: 'The decision model could not be reached. Nothing was classified.',
+      code,
+    })
+  }
+}
+
 async function handleProviders(_req, res) {
   const results = []
 
@@ -475,7 +727,9 @@ async function handleProviders(_req, res) {
       detail: health.detail ?? null,
       defaultModel: registry.modelFor(id) || null,
       models: registry.modelsFor(id),
-      installedModels: health.models ?? null,
+      /* Provider-resolved ids are internal implementation details. The Gateway catalog
+       * is exposed separately as logical aliases through /models. */
+      installedModels: id === 'cloud' ? null : health.models ?? null,
     })
   }
 
@@ -499,6 +753,7 @@ async function handleExpress(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'conversation',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -535,6 +790,7 @@ async function handleInterviewAnswer(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'conversation',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -574,6 +830,7 @@ async function handleLabAnswer(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'exercise_generation',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -616,6 +873,7 @@ async function handleLabScenarioTurn(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'conversation',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -657,6 +915,7 @@ async function handlePromptEvaluation(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'writing',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -699,6 +958,7 @@ async function handleEvaluateSentence(req, res) {
   const started = Date.now()
 
   const outcome = await runGeneration(res, {
+    feature: 'grammar',
     body,
     requestedProvider: request.provider,
     requestedModel: request.model,
@@ -735,6 +995,7 @@ const POST_ROUTES = new Map([
   ['/api/ai/lab-evaluate-answer', handleLabAnswer],
   ['/api/ai/lab-scenario-turn', handleLabScenarioTurn],
   ['/api/ai/evaluate-prompt', handlePromptEvaluation],
+  ['/api/ai/decision', handleDecision],
 ])
 
 const server = createServer(async (req, res) => {
@@ -755,12 +1016,16 @@ const server = createServer(async (req, res) => {
     return handleProviders(req, res)
   }
 
+  if (req.method === 'GET' && url.pathname === '/api/ai/models') {
+    return handleModels(req, res)
+  }
+
   if (url.pathname.startsWith('/api/assessment/')) {
     try {
       const handled = await assessment.handle(req, res, url, { reply, readBody })
       if (handled) return
     } catch (error) {
-      log('assessment.unhandled.error', { message: error.message })
+      log('assessment.unhandled.error', { code: 'internal-error' })
       if (!res.headersSent) reply(res, 500, { error: 'Internal assessment error' })
       return
     }
@@ -777,7 +1042,7 @@ const server = createServer(async (req, res) => {
     try {
       return await handler(req, res)
     } catch (error) {
-      log('ai.unhandled.error', { message: error.message })
+      log('ai.unhandled.error', { code: 'internal-error' })
       if (!res.headersSent) reply(res, 500, { error: 'Internal evaluation error' })
       return
     }

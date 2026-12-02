@@ -7,6 +7,9 @@ process.env.AI_SERVICE_PORT = '0'
 process.env.AI_ALLOWED_ORIGINS = 'http://localhost:5173'
 process.env.AI_PROVIDER = 'ollama'
 process.env.AI_FALLBACK_PROVIDER = 'cloud'
+process.env.OLLAMA_MODEL = 'test-model'
+process.env.OLLAMA_MODELS = 'test-model'
+process.env.AI_GATEWAY_MODELS = 'test-model'
 process.env.AI_RATE_LIMIT_PER_MINUTE = '100'
 process.env.AI_MAX_BODY_BYTES = '65536'
 process.env.AI_MAX_SUBMISSION_CHARS = '8000'
@@ -1269,4 +1272,86 @@ test('evaluate-prompt: an over-long prompt is rejected rather than truncated', a
 
   /* Far over: the body-size guard rejects it earlier still. */
   assert.equal((await postPrompt({ learnerPrompt: 'x'.repeat(100000) })).status, 413)
+})
+
+/* ---------------- model catalog + decisions routes ---------------- */
+
+test('GET /api/ai/models serves the catalog the provider actually returned', async () => {
+  const response = await fetch(`${base}/api/ai/models`)
+  const body = await response.json()
+
+  assert.equal(response.status, 200)
+  assert.ok(Array.isArray(body.routing))
+
+  /* Ids come from the provider catalog, never from a hardcoded list in this service. */
+  assert.deepEqual(body.models.map(entry => entry.id), ['test-model'])
+
+  const features = body.routing.map(entry => entry.feature)
+
+  assert.ok(features.includes('conversation'))
+  assert.ok(features.includes('assessment'))
+})
+
+test('GET /api/ai/models describes routing even when the catalog cannot be fetched', async () => {
+  process.env.AI_TEST_UNAVAILABLE = '1'
+
+  try {
+    /* A catalog outage must not stop the service saying how each feature is routed. */
+    const body = await (await fetch(`${base}/api/ai/models?refresh=1`)).json()
+
+    assert.ok(Array.isArray(body.routing))
+    assert.ok(body.routing.length > 0)
+  } finally {
+    delete process.env.AI_TEST_UNAVAILABLE
+  }
+})
+
+test('GET /api/ai/models never returns a credential', async () => {
+  const text = await (await fetch(`${base}/api/ai/models`)).text()
+
+  assert.ok(!/apiKey|api_key|Bearer|secret/i.test(text), 'model catalog response leaked a credential-shaped field')
+})
+
+test('models: assessment is reported as a decision capability, not chat', async () => {
+  const body = await (await fetch(`${base}/api/ai/models`)).json()
+  const assessment = body.routing.find(entry => entry.feature === 'assessment')
+  const conversation = body.routing.find(entry => entry.feature === 'conversation')
+
+  assert.equal(assessment.capability, 'decision')
+  assert.equal(conversation.capability, 'chat')
+})
+
+test('POST /api/ai/decision validates the request before any provider call', async () => {
+  const bad = await post('/api/ai/decision', { state: '', questions: {} })
+
+  assert.equal(bad.status, 400)
+
+  const unknownType = await post('/api/ai/decision', {
+    state: 'The learner wrote: She go to school yesterday.',
+    questions: { q: { type: 'vibes', instructions: 'Hmm.' } },
+  })
+
+  assert.equal(unknownType.status, 400)
+})
+
+test('POST /api/ai/decision reports not-configured rather than falling back to a chat model', async () => {
+  /* The decisions API has no credential in this suite. The honest answer is 503 — never a
+   * chat completion dressed up as a classification. */
+  const response = await post('/api/ai/decision', {
+    state: 'The learner wrote: She go to school yesterday.',
+    questions: { grammar_error: { type: 'noul', instructions: 'Is there a grammar error?' } },
+  })
+
+  assert.equal(response.status, 503)
+
+  const body = await response.json()
+
+  assert.equal(body.code, 'not-configured')
+  assert.ok(!('answers' in body), 'a failed decision must not return answers')
+})
+
+test('the decision route is POST-only and separate from chat completions', async () => {
+  const wrongMethod = await fetch(`${base}/api/ai/decision`)
+
+  assert.equal(wrongMethod.status, 404)
 })

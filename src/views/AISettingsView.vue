@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
-import { fetchAIProviders } from '../services/aiClient'
+import { fetchAIModels, fetchAIProviders } from '../services/aiClient'
 import { useAISettingsStore } from '../stores/aiSettings'
 import { useToastStore } from '../stores/toast'
 
-import type { AIProvidersResponse, AIProviderStatus } from '../services/aiClient'
+import type { AIModelsResponse, AIProvidersResponse, AIProviderStatus } from '../services/aiClient'
 
 const aiSettingsStore = useAISettingsStore()
 const toastStore = useToastStore()
 
 const providersInfo = ref<AIProvidersResponse | null>(null)
+const modelsInfo = ref<AIModelsResponse | null>(null)
 const loadingProviders = ref(false)
 const gatewayError = ref('')
 
@@ -24,15 +25,25 @@ const availableModels = computed(() => {
     const status = selectedProviderStatus.value
     if (!status) return []
 
+    if (settings.value.provider === 'cloud') {
+        return modelsInfo.value?.catalogAvailable ? modelsInfo.value.models.map(model => model.id) : []
+    }
+
     return status.models.length ? status.models : (status.defaultModel ? [status.defaultModel] : [])
 })
+
+const selectedModelUnavailable = computed(() =>
+    Boolean(settings.value.model) && !availableModels.value.includes(settings.value.model)
+)
 
 async function refreshProviders(notify = false) {
     loadingProviders.value = true
     gatewayError.value = ''
 
     try {
-        providersInfo.value = await fetchAIProviders()
+        const [providers, models] = await Promise.all([fetchAIProviders(), fetchAIModels()])
+        providersInfo.value = providers
+        modelsInfo.value = models
 
         if (notify) {
             const status = selectedProviderStatus.value
@@ -45,6 +56,7 @@ async function refreshProviders(notify = false) {
         }
     } catch (err) {
         providersInfo.value = null
+        modelsInfo.value = null
         gatewayError.value = err instanceof Error ? err.message : 'AI service unreachable'
         if (notify) toastStore.push(gatewayError.value, 'error')
     } finally {
@@ -77,6 +89,14 @@ onMounted(() => refreshProviders())
                 Writing practice still works without AI — only the intelligent feedback is unavailable.
                 Locally: <code class="rounded bg-amber-100 px-1">npm run start:ai</code>.
             </p>
+        </div>
+
+        <div
+            v-if="settings.provider === 'cloud' && modelsInfo && !modelsInfo.catalogAvailable"
+            class="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800"
+        >
+            <p class="font-semibold">Cloud model catalog unavailable</p>
+            <p class="mt-1">The Gateway did not confirm any cloud model. Cloud evaluation is unavailable until it responds.</p>
         </div>
 
         <!-- Enable -->
@@ -152,8 +172,8 @@ onMounted(() => refreshProviders())
                 {{ selectedProviderStatus.configured
                     ? selectedProviderStatus.detail ?? 'The provider is configured but not responding.'
                     : selectedProviderStatus.id === 'cloud'
-                        ? 'Cloud is not configured on the server. Set CLOUD_API_BASE_URL, CLOUD_API_KEY and CLOUD_MODEL in the AI service environment.'
-                        : 'Ollama is not configured on the server. Set OLLAMA_MODEL in the AI service environment.' }}
+                        ? 'The AI gateway is not configured on the server. See .env.example in the AI service for the settings it needs.'
+                        : 'Ollama is not configured on the server. See .env.example in the AI service for the settings it needs.' }}
             </p>
 
             <!-- Model -->
@@ -161,6 +181,7 @@ onMounted(() => refreshProviders())
                 <span class="mb-1 block font-medium text-gray-700">Model</span>
                 <select
                     class="field w-full sm:w-80"
+                    :disabled="settings.provider === 'cloud' && !modelsInfo?.catalogAvailable"
                     :value="settings.model"
                     @change="aiSettingsStore.update({ model: ($event.target as HTMLSelectElement).value })"
                 >
@@ -168,6 +189,10 @@ onMounted(() => refreshProviders())
                     <option v-for="model in availableModels" :key="model" :value="model">{{ model }}</option>
                 </select>
             </label>
+
+            <p v-if="selectedModelUnavailable" class="mt-2 text-sm text-red-700">
+                The saved model is not available in the current catalog. Choose a confirmed model or use the server default.
+            </p>
 
             <!-- Fallback -->
             <label v-if="providersInfo?.fallbackProvider" class="mt-4 flex items-start gap-3 text-sm">

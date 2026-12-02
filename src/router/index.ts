@@ -40,6 +40,7 @@ const EngineeringLabModuleView = () => import('../views/EngineeringLabModuleView
 const EngineeringLabScenarioView = () => import('../views/EngineeringLabScenarioView.vue')
 const PromptWorkshopView = () => import('../views/PromptWorkshopView.vue')
 const EngineeringLabDailyView = () => import('../views/EngineeringLabDailyView.vue')
+const EngineeringLabProfileView = () => import('../views/EngineeringLabProfileView.vue')
 const LearningPathView = () => import('../views/LearningPathView.vue')
 
 /*
@@ -240,6 +241,11 @@ const router = createRouter({
             name: 'prompt-workshop-challenge',
             component: PromptWorkshopView,
             meta: { focusLayout: true },
+        },
+        {
+            path: '/engineering-lab/profile',
+            name: 'engineering-lab-profile',
+            component: EngineeringLabProfileView,
         },
         {
             path: '/engineering-lab/daily',
