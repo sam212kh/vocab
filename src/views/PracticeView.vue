@@ -78,6 +78,10 @@ async function startPractice() {
     results.value = []
     missed.value = []
     started.value = false
+    attemptsUsed.value = 0
+    awaitingFinalRecall.value = false
+    finalRecallCorrect.value = null
+    retryMessage.value = false
 
     try {
         words.value = await loadLesson(selectedLesson.value)
@@ -95,21 +99,56 @@ async function checkAnswer() {
     if (!currentWord.value || revealed.value) return
 
     const word = currentWord.value
+    const isCorrect = answersMatch(word.word, answer.value)
 
-    revealed.value = true
-    result.value = answersMatch(word.word, answer.value) ? 'correct' : 'wrong'
-    results.value.push(result.value)
+    retryMessage.value = false
 
-    if (result.value === 'correct') {
-        progressStore.recordCorrect(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'practice' })
-    } else {
-        progressStore.recordWrong(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'practice' })
-        missed.value.push({ word, answer: answer.value.trim() })
+    const decision = decideRecallAttempt(
+        isCorrect,
+        { attemptsUsed: attemptsUsed.value, awaitingFinalRecall: awaitingFinalRecall.value },
+        MAX_ATTEMPTS_BEFORE_REVEAL
+    )
+
+    if (decision.action === 'retry') {
+        attemptsUsed.value++
+        retryMessage.value = true
+        answer.value = ''
+        await focusAnswer()
+        return
     }
-    evidenceRecorder.recordVocabularyRecall(word.word, result.value === 'correct', 'practice')
 
-    await nextTick()
-    continueButton.value?.focus({ preventScroll: true })
+    if (decision.action === 'record-final-recall') {
+        finalRecallCorrect.value = decision.correct
+        /* Assisted — they just saw the answer. Never recorded as independent mastery. */
+        evidenceRecorder.recordVocabularyRecall(word.word, decision.correct, 'practice', false)
+        revealed.value = true
+        await nextTick()
+        continueButton.value?.focus({ preventScroll: true })
+        return
+    }
+
+    if (decision.action === 'finalize-correct') {
+        result.value = 'correct'
+        results.value.push('correct')
+        progressStore.recordCorrect(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'practice' })
+        evidenceRecorder.recordVocabularyRecall(word.word, true, 'practice')
+        revealed.value = true
+        await nextTick()
+        continueButton.value?.focus({ preventScroll: true })
+        return
+    }
+
+    /* finalize-wrong-then-reveal: SRS/evidence fire exactly once here — the
+       forced final recall below is purely pedagogical, never a second SRS write. */
+    result.value = 'wrong'
+    results.value.push('wrong')
+    missed.value.push({ word, answer: answer.value.trim() })
+    progressStore.recordWrong(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'practice' })
+    evidenceRecorder.recordVocabularyRecall(word.word, false, 'practice')
+
+    awaitingFinalRecall.value = true
+    answer.value = ''
+    await focusAnswer()
 }
 
 async function next() {
@@ -119,6 +158,10 @@ async function next() {
     answer.value = ''
     revealed.value = false
     result.value = null
+    attemptsUsed.value = 0
+    awaitingFinalRecall.value = false
+    finalRecallCorrect.value = null
+    retryMessage.value = false
 
     if (index.value < words.value.length) await focusAnswer()
 }
@@ -270,6 +313,23 @@ onMounted(async () => {
                         class="fa-text wrap-anywhere mt-2 text-center text-[1.9rem] font-semibold leading-snug text-ink sm:text-4xl"
                     />
 
+                    <p v-if="retryMessage" class="mt-4 text-center text-sm font-medium text-bad-600" role="status">
+                        Not quite — try again.
+                    </p>
+
+                    <!-- Attempts exhausted: the answer is revealed, but the learner must still type it once more rather than just reading it. -->
+                    <div v-if="awaitingFinalRecall && !revealed" class="mt-4 rounded-2xl border border-practice-500/25 bg-practice-50 p-4 text-left">
+                        <p class="text-sm font-medium text-practice-700">Here it is — type it once more to lock it in.</p>
+                        <WordMeaningsBlock
+                            :word="currentWord.word"
+                            :meaning="currentWord.meaning"
+                            :pos="currentWord.pos"
+                            :synonyms="currentWord.synonyms"
+                            :examples="currentWord.examples"
+                            class="mt-3"
+                        />
+                    </div>
+
                     <form class="mt-8" @submit.prevent="revealed ? next() : answer.trim() && checkAnswer()">
                         <input
                             ref="answerInput"
@@ -282,8 +342,8 @@ onMounted(async () => {
                             enterkeyhint="done"
                             dir="ltr"
                             lang="en"
-                            aria-label="Type the English word or expression"
-                            placeholder="Type the English…"
+                            :aria-label="awaitingFinalRecall ? 'Type the English word once more to confirm' : 'Type the English word or expression'"
+                            :placeholder="awaitingFinalRecall ? 'Type it once more…' : 'Type the English…'"
                             class="w-full rounded-2xl border bg-white px-4 py-4 text-center text-xl outline-none transition focus:ring-4"
                             :class="revealed
                                 ? result === 'correct'
@@ -316,6 +376,10 @@ onMounted(async () => {
                                 <AudioPlayer :text="currentWord.word" size="md" tone="practice" slow :label="currentWord.word" />
                             </div>
 
+                            <p class="mt-2 text-sm" :class="finalRecallCorrect ? 'text-good-600' : 'text-ink-soft'">
+                                {{ finalRecallCorrect ? 'You typed it correctly that time.' : "That's okay — it'll come back for review." }}
+                            </p>
+
                             <div class="mt-3 border-t border-bad-600/15 pt-3">
                                 <WordMeaningsBlock
                                     :word="currentWord.word"
@@ -331,7 +395,7 @@ onMounted(async () => {
 
                     <div class="flex gap-2">
                         <button
-                            v-if="!revealed"
+                            v-if="!revealed && !awaitingFinalRecall"
                             type="button"
                             class="min-h-12 rounded-2xl border border-work-line bg-white px-4 text-sm font-medium text-ink-soft hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-practice-500/30"
                             @click="checkAnswer"
@@ -345,7 +409,7 @@ onMounted(async () => {
                             :disabled="!answer.trim()"
                             @click="checkAnswer"
                         >
-                            Check
+                            {{ awaitingFinalRecall ? 'Confirm' : 'Check' }}
                         </button>
                         <button
                             v-else
