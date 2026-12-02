@@ -1,0 +1,338 @@
+{
+  "id": "explain-api",
+  "track": "technical",
+  "title": "Explaining an API",
+  "titlePersian": "توضیح دادن یک API",
+  "objectives": [
+    {
+      "id": "api-explain",
+      "text": "Explain what an API does and who uses it, in plain English.",
+      "textPersian": "با زبان ساده توضیح دهید یک API چه می‌کند و چه کسی از آن استفاده می‌کند."
+    },
+    {
+      "id": "api-tradeoff",
+      "text": "Describe one design trade-off in an API and defend your choice.",
+      "textPersian": "یک موازنهٔ طراحی در API را توصیف کنید و از انتخاب خود دفاع کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "api-contract",
+      "term": "API contract",
+      "termPersian": "قرارداد API",
+      "facts": [
+        "An API is an agreed interface that lets one program call another without knowing how it is built internally.",
+        "The contract covers the endpoints, the request and response shapes, and the error cases.",
+        "Changing a response field that clients already rely on is a breaking change, even if the server still works.",
+        "Versioning an API lets old clients keep working while new clients use the new shape."
+      ]
+    },
+    {
+      "id": "api-pagination",
+      "term": "API pagination",
+      "termPersian": "صفحه‌بندی در API",
+      "facts": [
+        "Pagination returns results in pages instead of one large response.",
+        "Offset pagination is simple but gets slower on deep pages and can skip or repeat rows when data changes between requests.",
+        "Cursor pagination stays fast on deep pages and is stable while data changes, but it cannot jump to an arbitrary page number."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "a1",
+      "english": "It exposes an endpoint for",
+      "context": "Say what an API offers.",
+      "contextPersian": "گفتن اینکه یک API چه چیزی ارائه می‌دهد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "یک نقطهٔ پایانی برای ... در اختیار می‌گذارد"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "It exposes an endpoint for creating an order.",
+          "persian": "یک نقطهٔ پایانی برای ایجاد سفارش در اختیار می‌گذارد."
+        }
+      ],
+      "conceptIds": [
+        "api-contract"
+      ]
+    },
+    {
+      "id": "a2",
+      "english": "The contract between",
+      "context": "Describe the agreement two systems rely on.",
+      "contextPersian": "توصیف توافقی که دو سامانه به آن تکیه می‌کنند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "قرارداد میان ..."
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "The contract between the client and the server has to stay stable.",
+          "persian": "قرارداد میان کلاینت و سرور باید پایدار بماند."
+        }
+      ],
+      "conceptIds": [
+        "api-contract"
+      ]
+    },
+    {
+      "id": "a3",
+      "english": "That would be a breaking change",
+      "context": "Warn that a change breaks existing clients.",
+      "contextPersian": "هشدار دادن که یک تغییر کلاینت‌های موجود را خراب می‌کند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "آن یک تغییر شکننده خواهد بود",
+        "این تغییر سازگاری را می‌شکند"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "If we rename that field, that would be a breaking change.",
+          "persian": "اگر آن فیلد را تغییر نام دهیم، یک تغییر شکننده خواهد بود."
+        }
+      ],
+      "conceptIds": [
+        "api-contract"
+      ]
+    },
+    {
+      "id": "a4",
+      "english": "We need to keep it backward-compatible",
+      "context": "Insist that old clients keep working.",
+      "contextPersian": "تأکید بر اینکه کلاینت‌های قدیمی باید کار کنند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "باید سازگاری با نسخه‌های پیشین را حفظ کنیم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "We need to keep it backward-compatible for the mobile app.",
+          "persian": "باید برای اپ موبایل سازگاری با نسخه‌های پیشین را حفظ کنیم."
+        }
+      ],
+      "conceptIds": [
+        "api-contract"
+      ]
+    },
+    {
+      "id": "a5",
+      "english": "There is a trade-off here",
+      "context": "Introduce a cost that comes with a benefit.",
+      "contextPersian": "معرفی هزینه‌ای که همراه یک مزیت می‌آید.",
+      "meaningSource": "authored",
+      "meanings": [
+        "اینجا یک موازنه وجود دارد",
+        "اینجا یک بده‌بستان هست"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "There is a trade-off here between simplicity and performance.",
+          "persian": "اینجا یک موازنه میان سادگی و کارایی وجود دارد."
+        }
+      ],
+      "conceptIds": [
+        "api-pagination"
+      ]
+    },
+    {
+      "id": "a6",
+      "english": "It does not scale well for",
+      "context": "Say where an approach stops working.",
+      "contextPersian": "گفتن اینکه یک رویکرد کجا دیگر کار نمی‌کند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "برای ... خوب مقیاس نمی‌پذیرد"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "Offset pagination does not scale well for deep pages.",
+          "persian": "صفحه‌بندی مبتنی بر آفست برای صفحه‌های عمیق خوب مقیاس نمی‌پذیرد."
+        }
+      ],
+      "conceptIds": [
+        "api-pagination"
+      ]
+    },
+    {
+      "id": "a7",
+      "english": "From an architectural perspective",
+      "context": "Frame an opinion at the design level.",
+      "contextPersian": "مطرح کردن نظر در سطح طراحی.",
+      "meaningSource": "authored",
+      "meanings": [
+        "از منظر معماری"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "From an architectural perspective, I would version the endpoint.",
+          "persian": "از منظر معماری، من نسخه‌بندی این نقطهٔ پایانی را انتخاب می‌کنم."
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "english": "I would approach this differently",
+      "context": "Disagree with a proposal, politely.",
+      "contextPersian": "مخالفت محترمانه با یک پیشنهاد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "من این را جور دیگری پیش می‌بردم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I would approach this differently: let's add a new field instead.",
+          "persian": "من این را جور دیگری پیش می‌بردم: بیایید به‌جای آن یک فیلد جدید اضافه کنیم."
+        }
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "a-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "A mobile app already reads the field `total`. You rename it to `amount`. What is that?",
+      "options": [
+        "A breaking change, because existing clients stop working.",
+        "A backward-compatible change, because the server still runs.",
+        "A performance optimisation.",
+        "A versioning strategy."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "That would be a breaking change"
+      ],
+      "objectiveId": "api-explain",
+      "explanation": "The server working is not the test: the test is whether existing clients still work.",
+      "explanationPersian": "درست کار کردن سرور ملاک نیست؛ ملاک این است که کلاینت‌های موجود هنوز کار کنند."
+    },
+    {
+      "id": "a-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which sentence correctly states a trade-off of cursor pagination?",
+      "options": [
+        "It stays fast on deep pages, but you cannot jump to an arbitrary page number.",
+        "It is faster in every way than offset pagination.",
+        "It makes the API backward-compatible.",
+        "It removes the need for a contract."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "There is a trade-off here"
+      ],
+      "objectiveId": "api-tradeoff",
+      "explanation": "A trade-off names both the gain and its cost.",
+      "explanationPersian": "یک موازنه هم سود و هم هزینهٔ آن را نام می‌برد."
+    },
+    {
+      "id": "a-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Offset pagination does not ",
+      "after": " well for deep pages.",
+      "acceptedAnswers": [
+        "scale"
+      ],
+      "targets": [
+        "It does not scale well for"
+      ],
+      "objectiveId": "api-tradeoff",
+      "explanation": "“Scale well for …” describes how an approach behaves as load grows.",
+      "explanationPersian": "«scale well for» رفتار یک رویکرد را با افزایش بار توصیف می‌کند."
+    },
+    {
+      "id": "a-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "We need to keep it ",
+      "after": " so the old mobile app keeps working.",
+      "acceptedAnswers": [
+        "backward-compatible",
+        "backwards-compatible"
+      ],
+      "targets": [
+        "We need to keep it backward-compatible"
+      ],
+      "objectiveId": "api-explain",
+      "explanation": "Backward-compatible = old clients still work.",
+      "explanationPersian": "backward-compatible یعنی کلاینت‌های قدیمی هنوز کار می‌کنند."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Teammate",
+      "english": "Can we just rename the `total` field to `amount`? It reads better.",
+      "persian": "می‌توانیم فیلد total را به amount تغییر نام دهیم؟ خواناتر است."
+    },
+    {
+      "speaker": "You",
+      "english": "That would be a breaking change — the mobile app still reads `total`.",
+      "persian": "این یک تغییر شکننده خواهد بود — اپ موبایل هنوز total را می‌خواند."
+    },
+    {
+      "speaker": "Teammate",
+      "english": "So we can never rename anything?",
+      "persian": "پس هیچ‌وقت نمی‌توانیم چیزی را تغییر نام دهیم؟"
+    },
+    {
+      "speaker": "You",
+      "english": "We can, but we need to keep it backward-compatible: add `amount`, keep `total`, and remove it in the next version.",
+      "persian": "می‌توانیم، اما باید سازگاری با نسخه‌های پیشین را حفظ کنیم: amount را اضافه کنیم، total را نگه داریم و در نسخهٔ بعدی حذفش کنیم."
+    }
+  ],
+  "produce": [
+    {
+      "id": "a-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain what an API contract is and why breaking it matters.",
+      "promptPersian": "با زبان خودتان توضیح دهید قرارداد API چیست و چرا شکستن آن اهمیت دارد.",
+      "conceptIds": [
+        "api-contract"
+      ],
+      "targetExpressions": [
+        "The contract between",
+        "That would be a breaking change"
+      ],
+      "frame": "An API contract is … If we change it, …"
+    },
+    {
+      "id": "a-p2",
+      "kind": "explain",
+      "prompt": "Compare offset and cursor pagination. State the trade-off and say which you would choose for an endless scroll feed, and why.",
+      "promptPersian": "صفحه‌بندی آفست و کرسر را مقایسه کنید. موازنه را بیان کنید و بگویید برای یک فید با پیمایش بی‌پایان کدام را انتخاب می‌کنید و چرا.",
+      "conceptIds": [
+        "api-pagination"
+      ],
+      "targetExpressions": [
+        "There is a trade-off here",
+        "It does not scale well for"
+      ]
+    }
+  ],
+  "apply": [
+    {
+      "id": "a-a1",
+      "kind": "role-play",
+      "prompt": "A teammate insists on renaming a response field that the mobile app already uses. Disagree professionally, explain the risk, and propose a safe alternative.",
+      "promptPersian": "یک هم‌تیمی اصرار دارد فیلدی را تغییر نام دهد که اپ موبایل از آن استفاده می‌کند. محترمانه مخالفت کنید، ریسک را توضیح دهید و یک جایگزین امن پیشنهاد دهید.",
+      "conceptIds": [
+        "api-contract"
+      ],
+      "targetExpressions": [
+        "I would approach this differently",
+        "We need to keep it backward-compatible"
+      ]
+    }
+  ]
+}

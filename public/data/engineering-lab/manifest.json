@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "intro-yourself",
+      "track": "communication",
+      "title": "Introducing Yourself as a Software Engineer",
+      "titlePersian": "معرفی خود به‌عنوان مهندس نرم‌افزار",
+      "status": "planned",
+      "file": "communication/intro-yourself.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 15
+    },
+    {
+      "id": "explain-experience",
+      "track": "communication",
+      "title": "Explaining Your Technical Experience",
+      "titlePersian": "توضیح تجربهٔ فنی خود",
+      "status": "planned",
+      "file": "communication/explain-experience.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 15
+    },
+    {
+      "id": "daily-standup",
+      "track": "communication",
+      "title": "Daily Stand-up Meetings",
+      "titlePersian": "جلسات روزانهٔ استندآپ",
+      "status": "planned",
+      "file": "communication/daily-standup.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 15
+    },
+    {
+      "id": "explain-api",
+      "track": "technical",
+      "title": "Explaining an API",
+      "titlePersian": "توضیح دادن یک API",
+      "status": "planned",
+      "file": "technical/explain-api.json",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    }
+  ]
+}

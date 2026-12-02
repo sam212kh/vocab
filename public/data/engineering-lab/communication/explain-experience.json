@@ -1,0 +1,238 @@
+{
+  "id": "explain-experience",
+  "track": "communication",
+  "title": "Explaining Your Technical Experience",
+  "titlePersian": "توضیح تجربهٔ فنی خود",
+  "objectives": [
+    {
+      "id": "exp-impact",
+      "text": "Describe a past project: your role, a challenge, and the result.",
+      "textPersian": "یک پروژهٔ گذشته را توصیف کنید: نقش، چالش و نتیجه."
+    }
+  ],
+  "teach": [
+    {
+      "id": "e1",
+      "english": "I led the migration to",
+      "context": "Describe a project you drove.",
+      "contextPersian": "توصیف پروژه‌ای که رهبری کرده‌اید.",
+      "meaningSource": "authored",
+      "meanings": [
+        "مهاجرت/انتقال به ... را رهبری کردم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I led the migration to a new database cluster.",
+          "persian": "من انتقال به یک خوشهٔ جدید پایگاه داده را رهبری کردم."
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "english": "I contributed to",
+      "context": "Describe your part in a team effort.",
+      "contextPersian": "توصیف سهم خود در کار تیمی.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در ... مشارکت داشتم",
+        "سهمی در ... داشتم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I contributed to the design of the public API.",
+          "persian": "من در طراحی API عمومی مشارکت داشتم."
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "english": "I was in charge of",
+      "context": "Show ownership of a task or area.",
+      "contextPersian": "نشان دادن مسئولیت یک کار یا حوزه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "مسئولیت ... با من بود",
+        "سرپرست ... بودم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I was in charge of the deployment pipeline.",
+          "persian": "مسئولیت خط استقرار با من بود."
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "english": "One challenge was",
+      "context": "Introduce a difficulty.",
+      "contextPersian": "معرفی یک دشواری.",
+      "meaningSource": "authored",
+      "meanings": [
+        "یکی از چالش‌ها ... بود"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "One challenge was keeping the service available during the migration.",
+          "persian": "یکی از چالش‌ها حفظ دسترس‌پذیری سرویس در طول مهاجرت بود."
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "english": "We reduced response time by",
+      "context": "Report a measurable result (only with true numbers).",
+      "contextPersian": "گزارش نتیجهٔ قابل‌اندازه‌گیری (فقط با عدد واقعی).",
+      "meaningSource": "authored",
+      "meanings": [
+        "زمان پاسخ را ... کاهش دادیم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "We reduced response time by adding an index to the orders table.",
+          "persian": "با افزودن یک ایندکس به جدول سفارش‌ها زمان پاسخ را کاهش دادیم."
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "english": "As a result",
+      "context": "Connect an action to its outcome.",
+      "contextPersian": "اتصال یک اقدام به نتیجهٔ آن.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در نتیجه",
+        "به همین دلیل"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "As a result, the page loaded much faster.",
+          "persian": "در نتیجه، صفحه بسیار سریع‌تر بارگذاری شد."
+        }
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "e-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which sentence shows you drove a project?",
+      "options": [
+        "I led the migration to PostgreSQL.",
+        "I was lead the migration to PostgreSQL.",
+        "I led the migrating on PostgreSQL.",
+        "I lead migration PostgreSQL."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "I led the migration to"
+      ],
+      "objectiveId": "exp-impact",
+      "explanation": "“Led” is the past of “lead”.",
+      "explanationPersian": "«led» گذشتهٔ «lead» است."
+    },
+    {
+      "id": "e-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which connector links an action to its outcome?",
+      "options": [
+        "As a result,",
+        "In spite of,",
+        "Instead of,",
+        "Such as,"
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "As a result"
+      ],
+      "objectiveId": "exp-impact",
+      "explanation": "“As a result” introduces an outcome.",
+      "explanationPersian": "«As a result» نتیجه را معرفی می‌کند."
+    },
+    {
+      "id": "e-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "One ",
+      "after": " was keeping the service available during the migration.",
+      "acceptedAnswers": [
+        "challenge"
+      ],
+      "targets": [
+        "One challenge was"
+      ],
+      "objectiveId": "exp-impact",
+      "explanation": "“One challenge was …” introduces a difficulty.",
+      "explanationPersian": "«One challenge was …» یک دشواری را معرفی می‌کند."
+    },
+    {
+      "id": "e-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "I was in ",
+      "after": " of the deployment pipeline.",
+      "acceptedAnswers": [
+        "charge"
+      ],
+      "targets": [
+        "I was in charge of"
+      ],
+      "objectiveId": "exp-impact",
+      "explanation": "“In charge of” = responsible for.",
+      "explanationPersian": "«in charge of» یعنی مسئول."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Interviewer",
+      "english": "Tell me about a project you are proud of.",
+      "persian": "از پروژه‌ای که به آن افتخار می‌کنید بگویید."
+    },
+    {
+      "speaker": "You",
+      "english": "I led the migration to a new database cluster. One challenge was keeping the service available.",
+      "persian": "من انتقال به یک خوشهٔ جدید پایگاه داده را رهبری کردم. یکی از چالش‌ها حفظ دسترس‌پذیری سرویس بود."
+    },
+    {
+      "speaker": "Interviewer",
+      "english": "What was the result?",
+      "persian": "نتیجه چه بود؟"
+    },
+    {
+      "speaker": "You",
+      "english": "As a result, we had no downtime.",
+      "persian": "در نتیجه، هیچ قطعی‌ای نداشتیم."
+    }
+  ],
+  "produce": [
+    {
+      "id": "e-p1",
+      "kind": "sentence",
+      "prompt": "Describe your role in one real project using “I contributed to” or “I was in charge of”.",
+      "promptPersian": "نقش خود را در یک پروژهٔ واقعی با «I contributed to» یا «I was in charge of» توصیف کنید.",
+      "targetExpressions": [
+        "I contributed to",
+        "I was in charge of"
+      ],
+      "frame": "I contributed to … / I was in charge of …"
+    },
+    {
+      "id": "e-p2",
+      "kind": "explain",
+      "prompt": "Explain one real project in 4–5 sentences: your role, one challenge, and the result. Do not invent numbers.",
+      "promptPersian": "یک پروژهٔ واقعی را در ۴ تا ۵ جمله توضیح دهید: نقش، یک چالش و نتیجه. عدد ساختگی ننویسید.",
+      "targetExpressions": [
+        "One challenge was",
+        "As a result"
+      ]
+    }
+  ],
+  "apply": []
+}

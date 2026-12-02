@@ -1,0 +1,237 @@
+{
+  "id": "intro-yourself",
+  "track": "communication",
+  "title": "Introducing Yourself as a Software Engineer",
+  "titlePersian": "معرفی خود به‌عنوان مهندس نرم‌افزار",
+  "objectives": [
+    {
+      "id": "intro-role",
+      "text": "Introduce your role, specialty and current work in 3–4 clear sentences.",
+      "textPersian": "نقش، تخصص و کار فعلی خود را در ۳ تا ۴ جمله روشن معرفی کنید."
+    }
+  ],
+  "teach": [
+    {
+      "id": "i1",
+      "english": "I work as a backend engineer",
+      "context": "Say your job title naturally.",
+      "contextPersian": "گفتن عنوان شغلی به شکل طبیعی.",
+      "meaningSource": "authored",
+      "meanings": [
+        "به‌عنوان مهندس بک‌اند کار می‌کنم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I work as a backend engineer at a fintech company.",
+          "persian": "من در یک شرکت فین‌تک به‌عنوان مهندس بک‌اند کار می‌کنم."
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "english": "I specialize in",
+      "context": "Name your area of expertise.",
+      "contextPersian": "نام بردن حوزهٔ تخصص.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در ... تخصص دارم",
+        "تخصص من ... است"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I specialize in API design and database performance.",
+          "persian": "من در طراحی API و عملکرد پایگاه داده تخصص دارم."
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "english": "My main focus is",
+      "context": "Say what you concentrate on.",
+      "contextPersian": "گفتن موضوع اصلی تمرکز شما.",
+      "meaningSource": "authored",
+      "meanings": [
+        "تمرکز اصلی من ... است"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "My main focus is building reliable backend services.",
+          "persian": "تمرکز اصلی من ساخت سرویس‌های بک‌اند قابل‌اعتماد است."
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "english": "I have five years of experience in",
+      "context": "State your experience.",
+      "contextPersian": "بیان سابقهٔ کاری.",
+      "meaningSource": "authored",
+      "meanings": [
+        "... سال سابقهٔ کار در ... دارم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I have five years of experience in PHP and Laravel.",
+          "persian": "من پنج سال سابقهٔ کار در PHP و لاراول دارم."
+        }
+      ]
+    },
+    {
+      "id": "i5",
+      "english": "I'm currently working on",
+      "context": "Describe what you do right now.",
+      "contextPersian": "توصیف کاری که اکنون انجام می‌دهید.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در حال حاضر روی ... کار می‌کنم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I'm currently working on a payment integration.",
+          "persian": "در حال حاضر روی یک یکپارچه‌سازی پرداخت کار می‌کنم."
+        }
+      ]
+    },
+    {
+      "id": "i6",
+      "english": "I'm responsible for",
+      "context": "Describe your ownership.",
+      "contextPersian": "توصیف مسئولیت‌های خود.",
+      "meaningSource": "authored",
+      "meanings": [
+        "مسئول ... هستم",
+        "عهده‌دار ... هستم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I'm responsible for the reliability of our order service.",
+          "persian": "من مسئول پایداری سرویس سفارش‌های خود هستم."
+        }
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "i-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which sentence best states your area of expertise?",
+      "options": [
+        "I specialize in database performance.",
+        "I specialize on database performance for.",
+        "I am specialized database performance.",
+        "I speciality is database performance."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "I specialize in"
+      ],
+      "objectiveId": "intro-role",
+      "explanation": "“Specialize in” is followed by the area.",
+      "explanationPersian": "بعد از «specialize in» حوزهٔ تخصص می‌آید."
+    },
+    {
+      "id": "i-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You want to say what you are doing right now. Choose the best opening.",
+      "options": [
+        "I'm currently working on",
+        "I currently work to",
+        "I'm currently work on",
+        "I was currently working at"
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "I'm currently working on"
+      ],
+      "objectiveId": "intro-role",
+      "explanation": "Present continuous + “working on” for current projects.",
+      "explanationPersian": "برای پروژهٔ فعلی از حال استمراری و «working on» استفاده می‌شود."
+    },
+    {
+      "id": "i-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "I have five years of ",
+      "after": "in PHP and Laravel.",
+      "acceptedAnswers": [
+        "experience"
+      ],
+      "targets": [
+        "I have five years of experience in"
+      ],
+      "objectiveId": "intro-role",
+      "explanation": "“Experience in” + skill.",
+      "explanationPersian": "بعد از «experience in» مهارت می‌آید."
+    },
+    {
+      "id": "i-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "I'm ",
+      "after": " for the reliability of our order service.",
+      "acceptedAnswers": [
+        "responsible"
+      ],
+      "targets": [
+        "I'm responsible for"
+      ],
+      "objectiveId": "intro-role",
+      "explanation": "“Responsible for” + the thing you own.",
+      "explanationPersian": "بعد از «responsible for» چیزی که مسئولش هستید می‌آید."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Lead",
+      "english": "Could you introduce yourself to the team?",
+      "persian": "می‌توانید خودتان را به تیم معرفی کنید؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Sure. I work as a backend engineer, and I specialize in API design.",
+      "persian": "حتماً. من مهندس بک‌اند هستم و در طراحی API تخصص دارم."
+    },
+    {
+      "speaker": "Lead",
+      "english": "What are you working on at the moment?",
+      "persian": "در حال حاضر روی چه کاری کار می‌کنید؟"
+    },
+    {
+      "speaker": "You",
+      "english": "I'm currently working on a payment integration.",
+      "persian": "در حال حاضر روی یک یکپارچه‌سازی پرداخت کار می‌کنم."
+    }
+  ],
+  "produce": [
+    {
+      "id": "i-p1",
+      "kind": "sentence",
+      "prompt": "Introduce your role and specialty in one or two sentences.",
+      "promptPersian": "نقش و تخصص خود را در یک یا دو جمله معرفی کنید.",
+      "targetExpressions": [
+        "I work as a backend engineer",
+        "I specialize in"
+      ],
+      "frame": "I work as a … I specialize in …"
+    },
+    {
+      "id": "i-p2",
+      "kind": "explain",
+      "prompt": "Give a short introduction (3–4 sentences) as if you just joined a new team. Use your own real background.",
+      "promptPersian": "مثل اینکه تازه به یک تیم جدید پیوسته‌اید، معرفی کوتاهی (۳ تا ۴ جمله) از پیشینهٔ واقعی خود بنویسید.",
+      "targetExpressions": [
+        "I have five years of experience in",
+        "I'm currently working on"
+      ]
+    }
+  ],
+  "apply": []
+}

@@ -1,0 +1,237 @@
+{
+  "id": "daily-standup",
+  "track": "communication",
+  "title": "Daily Stand-up Meetings",
+  "titlePersian": "جلسات روزانهٔ استندآپ",
+  "objectives": [
+    {
+      "id": "standup-status",
+      "text": "Give a clear 30-second stand-up update: done, next, blockers.",
+      "textPersian": "یک گزارش ۳۰ ثانیه‌ای روشن بدهید: انجام‌شده، کار بعدی و موانع."
+    }
+  ],
+  "teach": [
+    {
+      "id": "s1",
+      "english": "Yesterday I worked on",
+      "context": "Report what you did.",
+      "contextPersian": "گزارش کاری که انجام داده‌اید.",
+      "meaningSource": "authored",
+      "meanings": [
+        "دیروز روی ... کار کردم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "Yesterday I worked on the login bug.",
+          "persian": "دیروز روی باگ ورود به سیستم کار کردم."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "english": "Today I'm going to",
+      "context": "Say what you plan to do.",
+      "contextPersian": "گفتن برنامهٔ امروز.",
+      "meaningSource": "authored",
+      "meanings": [
+        "امروز می‌خواهم ...",
+        "امروز قصد دارم ..."
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "Today I'm going to write tests for the payment module.",
+          "persian": "امروز می‌خواهم برای ماژول پرداخت تست بنویسم."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "english": "I'm blocked by",
+      "context": "Report a blocker.",
+      "contextPersian": "گزارش یک مانع.",
+      "meaningSource": "authored",
+      "meanings": [
+        "... مانع کار من شده است",
+        "به‌خاطر ... گیر کرده‌ام"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I'm blocked by a missing API key.",
+          "persian": "به‌خاطر نبودن یک کلید API گیر کرده‌ام."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "english": "I need help with",
+      "context": "Ask for help.",
+      "contextPersian": "درخواست کمک.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در مورد ... به کمک نیاز دارم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I need help with the database migration.",
+          "persian": "در مورد مهاجرت پایگاه داده به کمک نیاز دارم."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "english": "I'm on track to finish",
+      "context": "Say you are on schedule.",
+      "contextPersian": "گفتن اینکه طبق برنامه پیش می‌روید.",
+      "meaningSource": "authored",
+      "meanings": [
+        "طبق برنامه پیش می‌روم تا ... را تمام کنم"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "I'm on track to finish the feature by Friday.",
+          "persian": "طبق برنامه پیش می‌روم تا ویژگی را تا جمعه تمام کنم."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "english": "It should be ready by",
+      "context": "Give an honest expected date.",
+      "contextPersian": "دادن تاریخ تقریبی و صادقانه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "باید تا ... آماده باشد"
+      ],
+      "reviewed": false,
+      "examples": [
+        {
+          "english": "It should be ready by Wednesday.",
+          "persian": "باید تا چهارشنبه آماده باشد."
+        }
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "s-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which sentence reports a blocker?",
+      "options": [
+        "I'm blocked by a missing API key.",
+        "I'm blocking by a missing API key.",
+        "I blocked from a missing API key.",
+        "I'm block with a missing API key."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "I'm blocked by"
+      ],
+      "objectiveId": "standup-status",
+      "explanation": "“Blocked by” + the cause.",
+      "explanationPersian": "بعد از «blocked by» علت می‌آید."
+    },
+    {
+      "id": "s-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Choose the best way to say you are on schedule.",
+      "options": [
+        "I'm on track to finish the feature by Friday.",
+        "I'm on tracking to finish the feature on Friday.",
+        "I'm in track finishing the feature Friday.",
+        "I'm on track finish the feature by Friday."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "I'm on track to finish"
+      ],
+      "objectiveId": "standup-status",
+      "explanation": "“On track to + verb”.",
+      "explanationPersian": "بعد از «on track to» فعل ساده می‌آید."
+    },
+    {
+      "id": "s-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Yesterday I ",
+      "after": " on the login bug.",
+      "acceptedAnswers": [
+        "worked"
+      ],
+      "targets": [
+        "Yesterday I worked on"
+      ],
+      "objectiveId": "standup-status",
+      "explanation": "Past simple for yesterday.",
+      "explanationPersian": "برای دیروز گذشتهٔ ساده."
+    },
+    {
+      "id": "s-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "I need ",
+      "after": " with the database migration.",
+      "acceptedAnswers": [
+        "help"
+      ],
+      "targets": [
+        "I need help with"
+      ],
+      "objectiveId": "standup-status",
+      "explanation": "“Need help with” + topic.",
+      "explanationPersian": "بعد از «need help with» موضوع می‌آید."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Lead",
+      "english": "Let's start. What did you work on yesterday?",
+      "persian": "شروع کنیم. دیروز روی چه کاری کار کردید؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Yesterday I worked on the login bug. Today I'm going to write tests.",
+      "persian": "دیروز روی باگ ورود کار کردم. امروز می‌خواهم تست بنویسم."
+    },
+    {
+      "speaker": "Lead",
+      "english": "Any blockers?",
+      "persian": "مانعی هست؟"
+    },
+    {
+      "speaker": "You",
+      "english": "I'm blocked by a missing API key. I need help with that.",
+      "persian": "به‌خاطر نبودن یک کلید API گیر کرده‌ام. در این مورد به کمک نیاز دارم."
+    }
+  ],
+  "produce": [
+    {
+      "id": "s-p1",
+      "kind": "sentence",
+      "prompt": "Say what you worked on yesterday and what you will do today (two sentences).",
+      "promptPersian": "بگویید دیروز روی چه کاری کار کردید و امروز چه می‌کنید (دو جمله).",
+      "targetExpressions": [
+        "Yesterday I worked on",
+        "Today I'm going to"
+      ],
+      "frame": "Yesterday I worked on … Today I'm going to …"
+    },
+    {
+      "id": "s-p2",
+      "kind": "explain",
+      "prompt": "Give a complete 4-sentence stand-up update about your real work, including a blocker or “no blockers”.",
+      "promptPersian": "یک گزارش کامل ۴ جمله‌ای استندآپ دربارهٔ کار واقعی خود بدهید، شامل یک مانع یا «مانعی نیست».",
+      "targetExpressions": [
+        "I'm blocked by",
+        "It should be ready by"
+      ]
+    }
+  ],
+  "apply": []
+}
