@@ -511,3 +511,97 @@ Rules:
     promptVersion: SENTENCE_EVALUATION_PROMPT_VERSION,
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Engineering Lab: answer evaluation on three independent axes        */
+/* ------------------------------------------------------------------ */
+
+export const LAB_ANSWER_PROMPT_VERSION = 'lab-answer-v1'
+
+export const LAB_TECHNICAL_VERDICTS = ['correct', 'partly', 'incorrect', 'cannot-judge']
+
+export const LAB_LANGUAGE_DIMENSIONS = ['grammar', 'vocabulary', 'naturalness', 'tone']
+
+export const LAB_COMMUNICATION_DIMENSIONS = ['structure', 'completeness', 'tradeoffs']
+
+const LAB_ANSWER_SCHEMA = `Respond with ONLY a single JSON object, no markdown fences:
+{
+  "technical": {
+    "verdict": "correct" | "partly" | "incorrect" | "cannot-judge",
+    "accurate": [string],        // technical statements the learner got RIGHT (max 4), each quoting or closely paraphrasing their words
+    "wrong": [                   // technical statements that are factually WRONG (max 4); [] if none
+      { "claim": string,         // EXACT words from the learner's answer that are wrong
+        "why": string,           // why it is wrong, referring to the reference facts when given
+        "whyPersian": string }
+    ],
+    "missing": [string],         // important points the answer did not mention (max 4)
+    "confidence": number         // 0-1: how sure you are about THIS technical judgement
+  },
+  "language": {
+    "grammar": "ok" | "minor" | "problem",
+    "vocabulary": "ok" | "minor" | "problem",
+    "naturalness": "ok" | "minor" | "problem",
+    "tone": "ok" | "minor" | "problem",
+    "issues": [                  // real language mistakes only (max 8); [] if the English is fine
+      { "original": string,      // EXACT words from the learner's answer
+        "corrected": string,
+        "category": string,
+        "explanation": string,
+        "explanationPersian": string }
+    ]
+  },
+  "communication": {
+    "structure": "ok" | "minor" | "problem",
+    "completeness": "ok" | "minor" | "problem",
+    "tradeoffs": "ok" | "minor" | "problem" | "not-applicable",
+    "notes": [string]            // max 3 short notes on HOW the point was communicated
+  },
+  "naturalVersion": string,      // the learner's OWN content, said the way a fluent engineer would say it
+  "alternatives": [ { "instead_of": string, "try": string } ],  // max 4 phrasing options
+  "followUp": string             // ONE question a teammate or interviewer would ask next; "" if none fits
+}
+Allowed "category" values: ${MISTAKE_CATEGORIES.join(', ')}.`
+
+export function buildLabAnswerPrompt({ task, concept, answer, answerMode, audience, explanationLanguage, learner }) {
+  const hasFacts = concept?.facts?.length > 0
+
+  const system = [
+    `You evaluate a software engineer's spoken or written answer to an engineering communication task. You judge THREE axes that are completely independent of each other:
+
+1. TECHNICAL — is what they said factually true about software engineering?
+2. LANGUAGE — is the English correct and natural?
+3. COMMUNICATION — is the point structured, complete, and does it acknowledge trade-offs?
+
+Absolute rules:
+- NEVER let one axis influence another. Broken English with a correct technical point is technically CORRECT. Perfect English stating something false is technically INCORRECT. A short answer is not a wrong answer.
+- ${hasFacts
+      ? 'Judge TECHNICAL accuracy against the REFERENCE FACTS below plus well-established engineering knowledge. If the answer concerns something the reference facts do not cover and you are not certain, use "cannot-judge" for the verdict rather than guessing.'
+      : 'No reference facts were supplied for this task, so you must set "technical.verdict" to "cannot-judge" and leave "accurate" and "wrong" empty. Do not guess at technical correctness.'}
+- Every string in "wrong[].claim" and every "issues[].original" MUST be words that genuinely appear in the learner's answer. Never invent a mistake. If the answer has no language mistakes, "issues" is [].
+- A valid alternative way of saying something is NOT a mistake. Only flag real errors.
+- NEVER invent experience, employers, metrics or achievements. "naturalVersion" rephrases the learner's OWN content and adds no new facts.
+- ${answerMode === 'voice'
+      ? 'The answer is a speech-recognition transcript: it may contain recognition artefacts. Do not treat transcript noise or missing punctuation as learner mistakes.'
+      : 'The answer was typed.'}
+- This is practice feedback, never a certified assessment and never a CEFR level.`,
+    LAB_ANSWER_SCHEMA,
+    hasFacts
+      ? `REFERENCE FACTS about "${concept.term}" (author-verified — treat these as true):\n${concept.facts.map(fact => `- ${fact}`).join('\n')}`
+      : '',
+    audience
+      ? `The learner was asked to explain this to: ${audience}. Judge tone and the level of detail against THAT audience, not against an expert default.`
+      : '',
+    explanationLanguage === 'english'
+      ? 'Write explanations in English; set every Persian field to "".'
+      : 'Fill "explanationPersian" and "whyPersian" with clear Persian (Farsi).',
+    learner?.selfReportedLevel
+      ? `Learner English level (self-reported, unverified): ${learner.selfReportedLevel}. Keep suggestions reachable; do not lower the TECHNICAL bar because of it.`
+      : '',
+  ].filter(Boolean).join('\n\n')
+
+  return {
+    system,
+    user: `Task: "${task}"\n\nLearner's answer:\n"""\n${answer}\n"""`,
+    promptVersion: LAB_ANSWER_PROMPT_VERSION,
+  }
+}

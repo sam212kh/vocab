@@ -337,3 +337,65 @@ export async function evaluateWriting(
 
     return body as GatewayEvaluationResponse
 }
+
+/* ---------------- Engineering Lab: three-axis answer evaluation ---------------- */
+
+export type LabStatus = 'ok' | 'minor' | 'problem'
+
+export interface LabAnswerEvaluation {
+    schemaVersion: 'lab-answer-v1'
+    /** Technical accuracy. Judged ONLY against author-verified facts; 'cannot-judge' when unanchored. */
+    technical: {
+        verdict: 'correct' | 'partly' | 'incorrect' | 'cannot-judge'
+        accurate: string[]
+        wrong: { claim: string; why: string; whyPersian: string }[]
+        missing: string[]
+        confidence: number
+        /** The UI must say the judgement is a model's opinion when this is set. */
+        needsHumanCheck: boolean
+    }
+    /** English quality. Never influenced by whether the content was right. */
+    language: {
+        grammar: LabStatus
+        vocabulary: LabStatus
+        naturalness: LabStatus
+        tone: LabStatus
+        issues: { original: string; corrected: string; category: string; explanation: string; explanationPersian: string }[]
+        correct: boolean
+    }
+    /** How the point was made. */
+    communication: {
+        structure: LabStatus
+        completeness: LabStatus
+        tradeoffs: LabStatus | 'not-applicable'
+        notes: string[]
+        met: boolean
+    }
+    naturalVersion: string
+    alternatives: { insteadOf: string; try: string }[]
+    followUp: string
+}
+
+export interface LabAnswerRequest {
+    task: string
+    answer: string
+    /** Author-verified facts. Without them the gateway returns 'cannot-judge' — never a guess. */
+    concept?: { id: string; term: string; facts: string[] } | null
+    answerMode: 'text' | 'voice'
+    /** Who the explanation is aimed at, when the task names one (tone and detail are judged against it). */
+    audience?: string
+    explanationLanguage: 'english' | 'persian' | 'bilingual'
+    provider?: 'ollama' | 'cloud'
+    model?: string
+    allowFallback: boolean
+    learner: { selfReportedLevel: string }
+}
+
+export interface GatewayLabAnswerResponse {
+    evaluation: LabAnswerEvaluation
+    meta: GatewayEvaluationResponse['meta']
+}
+
+export function evaluateLabAnswer(payload: LabAnswerRequest): Promise<GatewayLabAnswerResponse> {
+    return postJson<GatewayLabAnswerResponse>('/lab-evaluate-answer', payload, 'evaluation')
+}

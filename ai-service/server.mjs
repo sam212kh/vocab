@@ -8,6 +8,7 @@ import {
   buildConversationPrompt,
   buildExpressPrompt,
   buildInterviewAnswerPrompt,
+  buildLabAnswerPrompt,
   buildRepairPrompt,
   buildSentenceEvaluationPrompt,
   buildSummaryPrompt,
@@ -25,6 +26,8 @@ import {
   validateExpressResponse,
   validateInterviewAnswerRequest,
   validateInterviewAnswerResponse,
+  validateLabAnswerRequest,
+  validateLabAnswerResponse,
   validateSentenceEvaluationRequest,
   validateSentenceEvaluationResponse,
   validateSummaryResponse,
@@ -550,6 +553,47 @@ async function handleInterviewAnswer(req, res) {
   })
 }
 
+async function handleLabAnswer(req, res) {
+  const body = await readBody(req, res)
+  if (body === null) return
+
+  const validation = validateLabAnswerRequest(body, config)
+
+  if (!validation.ok) {
+    return reply(res, 400, { error: validation.errors.join('; ') })
+  }
+
+  const request = validation.value
+  const prompt = buildLabAnswerPrompt(request)
+  const started = Date.now()
+
+  const outcome = await runGeneration(res, {
+    body,
+    requestedProvider: request.provider,
+    requestedModel: request.model,
+    prompt,
+    temperature: 0.2,
+    validate: raw => validateLabAnswerResponse(raw, { answer: request.answer, hasFacts: !!request.concept }),
+  })
+
+  if (!outcome) return
+
+  log('ai.lab-answer.ok', {
+    provider: outcome.provider.id,
+    durationMs: Date.now() - started,
+    answerChars: request.answer.length,
+    answerMode: request.answerMode,
+    hasFacts: !!request.concept,
+    verdict: outcome.value.technical.verdict,
+    issues: outcome.value.language.issues.length,
+  })
+
+  reply(res, 200, {
+    evaluation: outcome.value,
+    meta: meta(outcome, prompt.promptVersion, started),
+  })
+}
+
 async function handleEvaluateSentence(req, res) {
   const body = await readBody(req, res)
   if (body === null) return
@@ -598,6 +642,7 @@ const POST_ROUTES = new Map([
   ['/api/ai/assist', handleAssist],
   ['/api/ai/express', handleExpress],
   ['/api/ai/evaluate-sentence', handleEvaluateSentence],
+  ['/api/ai/lab-evaluate-answer', handleLabAnswer],
 ])
 
 const server = createServer(async (req, res) => {

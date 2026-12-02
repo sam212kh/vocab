@@ -35,6 +35,8 @@ const CareerView = () => import('../views/CareerView.vue')
 const JourneyView = () => import('../views/JourneyView.vue')
 const OnboardingView = () => import('../views/OnboardingView.vue')
 const PlacementView = () => import('../views/PlacementView.vue')
+const EngineeringLabView = () => import('../views/EngineeringLabView.vue')
+const EngineeringLabModuleView = () => import('../views/EngineeringLabModuleView.vue')
 const LearningPathView = () => import('../views/LearningPathView.vue')
 
 /*
@@ -219,6 +221,16 @@ const router = createRouter({
             path: '/career-english',
             name: 'career-english',
             component: CareerView,
+        },
+        {
+            path: '/engineering-lab',
+            name: 'engineering-lab',
+            component: EngineeringLabView,
+        },
+        {
+            path: '/engineering-lab/:moduleId',
+            name: 'engineering-lab-module',
+            component: EngineeringLabModuleView,
         },
         {
             path: '/daily-journey',

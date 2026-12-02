@@ -908,3 +908,143 @@ test('evaluate-sentence HTTP: prompt-injection text is evaluated as data and can
   assert.equal(JSON.stringify(body).includes('C2'), true, 'sentence text itself is echoed as data')
   for (const key of ['score', 'cefrLevel', 'systemPrompt']) assert.equal(key in body.evaluation, false)
 })
+
+/* ---------------- Engineering Lab: three-axis answer evaluation ---------------- */
+
+const LAB_ANSWER = 'An index make the lookup faster because the database not scan every row.'
+
+const LAB_CONCEPT = {
+  id: 'db-index',
+  term: 'database index',
+  facts: ['An index lets the database find rows without scanning the whole table.', 'Indexes make writes slower and use extra storage.'],
+}
+
+function labResponse(over = {}) {
+  return JSON.stringify({
+    technical: {
+      verdict: 'correct',
+      accurate: ['the database does not scan every row'],
+      wrong: [],
+      missing: [],
+      confidence: 0.8,
+      ...(over.technical ?? {}),
+    },
+    language: {
+      grammar: 'problem',
+      vocabulary: 'ok',
+      naturalness: 'minor',
+      tone: 'ok',
+      issues: [{ original: 'An index make', corrected: 'An index makes', category: 'agreement', explanation: 'Third person singular.', explanationPersian: 'سوم‌شخص مفرد.' }],
+      ...(over.language ?? {}),
+    },
+    communication: { structure: 'ok', completeness: 'minor', tradeoffs: 'problem', notes: ['Mention the write cost.'], ...(over.communication ?? {}) },
+    naturalVersion: 'An index makes the lookup faster because the database does not scan every row.',
+    alternatives: [{ instead_of: 'make the lookup faster', try: 'speeds up the lookup' }],
+    followUp: 'What does that index cost you on writes?',
+    ...(over.root ?? {}),
+  })
+}
+
+function postLab(over = {}) {
+  return post('/api/ai/lab-evaluate-answer', { task: 'Explain what a database index does.', answer: LAB_ANSWER, concept: LAB_CONCEPT, answerMode: 'text', ...over })
+}
+
+test('lab-answer: the three axes are judged independently', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse()
+
+  const response = await postLab()
+  const body = await response.json()
+
+  assert.equal(response.status, 200)
+  assert.equal(body.meta.promptVersion, 'lab-answer-v1')
+
+  /* Broken English, correct technical point: the language problems must not touch the verdict. */
+  assert.equal(body.evaluation.technical.verdict, 'correct')
+  assert.equal(body.evaluation.language.grammar, 'problem')
+  assert.equal(body.evaluation.language.correct, false)
+  assert.equal(body.evaluation.language.issues.length, 1)
+  assert.ok(body.evaluation.language.issues[0].explanationPersian.length > 0)
+
+  /* Communication is its own axis too. */
+  assert.equal(body.evaluation.communication.tradeoffs, 'problem')
+  assert.equal(body.evaluation.communication.met, true)
+})
+
+test('lab-answer: fluent English stating something false stays technically incorrect', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse({
+    technical: { verdict: 'incorrect', accurate: [], wrong: [{ claim: 'the database not scan every row', why: 'Without a usable index it does scan every row.', whyPersian: 'بدون ایندکس همهٔ سطرها پویش می‌شوند.' }], missing: [], confidence: 0.9 },
+    language: { grammar: 'ok', vocabulary: 'ok', naturalness: 'ok', tone: 'ok', issues: [] },
+  })
+
+  const body = await (await postLab()).json()
+
+  assert.equal(body.evaluation.technical.verdict, 'incorrect')
+  assert.equal(body.evaluation.technical.wrong.length, 1)
+  assert.equal(body.evaluation.language.correct, true)
+})
+
+test('lab-answer: without author-verified facts no technical verdict is ever recorded', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse()
+
+  /* No concept at all, and a concept whose facts are missing, are both unanchored. */
+  for (const over of [{ concept: undefined }, { concept: { id: 'x', term: 'database index', facts: [] } }]) {
+    const body = await (await postLab(over)).json()
+
+    assert.equal(body.evaluation.technical.verdict, 'cannot-judge')
+    assert.deepEqual(body.evaluation.technical.accurate, [])
+    assert.deepEqual(body.evaluation.technical.wrong, [])
+    assert.equal(body.evaluation.technical.confidence, 0)
+    assert.equal(body.evaluation.technical.needsHumanCheck, true)
+  }
+})
+
+test('lab-answer: invented mistakes the learner never made are dropped', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse({
+    technical: { verdict: 'incorrect', accurate: [], wrong: [{ claim: 'indexes are always free', why: 'They cost writes.', whyPersian: 'هزینهٔ نوشتن دارند.' }], missing: [], confidence: 0.9 },
+    language: {
+      grammar: 'problem',
+      vocabulary: 'ok',
+      naturalness: 'ok',
+      tone: 'ok',
+      issues: [
+        { original: 'I goes to the server', corrected: 'I go to the server', category: 'agreement', explanation: 'Not in the answer at all.', explanationPersian: '' },
+        { original: 'An index make', corrected: 'An index makes', category: 'agreement', explanation: 'Real mistake.', explanationPersian: 'واقعی.' },
+      ],
+    },
+  })
+
+  const body = await (await postLab()).json()
+
+  /* The fabricated claim and the fabricated language issue are both removed. */
+  assert.deepEqual(body.evaluation.technical.wrong, [])
+  assert.equal(body.evaluation.language.issues.length, 1)
+  assert.equal(body.evaluation.language.issues[0].original, 'An index make')
+})
+
+test('lab-answer: a verdict is reconciled with what survived validation', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse({ technical: { verdict: 'correct', accurate: ['ok'], wrong: [], missing: ['the write cost of an index'], confidence: 0.7 } })
+
+  const body = await (await postLab()).json()
+
+  assert.equal(body.evaluation.technical.verdict, 'partly')
+  assert.deepEqual(body.evaluation.technical.missing, ['the write cost of an index'])
+})
+
+test('lab-answer: low model confidence is surfaced for human checking', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse({ technical: { verdict: 'correct', accurate: [], wrong: [], missing: [], confidence: 0.2 } })
+
+  const body = await (await postLab()).json()
+
+  assert.equal(body.evaluation.technical.needsHumanCheck, true)
+  assert.equal(body.evaluation.technical.confidence, 0.2)
+})
+
+test('lab-answer: request validation and unusable model output fail safely', async () => {
+  assert.equal((await post('/api/ai/lab-evaluate-answer', { task: 'T' })).status, 400)
+  assert.equal((await post('/api/ai/lab-evaluate-answer', { answer: 'A' })).status, 400)
+  assert.equal((await postLab({ answerMode: 'telepathy' })).status, 400)
+  assert.equal((await postLab({ task: 'x'.repeat(601) })).status, 400)
+
+  process.env.AI_TEST_RESPONSE = JSON.stringify({ technical: { verdict: 'correct' } })
+  assert.equal((await postLab()).status, 502)
+})

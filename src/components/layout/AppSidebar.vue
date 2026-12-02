@@ -109,7 +109,10 @@ const menuSections: NavSection[] = [
     {
         key: 'career',
         titleKey: 'nav.career',
-        items: [{ labelKey: 'nav.careerEnglish', icon: 'briefcase', route: '/career-english' }],
+        items: [
+            { labelKey: 'nav.careerEnglish', icon: 'briefcase', route: '/career-english' },
+            { labelKey: 'nav.engineeringLab', icon: 'layers', route: '/engineering-lab' },
+        ],
     },
     {
         key: 'me',

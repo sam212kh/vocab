@@ -28,6 +28,8 @@ const TITLES: Record<string, string> = {
     coach: 'AI Coach',
     immersive: 'Immersive Scenarios',
     'real-life': 'Real-Life English',
+    'engineering-lab': 'Engineering Lab',
+    'engineering-lab-module': 'Engineering Lab',
     'career-english': 'Career English',
     onboarding: 'Welcome',
     placement: 'Placement Test',

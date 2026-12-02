@@ -19,7 +19,7 @@ export type DerivedStage = EvidenceStage | 'retained'
 
 export const EVIDENCE_STAGES: EvidenceStage[] = ['exposed', 'recognized', 'recalled', 'produced', 'applied']
 
-export type ItemKind = 'word' | 'expression' | 'grammar' | 'pattern' | 'exercise' | 'objective'
+export type ItemKind = 'word' | 'expression' | 'grammar' | 'pattern' | 'exercise' | 'objective' | 'concept'
 
 export interface EvidenceEntry {
     /** Timestamp (ms). */

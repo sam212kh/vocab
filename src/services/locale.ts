@@ -1,4 +1,5 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
+import { LAB_MESSAGES } from './labLocale'
 
 export type AppLocale = 'en' | 'fa'
 
@@ -2016,6 +2017,9 @@ const messages: Record<AppLocale, Record<string, string>> = {
         'vocabulary.openExpression': 'باز کردن این عبارت',
     },
 }
+
+Object.assign(messages.en, LAB_MESSAGES.en)
+Object.assign(messages.fa, LAB_MESSAGES.fa)
 
 function readLocale(): AppLocale {
     if (typeof localStorage === 'undefined') return 'en'

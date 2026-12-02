@@ -1,4 +1,4 @@
-import { EVALUATION_DIMENSIONS, MISTAKE_CATEGORIES, SENTENCE_DIMENSIONS } from './prompts.mjs'
+import { EVALUATION_DIMENSIONS, LAB_TECHNICAL_VERDICTS, MISTAKE_CATEGORIES, SENTENCE_DIMENSIONS } from './prompts.mjs'
 
 /**
  * Request + model-response validation. The model's output is untrusted
@@ -979,6 +979,188 @@ export function validateSentenceEvaluationResponse(raw, ctx) {
       alternatives,
       example: str(raw.example, 200),
       nextPractice: str(raw.nextPractice, 200),
+    },
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Engineering Lab: three-axis answer evaluation                       */
+/* ------------------------------------------------------------------ */
+
+export const LAB_ANSWER_SCHEMA_VERSION = 'lab-answer-v1'
+
+const LAB_LIMITS = { task: 600, term: 120, fact: 400, facts: 8, audience: 120, list: 4, issues: 8 }
+
+const LAB_STATUSES = ['ok', 'minor', 'problem']
+
+export function validateLabAnswerRequest(body, config) {
+  if (!body || typeof body !== 'object') {
+    return { ok: false, errors: ['Body must be a JSON object'] }
+  }
+
+  const task = typeof body.task === 'string' ? body.task.trim() : ''
+  const answer = typeof body.answer === 'string' ? body.answer.trim() : ''
+
+  const errors = []
+
+  if (!task) errors.push('task is required')
+  if (task.length > LAB_LIMITS.task) errors.push(`task exceeds ${LAB_LIMITS.task} characters`)
+  if (!answer) errors.push('answer is required')
+  if ([...answer].length > config.maxSubmissionChars) errors.push(`answer exceeds ${config.maxSubmissionChars} characters`)
+  if (body.answerMode !== undefined && !['text', 'voice'].includes(body.answerMode)) errors.push('answerMode must be text or voice')
+  if (body.provider !== undefined && !['ollama', 'cloud'].includes(body.provider)) errors.push('provider must be "ollama" or "cloud"')
+
+  if (errors.length) return { ok: false, errors }
+
+  const rawConcept = body.concept && typeof body.concept === 'object' ? body.concept : null
+  const facts = stringList(rawConcept?.facts, LAB_LIMITS.facts, LAB_LIMITS.fact)
+  const term = str(rawConcept?.term, LAB_LIMITS.term)
+
+  /* A concept without author-verified facts is no anchor at all: it is dropped, which forces cannot-judge. */
+  const concept = term && facts.length ? { id: str(rawConcept.id, 120), term, facts } : null
+
+  const learner = body.learner && typeof body.learner === 'object' ? body.learner : {}
+
+  return {
+    ok: true,
+    value: {
+      task,
+      answer,
+      concept,
+      answerMode: body.answerMode ?? 'text',
+      audience: str(body.audience, LAB_LIMITS.audience),
+      explanationLanguage: ['english', 'persian', 'bilingual'].includes(body.explanationLanguage) ? body.explanationLanguage : 'bilingual',
+      provider: body.provider,
+      model: typeof body.model === 'string' && body.model.length <= 100 ? body.model : undefined,
+      learner: { selfReportedLevel: clip(learner.selfReportedLevel, 10) },
+    },
+  }
+}
+
+/** Is `fragment` genuinely present in the learner's answer? Guards against invented mistakes. */
+function quotesAnswer(fragment, answer) {
+  const needle = normalizeForMatch(fragment)
+
+  return needle.length > 0 && normalizeForMatch(answer).includes(needle)
+}
+
+/**
+ * Engineering Lab answer validation.
+ *
+ * Everything decision-like is DERIVED here, never taken from the model:
+ *  - with no author-verified facts the technical verdict is forced to 'cannot-judge'
+ *    (an unanchored model guess must never be recorded as a technical fact);
+ *  - a 'wrong' claim or a language issue that does not quote the learner's own words is DROPPED;
+ *  - the verdict is reconciled with what survived (wrong claims => not 'correct'; omissions => 'partly');
+ *  - 'cannot-judge' clears accurate/wrong, so no half-verdict leaks through;
+ *  - the three axes are read independently: nothing here lets language issues change the
+ *    technical verdict, or a wrong technical claim change the language statuses.
+ *
+ * @param raw parsed model output (untrusted)
+ * @param ctx { answer, hasFacts }
+ */
+export function validateLabAnswerResponse(raw, ctx) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { ok: false, errors: ['response is not a JSON object'] }
+  }
+
+  const answer = ctx?.answer ?? ''
+  const technicalRaw = raw.technical && typeof raw.technical === 'object' ? raw.technical : {}
+  const languageRaw = raw.language && typeof raw.language === 'object' ? raw.language : {}
+  const communicationRaw = raw.communication && typeof raw.communication === 'object' ? raw.communication : {}
+
+  const naturalVersion = str(raw.naturalVersion, 4000)
+
+  if (!naturalVersion) return { ok: false, errors: ['missing "naturalVersion"'] }
+  if (!LAB_STATUSES.includes(languageRaw.grammar)) return { ok: false, errors: ['missing or invalid "language.grammar"'] }
+
+  /* ---- technical axis ---- */
+
+  const wrong = (Array.isArray(technicalRaw.wrong) ? technicalRaw.wrong : [])
+    .filter(item => item && typeof item === 'object' && str(item.claim) && str(item.why))
+    .filter(item => quotesAnswer(item.claim, answer))
+    .slice(0, LAB_LIMITS.list)
+    .map(item => ({ claim: str(item.claim, 500), why: str(item.why, 800), whyPersian: str(item.whyPersian, 800) }))
+
+  const missing = stringList(technicalRaw.missing, LAB_LIMITS.list, 400)
+  const accurate = stringList(technicalRaw.accurate, LAB_LIMITS.list, 400)
+
+  const confidence = typeof technicalRaw.confidence === 'number' && Number.isFinite(technicalRaw.confidence)
+    ? Math.min(1, Math.max(0, technicalRaw.confidence))
+    : 0
+
+  let verdict = LAB_TECHNICAL_VERDICTS.includes(technicalRaw.verdict) ? technicalRaw.verdict : 'cannot-judge'
+
+  /* Without author-verified facts the model has nothing to be right about: never record a verdict. */
+  if (!ctx?.hasFacts) verdict = 'cannot-judge'
+  else if (wrong.length && verdict === 'correct') verdict = 'partly'
+  else if (missing.length && verdict === 'correct') verdict = 'partly'
+
+  const judged = verdict !== 'cannot-judge'
+
+  const technical = {
+    verdict,
+    accurate: judged ? accurate : [],
+    wrong: judged ? wrong : [],
+    missing,
+    confidence: judged ? confidence : 0,
+    /* Shown to the learner: this judgement is a model's opinion and may be wrong. */
+    needsHumanCheck: !judged || confidence < 0.5,
+  }
+
+  /* ---- language axis (independent of the above) ---- */
+
+  const issues = (Array.isArray(languageRaw.issues) ? languageRaw.issues : [])
+    .filter(item => item && typeof item === 'object' && str(item.original) && str(item.corrected) && str(item.explanation))
+    .filter(item => quotesAnswer(item.original, answer))
+    .slice(0, LAB_LIMITS.issues)
+    .map(item => ({
+      original: str(item.original, 500),
+      corrected: str(item.corrected, 500),
+      category: MISTAKE_CATEGORIES.includes(item.category) ? item.category : 'other',
+      explanation: str(item.explanation, 800),
+      explanationPersian: str(item.explanationPersian, 800),
+    }))
+
+  const status = (value, fallback = 'ok') => (LAB_STATUSES.includes(value) ? value : fallback)
+
+  const language = {
+    grammar: status(languageRaw.grammar),
+    vocabulary: status(languageRaw.vocabulary),
+    naturalness: status(languageRaw.naturalness),
+    tone: status(languageRaw.tone),
+    issues,
+    /* Derived, so a model cannot claim "problem" while listing no real mistake. */
+    correct: issues.length === 0,
+  }
+
+  /* ---- communication axis ---- */
+
+  const communication = {
+    structure: status(communicationRaw.structure),
+    completeness: status(communicationRaw.completeness),
+    tradeoffs: communicationRaw.tradeoffs === 'not-applicable' ? 'not-applicable' : status(communicationRaw.tradeoffs),
+    notes: stringList(communicationRaw.notes, 3, 400),
+  }
+
+  communication.met = communication.structure !== 'problem' && communication.completeness !== 'problem'
+
+  const alternatives = (Array.isArray(raw.alternatives) ? raw.alternatives : [])
+    .filter(item => item && typeof item === 'object' && str(item.instead_of) && str(item.try))
+    .slice(0, LAB_LIMITS.list)
+    .map(item => ({ insteadOf: str(item.instead_of, 200), try: str(item.try, 200) }))
+
+  return {
+    ok: true,
+    errors: [],
+    value: {
+      schemaVersion: LAB_ANSWER_SCHEMA_VERSION,
+      technical,
+      language,
+      communication,
+      naturalVersion,
+      alternatives,
+      followUp: str(raw.followUp, 400),
     },
   }
 }

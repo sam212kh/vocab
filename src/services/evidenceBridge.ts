@@ -19,6 +19,8 @@ export const lexKey = (text: string) => `lex:${normalizeKey(text)}`
 export const exerciseKey = (id: string) => `exercise:${id}`
 export const grammarKey = (topicId: string) => `grammar:${topicId}`
 export const patternKey = (patternId: string) => `pattern:${patternId}`
+/** Technical-concept evidence (Engineering Lab): is the learner's technical claim correct, independent of how well it was phrased. */
+export const conceptKey = (conceptId: string) => `concept:${conceptId}`
 /** Objective-level evidence. `topicKey` is module-qualified, e.g. `grammar/present-simple`. */
 export const objectiveKey = (topicKey: string, objectiveId: string) => `objective:${topicKey}#${objectiveId}`
 

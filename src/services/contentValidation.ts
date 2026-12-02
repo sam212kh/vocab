@@ -12,6 +12,7 @@
 
 import { findClozeMatch } from './clozeMatching.ts'
 import { canonicalWord } from './vocabulary.ts'
+import { validateLabContent } from './labContentValidation.ts'
 
 export interface RepoContent {
     /** Parsed JSON by path relative to public/data, e.g. `real-life/manifest.json`. */
@@ -354,6 +355,7 @@ export function validateContent(content: RepoContent): Issue[] {
     validateSecondaryAreas(content, issues)
     validateTransfer(content, topics, issues)
     validateVocabulary(content, issues)
+    issues.push(...validateLabContent(content))
 
     return issues
 }
