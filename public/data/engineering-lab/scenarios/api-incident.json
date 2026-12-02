@@ -1,0 +1,89 @@
+{
+  "id": "api-incident",
+  "title": "API Performance Incident",
+  "titlePersian": "حادثهٔ کارایی API",
+  "role": "teammate",
+  "learnerRole": "Senior Backend Engineer",
+  "situation": "The /orders list endpoint has become very slow this morning. The learner has to investigate it with a teammate, then explain the fix to an engineering manager.",
+  "situationPersian": "نقطهٔ پایانی فهرست سفارش‌ها از امروز صبح بسیار کند شده است. شما باید همراه یک هم‌تیمی آن را بررسی کنید و سپس راه‌حل را به مدیر مهندسی توضیح دهید.",
+  "cefrLevel": "B2",
+  "domainTags": [
+    "technical"
+  ],
+  "estimatedDuration": 15,
+  "concepts": [
+    {
+      "id": "slow-query",
+      "term": "slow query diagnosis",
+      "termPersian": "تشخیص کوئری کند",
+      "facts": [
+        "A query that filters on an unindexed column forces the database to scan every row in the table.",
+        "Response time growing with table size, while the code is unchanged, points at a query plan problem rather than at the application code.",
+        "An index on the filtered column lets the database find matching rows without a full scan.",
+        "Adding an index makes writes slightly slower and uses extra storage, so it is a trade-off, not a free win.",
+        "An N+1 query pattern issues one query per row and also degrades as data grows."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "clarify",
+      "objective": "Ask at least two clarifying questions that narrow the problem down before proposing any fix.",
+      "objectivePersian": "پیش از پیشنهاد هر راه‌حلی، دست‌کم دو پرسش روشن‌کننده بپرسید که مسئله را محدود کند.",
+      "aiOpening": "Morning. The orders list endpoint is crawling today — people are complaining. Any idea what's going on?",
+      "expects": [
+        "clarify"
+      ],
+      "maxTurns": 4,
+      "hint": "Useful questions: when did it start, is it all users or some, did anything deploy, how big is the orders table now?",
+      "hintPersian": "پرسش‌های مفید: از کی شروع شد، همهٔ کاربران یا بعضی، چیزی مستقر شد، اندازهٔ جدول سفارش‌ها اکنون چقدر است؟"
+    },
+    {
+      "id": "hypothesis",
+      "objective": "State a likely technical cause and justify it from the evidence given.",
+      "objectivePersian": "یک علت فنی محتمل را بیان کنید و آن را بر اساس شواهد موجود توجیه کنید.",
+      "aiOpening": "Nothing was deployed for a week. It's slow for everyone, and the orders table passed four million rows last night. So what do you think is actually happening?",
+      "expects": [
+        "hypothesis",
+        "explain"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "slow-query"
+      ],
+      "hint": "Nothing changed in the code, but the data grew. What does that usually mean for a query?",
+      "hintPersian": "کد تغییری نکرده اما داده بزرگ شده است. این معمولاً برای یک کوئری چه معنایی دارد؟"
+    },
+    {
+      "id": "investigate",
+      "objective": "Propose concrete investigation steps that would confirm or rule out the cause.",
+      "objectivePersian": "گام‌های بررسی مشخصی پیشنهاد دهید که علت را تأیید یا رد کند.",
+      "aiOpening": "That sounds plausible, but I don't want to add an index on a guess. How would you confirm it first?",
+      "expects": [
+        "investigate"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "slow-query"
+      ]
+    },
+    {
+      "id": "defend",
+      "objective": "Explain the fix to the engineering manager and answer the objection about its cost.",
+      "objectivePersian": "راه‌حل را به مدیر مهندسی توضیح دهید و به ایراد دربارهٔ هزینهٔ آن پاسخ دهید.",
+      "aiOpening": "[Your manager joins.] I hear you want to add an index. Won't that slow down our writes? Convince me this is the right call.",
+      "expects": [
+        "respond-objection",
+        "solution"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "slow-query"
+      ],
+      "audience": "an engineering manager who is technical but busy, and cares about risk and impact",
+      "hint": "Name the trade-off openly, then say why the read benefit outweighs the write cost here.",
+      "hintPersian": "موازنه را صریح بگویید، سپس توضیح دهید چرا در اینجا سود خواندن بر هزینهٔ نوشتن می‌چربد."
+    }
+  ],
+  "completionCriteria": "The learner narrowed the problem down, named a plausible cause, proposed a way to confirm it, and defended the fix including its cost."
+}

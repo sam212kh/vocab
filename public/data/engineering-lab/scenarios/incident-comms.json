@@ -1,0 +1,92 @@
+{
+  "id": "incident-comms",
+  "title": "Production Incident: Explaining It to Four People",
+  "titlePersian": "حادثهٔ محیط عملیاتی: توضیح آن برای چهار نفر",
+  "role": "teammate",
+  "learnerRole": "On-call engineer",
+  "situation": "A deployment caused thirty minutes of failed checkouts. The same facts must be explained to four different audiences, each at the right level of detail.",
+  "situationPersian": "یک استقرار باعث سی دقیقه خطا در تسویه‌حساب شد. همان واقعیت‌ها باید برای چهار مخاطب مختلف و هر کدام در سطح مناسب توضیح داده شود.",
+  "cefrLevel": "B2",
+  "domainTags": [
+    "technical",
+    "business"
+  ],
+  "estimatedDuration": 18,
+  "concepts": [
+    {
+      "id": "incident-facts",
+      "term": "the incident",
+      "termPersian": "شرح حادثه",
+      "facts": [
+        "A deploy at 14:10 shipped a change that made the payment service reject requests missing a new required field.",
+        "Checkout failed for about thirty minutes, from 14:12 until the rollback completed at 14:42.",
+        "Roughly four hundred checkout attempts failed during that window; no payment was taken twice and no customer data was lost.",
+        "The change was rolled back; the permanent fix is to make the new field optional until every client sends it.",
+        "The gap was that the change was not backward-compatible with clients that had not been updated yet."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "engineers",
+      "objective": "Explain to the engineering team what broke and why, at full technical depth.",
+      "objectivePersian": "برای تیم مهندسی توضیح دهید چه چیزی و چرا خراب شد، با عمق کامل فنی.",
+      "aiOpening": "[Engineering channel] What happened with checkout this afternoon?",
+      "expects": [
+        "explain"
+      ],
+      "maxTurns": 3,
+      "conceptIds": [
+        "incident-facts"
+      ],
+      "audience": "fellow backend engineers who want the real technical cause"
+    },
+    {
+      "id": "manager",
+      "objective": "Give the technical manager the impact, the current state and the follow-up.",
+      "objectivePersian": "به مدیر فنی دامنهٔ تأثیر، وضعیت فعلی و اقدام بعدی را بگویید.",
+      "aiOpening": "[Your manager] Give me the short version: how bad was it, is it fixed, and what are we doing about it?",
+      "expects": [
+        "explain",
+        "solution"
+      ],
+      "maxTurns": 3,
+      "conceptIds": [
+        "incident-facts"
+      ],
+      "audience": "a technical engineering manager who needs impact, status and next steps, not internals"
+    },
+    {
+      "id": "product",
+      "objective": "Tell the product manager what users experienced and what it means for the roadmap.",
+      "objectivePersian": "به مدیر محصول بگویید کاربران چه تجربه‌ای داشتند و این برای نقشهٔ راه چه معنایی دارد.",
+      "aiOpening": "[Product manager] Did this affect customers? Do I need to tell anyone, and does it change this week's plan?",
+      "expects": [
+        "explain"
+      ],
+      "maxTurns": 3,
+      "conceptIds": [
+        "incident-facts"
+      ],
+      "audience": "a product manager with no engineering background, who cares about users, scope and dates",
+      "hint": "Drop the internals. Say what users saw, how many, for how long, and whether it is fixed.",
+      "hintPersian": "جزئیات درونی را کنار بگذارید. بگویید کاربران چه دیدند، چند نفر، چه مدت، و آیا رفع شده است."
+    },
+    {
+      "id": "client",
+      "objective": "Explain it to a non-technical client without jargon, honestly and without blaming.",
+      "objectivePersian": "برای یک مشتری غیرفنی بدون اصطلاح تخصصی، صادقانه و بدون مقصر دانستن کسی توضیح دهید.",
+      "aiOpening": "[Client call] My team told me your system was down and we lost orders. What exactly happened?",
+      "expects": [
+        "explain",
+        "respond-objection"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "incident-facts"
+      ],
+      "audience": "a non-technical business client with no engineering vocabulary at all"
+    }
+  ],
+  "completionCriteria": "The learner explained the same incident four times, each pitched at the right level, without changing the facts."
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "api-incident",
+      "title": "API Performance Incident",
+      "titlePersian": "حادثهٔ کارایی API",
+      "status": "live",
+      "file": "api-incident.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 15
+    },
+    {
+      "id": "code-review",
+      "title": "Code Review",
+      "titlePersian": "بازبینی کد",
+      "status": "live",
+      "file": "code-review.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 15
+    },
+    {
+      "id": "architecture-debate",
+      "title": "Architecture Discussion: Modular Monolith vs Microservices",
+      "titlePersian": "بحث معماری: مونولیت ماژولار در برابر میکروسرویس",
+      "status": "live",
+      "file": "architecture-debate.json",
+      "cefrLevel": "C1",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 18
+    },
+    {
+      "id": "agent-instruction",
+      "title": "Instructing an AI Coding Agent",
+      "titlePersian": "دستور دادن به عامل برنامه‌نویس هوش مصنوعی",
+      "status": "live",
+      "file": "agent-instruction.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 15
+    },
+    {
+      "id": "incident-comms",
+      "title": "Production Incident: Explaining It to Four People",
+      "titlePersian": "حادثهٔ محیط عملیاتی: توضیح آن برای چهار نفر",
+      "status": "live",
+      "file": "incident-comms.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 18
+    }
+  ]
+}

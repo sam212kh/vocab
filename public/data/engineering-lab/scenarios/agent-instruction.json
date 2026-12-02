@@ -1,0 +1,74 @@
+{
+  "id": "agent-instruction",
+  "title": "Instructing an AI Coding Agent",
+  "titlePersian": "دستور دادن به عامل برنامه‌نویس هوش مصنوعی",
+  "role": "teammate",
+  "learnerRole": "Engineer delegating a task to an AI coding agent",
+  "situation": "The learner must give an AI coding agent enough context to implement a task safely. A teammate plays the agent and asks for exactly what is missing.",
+  "situationPersian": "شما باید به یک عامل برنامه‌نویس هوش مصنوعی آن‌قدر زمینه بدهید که بتواند کار را با ایمنی انجام دهد. یک هم‌تیمی نقش عامل را بازی می‌کند و دقیقاً آنچه را کم است می‌پرسد.",
+  "cefrLevel": "B2",
+  "domainTags": [
+    "technical"
+  ],
+  "estimatedDuration": 15,
+  "concepts": [
+    {
+      "id": "task-specification",
+      "term": "task specification for an AI agent",
+      "termPersian": "مشخصات کار برای عامل هوش مصنوعی",
+      "facts": [
+        "An instruction an agent can act on safely states the goal, the relevant context, the constraints and how the result will be verified.",
+        "Acceptance criteria make the result checkable instead of a matter of opinion.",
+        "Naming what must NOT change prevents an agent from altering behaviour that other code depends on.",
+        "Asking for a plan before the edit lets a reviewer catch a wrong approach before any code is written.",
+        "Generated code still has to be verified by running tests and reading the diff; passing tests alone do not prove the requirement was met."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "first-attempt",
+      "objective": "Give the agent an instruction for the task, in your own words.",
+      "objectivePersian": "دستوری برای این کار به عامل بدهید، با کلمات خودتان.",
+      "aiOpening": "I'm your coding agent. The ticket says: \"make the orders export faster\". Tell me what to do and I'll start.",
+      "expects": [
+        "explain"
+      ],
+      "maxTurns": 3,
+      "conceptIds": [
+        "task-specification"
+      ]
+    },
+    {
+      "id": "fill-gaps",
+      "objective": "Supply the missing context and constraints when the agent asks for them.",
+      "objectivePersian": "وقتی عامل می‌پرسد، زمینه و محدودیت‌های جاافتاده را تأمین کنید.",
+      "aiOpening": "Before I touch anything: which file, what counts as 'faster', and is there anything I must not change?",
+      "expects": [
+        "clarify",
+        "explain"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "task-specification"
+      ],
+      "hint": "An agent needs: where the code is, what the target is, what must stay the same, and how you will check it.",
+      "hintPersian": "عامل نیاز دارد: کد کجاست، هدف چیست، چه چیزی باید بدون تغییر بماند و شما چگونه بررسی می‌کنید."
+    },
+    {
+      "id": "verify",
+      "objective": "Say how you will verify the agent's output instead of accepting it as it is.",
+      "objectivePersian": "بگویید چگونه خروجی عامل را راستی‌آزمایی می‌کنید، به‌جای پذیرفتن همان‌طور که هست.",
+      "aiOpening": "Done — I rewrote the export and all tests pass. Shall I open the pull request?",
+      "expects": [
+        "respond-objection",
+        "solution"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "task-specification"
+      ]
+    }
+  ],
+  "completionCriteria": "The learner specified the task with context, constraints and acceptance criteria, and described how they would verify the result."
+}

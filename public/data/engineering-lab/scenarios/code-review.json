@@ -1,0 +1,74 @@
+{
+  "id": "code-review",
+  "title": "Code Review",
+  "titlePersian": "بازبینی کد",
+  "role": "reviewer",
+  "learnerRole": "Reviewing engineer",
+  "situation": "A teammate opened a pull request. The learner must explain what is wrong with it, why it matters, and how to improve it — while the author pushes back.",
+  "situationPersian": "یک هم‌تیمی یک درخواست ادغام باز کرده است. شما باید توضیح دهید چه ایرادی دارد، چرا مهم است و چگونه بهتر شود — در حالی که نویسنده مقاومت می‌کند.",
+  "cefrLevel": "B2",
+  "domainTags": [
+    "technical"
+  ],
+  "estimatedDuration": 15,
+  "concepts": [
+    {
+      "id": "n-plus-one",
+      "term": "N+1 query problem",
+      "termPersian": "مسئلهٔ کوئری N+۱",
+      "facts": [
+        "Loading a list and then querying inside the loop for each row issues one query per row, which is the N+1 pattern.",
+        "The number of queries grows with the number of rows, so the endpoint gets slower as data grows.",
+        "Eager loading the relation fetches the related rows in one additional query instead of one per row.",
+        "The code can look correct and pass tests while still having this problem, because small test data hides it."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "spot",
+      "objective": "Say what is wrong with the code and name the problem.",
+      "objectivePersian": "بگویید چه ایرادی در کد هست و نام مسئله را ببرید.",
+      "aiOpening": "Could you take a look at my PR? I think it's ready to merge.",
+      "expects": [
+        "explain"
+      ],
+      "maxTurns": 3,
+      "conceptIds": [
+        "n-plus-one"
+      ],
+      "snippet": "public function index()\n{\n    $orders = Order::where('status', 'paid')->get();\n\n    $rows = [];\n    foreach ($orders as $order) {\n        $rows[] = [\n            'id'       => $order->id,\n            'customer' => $order->customer->name,   // relation touched inside the loop\n            'total'    => $order->total,\n        ];\n    }\n\n    return response()->json($rows);\n}",
+      "hint": "Look at what happens inside the foreach loop for every single order.",
+      "hintPersian": "ببینید داخل حلقهٔ foreach برای تک‌تک سفارش‌ها چه اتفاقی می‌افتد."
+    },
+    {
+      "id": "why",
+      "objective": "Explain why it matters in production, not just in theory.",
+      "objectivePersian": "توضیح دهید چرا این در محیط واقعی اهمیت دارد، نه فقط در تئوری.",
+      "aiOpening": "But the tests pass and it's fast on my machine. Why is that actually a problem?",
+      "expects": [
+        "explain",
+        "respond-objection"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "n-plus-one"
+      ]
+    },
+    {
+      "id": "improve",
+      "objective": "Propose a concrete improvement and acknowledge any trade-off it brings.",
+      "objectivePersian": "یک بهبود مشخص پیشنهاد دهید و موازنهٔ احتمالی آن را بپذیرید.",
+      "aiOpening": "Alright, say I believe you. What exactly would you change?",
+      "expects": [
+        "solution",
+        "compare"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "n-plus-one"
+      ]
+    }
+  ],
+  "completionCriteria": "The learner identified the problem, justified why it matters in production, and proposed a concrete fix with its trade-off."
+}

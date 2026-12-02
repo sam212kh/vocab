@@ -1,0 +1,76 @@
+{
+  "id": "architecture-debate",
+  "title": "Architecture Discussion: Modular Monolith vs Microservices",
+  "titlePersian": "بحث معماری: مونولیت ماژولار در برابر میکروسرویس",
+  "role": "manager",
+  "learnerRole": "Software Architect",
+  "situation": "A five-engineer team runs one Laravel application. An architect proposes splitting it into microservices. The learner must compare the options, state the trade-offs, and defend a recommendation against challenge.",
+  "situationPersian": "یک تیم پنج‌نفره یک برنامهٔ لاراول را اداره می‌کند. یک معمار پیشنهاد تقسیم آن به میکروسرویس‌ها را داده است. شما باید گزینه‌ها را مقایسه کنید، موازنه‌ها را بیان کنید و از پیشنهاد خود در برابر چالش دفاع کنید.",
+  "cefrLevel": "C1",
+  "domainTags": [
+    "technical"
+  ],
+  "estimatedDuration": 18,
+  "concepts": [
+    {
+      "id": "monolith-vs-microservices",
+      "term": "modular monolith vs microservices",
+      "termPersian": "مونولیت ماژولار در برابر میکروسرویس",
+      "facts": [
+        "A modular monolith keeps one deployable unit with enforced internal module boundaries.",
+        "Microservices deploy independently, which allows separate scaling and separate release cycles.",
+        "Splitting into services replaces in-process calls with network calls, which introduces latency, partial failure and retries.",
+        "Distributed systems make transactions across services harder, often requiring eventual consistency instead of a single database transaction.",
+        "Microservices add operational cost: deployment, monitoring, tracing and on-call across many services.",
+        "Team size and deployment pain are common reasons to split; a small team with one release cadence usually gains little."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "compare",
+      "objective": "Compare the two options on at least two concrete dimensions.",
+      "objectivePersian": "دو گزینه را دست‌کم در دو بُعد مشخص مقایسه کنید.",
+      "aiOpening": "I keep hearing we should move to microservices. Before I approve anything — what's the actual difference for us?",
+      "expects": [
+        "compare"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "monolith-vs-microservices"
+      ],
+      "hint": "Useful dimensions: deployment, scaling, failure modes, data consistency, operational cost, team size.",
+      "hintPersian": "ابعاد مفید: استقرار، مقیاس‌پذیری، حالت‌های خرابی، سازگاری داده، هزینهٔ عملیاتی، اندازهٔ تیم."
+    },
+    {
+      "id": "tradeoff",
+      "objective": "State the main trade-off honestly, including the cost of the option you prefer.",
+      "objectivePersian": "موازنهٔ اصلی را صادقانه بیان کنید، از جمله هزینهٔ گزینه‌ای که ترجیح می‌دهید.",
+      "aiOpening": "Fine. But everyone says microservices scale better. What's the catch?",
+      "expects": [
+        "explain",
+        "respond-objection"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "monolith-vs-microservices"
+      ]
+    },
+    {
+      "id": "recommend",
+      "objective": "Make a clear recommendation for THIS team and defend it when challenged.",
+      "objectivePersian": "برای همین تیم یک پیشنهاد روشن بدهید و هنگام به‌چالش‌کشیده‌شدن از آن دفاع کنید.",
+      "aiOpening": "So what do you actually recommend for a team of five? And don't hedge — I need a decision I can defend upstairs.",
+      "expects": [
+        "solution",
+        "respond-objection"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "monolith-vs-microservices"
+      ],
+      "audience": "an engineering manager who will repeat your reasoning to the leadership team"
+    }
+  ],
+  "completionCriteria": "The learner compared the options on concrete dimensions, named the trade-off including the cost of their own choice, and defended a recommendation."
+}
