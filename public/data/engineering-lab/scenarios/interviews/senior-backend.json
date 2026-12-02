@@ -1,0 +1,121 @@
+{
+  "id": "interview-senior-backend",
+  "title": "Interview: Senior Backend Engineer",
+  "titlePersian": "مصاحبه: مهندس ارشد بک‌اند",
+  "role": "interviewer",
+  "learnerRole": "Candidate for a Senior Backend Engineer role",
+  "situation": "A technical interview for a senior backend position. The interviewer asks one question, then follows it wherever the candidate's answer leads: a follow-up, a request to clarify something the candidate said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ فنی برای جایگاه ارشد بک‌اند. مصاحبه‌کننده یک پرسش می‌پرسد و سپس آن را هر جا که پاسخ شما ببرد دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی چیزی که گفته‌اید، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "C1",
+  "domainTags": [
+    "technical",
+    "business"
+  ],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "idempotency",
+      "term": "idempotency",
+      "termPersian": "خودتوانی (idempotency)",
+      "facts": [
+        "An idempotent operation produces the same result whether it is applied once or many times.",
+        "Retries are safe on an idempotent endpoint, which matters because a client cannot tell a lost response from a lost request.",
+        "A common implementation is an idempotency key supplied by the client and stored with the first result, so a repeat of the same key returns that stored result instead of acting again.",
+        "GET and PUT are idempotent by definition in HTTP; POST is not, which is why payment and order-creation endpoints usually need an explicit key.",
+        "Idempotency is not the same as deduplication at the database level: a unique constraint prevents a duplicate row but still returns an error rather than the original result.",
+        "Storing the key without storing the response means a retry is rejected rather than satisfied, which breaks the client just as badly."
+      ]
+    },
+    {
+      "id": "queue-vs-sync",
+      "term": "synchronous call vs background queue",
+      "termPersian": "فراخوانی همگام در برابر صف پس‌زمینه",
+      "facts": [
+        "A synchronous call returns the result in the same request, so the caller learns immediately whether it succeeded.",
+        "Moving work to a queue returns faster but the caller no longer learns the outcome in that request, so the result has to be reported some other way.",
+        "A queue adds operational cost: the job can fail after the response was already sent, so retries, dead-letter handling and monitoring become necessary.",
+        "Queues smooth bursts: a spike that would time out synchronously can be absorbed and processed at a steady rate.",
+        "Work that the user is waiting to see is usually a poor fit for a queue; work that is slow and can complete later is a good fit."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening question with a clear, structured explanation.",
+      "objectivePersian": "به پرسش آغازین با توضیحی روشن و ساختارمند پاسخ دهید.",
+      "aiOpening": "Thanks for making the time. Let's start with something practical: what does it mean for an API endpoint to be idempotent, and why would you care?",
+      "expects": [
+        "explain"
+      ],
+      "maxTurns": 3,
+      "conceptIds": [
+        "idempotency"
+      ],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Define it first, then say what problem it solves in production. A concrete example beats a definition alone.",
+      "hintPersian": "اول تعریف کنید، سپس بگویید چه مشکلی را در محیط واقعی حل می‌کند. یک نمونهٔ مشخص از تعریف تنها بهتر است."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Answer the follow-up with a concrete mechanism, not a restatement.",
+      "objectivePersian": "به پرسش تکمیلی با یک سازوکار مشخص پاسخ دهید، نه تکرار گفتهٔ قبلی.",
+      "aiOpening": "Right. So concretely — I send the same payment request twice because my connection dropped. Walk me through what your implementation actually does on the second request.",
+      "expects": [
+        "explain",
+        "solution"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "Hold on — a moment ago you said something I want to pin down. Can you be precise about what exactly gets stored, and what happens if it is stored but the original response was not?",
+      "expects": [
+        "clarify",
+        "explain"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "idempotency"
+      ],
+      "hint": "Being asked to clarify is not being told you are wrong. Restate the point more precisely rather than abandoning it.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. نکته را دقیق‌تر بازگو کنید، نه آنکه رهایش کنید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back on that. In my experience a unique constraint on the database does the same job with far less machinery. Why build anything more?",
+      "expects": [
+        "respond-objection"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "idempotency"
+      ],
+      "audience": "an interviewer who is testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare two designs and name the cost of the one you prefer.",
+      "objectivePersian": "دو طراحی را مقایسه کنید و هزینهٔ گزینه‌ای را که ترجیح می‌دهید نام ببرید.",
+      "aiOpening": "Last one. The payment call takes about four seconds. Would you keep it synchronous or push it onto a background queue — and what do you give up either way?",
+      "expects": [
+        "compare",
+        "respond-objection"
+      ],
+      "maxTurns": 4,
+      "conceptIds": [
+        "queue-vs-sync"
+      ],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate explained the concept, gave a concrete mechanism, clarified under pressure without abandoning a correct point, responded to disagreement with a reason, and compared two designs including the cost of their own choice."
+}

@@ -11,7 +11,8 @@
       "domainTags": [
         "technical"
       ],
-      "estimatedDuration": 15
+      "estimatedDuration": 15,
+      "kind": "simulation"
     },
     {
       "id": "code-review",
@@ -23,7 +24,8 @@
       "domainTags": [
         "technical"
       ],
-      "estimatedDuration": 15
+      "estimatedDuration": 15,
+      "kind": "simulation"
     },
     {
       "id": "architecture-debate",
@@ -35,7 +37,8 @@
       "domainTags": [
         "technical"
       ],
-      "estimatedDuration": 18
+      "estimatedDuration": 18,
+      "kind": "simulation"
     },
     {
       "id": "agent-instruction",
@@ -47,7 +50,8 @@
       "domainTags": [
         "technical"
       ],
-      "estimatedDuration": 15
+      "estimatedDuration": 15,
+      "kind": "simulation"
     },
     {
       "id": "incident-comms",
@@ -60,7 +64,71 @@
         "technical",
         "business"
       ],
-      "estimatedDuration": 18
+      "estimatedDuration": 18,
+      "kind": "simulation"
+    },
+    {
+      "id": "interview-senior-backend",
+      "title": "Interview: Senior Backend Engineer",
+      "titlePersian": "مصاحبه: مهندس ارشد بک‌اند",
+      "kind": "interview",
+      "status": "live",
+      "file": "interviews/senior-backend.json",
+      "cefrLevel": "C1",
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "interview-laravel",
+      "title": "Interview: PHP/Laravel Developer",
+      "titlePersian": "مصاحبه: توسعه‌دهندهٔ PHP/لاراول",
+      "kind": "interview",
+      "status": "planned"
+    },
+    {
+      "id": "interview-architect",
+      "title": "Interview: Software Architect",
+      "titlePersian": "مصاحبه: معمار نرم‌افزار",
+      "kind": "interview",
+      "status": "planned"
+    },
+    {
+      "id": "interview-system-design",
+      "title": "Interview: System Design",
+      "titlePersian": "مصاحبه: طراحی سامانه",
+      "kind": "interview",
+      "status": "planned"
+    },
+    {
+      "id": "interview-database",
+      "title": "Interview: Database and Performance",
+      "titlePersian": "مصاحبه: پایگاه داده و کارایی",
+      "kind": "interview",
+      "status": "planned"
+    },
+    {
+      "id": "interview-problem-solving",
+      "title": "Interview: Problem Solving",
+      "titlePersian": "مصاحبه: حل مسئله",
+      "kind": "interview",
+      "status": "planned"
+    },
+    {
+      "id": "interview-behavioral",
+      "title": "Interview: Behavioral",
+      "titlePersian": "مصاحبه: رفتاری",
+      "kind": "interview",
+      "status": "planned"
+    },
+    {
+      "id": "interview-remote",
+      "title": "Interview: Remote Engineering Team",
+      "titlePersian": "مصاحبه: تیم مهندسی دورکار",
+      "kind": "interview",
+      "status": "planned"
     }
   ]
 }

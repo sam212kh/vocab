@@ -31,6 +31,7 @@ const TITLES: Record<string, string> = {
     'engineering-lab': 'Engineering Lab',
     'engineering-lab-module': 'Engineering Lab',
     'engineering-lab-scenario': 'Engineering Simulation',
+    'engineering-lab-daily': 'Daily Engineering Challenge',
     'prompt-workshop': 'Prompt Workshop',
     'prompt-workshop-challenge': 'Prompt Workshop',
     'career-english': 'Career English',

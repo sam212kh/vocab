@@ -1,0 +1,11 @@
+{
+  "id": "d-bug-duplicate",
+  "kind": "explain-bug",
+  "title": "Explain a double-charge to a client",
+  "titlePersian": "یک برداشت دوباره را به مشتری توضیح دهید",
+  "prompt": "A retry on a payment endpoint charged about thirty customers twice. The money has been refunded. Explain it to the non-technical client, without jargon and without blaming anyone.",
+  "promptPersian": "یک retry روی نقطهٔ پایانی پرداخت باعث شد حدود سی مشتری دو بار پرداخت کنند. پول بازگردانده شده است. آن را برای مشتری غیرفنی، بدون اصطلاح تخصصی و بدون مقصر دانستن کسی توضیح دهید.",
+  "estimatedMinutes": 8,
+  "status": "live",
+  "audience": "a non-technical business client with no engineering vocabulary"
+}

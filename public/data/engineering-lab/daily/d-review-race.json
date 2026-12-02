@@ -1,0 +1,22 @@
+{
+  "id": "d-review-race",
+  "kind": "review-snippet",
+  "title": "Review this counter update",
+  "titlePersian": "این به‌روزرسانی شمارنده را بازبینی کنید",
+  "prompt": "Review this code. Two requests can arrive at the same moment. Say what goes wrong, why it is hard to reproduce, and what you would change.",
+  "promptPersian": "این کد را بازبینی کنید. دو درخواست می‌توانند هم‌زمان برسند. بگویید چه اشتباه پیش می‌آید، چرا بازتولیدش دشوار است و چه تغییری می‌دهید.",
+  "estimatedMinutes": 8,
+  "status": "live",
+  "concept": {
+    "id": "race-condition",
+    "term": "race condition",
+    "termPersian": "وضعیت رقابتی",
+    "facts": [
+      "A race condition is a bug whose outcome depends on the timing of concurrent operations.",
+      "Read-then-write without a lock or an atomic operation lets two requests both read the old value.",
+      "The symptom is usually intermittent and disappears under a debugger or low load.",
+      "A database transaction alone does not prevent it unless the isolation level or an explicit lock covers the read."
+    ]
+  },
+  "snippet": "public function claim(Coupon $coupon)\n{\n    if ($coupon->remaining > 0) {\n        $coupon->remaining = $coupon->remaining - 1;\n        $coupon->save();\n\n        return response()->json(['ok' => true]);\n    }\n\n    return response()->json(['ok' => false], 409);\n}"
+}

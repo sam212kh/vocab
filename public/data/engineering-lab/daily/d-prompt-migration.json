@@ -1,0 +1,11 @@
+{
+  "id": "d-prompt-migration",
+  "kind": "improve-prompt",
+  "title": "Improve a weak prompt",
+  "titlePersian": "یک دستور ضعیف را بهتر کنید",
+  "prompt": "Here is a weak instruction someone gave an AI agent: \"clean up the user service\". Rewrite it so an agent could act on it safely. Assume a Laravel app with partial test coverage.",
+  "promptPersian": "این یک دستور ضعیف است که کسی به عامل هوش مصنوعی داده: «سرویس کاربر را تمیز کن». آن را طوری بازنویسی کنید که عامل بتواند با ایمنی اجرایش کند. فرض کنید یک برنامهٔ لاراول با پوشش تست ناقص.",
+  "estimatedMinutes": 8,
+  "status": "live",
+  "challengeId": "safe-refactor"
+}

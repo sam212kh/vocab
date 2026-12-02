@@ -1,0 +1,11 @@
+{
+  "id": "d-prompt-bugfix",
+  "kind": "improve-prompt",
+  "title": "Improve a weak bug-fix prompt",
+  "titlePersian": "یک دستور ضعیف رفع اشکال را بهتر کنید",
+  "prompt": "Here is a weak instruction: \"fix the login bug\". Rewrite it so an agent would investigate before changing anything. You know only that some users get logged out after about an hour.",
+  "promptPersian": "این یک دستور ضعیف است: «اشکال ورود را رفع کن». آن را طوری بازنویسی کنید که عامل پیش از تغییر دادن چیزی بررسی کند. فقط می‌دانید بعضی کاربران پس از حدود یک ساعت از سیستم خارج می‌شوند.",
+  "estimatedMinutes": 8,
+  "status": "live",
+  "challengeId": "failing-test"
+}

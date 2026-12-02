@@ -1,0 +1,11 @@
+{
+  "id": "d-bug-timezone",
+  "kind": "explain-bug",
+  "title": "Explain a production bug to your manager",
+  "titlePersian": "یک اشکال محیط عملیاتی را به مدیرتان توضیح دهید",
+  "prompt": "Last night, scheduled reports went out with yesterday's data for users outside your timezone. Explain to your engineering manager what happened, who was affected, and what you are doing about it.",
+  "promptPersian": "دیشب گزارش‌های زمان‌بندی‌شده برای کاربران خارج از منطقهٔ زمانی شما با دادهٔ دیروز ارسال شد. به مدیر مهندسی خود توضیح دهید چه شد، چه کسانی تأثیر دیدند و چه می‌کنید.",
+  "estimatedMinutes": 8,
+  "status": "live",
+  "audience": "your engineering manager — technical, but wants impact and next steps first"
+}

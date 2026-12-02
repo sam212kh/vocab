@@ -1,4 +1,12 @@
-import type { LabLesson, LabManifest, LabModuleManifest, LabScenario, LabScenarioManifestEntry } from '../types/engineeringLab'
+import type {
+    LabDailyItem,
+    LabDailyManifestEntry,
+    LabLesson,
+    LabManifest,
+    LabModuleManifest,
+    LabScenario,
+    LabScenarioManifestEntry,
+} from '../types/engineeringLab'
 import type { PromptChallenge, PromptChallengeManifestEntry } from '../types/promptWorkshop'
 
 /** Per-session cache, same pattern as careerContent.ts. */
@@ -179,6 +187,65 @@ export function loadPromptChallenge(entry: Pick<PromptChallengeManifestEntry, 'i
     })
 
     challengeCache.set(file, pending)
+
+    return pending
+}
+
+/* ---------------- daily engineering challenge ---------------- */
+
+let dailyManifestPromise: Promise<LabDailyManifestEntry[]> | null = null
+const dailyCache = new Map<string, Promise<LabDailyItem>>()
+
+export function clearLabDailyCache(): void {
+    dailyManifestPromise = null
+    dailyCache.clear()
+}
+
+export function loadDailyManifest(): Promise<LabDailyManifestEntry[]> {
+    if (!dailyManifestPromise) {
+        dailyManifestPromise = (async () => {
+            const response = await fetch(`${BASE}/daily/manifest.json`)
+
+            if (!response.ok) throw new Error(`Could not load the daily challenge (${response.status})`)
+
+            const manifest = (await response.json()) as { version: number; items: LabDailyManifestEntry[] }
+
+            if (!manifest || !Array.isArray(manifest.items)) throw new Error('Invalid daily challenge manifest format')
+
+            return manifest.items
+        })().catch(error => {
+            dailyManifestPromise = null
+            throw error
+        })
+    }
+
+    return dailyManifestPromise
+}
+
+export function loadDailyItem(entry: Pick<LabDailyManifestEntry, 'id' | 'file'>): Promise<LabDailyItem> {
+    if (!entry.file) return Promise.reject(new Error(`Daily item ${entry.id} has no content yet`))
+
+    const file = entry.file.replace(/^\.\//, '').replace(/^\//, '')
+    const cached = dailyCache.get(file)
+
+    if (cached) return cached
+
+    const pending = (async () => {
+        const response = await fetch(`${BASE}/daily/${file}`)
+
+        if (!response.ok) throw new Error(`Failed to load daily item ${entry.id} (${response.status})`)
+
+        const raw = (await response.json()) as LabDailyItem
+
+        if (!raw || typeof raw !== 'object' || !raw.prompt) throw new Error(`Invalid daily item format: ${entry.id}`)
+
+        return raw
+    })().catch(error => {
+        dailyCache.delete(file)
+        throw error
+    })
+
+    dailyCache.set(file, pending)
 
     return pending
 }

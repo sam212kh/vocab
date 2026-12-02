@@ -1,0 +1,21 @@
+{
+  "id": "d-explain-index",
+  "kind": "explain-concept",
+  "title": "Explain what an index costs",
+  "titlePersian": "توضیح دهید ایندکس چه هزینه‌ای دارد",
+  "prompt": "In 4-6 sentences, explain to another engineer what a database index gives you and what it costs. Do not only say it makes queries faster.",
+  "promptPersian": "در ۴ تا ۶ جمله برای یک مهندس دیگر توضیح دهید ایندکس پایگاه داده چه به شما می‌دهد و چه هزینه‌ای دارد. فقط نگویید کوئری را سریع‌تر می‌کند.",
+  "estimatedMinutes": 6,
+  "status": "live",
+  "concept": {
+    "id": "index-tradeoff",
+    "term": "database index trade-off",
+    "termPersian": "موازنهٔ ایندکس پایگاه داده",
+    "facts": [
+      "An index lets the database find matching rows without scanning the whole table.",
+      "Every index must be updated on insert, update and delete, so writes get slower.",
+      "An index costs storage, and an unused index costs that storage for nothing.",
+      "Indexes help most on columns used in WHERE, JOIN and ORDER BY clauses with high selectivity."
+    ]
+  }
+}

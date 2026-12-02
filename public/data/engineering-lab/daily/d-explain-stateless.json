@@ -1,0 +1,21 @@
+{
+  "id": "d-explain-stateless",
+  "kind": "explain-concept",
+  "title": "Explain why a service should be stateless",
+  "titlePersian": "توضیح دهید چرا سرویس باید بدون حالت باشد",
+  "prompt": "Explain to a teammate what a stateless service is and why it matters when you add a second server. Say where the state goes instead.",
+  "promptPersian": "برای هم‌تیمی توضیح دهید سرویس بدون حالت چیست و چرا وقتی سرور دوم را اضافه می‌کنید اهمیت دارد. بگویید حالت به‌جای آن کجا می‌رود.",
+  "estimatedMinutes": 6,
+  "status": "live",
+  "concept": {
+    "id": "stateless",
+    "term": "stateless service",
+    "termPersian": "سرویس بدون حالت",
+    "facts": [
+      "A stateless service keeps no client session data between requests in its own memory.",
+      "Because any instance can serve any request, stateless services scale horizontally by adding instances.",
+      "State has to live somewhere: usually a shared store such as a database, cache or token.",
+      "A service that holds session state in local memory breaks when the load balancer sends the next request elsewhere."
+    ]
+  }
+}

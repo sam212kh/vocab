@@ -1,0 +1,22 @@
+{
+  "id": "d-review-nplus1",
+  "kind": "review-snippet",
+  "title": "Review this controller",
+  "titlePersian": "این کنترلر را بازبینی کنید",
+  "prompt": "Review this code as you would on a pull request. Say what the problem is, why it matters in production, and what you would change. Be specific and be kind.",
+  "promptPersian": "این کد را همان‌گونه که در یک pull request می‌کردید بازبینی کنید. بگویید مشکل چیست، چرا در محیط واقعی مهم است و چه تغییری می‌دهید. مشخص و محترمانه.",
+  "estimatedMinutes": 8,
+  "status": "live",
+  "concept": {
+    "id": "n-plus-one-daily",
+    "term": "N+1 query problem",
+    "termPersian": "مسئلهٔ کوئری N+۱",
+    "facts": [
+      "Querying inside a loop over a result set issues one query per row.",
+      "The query count grows with the data, so the endpoint degrades as the table grows.",
+      "Eager loading fetches the related rows in one extra query instead of one per row.",
+      "Small test data hides the problem, so the code can pass tests and still be slow in production."
+    ]
+  },
+  "snippet": "public function index()\n{\n    $posts = Post::latest()->take(50)->get();\n\n    return $posts->map(fn ($post) => [\n        'title'  => $post->title,\n        'author' => $post->author->name,   // relation inside the loop\n        'tags'   => $post->tags->pluck('name'),\n    ]);\n}"
+}

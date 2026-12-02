@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 
 import { createVersionedRepository } from '../persistence/versionedStorage'
 
-import type { LabScenarioState, LabTurn } from '../types/engineeringLab'
+import type { LabDailyState, LabScenarioState, LabTurn } from '../types/engineeringLab'
 import type { PromptAttemptState } from '../types/promptWorkshop'
 
 /**
@@ -30,6 +30,8 @@ export interface LabState {
     scenarios: Record<string, LabScenarioState>
     /** Prompt Workshop attempts. `submissions` is what unlocks the reference prompt, so it is persisted. */
     prompts: Record<string, PromptAttemptState>
+    /** Daily challenge: which item today's is, what has been served, and the streak. */
+    daily: LabDailyState | null
 }
 
 export const LAB_STORAGE_KEY = 'english-upgrade-engineering-lab'
@@ -42,6 +44,7 @@ const MAX_TURN_LENGTH = 4000
 const MAX_PROMPT_ATTEMPTS = 12
 const MAX_SUBMISSIONS = 8
 const MAX_PROMPT_LENGTH = 8000
+const MAX_SEEN = 120
 
 function sanitizeTurn(raw: unknown): LabTurn | null {
     if (!raw || typeof raw !== 'object') return null
@@ -110,8 +113,32 @@ function sanitizePromptAttempt(raw: unknown): PromptAttemptState | null {
     }
 }
 
+/**
+ * A corrupt daily state must not hand out a fake streak. Anything unreadable resets the
+ * counters rather than guessing: an invented streak is worse than a lost one.
+ */
+function sanitizeDaily(raw: unknown): LabDailyState | null {
+    if (!raw || typeof raw !== 'object') return null
+
+    const value = raw as Partial<LabDailyState>
+    const day = (key: unknown) => (typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key) ? key : null)
+
+    const lastCompletedDay = day(value.lastCompletedDay)
+    const streak = typeof value.streak === 'number' && Number.isFinite(value.streak) && value.streak > 0 ? Math.floor(value.streak) : 0
+
+    return {
+        day: day(value.day) ?? '',
+        itemId: typeof value.itemId === 'string' ? value.itemId : '',
+        completedDay: day(value.completedDay),
+        seen: (Array.isArray(value.seen) ? value.seen : []).filter((id): id is string => typeof id === 'string' && !!id).slice(-MAX_SEEN),
+        /* A streak with no last-completed day cannot be true, so it is dropped. */
+        streak: lastCompletedDay ? streak : 0,
+        lastCompletedDay,
+    }
+}
+
 export function migrateLabState(raw: unknown): LabState {
-    const empty: LabState = { modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {} }
+    const empty: LabState = { modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {}, daily: null }
 
     if (!raw || typeof raw !== 'object') return empty
 
@@ -148,13 +175,13 @@ export function migrateLabState(raw: unknown): LabState {
         if (sanitized) prompts[id] = sanitized
     }
 
-    return { modules, last, drafts, scenarios, prompts }
+    return { modules, last, drafts, scenarios, prompts, daily: sanitizeDaily(value.daily) }
 }
 
 const repository = createVersionedRepository<LabState>({
     key: LAB_STORAGE_KEY,
     version: LAB_STORAGE_VERSION,
-    defaultValue: () => ({ modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {} }),
+    defaultValue: () => ({ modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {}, daily: null }),
     migrate: migrateLabState,
 })
 
@@ -239,10 +266,19 @@ export const useEngineeringLabStore = defineStore('engineeringLab', () => {
         save()
     }
 
-    function clear() {
-        state.value = { modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {} }
+    function dailyState(): LabDailyState | null {
+        return state.value.daily
+    }
+
+    function saveDaily(next: LabDailyState) {
+        state.value.daily = { ...next, seen: next.seen.slice(-MAX_SEEN) }
         save()
     }
 
-    return { state, visit, completeStep, stepsDone, draftFor, setDraft, scenarioState, saveScenario, resetScenario, promptAttempt, savePromptAttempt, clear }
+    function clear() {
+        state.value = { modules: {}, last: null, drafts: {}, scenarios: {}, prompts: {}, daily: null }
+        save()
+    }
+
+    return { state, visit, completeStep, stepsDone, draftFor, setDraft, scenarioState, saveScenario, resetScenario, promptAttempt, savePromptAttempt, dailyState, saveDaily, clear }
 })

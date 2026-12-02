@@ -1,0 +1,287 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+import LabAnswerFeedback from '../components/lab/LabAnswerFeedback.vue'
+import StateBlock from '../components/ui/StateBlock.vue'
+import { evaluateLabAnswer, sendPromptEvaluation } from '../services/aiClient'
+import { resolveExplanationLanguage } from '../services/conversationService'
+import { loadDailyItem, loadDailyManifest, loadPromptChallenge, loadPromptManifest } from '../services/engineeringLabContent'
+import { buildLabAnswerRequest, outcomeFromEvaluation, requestLabAnswerEvaluation } from '../services/labAnswerEvaluation'
+import { completeDaily, currentStreak, dayKey, emptyDailyState, evaluatorFor, poolProgress, selectDaily } from '../services/labDaily'
+import { evidenceForLabAnswer } from '../services/labEvidence'
+import { labNumber } from '../services/labLocale'
+import { useLocale } from '../services/locale'
+import { dimensionsFor, evidenceForPromptAttempt } from '../services/promptWorkshop'
+import { requestPromptEvaluation } from '../services/promptWorkshopService'
+import { useAISettingsStore } from '../stores/aiSettings'
+import { useEngineeringLabStore } from '../stores/engineeringLab'
+import { useLearnerProfileStore } from '../stores/learnerProfile'
+import { useLearningEvidenceStore } from '../stores/learningEvidence'
+import { usePerformanceStore } from '../stores/performance'
+
+import type { LabAnswerEvaluation, PromptEvaluationResult } from '../services/aiClient'
+import type { LabDailyItem, LabDailyState } from '../types/engineeringLab'
+
+const { t, isPersian } = useLocale()
+const n = (value: number) => labNumber(value, isPersian.value)
+const lab = useEngineeringLabStore()
+const ledger = useLearningEvidenceStore()
+const performance = usePerformanceStore()
+const aiSettings = useAISettingsStore()
+const learnerProfile = useLearnerProfileStore()
+
+const status = ref<'loading' | 'ready' | 'error' | 'empty'>('loading')
+const item = ref<LabDailyItem | null>(null)
+const state = ref<LabDailyState>(emptyDailyState())
+const progress = ref({ seen: 0, total: 0 })
+const alreadyDone = ref(false)
+
+const draft = ref('')
+const sending = ref(false)
+const message = ref('')
+const answerResult = ref<{ evaluation: LabAnswerEvaluation; provider: string; model: string; fallbackUsed: boolean } | null>(null)
+const promptResult = ref<PromptEvaluationResult | null>(null)
+/** Dimensions to judge an `improve-prompt` item against, borrowed from its workshop challenge. */
+const promptDimensions = ref<string[]>([])
+
+const today = dayKey(new Date())
+
+async function load() {
+    status.value = 'loading'
+
+    try {
+        const pool = await loadDailyManifest()
+        const selection = selectDaily(pool, lab.dailyState() ?? emptyDailyState(), today)
+
+        if (!selection) { status.value = 'empty'; return }
+
+        /* Persist the choice immediately: today's task must not change on the next load. */
+        lab.saveDaily(selection.state)
+        state.value = selection.state
+        alreadyDone.value = selection.done
+        progress.value = poolProgress(pool, selection.state)
+        item.value = await loadDailyItem(selection.item)
+
+        if (item.value.kind === 'improve-prompt' && item.value.challengeId) {
+            const entry = (await loadPromptManifest()).find(candidate => candidate.id === item.value?.challengeId)
+
+            promptDimensions.value = entry?.file ? dimensionsFor(await loadPromptChallenge(entry)) : []
+        }
+
+        status.value = 'ready'
+    } catch {
+        status.value = 'error'
+    }
+}
+
+void load()
+
+const streak = computed(() => currentStreak(state.value, today))
+const settings = () => ({
+    provider: aiSettings.settings.provider,
+    model: aiSettings.settings.model,
+    allowFallback: aiSettings.settings.allowFallback,
+    explanationLanguage: resolveExplanationLanguage(),
+})
+
+function markDone() {
+    const next = completeDaily(state.value, today)
+
+    state.value = next
+    lab.saveDaily(next)
+    alreadyDone.value = true
+}
+
+async function submitAnswer(active: LabDailyItem, text: string) {
+    const result = await requestLabAnswerEvaluation(
+        evaluateLabAnswer,
+        buildLabAnswerRequest(
+            { prompt: active.prompt, ...(active.audience ? { audience: active.audience } : {}) },
+            active.concept ?? null,
+            text,
+            'text',
+            { ...settings(), selfReportedLevel: learnerProfile.profile.selfReportedLevel ?? '' },
+        ),
+    )
+
+    /* An empty answer never reaches the gateway, so it is not an outage either. */
+    if (result.source === 'rejected') return
+    if (result.source !== 'ai') { message.value = result.message; return }
+
+    answerResult.value = result
+
+    const { evidence, performance: events } = evidenceForLabAnswer({
+        moduleKey: `engineering-lab/daily/${active.id}`,
+        objectiveId: active.kind,
+        ctx: `daily:${active.id}`,
+        level: 'application',
+        inputMethod: 'text',
+        independent: true,
+        verified: true,
+        outcome: outcomeFromEvaluation(result.evaluation, active.concept?.id),
+    })
+
+    ledger.recordMany(evidence)
+    for (const event of events) performance.record(event)
+    markDone()
+}
+
+async function submitPrompt(active: LabDailyItem, text: string) {
+    const result = await requestPromptEvaluation(sendPromptEvaluation, {
+        /* The daily item is its own brief; only the dimensions are borrowed from the challenge. */
+        challenge: { brief: active.prompt, context: [] },
+        learnerPrompt: text,
+        dimensions: promptDimensions.value,
+        ...settings(),
+    })
+
+    if (result.source !== 'ai') { message.value = result.message; return }
+
+    promptResult.value = result.evaluation
+
+    const { evidence, performance: events } = evidenceForPromptAttempt({
+        challengeId: `daily/${active.id}`,
+        evaluation: result.evaluation,
+        afterReveal: false,
+    })
+
+    ledger.recordMany(evidence)
+    for (const event of events) performance.record(event)
+    markDone()
+}
+
+async function submit() {
+    const active = item.value
+
+    if (!active || sending.value || !draft.value.trim() || !aiSettings.settings.enabled) return
+
+    sending.value = true
+    message.value = ''
+    answerResult.value = null
+    promptResult.value = null
+
+    try {
+        if (evaluatorFor(active) === 'prompt' && promptDimensions.value.length) await submitPrompt(active, draft.value.trim())
+        else await submitAnswer(active, draft.value.trim())
+    } finally {
+        sending.value = false
+    }
+}
+
+function retry() {
+    answerResult.value = null
+    promptResult.value = null
+    message.value = ''
+}
+
+const verdictLabel = (verdict: string) =>
+    verdict === 'met' ? t('lab.pw.met') : verdict === 'partly' ? t('lab.pw.partly') : verdict === 'missing' ? t('lab.pw.missing') : t('lab.pw.cannotJudge')
+</script>
+
+<template>
+    <div class="mx-auto flex max-w-3xl flex-col gap-5">
+        <RouterLink to="/engineering-lab" class="inline-flex min-h-11 items-center text-sm font-medium text-accent-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30">
+            {{ isPersian ? '→' : '←' }} {{ t('lab.back') }}
+        </RouterLink>
+
+        <StateBlock v-if="status === 'loading'" kind="loading" :title="t('lab.daily.heading')" />
+        <StateBlock v-else-if="status === 'error'" kind="error" :title="t('lab.loadError')" :action-label="t('lab.retry')" @action="load" />
+        <StateBlock v-else-if="status === 'empty'" kind="empty" :title="t('lab.daily.empty')" />
+
+        <template v-else-if="item">
+            <header>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">{{ t('lab.daily.heading') }}</h1>
+                <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
+                    <span>{{ streak > 0 ? t('lab.daily.streak', { n: n(streak) }) : t('lab.daily.noStreak') }}</span>
+                    <span>{{ t('lab.daily.pool', { seen: n(progress.seen), total: n(progress.total) }) }}</span>
+                </div>
+            </header>
+
+            <section class="surface p-5" aria-labelledby="daily-task">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="eyebrow text-accent-ink">{{ t(`lab.daily.kind.${item.kind}`) }}</p>
+                    <p class="text-xs text-gray-500">{{ t('lab.daily.minutes', { n: n(item.estimatedMinutes) }) }}</p>
+                </div>
+                <h2 id="daily-task" class="mt-1 text-lg font-semibold text-gray-900">{{ isPersian ? item.titlePersian : item.title }}</h2>
+                <p class="mt-2 text-gray-900" dir="ltr" lang="en">{{ item.prompt }}</p>
+                <p class="fa-text mt-1 text-sm text-gray-600" lang="fa">{{ item.promptPersian }}</p>
+
+                <pre v-if="item.snippet" class="mt-3 overflow-x-auto rounded-xl bg-gray-50 p-3 text-xs text-gray-800" dir="ltr"><code>{{ item.snippet }}</code></pre>
+
+                <p v-if="item.audience" class="mt-3 text-xs text-gray-600">
+                    <span class="font-semibold">{{ t('lab.sc.audience') }}:</span> <span dir="ltr" lang="en">{{ item.audience }}</span>
+                </p>
+                <p class="mt-3 text-xs text-gray-400">{{ t('lab.daily.fixed') }}</p>
+            </section>
+
+            <p v-if="alreadyDone" class="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900" role="status">
+                <span class="font-semibold">{{ t('lab.daily.done') }}</span> — {{ t('lab.daily.doneNote') }}
+            </p>
+
+            <p v-if="!aiSettings.settings.enabled" class="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900" role="note">{{ t('lab.daily.aiOff') }}</p>
+
+            <section aria-labelledby="daily-answer">
+                <h2 id="daily-answer" class="sr-only">{{ t('lab.daily.submit') }}</h2>
+                <textarea
+                    v-model="draft"
+                    rows="8"
+                    maxlength="4000"
+                    dir="auto"
+                    :disabled="sending || !aiSettings.settings.enabled"
+                    :placeholder="t('lab.daily.placeholder')"
+                    :aria-label="isPersian ? item.titlePersian : item.title"
+                    class="field w-full"
+                />
+                <div class="mt-2 flex flex-wrap items-center gap-3">
+                    <button type="button" class="btn-primary btn-lg" :disabled="!draft.trim() || sending || !aiSettings.settings.enabled" @click="submit">
+                        {{ t('lab.daily.submit') }}
+                    </button>
+                    <span v-if="sending" class="text-sm text-gray-500" role="status">{{ t('lab.daily.evaluating') }}</span>
+                </div>
+            </section>
+
+            <div v-if="message" class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm" role="alert">
+                <p class="text-amber-800">{{ message }}</p>
+                <p class="mt-1 text-xs text-amber-700">{{ t('lab.daily.unavailable') }}</p>
+            </div>
+
+            <LabAnswerFeedback
+                v-if="answerResult"
+                :evaluation="answerResult.evaluation"
+                :provider="answerResult.provider"
+                :model="answerResult.model"
+                :fallback-used="answerResult.fallbackUsed"
+                :can-retry="true"
+                @retry="retry"
+            />
+
+            <!-- improve-prompt items are judged by the Workshop evaluator, shown the same way -->
+            <section v-if="promptResult" class="surface p-5" aria-labelledby="daily-prompt-results">
+                <h2 id="daily-prompt-results" class="text-lg font-semibold text-gray-900">{{ t('lab.pw.results') }}</h2>
+                <p v-if="promptResult.needsHumanCheck" class="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">{{ t('lab.pw.needsCheck') }}</p>
+
+                <ul class="mt-3 space-y-2">
+                    <li v-for="dimension in promptResult.dimensions" :key="dimension.id" class="rounded-xl border border-gray-200 p-3 text-sm">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <span class="font-semibold text-gray-900">{{ t(`lab.pw.dim.${dimension.id}`) }}</span>
+                            <span class="text-xs text-gray-600">{{ verdictLabel(dimension.verdict) }}</span>
+                        </div>
+                        <p v-if="dimension.quote" class="mt-1 text-xs text-gray-500 italic" dir="ltr" lang="en">{{ t('lab.pw.quoted') }} “{{ dimension.quote }}”</p>
+                        <p v-if="dimension.why" class="mt-1 text-gray-800" dir="ltr" lang="en">{{ dimension.why }}</p>
+                        <p v-if="dimension.whyPersian" class="fa-text text-gray-600" lang="fa">{{ dimension.whyPersian }}</p>
+                        <p v-if="dimension.verdict === 'cannot-judge'" class="mt-1 text-xs text-gray-500">{{ t('lab.pw.cannotJudgeWhy') }}</p>
+                    </li>
+                </ul>
+
+                <div v-if="promptResult.nextStep" class="mt-4 rounded-xl bg-accent-soft p-3">
+                    <p class="eyebrow text-accent-ink">{{ t('lab.pw.nextStep') }}</p>
+                    <p class="mt-0.5 text-sm text-gray-900" dir="ltr" lang="en">{{ promptResult.nextStep }}</p>
+                    <p v-if="promptResult.nextStepPersian" class="fa-text text-sm text-gray-700" lang="fa">{{ promptResult.nextStepPersian }}</p>
+                </div>
+
+                <p class="mt-3 text-xs text-gray-400">{{ t('lab.sc.judged') }}</p>
+                <button type="button" class="btn-secondary mt-3" @click="retry">{{ t('lab.daily.again') }}</button>
+            </section>
+        </template>
+    </div>
+</template>

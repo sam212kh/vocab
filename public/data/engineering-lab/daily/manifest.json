@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "d-explain-index",
+      "kind": "explain-concept",
+      "title": "Explain what an index costs",
+      "titlePersian": "توضیح دهید ایندکس چه هزینه‌ای دارد",
+      "estimatedMinutes": 6,
+      "status": "live",
+      "file": "d-explain-index.json"
+    },
+    {
+      "id": "d-explain-stateless",
+      "kind": "explain-concept",
+      "title": "Explain why a service should be stateless",
+      "titlePersian": "توضیح دهید چرا سرویس باید بدون حالت باشد",
+      "estimatedMinutes": 6,
+      "status": "live",
+      "file": "d-explain-stateless.json"
+    },
+    {
+      "id": "d-answer-cache",
+      "kind": "answer-question",
+      "title": "A teammate asks about caching",
+      "titlePersian": "هم‌تیمی دربارهٔ کش می‌پرسد",
+      "estimatedMinutes": 7,
+      "status": "live",
+      "file": "d-answer-cache.json"
+    },
+    {
+      "id": "d-answer-flaky",
+      "kind": "answer-question",
+      "title": "A teammate asks about a flaky test",
+      "titlePersian": "هم‌تیمی دربارهٔ تست ناپایدار می‌پرسد",
+      "estimatedMinutes": 7,
+      "status": "live",
+      "file": "d-answer-flaky.json"
+    },
+    {
+      "id": "d-slack-delay",
+      "kind": "slack-message",
+      "title": "Tell the team a release will slip",
+      "titlePersian": "به تیم بگویید انتشار عقب می‌افتد",
+      "estimatedMinutes": 5,
+      "status": "live",
+      "file": "d-slack-delay.json"
+    },
+    {
+      "id": "d-slack-handover",
+      "kind": "slack-message",
+      "title": "Hand over an incident at end of shift",
+      "titlePersian": "تحویل یک حادثه در پایان شیفت",
+      "estimatedMinutes": 5,
+      "status": "live",
+      "file": "d-slack-handover.json"
+    },
+    {
+      "id": "d-review-nplus1",
+      "kind": "review-snippet",
+      "title": "Review this controller",
+      "titlePersian": "این کنترلر را بازبینی کنید",
+      "estimatedMinutes": 8,
+      "status": "live",
+      "file": "d-review-nplus1.json"
+    },
+    {
+      "id": "d-review-race",
+      "kind": "review-snippet",
+      "title": "Review this counter update",
+      "titlePersian": "این به‌روزرسانی شمارنده را بازبینی کنید",
+      "estimatedMinutes": 8,
+      "status": "live",
+      "file": "d-review-race.json"
+    },
+    {
+      "id": "d-prompt-migration",
+      "kind": "improve-prompt",
+      "title": "Improve a weak prompt",
+      "titlePersian": "یک دستور ضعیف را بهتر کنید",
+      "estimatedMinutes": 8,
+      "status": "live",
+      "file": "d-prompt-migration.json"
+    },
+    {
+      "id": "d-prompt-bugfix",
+      "kind": "improve-prompt",
+      "title": "Improve a weak bug-fix prompt",
+      "titlePersian": "یک دستور ضعیف رفع اشکال را بهتر کنید",
+      "estimatedMinutes": 8,
+      "status": "live",
+      "file": "d-prompt-bugfix.json"
+    },
+    {
+      "id": "d-bug-timezone",
+      "kind": "explain-bug",
+      "title": "Explain a production bug to your manager",
+      "titlePersian": "یک اشکال محیط عملیاتی را به مدیرتان توضیح دهید",
+      "estimatedMinutes": 8,
+      "status": "live",
+      "file": "d-bug-timezone.json"
+    },
+    {
+      "id": "d-bug-duplicate",
+      "kind": "explain-bug",
+      "title": "Explain a double-charge to a client",
+      "titlePersian": "یک برداشت دوباره را به مشتری توضیح دهید",
+      "estimatedMinutes": 8,
+      "status": "live",
+      "file": "d-bug-duplicate.json"
+    },
+    {
+      "id": "d-compare-rest",
+      "kind": "compare-choices",
+      "title": "REST or GraphQL for this API",
+      "titlePersian": "REST یا GraphQL برای این API",
+      "estimatedMinutes": 9,
+      "status": "live",
+      "file": "d-compare-rest.json"
+    },
+    {
+      "id": "d-compare-index",
+      "kind": "compare-choices",
+      "title": "Index it or cache it",
+      "titlePersian": "ایندکس بزنیم یا کش کنیم",
+      "estimatedMinutes": 9,
+      "status": "live",
+      "file": "d-compare-index.json"
+    }
+  ]
+}

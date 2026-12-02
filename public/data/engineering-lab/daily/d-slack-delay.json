@@ -1,0 +1,11 @@
+{
+  "id": "d-slack-delay",
+  "kind": "slack-message",
+  "title": "Tell the team a release will slip",
+  "titlePersian": "به تیم بگویید انتشار عقب می‌افتد",
+  "prompt": "Write a short Slack message telling your team that tomorrow's release will slip by two days because a migration failed on staging. Say the cause, the new date, and what you need from them. Keep it under 80 words.",
+  "promptPersian": "یک پیام کوتاه اسلک بنویسید و به تیم بگویید انتشار فردا دو روز عقب می‌افتد چون یک migration روی staging شکست خورد. علت، تاریخ تازه و آنچه از آن‌ها می‌خواهید را بگویید. زیر ۸۰ کلمه.",
+  "estimatedMinutes": 5,
+  "status": "live",
+  "audience": "your engineering team on Slack — brief, factual, no blame"
+}

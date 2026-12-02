@@ -1,0 +1,21 @@
+{
+  "id": "d-answer-flaky",
+  "kind": "answer-question",
+  "title": "A teammate asks about a flaky test",
+  "titlePersian": "هم‌تیمی دربارهٔ تست ناپایدار می‌پرسد",
+  "prompt": "A teammate writes: \"This test fails maybe one run in ten. Can I just add a retry?\" Answer them honestly, including what a retry would hide.",
+  "promptPersian": "هم‌تیمی می‌نویسد: «این تست شاید یک بار در ده اجرا شکست می‌خورد. می‌توانم فقط یک retry اضافه کنم؟» صادقانه پاسخ دهید، از جمله اینکه retry چه چیزی را پنهان می‌کند.",
+  "estimatedMinutes": 7,
+  "status": "live",
+  "concept": {
+    "id": "race-condition",
+    "term": "race condition",
+    "termPersian": "وضعیت رقابتی",
+    "facts": [
+      "A race condition is a bug whose outcome depends on the timing of concurrent operations.",
+      "Read-then-write without a lock or an atomic operation lets two requests both read the old value.",
+      "The symptom is usually intermittent and disappears under a debugger or low load.",
+      "A database transaction alone does not prevent it unless the isolation level or an explicit lock covers the read."
+    ]
+  }
+}

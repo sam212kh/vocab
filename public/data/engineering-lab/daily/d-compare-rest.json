@@ -1,0 +1,21 @@
+{
+  "id": "d-compare-rest",
+  "kind": "compare-choices",
+  "title": "REST or GraphQL for this API",
+  "titlePersian": "REST یا GraphQL برای این API",
+  "prompt": "Your team is building a new API used by a web app and a mobile app with different data needs. Compare REST and GraphQL for this case, recommend one, and say what you give up.",
+  "promptPersian": "تیم شما یک API تازه می‌سازد که یک برنامهٔ وب و یک برنامهٔ موبایل با نیازهای دادهٔ متفاوت از آن استفاده می‌کنند. REST و GraphQL را برای این مورد مقایسه کنید، یکی را پیشنهاد دهید و بگویید چه چیزی را از دست می‌دهید.",
+  "estimatedMinutes": 9,
+  "status": "live",
+  "concept": {
+    "id": "rest-vs-graphql",
+    "term": "REST vs GraphQL",
+    "termPersian": "REST در برابر GraphQL",
+    "facts": [
+      "REST exposes fixed endpoints that each return a fixed shape; GraphQL exposes one endpoint where the client states the shape it wants.",
+      "GraphQL reduces over-fetching and under-fetching for varied clients, at the cost of a more complex server.",
+      "Caching is simpler in REST because an HTTP cache can key on the URL; GraphQL queries usually post to one URL.",
+      "A GraphQL query written by a client can be arbitrarily expensive, so query cost limits become a server concern."
+    ]
+  }
+}

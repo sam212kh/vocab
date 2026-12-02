@@ -1,0 +1,21 @@
+{
+  "id": "d-answer-cache",
+  "kind": "answer-question",
+  "title": "A teammate asks about caching",
+  "titlePersian": "هم‌تیمی دربارهٔ کش می‌پرسد",
+  "prompt": "A teammate writes: \"The dashboard is slow. Can we just cache it?\" Answer them. You may agree, but say what caching would and would not fix here.",
+  "promptPersian": "هم‌تیمی می‌نویسد: «داشبورد کند است. نمی‌شود فقط کَشَش کنیم؟» پاسخ دهید. می‌توانید موافق باشید، اما بگویید کش اینجا چه چیزی را حل می‌کند و چه چیزی را نه.",
+  "estimatedMinutes": 7,
+  "status": "live",
+  "concept": {
+    "id": "cache-invalidation",
+    "term": "cache invalidation",
+    "termPersian": "باطل‌سازی کش",
+    "facts": [
+      "A cache returns a stored copy, so it can return data that is no longer true.",
+      "Time-based expiry bounds how stale data can be, but does not prevent staleness within that window.",
+      "Invalidating on write keeps the cache fresher but requires knowing every place that writes.",
+      "Caching hides a slow query rather than fixing it, so the underlying cost returns on every cache miss."
+    ]
+  }
+}

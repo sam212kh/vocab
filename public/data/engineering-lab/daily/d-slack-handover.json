@@ -1,0 +1,11 @@
+{
+  "id": "d-slack-handover",
+  "kind": "slack-message",
+  "title": "Hand over an incident at end of shift",
+  "titlePersian": "تحویل یک حادثه در پایان شیفت",
+  "prompt": "Write a short Slack handover: you are going offline mid-incident. Say what is broken, what you already tried, what you did NOT try, and what the next person should do first. Under 90 words.",
+  "promptPersian": "یک تحویل کوتاه در اسلک بنویسید: در میانهٔ یک حادثه آفلاین می‌شوید. بگویید چه چیزی خراب است، چه چیزی را امتحان کرده‌اید، چه چیزی را امتحان نکرده‌اید و نفر بعدی اول چه کند. زیر ۹۰ کلمه.",
+  "estimatedMinutes": 5,
+  "status": "live",
+  "audience": "the engineer taking over from you, who has no context at all"
+}

@@ -195,11 +195,20 @@ export interface LabScenario extends ContentMetadata {
     completionCriteria: string
 }
 
+/**
+ * An interview runs on the same engine as a simulation — same steps, same turn budget, same
+ * evidence — so Track C adds content, not a second engine. `kind` only changes how it is
+ * listed and which extra validation rules apply.
+ */
+export type LabScenarioKind = 'simulation' | 'interview'
+
 export interface LabScenarioManifestEntry extends ContentMetadata {
     id: string
     title: string
     titlePersian: string
     status: LabStatus
+    /** Defaults to 'simulation' when absent, so existing scenario files need no change. */
+    kind?: LabScenarioKind
     file?: string
 }
 
@@ -230,4 +239,71 @@ export interface LabScenarioState {
     hintedSteps: string[]
     /** Steps whose objective the learner met unaided. */
     metSteps: string[]
+}
+
+/* ---------------- daily engineering challenge ---------------- */
+
+/**
+ * One short daily task. Each kind routes to an evaluator that ALREADY exists:
+ * `improve-prompt` → /api/ai/evaluate-prompt, everything else → /api/ai/lab-evaluate-answer.
+ * No new gateway endpoint, so the honesty rules of those two apply unchanged.
+ */
+export type LabDailyKind =
+    | 'explain-concept'
+    | 'answer-question'
+    | 'slack-message'
+    | 'review-snippet'
+    | 'improve-prompt'
+    | 'explain-bug'
+    | 'compare-choices'
+
+export const LAB_DAILY_KINDS: LabDailyKind[] = [
+    'explain-concept',
+    'answer-question',
+    'slack-message',
+    'review-snippet',
+    'improve-prompt',
+    'explain-bug',
+    'compare-choices',
+]
+
+export interface LabDailyItem {
+    id: string
+    kind: LabDailyKind
+    title: string
+    titlePersian: string
+    prompt: string
+    promptPersian: string
+    estimatedMinutes: number
+    status: LabStatus
+    /** Author-verified rubric. Without it the gateway returns `cannot-judge`. */
+    concept?: LabConcept
+    snippet?: string
+    audience?: string
+    /** For `improve-prompt`: which workshop challenge's dimensions to judge against. */
+    challengeId?: string
+}
+
+export interface LabDailyManifestEntry {
+    id: string
+    kind: LabDailyKind
+    title: string
+    titlePersian: string
+    estimatedMinutes: number
+    status: LabStatus
+    file?: string
+}
+
+/** What the learner has done. Stored by local calendar day, never by a rolling timestamp. */
+export interface LabDailyState {
+    /** Local date key `YYYY-MM-DD` of the day whose item is in `itemId`. */
+    day: string
+    itemId: string
+    /** Set once the item was actually evaluated, not merely opened. */
+    completedDay: string | null
+    /** Item ids already served, newest last, so the pool is exhausted before anything repeats. */
+    seen: string[]
+    /** Consecutive days completed, recomputed from `lastCompletedDay`, never incremented blindly. */
+    streak: number
+    lastCompletedDay: string | null
 }

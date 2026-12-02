@@ -1,0 +1,21 @@
+{
+  "id": "d-compare-index",
+  "kind": "compare-choices",
+  "title": "Index it or cache it",
+  "titlePersian": "ایندکس بزنیم یا کش کنیم",
+  "prompt": "A report query takes eight seconds and runs a few hundred times a day on a write-heavy table. Compare adding an index with caching the result. Recommend one and name its cost.",
+  "promptPersian": "یک کوئری گزارش هشت ثانیه طول می‌کشد و روزی چند صد بار روی جدولی پرنوشت اجرا می‌شود. افزودن ایندکس را با کش کردن نتیجه مقایسه کنید. یکی را پیشنهاد دهید و هزینه‌اش را نام ببرید.",
+  "estimatedMinutes": 9,
+  "status": "live",
+  "concept": {
+    "id": "index-tradeoff",
+    "term": "database index trade-off",
+    "termPersian": "موازنهٔ ایندکس پایگاه داده",
+    "facts": [
+      "An index lets the database find matching rows without scanning the whole table.",
+      "Every index must be updated on insert, update and delete, so writes get slower.",
+      "An index costs storage, and an unused index costs that storage for nothing.",
+      "Indexes help most on columns used in WHERE, JOIN and ORDER BY clauses with high selectivity."
+    ]
+  }
+}

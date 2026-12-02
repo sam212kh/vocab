@@ -25,6 +25,7 @@ const status = ref<'loading' | 'ready' | 'error'>('loading')
 const modules = ref<LabModuleManifest[]>([])
 const lessons = ref<Record<string, LabLesson>>({})
 const scenarios = ref<LabScenarioManifestEntry[]>([])
+const interviews = ref<LabScenarioManifestEntry[]>([])
 const scenarioSteps = ref<Record<string, number>>({})
 
 async function load() {
@@ -39,13 +40,18 @@ async function load() {
 
         /* Scenarios are optional content: a failure there must not blank the whole page. */
         try {
-            scenarios.value = (await loadScenarioManifest()).filter(entry => !!entry.file && (entry.status === 'live' || preview))
+            const all = (await loadScenarioManifest()).filter(entry => entry.status === 'live' || preview)
 
-            const counts = await Promise.all(scenarios.value.map(async entry => [entry.id, (await loadScenario(entry)).steps.length] as const))
+            scenarios.value = all.filter(entry => !!entry.file && (entry.kind ?? 'simulation') === 'simulation')
+            interviews.value = all.filter(entry => entry.kind === 'interview')
+
+            const withFiles = [...scenarios.value, ...interviews.value.filter(entry => !!entry.file)]
+            const counts = await Promise.all(withFiles.map(async entry => [entry.id, (await loadScenario(entry)).steps.length] as const))
 
             scenarioSteps.value = Object.fromEntries(counts)
         } catch {
             scenarios.value = []
+            interviews.value = []
         }
 
         status.value = 'ready'
@@ -103,7 +109,7 @@ const title = (module: LabModuleManifest) => (isPersian.value ? module.titlePers
 
         <StateBlock v-if="status === 'loading'" kind="loading" :title="t('lab.title')" />
         <StateBlock v-else-if="status === 'error'" kind="error" :title="t('lab.loadError')" :action-label="t('lab.retry')" @action="load" />
-        <StateBlock v-else-if="!modules.length && !scenarios.length" kind="empty" :title="t('lab.empty')" />
+        <StateBlock v-else-if="!modules.length && !scenarios.length && !interviews.length" kind="empty" :title="t('lab.empty')" />
 
         <template v-else>
 
@@ -130,6 +136,39 @@ const title = (module: LabModuleManifest) => (isPersian.value ? module.titlePers
                             </span>
                             <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
                         </RouterLink>
+                    </li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="lab-daily">
+                <h2 id="lab-daily" class="text-lg font-semibold text-gray-900">{{ t('lab.daily.heading') }}</h2>
+                <p class="mt-1 text-sm text-gray-600">{{ t('lab.daily.intro') }}</p>
+                <RouterLink to="/engineering-lab/daily" class="mt-3 flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-3 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30">
+                    <span class="font-medium text-gray-900">{{ t('lab.daily.today') }}</span>
+                    <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
+                </RouterLink>
+            </section>
+
+            <section v-if="interviews.length" aria-labelledby="lab-interviews">
+                <h2 id="lab-interviews" class="text-lg font-semibold text-gray-900">{{ t('lab.iv.heading') }}</h2>
+                <p class="mt-1 text-sm text-gray-600">{{ t('lab.iv.intro') }}</p>
+                <ul class="mt-3 divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
+                    <li v-for="entry in interviews" :key="entry.id">
+                        <RouterLink
+                            v-if="entry.file"
+                            :to="`/engineering-lab/scenario/${entry.id}`"
+                            class="flex min-h-16 items-center justify-between gap-4 px-4 py-3 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
+                        >
+                            <span class="min-w-0">
+                                <span class="block font-medium text-gray-900">{{ isPersian ? entry.titlePersian : entry.title }}</span>
+                                <span class="block text-xs text-gray-500">{{ scenarioProgressLabel(entry.id) }}</span>
+                            </span>
+                            <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
+                        </RouterLink>
+                        <div v-else class="flex min-h-16 items-center justify-between gap-4 px-4 py-3">
+                            <span class="font-medium text-gray-400">{{ isPersian ? entry.titlePersian : entry.title }}</span>
+                            <span class="text-xs text-gray-400">{{ t('lab.iv.planned') }}</span>
+                        </div>
                     </li>
                 </ul>
             </section>

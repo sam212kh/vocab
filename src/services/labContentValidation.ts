@@ -17,6 +17,8 @@ const PERSIAN = /[؀-ۿ]/
 const TRACKS = ['communication', 'technical', 'interview', 'prompting', 'ai-dev']
 const STATUSES = ['live', 'planned']
 const ROLES = ['teammate', 'manager', 'interviewer', 'product-manager', 'client', 'reviewer']
+const KINDS = ['simulation', 'interview']
+const DAILY_KINDS = ['explain-concept', 'answer-question', 'slack-message', 'review-snippet', 'improve-prompt', 'explain-bug', 'compare-choices']
 const EXPECTATIONS = ['clarify', 'hypothesis', 'investigate', 'solution', 'respond-objection', 'explain', 'compare']
 const PROMPT_DIMENSIONS = ['goal', 'context', 'specificity', 'constraints', 'acceptance', 'scope', 'format', 'examples', 'edge-cases', 'verification']
 const PROMPT_LEVELS = ['foundation', 'practitioner', 'advanced']
@@ -33,6 +35,7 @@ export function validateLabContent(content: RepoContent): Issue[] {
     if (manifest === undefined) {
         validateScenarios(content, error)
         validatePromptChallenges(content, error)
+        validateDaily(content, error)
         return issues
     }
 
@@ -40,6 +43,7 @@ export function validateLabContent(content: RepoContent): Issue[] {
         error('lab-manifest-invalid', manifestPath, 'Manifest must be an object with a "modules" array.')
         validateScenarios(content, error)
         validatePromptChallenges(content, error)
+        validateDaily(content, error)
         return issues
     }
 
@@ -66,6 +70,7 @@ export function validateLabContent(content: RepoContent): Issue[] {
 
     validateScenarios(content, error)
     validatePromptChallenges(content, error)
+    validateDaily(content, error)
 
     return issues
 }
@@ -93,12 +98,18 @@ function validateScenarios(content: RepoContent, error: (code: string, path: str
         if (!STATUSES.includes(raw.status as string)) error('lab-scenario-status', where, 'Status must be live or planned.')
         if (!nonEmpty(raw.title) || !nonEmpty(raw.titlePersian) || !PERSIAN.test(String(raw.titlePersian))) error('lab-scenario-title', where, 'Needs title and a Persian titlePersian.')
 
+        const kind = raw.kind === undefined ? 'simulation' : raw.kind
+
+        if (!KINDS.includes(kind as string)) error('lab-scenario-kind', where, 'Kind must be simulation or interview.')
+
         if (raw.status !== 'live') continue
         if (!nonEmpty(raw.file)) { error('lab-scenario-file', where, 'Live scenario needs a file.'); continue }
 
         const path = `engineering-lab/scenarios/${String(raw.file).replace(/^\.\//, '')}`
 
         validateScenario(content.json[path], path, raw.id, error)
+
+        if (kind === 'interview') validateInterview(content.json[path], path, raw.id, error)
     }
 }
 
@@ -209,6 +220,34 @@ function validateLesson(lesson: unknown, path: string, moduleId: string, error: 
 }
 
 /**
+ * Extra rules for a Track C interview, on top of the scenario rules it already passes.
+ * An interview that never disagrees with the candidate and never asks for a trade-off is
+ * not an interview — it is a quiz, and it would not evidence the two things Track C claims
+ * to measure.
+ */
+function validateInterview(scenario: unknown, path: string, id: string, error: (code: string, path: string, message: string) => void) {
+    if (!isObj(scenario)) return
+
+    if (scenario.role !== 'interviewer') error('interview-role', path, `Interview "${id}" must use the interviewer role.`)
+
+    const steps = Array.isArray(scenario.steps) ? scenario.steps.filter(isObj) : []
+    const expectations = new Set(steps.flatMap(step => (Array.isArray(step.expects) ? step.expects : []) as string[]))
+
+    if (steps.length < 4) error('interview-ladder', path, `Interview "${id}" needs the full ladder: question, follow-up, clarification, challenge, trade-off.`)
+    if (!expectations.has('clarify')) error('interview-no-clarify', path, `Interview "${id}" never asks the candidate to clarify what they said.`)
+    if (!expectations.has('respond-objection')) error('interview-no-challenge', path, `Interview "${id}" never disagrees with the candidate.`)
+    if (!expectations.has('compare')) error('interview-no-tradeoff', path, `Interview "${id}" never asks for a trade-off, so trade-off ability is never evidenced.`)
+
+    /* Trade-off ability is judged against verified facts or not at all. */
+    const concepts = new Set((Array.isArray(scenario.concepts) ? scenario.concepts.filter(isObj) : []).map(concept => String(concept.id)))
+    const tradeoff = steps.find(step => (Array.isArray(step.expects) ? step.expects : []).includes('compare'))
+
+    if (tradeoff && !(Array.isArray(tradeoff.conceptIds) ? tradeoff.conceptIds : []).some(cid => concepts.has(String(cid)))) {
+        error('interview-tradeoff-facts', path, `The trade-off step of "${id}" names no concept with facts, so nothing can be judged technically.`)
+    }
+}
+
+/**
  * Prompt Workshop content. The rules that matter pedagogically:
  * - a live challenge must carry a reference prompt, because the learner is promised one after submitting;
  * - every reference note must be a reason, so revealing teaches rather than just displays;
@@ -303,4 +342,92 @@ function validatePromptChallenge(challenge: unknown, path: string, id: string, e
             if (!nonEmpty(rung.gapPersian) || !PERSIAN.test(String(rung.gapPersian))) error('prompt-ladder-gap-persian', where, 'Each rung needs a Persian gap line.')
         }
     }
+}
+
+/**
+ * Daily challenge pool. The rule that matters: a daily item is judged by an evaluator that
+ * already exists, so it must carry what that evaluator needs — author-verified facts, or
+ * a workshop challenge to borrow dimensions from. An item carrying neither would be
+ * presented to the learner and then silently returned as `cannot-judge`.
+ */
+function validateDaily(content: RepoContent, error: (code: string, path: string, message: string) => void) {
+    const manifestPath = 'engineering-lab/daily/manifest.json'
+    const manifest = content.json[manifestPath]
+
+    if (manifest === undefined) return
+
+    if (!isObj(manifest) || !Array.isArray(manifest.items)) {
+        error('daily-manifest-invalid', manifestPath, 'Daily manifest must be an object with an "items" array.')
+        return
+    }
+
+    const ids = new Set<string>()
+    const kinds = new Set<string>()
+
+    for (const [index, raw] of manifest.items.entries()) {
+        const where = `${manifestPath}#items[${index}]`
+
+        if (!isObj(raw) || !nonEmpty(raw.id)) { error('daily-id', where, 'Daily item needs an id.'); continue }
+        if (ids.has(raw.id)) error('daily-duplicate', where, `Duplicate daily item id "${raw.id}".`)
+        ids.add(raw.id)
+
+        if (!DAILY_KINDS.includes(raw.kind as string)) error('daily-kind', where, `Kind must be one of: ${DAILY_KINDS.join(', ')}.`)
+        if (!STATUSES.includes(raw.status as string)) error('daily-status', where, 'Status must be live or planned.')
+        if (!nonEmpty(raw.title) || !nonEmpty(raw.titlePersian) || !PERSIAN.test(String(raw.titlePersian))) error('daily-title', where, 'Needs title and a Persian titlePersian.')
+
+        const minutes = typeof raw.estimatedMinutes === 'number' ? raw.estimatedMinutes : 0
+
+        /* The brief promises 5-15 minutes. An item outside that is not a daily challenge. */
+        if (minutes < 3 || minutes > 15) error('daily-duration', where, 'estimatedMinutes must be between 3 and 15.')
+
+        if (raw.status !== 'live') continue
+
+        kinds.add(String(raw.kind))
+
+        if (!nonEmpty(raw.file)) { error('daily-file', where, 'Live daily item needs a file.'); continue }
+
+        const path = `engineering-lab/daily/${String(raw.file).replace(/^\.\//, '')}`
+
+        validateDailyItem(content.json[path], path, raw.id, error)
+    }
+
+    /* A rotation that cannot offer variety is not a rotation. */
+    if (kinds.size > 0 && kinds.size < 3) {
+        error('daily-variety', manifestPath, `Only ${kinds.size} kind(s) are live; the daily pool needs at least 3 so the rotation varies.`)
+    }
+}
+
+function validateDailyItem(item: unknown, path: string, id: string, error: (code: string, path: string, message: string) => void) {
+    if (!isObj(item)) { error('daily-missing', path, `Daily item file for "${id}" is missing or not valid JSON.`); return }
+
+    if (!nonEmpty(item.prompt) || !nonEmpty(item.promptPersian) || !PERSIAN.test(String(item.promptPersian))) {
+        error('daily-prompt', path, 'Daily item needs a prompt and a Persian promptPersian.')
+    }
+
+    if (item.kind === 'improve-prompt') {
+        if (!nonEmpty(item.challengeId)) {
+            error('daily-prompt-challenge', path, `"${id}" is judged by the prompt evaluator, so it must name the challenge whose dimensions apply.`)
+        }
+
+        return
+    }
+
+    if (item.kind === 'slack-message' || item.kind === 'explain-bug') {
+        /* These are judged on register, so the audience is the rubric. */
+        if (!nonEmpty(item.audience)) error('daily-audience', path, `"${id}" is judged on how it is pitched, so it must name its audience.`)
+
+        if (item.concept === undefined) return
+    }
+
+    const concept = isObj(item.concept) ? item.concept : null
+
+    if (!concept) {
+        error('daily-concept', path, `"${id}" would be returned as cannot-judge: it carries no author-verified facts.`)
+        return
+    }
+
+    const facts = Array.isArray(concept.facts) ? concept.facts : []
+
+    if (!nonEmpty(concept.id) || !nonEmpty(concept.term)) error('daily-concept-id', path, 'A daily concept needs an id and a term.')
+    if (!facts.length || !facts.every(nonEmpty)) error('daily-concept-facts', path, `The concept on "${id}" needs non-empty verified facts to judge against.`)
 }
