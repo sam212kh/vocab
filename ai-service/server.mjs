@@ -9,6 +9,7 @@ import {
   buildExpressPrompt,
   buildInterviewAnswerPrompt,
   buildLabAnswerPrompt,
+  buildLabScenarioPrompt,
   buildRepairPrompt,
   buildSentenceEvaluationPrompt,
   buildSummaryPrompt,
@@ -28,6 +29,8 @@ import {
   validateInterviewAnswerResponse,
   validateLabAnswerRequest,
   validateLabAnswerResponse,
+  validateLabScenarioRequest,
+  validateLabScenarioResponse,
   validateSentenceEvaluationRequest,
   validateSentenceEvaluationResponse,
   validateSummaryResponse,
@@ -594,6 +597,48 @@ async function handleLabAnswer(req, res) {
   })
 }
 
+async function handleLabScenarioTurn(req, res) {
+  const body = await readBody(req, res)
+  if (body === null) return
+
+  const validation = validateLabScenarioRequest(body, config)
+
+  if (!validation.ok) {
+    return reply(res, 400, { error: validation.errors.join('; ') })
+  }
+
+  const request = validation.value
+  const hasFacts = request.step.facts.length > 0
+  const prompt = buildLabScenarioPrompt(request)
+  const started = Date.now()
+
+  const outcome = await runGeneration(res, {
+    body,
+    requestedProvider: request.provider,
+    requestedModel: request.model,
+    prompt,
+    /* A little warmth so the character does not sound identical every turn. */
+    temperature: 0.6,
+    validate: raw => validateLabScenarioResponse(raw, { lastLearnerText: request.lastLearnerText, hasFacts }),
+  })
+
+  if (!outcome) return
+
+  log('ai.lab-scenario.ok', {
+    provider: outcome.provider.id,
+    durationMs: Date.now() - started,
+    turns: request.transcript.length,
+    hasFacts,
+    stepStatus: outcome.value.stepStatus,
+    verdict: outcome.value.technical.verdict,
+  })
+
+  reply(res, 200, {
+    turn: outcome.value,
+    meta: meta(outcome, prompt.promptVersion, started),
+  })
+}
+
 async function handleEvaluateSentence(req, res) {
   const body = await readBody(req, res)
   if (body === null) return
@@ -643,6 +688,7 @@ const POST_ROUTES = new Map([
   ['/api/ai/express', handleExpress],
   ['/api/ai/evaluate-sentence', handleEvaluateSentence],
   ['/api/ai/lab-evaluate-answer', handleLabAnswer],
+  ['/api/ai/lab-scenario-turn', handleLabScenarioTurn],
 ])
 
 const server = createServer(async (req, res) => {

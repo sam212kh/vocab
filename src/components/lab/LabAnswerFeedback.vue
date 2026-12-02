@@ -144,12 +144,12 @@ const communicationDimensions = computed(() => ([
         </section>
 
         <p v-if="evaluation.followUp" class="rounded-2xl border border-gray-200 bg-white p-4 text-sm">
-            <span class="font-semibold text-gray-500">{{ t('lab.fb.followUp') }}:</span>
-            <span class="text-gray-900" dir="ltr" lang="en"> {{ evaluation.followUp }}</span>
+            <span class="font-semibold text-gray-500">{{ t('lab.fb.followUp') }}: </span>
+            <span class="text-gray-900" dir="ltr" lang="en">{{ evaluation.followUp }}</span>
         </p>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs text-gray-400">{{ t('lab.fb.by', { provider, model }) }}<span v-if="fallbackUsed"> · {{ t('lab.fb.fallback') }}</span></p>
+            <p class="text-xs text-gray-400">{{ model ? t('lab.fb.by', { provider, model }) : t('lab.fb.byProvider', { provider }) }}<span v-if="fallbackUsed"> · {{ t('lab.fb.fallback') }}</span></p>
             <button v-if="canRetry" type="button" class="btn-secondary" @click="$emit('retry')">{{ t('lab.produce.again') }}</button>
         </div>
     </div>

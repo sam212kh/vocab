@@ -399,3 +399,37 @@ export interface GatewayLabAnswerResponse {
 export function evaluateLabAnswer(payload: LabAnswerRequest): Promise<GatewayLabAnswerResponse> {
     return postJson<GatewayLabAnswerResponse>('/lab-evaluate-answer', payload, 'evaluation')
 }
+
+/* ---------------- Engineering Lab: in-character scenario turn ---------------- */
+
+export interface LabScenarioTurnResult {
+    schemaVersion: 'lab-scenario-v1'
+    reply: string
+    /** How the AI judged the learner's latest turn against the step objective. */
+    stepStatus: 'objective-met' | 'continue' | 'needs-prompt'
+    technical: {
+        verdict: 'correct' | 'partly' | 'incorrect' | 'cannot-judge'
+        wrong: { claim: string; why: string; whyPersian: string }[]
+    }
+}
+
+export interface LabScenarioTurnRequest {
+    scenario: { role: string; situation: string; learnerRole: string }
+    /** `facts` are author-verified; without them the gateway returns 'cannot-judge'. */
+    step: { objective: string; audience?: string; snippet?: string; term?: string; facts?: string[] }
+    transcript: { role: 'learner' | 'ai'; text: string }[]
+    explanationLanguage: 'english' | 'persian' | 'bilingual'
+    provider?: 'ollama' | 'cloud'
+    model?: string
+    allowFallback: boolean
+    learner: { selfReportedLevel: string }
+}
+
+export interface GatewayLabScenarioResponse {
+    turn: LabScenarioTurnResult
+    meta: GatewayEvaluationResponse['meta']
+}
+
+export function sendLabScenarioTurn(payload: LabScenarioTurnRequest): Promise<GatewayLabScenarioResponse> {
+    return postJson<GatewayLabScenarioResponse>('/lab-scenario-turn', payload, 'turn')
+}

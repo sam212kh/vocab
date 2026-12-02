@@ -14,6 +14,7 @@ import { loadLabLesson, loadLabManifest } from '../services/engineeringLabConten
 import { resolveExplanationLanguage } from '../services/conversationService'
 import { evidenceForLabAnswer, exposureInputs } from '../services/labEvidence'
 import { isLabPreviewEnabled, visibleModules } from '../services/labExpressions'
+import { labNumber } from '../services/labLocale'
 import { useLocale } from '../services/locale'
 import { buildLabAnswerRequest, outcomeFromEvaluation, requestLabAnswerEvaluation } from '../services/labAnswerEvaluation'
 import { classifyAssistance } from '../services/sentenceEvaluation'
@@ -33,6 +34,7 @@ const MAX_ATTEMPTS = 3
 
 const route = useRoute()
 const { t, isPersian } = useLocale()
+const n = (value: number) => labNumber(value, isPersian.value)
 const lab = useEngineeringLabStore()
 const ledger = useLearningEvidenceStore()
 const performance = usePerformanceStore()
@@ -323,7 +325,7 @@ function finish() {
 
                 <div v-else class="surface p-5" role="status">
                     <h2 class="text-lg font-semibold text-gray-900">{{ t('lab.check.done') }}</h2>
-                    <p class="mt-1 text-sm text-gray-600">{{ t('lab.check.score', { correct: checkCorrect, total: checkAnswered }) }}</p>
+                    <p class="mt-1 text-sm text-gray-600">{{ t('lab.check.score', { correct: n(checkCorrect), total: n(checkAnswered) }) }}</p>
                     <button type="button" class="btn-primary btn-lg mt-4 w-full" @click="advance('check')">{{ t('lab.check.continue') }}</button>
                 </div>
             </section>
@@ -384,7 +386,7 @@ function finish() {
                         @input="onInput(task, ($event.target as HTMLTextAreaElement).value)"
                     />
 
-                    <p v-if="stateFor(task).attempt > 1 && stateFor(task).phase === 'writing'" class="mt-2 text-xs text-gray-500">{{ t('lab.produce.attempt', { n: stateFor(task).attempt }) }}</p>
+                    <p v-if="stateFor(task).attempt > 1 && stateFor(task).phase === 'writing'" class="mt-2 text-xs text-gray-500">{{ t('lab.produce.attempt', { n: n(stateFor(task).attempt) }) }}</p>
 
                     <template v-if="task.frame">
                         <button v-if="!stateFor(task).frameShown" type="button" class="mt-2 inline-flex min-h-11 items-center text-sm text-gray-600 hover:text-gray-900" @click="stateFor(task).frameShown = true">{{ t('lab.produce.frame') }}</button>

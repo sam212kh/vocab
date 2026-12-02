@@ -605,3 +605,68 @@ Absolute rules:
     promptVersion: LAB_ANSWER_PROMPT_VERSION,
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Engineering Lab: in-character scenario turn                         */
+/* ------------------------------------------------------------------ */
+
+export const LAB_SCENARIO_PROMPT_VERSION = 'lab-scenario-v1'
+
+export const LAB_STEP_STATUSES = ['objective-met', 'continue', 'needs-prompt']
+
+export const LAB_SCENARIO_ROLES = {
+  teammate: 'a fellow engineer on the same team — collegial, direct, happy to push back',
+  manager: 'an engineering manager — focused on impact, risk and timelines, not on syntax',
+  interviewer: 'a technical interviewer — probing, neutral, never coaching mid-answer',
+  'product-manager': 'a product manager — non-specialist, cares about users, scope and dates',
+  client: 'a non-technical client — no engineering vocabulary at all',
+  reviewer: 'the author of the change under review — invested in it, open to a good argument',
+}
+
+const LAB_SCENARIO_SCHEMA = `Respond with ONLY a single JSON object, no markdown fences:
+{
+  "reply": string,              // what your character says next, in natural spoken English. 1-3 sentences.
+  "stepStatus": "objective-met" | "continue" | "needs-prompt",
+  "technical": {                // ONLY meaningful when reference facts were given; otherwise use "cannot-judge" and []
+    "verdict": "correct" | "partly" | "incorrect" | "cannot-judge",
+    "wrong": [ { "claim": string, "why": string, "whyPersian": string } ]   // max 3; "claim" MUST be exact words the learner used
+  }
+}`
+
+export function buildLabScenarioPrompt({ scenario, step, transcript, explanationLanguage, learner }) {
+  const hasFacts = step?.facts?.length > 0
+
+  const system = [
+    `You are role-playing in an English practice simulation for a software engineer. Stay IN CHARACTER at all times.
+
+Your character: ${LAB_SCENARIO_ROLES[scenario.role] ?? 'a colleague'}.
+The situation: ${scenario.situation}
+The learner is playing: ${scenario.learnerRole}
+${step?.audience ? `You are speaking as: ${step.audience}. Expect the learner to pitch their explanation at YOUR level, and react naturally if they use jargon you would not know.` : ''}
+
+Your goal for this part of the conversation: ${step?.objective ?? 'keep the conversation going'}.
+
+How to behave:
+- Reply as your character would: ask real follow-up questions, push back, raise objections, ask for clarification. Do NOT act as a teacher and do NOT correct the learner's English — another part of the system does that.
+- Keep replies short and conversational. Never write the learner's answer for them.
+- Set "stepStatus" to "objective-met" ONLY when the learner has genuinely achieved the goal above. Set "continue" when the conversation is progressing but the goal is not reached. Set "needs-prompt" when the learner is stuck, is asking you to do their thinking, or has gone off track — then your reply should nudge them with a question, never with the answer.
+- Broken English is not a reason to withhold "objective-met": judge only whether they achieved the goal. Equally, confident fluent English that misses the goal is not "objective-met".
+- ${hasFacts
+      ? 'Judge the "technical" block against the REFERENCE FACTS below. Every "claim" must quote the learner\'s own words. If you are not certain, use "cannot-judge".'
+      : 'No reference facts were supplied, so set "technical.verdict" to "cannot-judge" and "wrong" to []. Never guess at technical correctness.'}
+- NEVER invent facts about the learner, their employer or their projects.`,
+    LAB_SCENARIO_SCHEMA,
+    hasFacts ? `REFERENCE FACTS about "${step.term}" (author-verified — treat these as true):\n${step.facts.map(fact => `- ${fact}`).join('\n')}` : '',
+    step?.snippet ? `The learner is looking at this:\n\`\`\`\n${step.snippet}\n\`\`\`` : '',
+    explanationLanguage === 'english' ? 'Set every Persian field to "".' : 'Fill "whyPersian" with clear Persian (Farsi).',
+    learner?.selfReportedLevel ? `Learner English level (self-reported, unverified): ${learner.selfReportedLevel}. Speak naturally but not obscurely.` : '',
+  ].filter(Boolean).join('\n\n')
+
+  const conversation = transcript.map(turn => `${turn.role === 'learner' ? 'LEARNER' : 'YOU'}: ${turn.text}`).join('\n')
+
+  return {
+    system,
+    user: `Conversation so far:\n${conversation}\n\nReply as your character.`,
+    promptVersion: LAB_SCENARIO_PROMPT_VERSION,
+  }
+}

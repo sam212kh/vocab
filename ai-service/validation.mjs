@@ -1,4 +1,4 @@
-import { EVALUATION_DIMENSIONS, LAB_TECHNICAL_VERDICTS, MISTAKE_CATEGORIES, SENTENCE_DIMENSIONS } from './prompts.mjs'
+import { EVALUATION_DIMENSIONS, LAB_STEP_STATUSES, LAB_TECHNICAL_VERDICTS, MISTAKE_CATEGORIES, SENTENCE_DIMENSIONS } from './prompts.mjs'
 
 /**
  * Request + model-response validation. The model's output is untrusted
@@ -1095,6 +1095,10 @@ export function validateLabAnswerResponse(raw, ctx) {
   if (!ctx?.hasFacts) verdict = 'cannot-judge'
   else if (wrong.length && verdict === 'correct') verdict = 'partly'
   else if (missing.length && verdict === 'correct') verdict = 'partly'
+  /* A negative verdict with no surviving quoted claim and nothing named as missing has no
+   * evidence behind it: record no verdict rather than a failure the model could not support. */
+  else if (verdict === 'incorrect' && !wrong.length) verdict = 'cannot-judge'
+  else if (verdict === 'partly' && !wrong.length && !missing.length) verdict = 'cannot-judge'
 
   const judged = verdict !== 'cannot-judge'
 
@@ -1161,6 +1165,118 @@ export function validateLabAnswerResponse(raw, ctx) {
       naturalVersion,
       alternatives,
       followUp: str(raw.followUp, 400),
+    },
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Engineering Lab: scenario turn                                      */
+/* ------------------------------------------------------------------ */
+
+export const LAB_SCENARIO_SCHEMA_VERSION = 'lab-scenario-v1'
+
+const SCENARIO_LIMITS = { turns: 24, turnChars: 2000, field: 600, snippet: 4000, facts: 8 }
+
+export function validateLabScenarioRequest(body, config) {
+  if (!body || typeof body !== 'object') {
+    return { ok: false, errors: ['Body must be a JSON object'] }
+  }
+
+  const scenario = body.scenario && typeof body.scenario === 'object' ? body.scenario : null
+  const step = body.step && typeof body.step === 'object' ? body.step : null
+  const transcript = Array.isArray(body.transcript) ? body.transcript : []
+
+  const errors = []
+
+  if (!scenario || !str(scenario.role)) errors.push('scenario.role is required')
+  if (!scenario || !str(scenario.situation)) errors.push('scenario.situation is required')
+  if (!step || !str(step.objective)) errors.push('step.objective is required')
+  if (!transcript.length) errors.push('transcript is required')
+  if (transcript.length > SCENARIO_LIMITS.turns) errors.push(`transcript exceeds ${SCENARIO_LIMITS.turns} turns`)
+  if (body.provider !== undefined && !['ollama', 'cloud'].includes(body.provider)) errors.push('provider must be "ollama" or "cloud"')
+
+  const turns = transcript
+    .filter(turn => turn && typeof turn === 'object' && ['learner', 'ai'].includes(turn.role) && str(turn.text))
+    .map(turn => ({ role: turn.role, text: str(turn.text, SCENARIO_LIMITS.turnChars) }))
+
+  if (!errors.length && !turns.some(turn => turn.role === 'learner')) errors.push('transcript must contain a learner turn')
+
+  const lastLearner = [...turns].reverse().find(turn => turn.role === 'learner')
+
+  if (lastLearner && [...lastLearner.text].length > config.maxSubmissionChars) errors.push(`learner turn exceeds ${config.maxSubmissionChars} characters`)
+
+  if (errors.length) return { ok: false, errors }
+
+  const facts = stringList(step.facts, SCENARIO_LIMITS.facts, LAB_LIMITS.fact)
+  const learner = body.learner && typeof body.learner === 'object' ? body.learner : {}
+
+  return {
+    ok: true,
+    value: {
+      scenario: {
+        role: str(scenario.role, 40),
+        situation: str(scenario.situation, SCENARIO_LIMITS.field),
+        learnerRole: str(scenario.learnerRole, SCENARIO_LIMITS.field),
+      },
+      step: {
+        objective: str(step.objective, SCENARIO_LIMITS.field),
+        audience: str(step.audience, LAB_LIMITS.audience),
+        snippet: str(step.snippet, SCENARIO_LIMITS.snippet),
+        /* Facts only count with a term to anchor them, exactly as in lab-evaluate-answer. */
+        term: facts.length ? str(step.term, LAB_LIMITS.term) : '',
+        facts: facts.length && str(step.term) ? facts : [],
+      },
+      transcript: turns,
+      lastLearnerText: lastLearner?.text ?? '',
+      explanationLanguage: ['english', 'persian', 'bilingual'].includes(body.explanationLanguage) ? body.explanationLanguage : 'bilingual',
+      provider: body.provider,
+      model: typeof body.model === 'string' && body.model.length <= 100 ? body.model : undefined,
+      learner: { selfReportedLevel: clip(learner.selfReportedLevel, 10) },
+    },
+  }
+}
+
+/**
+ * Scenario turn validation. As everywhere in the Lab, the honesty rules are enforced here
+ * rather than trusted to the model: no reference facts means no technical verdict, and a
+ * "wrong" claim that the learner never actually said is dropped.
+ */
+export function validateLabScenarioResponse(raw, ctx) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { ok: false, errors: ['response is not a JSON object'] }
+  }
+
+  const reply = str(raw.reply, 2000)
+
+  if (!reply) return { ok: false, errors: ['missing "reply"'] }
+
+  const stepStatus = LAB_STEP_STATUSES.includes(raw.stepStatus) ? raw.stepStatus : 'continue'
+
+  const technicalRaw = raw.technical && typeof raw.technical === 'object' ? raw.technical : {}
+
+  const wrong = (Array.isArray(technicalRaw.wrong) ? technicalRaw.wrong : [])
+    .filter(item => item && typeof item === 'object' && str(item.claim) && str(item.why))
+    .filter(item => quotesAnswer(item.claim, ctx?.lastLearnerText ?? ''))
+    .slice(0, 3)
+    .map(item => ({ claim: str(item.claim, 500), why: str(item.why, 800), whyPersian: str(item.whyPersian, 800) }))
+
+  let verdict = LAB_TECHNICAL_VERDICTS.includes(technicalRaw.verdict) ? technicalRaw.verdict : 'cannot-judge'
+
+  if (!ctx?.hasFacts) verdict = 'cannot-judge'
+  else if (wrong.length && verdict === 'correct') verdict = 'partly'
+  /* The only way this schema can justify a negative verdict is a surviving quoted claim.
+   * If every claim was dropped as fabricated, the verdict has no evidence left behind it
+   * and must not be recorded as a failure against the learner. */
+  else if (!wrong.length && (verdict === 'incorrect' || verdict === 'partly')) verdict = 'cannot-judge'
+
+  return {
+    ok: true,
+    errors: [],
+    value: {
+      schemaVersion: LAB_SCENARIO_SCHEMA_VERSION,
+      reply,
+      stepStatus,
+      technical: { verdict, wrong: verdict === 'cannot-judge' ? [] : wrong },
     },
   }
 }

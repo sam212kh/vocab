@@ -3,6 +3,8 @@ import { defineStore } from 'pinia'
 
 import { createVersionedRepository } from '../persistence/versionedStorage'
 
+import type { LabScenarioState, LabTurn } from '../types/engineeringLab'
+
 /**
  * Navigation/resume state ONLY. What the learner knows lives in the evidence ledger;
  * nothing here is a proficiency claim. Completed steps mean "attempted", not "mastered".
@@ -23,15 +25,61 @@ export interface LabState {
     last: { moduleId: string; step: LabStep } | null
     /** Unsent production drafts, keyed `moduleId/taskId`, so a failed evaluation never loses text. */
     drafts: Record<string, string>
+    /** Scenario transcripts, so a simulation can be left and resumed. Capped — localStorage is small. */
+    scenarios: Record<string, LabScenarioState>
 }
 
 export const LAB_STORAGE_KEY = 'english-upgrade-engineering-lab'
 export const LAB_STORAGE_VERSION = 1
 const MAX_DRAFTS = 40
 const MAX_DRAFT_LENGTH = 4000
+const MAX_SCENARIOS = 12
+const MAX_TURNS = 60
+const MAX_TURN_LENGTH = 4000
+
+function sanitizeTurn(raw: unknown): LabTurn | null {
+    if (!raw || typeof raw !== 'object') return null
+
+    const value = raw as Partial<LabTurn>
+
+    if ((value.role !== 'ai' && value.role !== 'learner') || typeof value.text !== 'string' || !value.text) return null
+    if (typeof value.stepId !== 'string' || typeof value.at !== 'number') return null
+
+    return {
+        role: value.role,
+        text: value.text.slice(0, MAX_TURN_LENGTH),
+        stepId: value.stepId,
+        at: value.at,
+        ...(value.inputMethod === 'voice' || value.inputMethod === 'text' ? { inputMethod: value.inputMethod } : {}),
+        ...(typeof value.voiceConfidence === 'number' ? { voiceConfidence: value.voiceConfidence } : {}),
+        /* Unknown assistance defaults to assisted: never grant independence by omission. */
+        ...(value.assisted === true ? { assisted: true } : {}),
+    }
+}
+
+function sanitizeScenario(raw: unknown): LabScenarioState | null {
+    if (!raw || typeof raw !== 'object') return null
+
+    const value = raw as Partial<LabScenarioState>
+
+    if (typeof value.scenarioId !== 'string' || !value.scenarioId) return null
+
+    const strings = (list: unknown) => (Array.isArray(list) ? list.filter((item): item is string => typeof item === 'string') : [])
+
+    return {
+        scenarioId: value.scenarioId,
+        stepIndex: typeof value.stepIndex === 'number' && value.stepIndex >= 0 ? Math.floor(value.stepIndex) : 0,
+        turns: (Array.isArray(value.turns) ? value.turns : []).map(sanitizeTurn).filter((turn): turn is LabTurn => turn !== null).slice(-MAX_TURNS),
+        status: value.status === 'completed' ? 'completed' : 'active',
+        startedAt: typeof value.startedAt === 'number' ? value.startedAt : 0,
+        incompleteSteps: strings(value.incompleteSteps),
+        hintedSteps: strings(value.hintedSteps),
+        metSteps: strings(value.metSteps),
+    }
+}
 
 export function migrateLabState(raw: unknown): LabState {
-    const empty: LabState = { modules: {}, last: null, drafts: {} }
+    const empty: LabState = { modules: {}, last: null, drafts: {}, scenarios: {} }
 
     if (!raw || typeof raw !== 'object') return empty
 
@@ -52,13 +100,21 @@ export function migrateLabState(raw: unknown): LabState {
 
     for (const [key, text] of Object.entries(value.drafts ?? {})) if (typeof text === 'string' && text) drafts[key] = text.slice(0, MAX_DRAFT_LENGTH)
 
-    return { modules, last, drafts }
+    const scenarios: Record<string, LabScenarioState> = {}
+
+    for (const [id, state] of Object.entries(value.scenarios ?? {})) {
+        const sanitized = sanitizeScenario(state)
+
+        if (sanitized) scenarios[id] = sanitized
+    }
+
+    return { modules, last, drafts, scenarios }
 }
 
 const repository = createVersionedRepository<LabState>({
     key: LAB_STORAGE_KEY,
     version: LAB_STORAGE_VERSION,
-    defaultValue: () => ({ modules: {}, last: null, drafts: {} }),
+    defaultValue: () => ({ modules: {}, last: null, drafts: {}, scenarios: {} }),
     migrate: migrateLabState,
 })
 
@@ -105,10 +161,30 @@ export const useEngineeringLabStore = defineStore('engineeringLab', () => {
         save()
     }
 
-    function clear() {
-        state.value = { modules: {}, last: null, drafts: {} }
+    function scenarioState(scenarioId: string): LabScenarioState | null {
+        return state.value.scenarios[scenarioId] ?? null
+    }
+
+    function saveScenario(next: LabScenarioState) {
+        /* Keep the transcript bounded: old turns are dropped, never the progress itself. */
+        state.value.scenarios[next.scenarioId] = { ...next, turns: next.turns.slice(-MAX_TURNS) }
+
+        const ids = Object.keys(state.value.scenarios)
+
+        for (const old of ids.slice(0, Math.max(0, ids.length - MAX_SCENARIOS))) delete state.value.scenarios[old]
+
         save()
     }
 
-    return { state, visit, completeStep, stepsDone, draftFor, setDraft, clear }
+    function resetScenario(scenarioId: string) {
+        delete state.value.scenarios[scenarioId]
+        save()
+    }
+
+    function clear() {
+        state.value = { modules: {}, last: null, drafts: {}, scenarios: {} }
+        save()
+    }
+
+    return { state, visit, completeStep, stepsDone, draftFor, setDraft, scenarioState, saveScenario, resetScenario, clear }
 })

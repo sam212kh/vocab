@@ -16,6 +16,8 @@ const nonEmpty = (value: unknown): value is string => typeof value === 'string' 
 const PERSIAN = /[؀-ۿ]/
 const TRACKS = ['communication', 'technical', 'interview', 'prompting', 'ai-dev']
 const STATUSES = ['live', 'planned']
+const ROLES = ['teammate', 'manager', 'interviewer', 'product-manager', 'client', 'reviewer']
+const EXPECTATIONS = ['clarify', 'hypothesis', 'investigate', 'solution', 'respond-objection', 'explain', 'compare']
 
 export function validateLabContent(content: RepoContent): Issue[] {
     const issues: Issue[] = []
@@ -24,10 +26,15 @@ export function validateLabContent(content: RepoContent): Issue[] {
     const manifestPath = 'engineering-lab/manifest.json'
     const manifest = content.json[manifestPath]
 
-    if (manifest === undefined) return issues
+    /* Scenarios are validated independently: a repo may ship either, both, or neither. */
+    if (manifest === undefined) {
+        validateScenarios(content, error)
+        return issues
+    }
 
     if (!isObj(manifest) || !Array.isArray(manifest.modules)) {
         error('lab-manifest-invalid', manifestPath, 'Manifest must be an object with a "modules" array.')
+        validateScenarios(content, error)
         return issues
     }
 
@@ -52,7 +59,88 @@ export function validateLabContent(content: RepoContent): Issue[] {
         }
     }
 
+    validateScenarios(content, error)
+
     return issues
+}
+
+function validateScenarios(content: RepoContent, error: (code: string, path: string, message: string) => void) {
+    const manifestPath = 'engineering-lab/scenarios/manifest.json'
+    const manifest = content.json[manifestPath]
+
+    if (manifest === undefined) return
+
+    if (!isObj(manifest) || !Array.isArray(manifest.scenarios)) {
+        error('lab-scenario-manifest-invalid', manifestPath, 'Scenario manifest must be an object with a "scenarios" array.')
+        return
+    }
+
+    const ids = new Set<string>()
+
+    for (const [index, raw] of manifest.scenarios.entries()) {
+        const where = `${manifestPath}#scenarios[${index}]`
+
+        if (!isObj(raw) || !nonEmpty(raw.id)) { error('lab-scenario-id', where, 'Scenario needs an id.'); continue }
+        if (ids.has(raw.id)) error('lab-scenario-duplicate', where, `Duplicate scenario id "${raw.id}".`)
+        ids.add(raw.id)
+
+        if (!STATUSES.includes(raw.status as string)) error('lab-scenario-status', where, 'Status must be live or planned.')
+        if (!nonEmpty(raw.title) || !nonEmpty(raw.titlePersian) || !PERSIAN.test(String(raw.titlePersian))) error('lab-scenario-title', where, 'Needs title and a Persian titlePersian.')
+
+        if (raw.status !== 'live') continue
+        if (!nonEmpty(raw.file)) { error('lab-scenario-file', where, 'Live scenario needs a file.'); continue }
+
+        const path = `engineering-lab/scenarios/${String(raw.file).replace(/^\.\//, '')}`
+
+        validateScenario(content.json[path], path, raw.id, error)
+    }
+}
+
+function validateScenario(scenario: unknown, path: string, id: string, error: (code: string, path: string, message: string) => void) {
+    if (!isObj(scenario)) { error('lab-scenario-missing', path, `Scenario file for "${id}" is missing or not valid JSON.`); return }
+
+    if (scenario.id !== id) error('lab-scenario-file-id', path, `Scenario id "${String(scenario.id)}" does not match manifest id "${id}".`)
+    if (!ROLES.includes(scenario.role as string)) error('lab-scenario-role', path, `Unknown role "${String(scenario.role)}".`)
+    if (!nonEmpty(scenario.situation) || !nonEmpty(scenario.situationPersian)) error('lab-scenario-situation', path, 'Needs situation and situationPersian.')
+    if (!nonEmpty(scenario.learnerRole)) error('lab-scenario-learner-role', path, 'Needs learnerRole, so the learner knows who they are playing.')
+
+    const conceptIds = new Set<string>()
+
+    for (const concept of Array.isArray(scenario.concepts) ? scenario.concepts : []) {
+        if (!isObj(concept) || !nonEmpty(concept.id)) { error('lab-concept-id', path, 'Concept needs an id.'); continue }
+        if (!Array.isArray(concept.facts) || !concept.facts.length || !concept.facts.every(nonEmpty)) error('lab-concept-facts', `${path}#${concept.id}`, 'Concept needs non-empty author-verified facts (they are the technical rubric).')
+        conceptIds.add(concept.id)
+    }
+
+    const steps = Array.isArray(scenario.steps) ? scenario.steps : []
+
+    if (!steps.length) { error('lab-scenario-steps', path, 'A scenario needs at least one step.'); return }
+
+    const stepIds = new Set<string>()
+
+    for (const [index, step] of steps.entries()) {
+        const where = `${path}#steps[${index}]`
+
+        if (!isObj(step) || !nonEmpty(step.id)) { error('lab-step-id', where, 'Step needs an id.'); continue }
+        if (stepIds.has(step.id)) error('lab-step-duplicate', where, `Duplicate step id "${step.id}".`)
+        stepIds.add(step.id)
+
+        if (!nonEmpty(step.objective) || !nonEmpty(step.objectivePersian)) error('lab-step-objective', where, 'Step needs objective and objectivePersian.')
+        if (!nonEmpty(step.aiOpening)) error('lab-step-opening', where, 'Step needs an aiOpening so the character speaks first.')
+
+        /* Without a turn limit a learner who cannot meet the objective is stuck forever. */
+        if (typeof step.maxTurns !== 'number' || step.maxTurns < 1) error('lab-step-max-turns', where, 'Step needs maxTurns of at least 1.')
+
+        const expects = Array.isArray(step.expects) ? step.expects : []
+
+        if (!expects.length || !expects.every(item => EXPECTATIONS.includes(item as string))) error('lab-step-expects', where, `expects must be a non-empty list of: ${EXPECTATIONS.join(', ')}.`)
+
+        for (const conceptId of Array.isArray(step.conceptIds) ? step.conceptIds : []) {
+            if (!conceptIds.has(conceptId as string)) error('lab-step-concept-unknown', where, `Step names concept "${String(conceptId)}", which this scenario does not define, so nothing technical could ever be judged.`)
+        }
+
+        if (nonEmpty(step.hint) && !nonEmpty(step.hintPersian)) error('lab-step-hint-persian', where, 'A hint needs a Persian version too.')
+    }
 }
 
 function validateLesson(lesson: unknown, path: string, moduleId: string, error: (code: string, path: string, message: string) => void) {

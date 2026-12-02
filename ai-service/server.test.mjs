@@ -1048,3 +1048,118 @@ test('lab-answer: request validation and unusable model output fail safely', asy
   process.env.AI_TEST_RESPONSE = JSON.stringify({ technical: { verdict: 'correct' } })
   assert.equal((await postLab()).status, 502)
 })
+
+/* ---------------- Engineering Lab: scenario turn ---------------- */
+
+const SCENARIO_BODY = {
+  scenario: { role: 'teammate', situation: 'The orders endpoint became slow.', learnerRole: 'Senior Backend Engineer' },
+  step: { objective: 'Ask clarifying questions before proposing a fix.', term: 'database index', facts: ['An index lets the database find rows without scanning the whole table.'] },
+  transcript: [
+    { role: 'ai', text: 'The orders endpoint is really slow today.' },
+    { role: 'learner', text: 'When did it start, and is it slow for every user or only some?' },
+  ],
+}
+
+function scenarioResponse(over = {}) {
+  return JSON.stringify({
+    reply: 'It started about an hour ago, and it looks like everyone.',
+    stepStatus: 'objective-met',
+    technical: { verdict: 'cannot-judge', wrong: [] },
+    ...over,
+  })
+}
+
+function postScenario(over = {}) {
+  return post('/api/ai/lab-scenario-turn', { ...SCENARIO_BODY, ...over })
+}
+
+test('lab-scenario: returns an in-character reply and a step status', async () => {
+  process.env.AI_TEST_RESPONSE = scenarioResponse()
+
+  const response = await postScenario()
+  const body = await response.json()
+
+  assert.equal(response.status, 200)
+  assert.equal(body.meta.promptVersion, 'lab-scenario-v1')
+  assert.equal(body.turn.stepStatus, 'objective-met')
+  assert.match(body.turn.reply, /an hour ago/)
+})
+
+test('lab-scenario: an unknown step status falls back to continuing, never to success', async () => {
+  process.env.AI_TEST_RESPONSE = scenarioResponse({ stepStatus: 'brilliant' })
+
+  const body = await (await postScenario()).json()
+
+  assert.equal(body.turn.stepStatus, 'continue')
+})
+
+test('lab-scenario: without reference facts no technical verdict is recorded', async () => {
+  process.env.AI_TEST_RESPONSE = scenarioResponse({
+    technical: { verdict: 'incorrect', wrong: [{ claim: 'is it slow for every user', why: 'wrong', whyPersian: '' }] },
+  })
+
+  const body = await (await postScenario({ step: { objective: 'Ask clarifying questions.' } })).json()
+
+  assert.equal(body.turn.technical.verdict, 'cannot-judge')
+  assert.deepEqual(body.turn.technical.wrong, [])
+})
+
+test('lab-scenario: a technical claim the learner never made is dropped', async () => {
+  process.env.AI_TEST_RESPONSE = scenarioResponse({
+    technical: {
+      verdict: 'incorrect',
+      wrong: [
+        { claim: 'indexes are always free', why: 'Never said.', whyPersian: '' },
+        { claim: 'is it slow for every user', why: 'Really said.', whyPersian: 'واقعی.' },
+      ],
+    },
+  })
+
+  const body = await (await postScenario()).json()
+
+  assert.equal(body.turn.technical.wrong.length, 1)
+  assert.equal(body.turn.technical.wrong[0].claim, 'is it slow for every user')
+})
+
+test('lab-scenario: request validation and unusable model output fail safely', async () => {
+  assert.equal((await post('/api/ai/lab-scenario-turn', {})).status, 400)
+  assert.equal((await postScenario({ transcript: [] })).status, 400)
+  assert.equal((await postScenario({ transcript: [{ role: 'ai', text: 'only me' }] })).status, 400)
+  assert.equal((await postScenario({ step: {} })).status, 400)
+  assert.equal((await postScenario({ transcript: Array.from({ length: 30 }, () => ({ role: 'learner', text: 'x' })) })).status, 400)
+
+  process.env.AI_TEST_RESPONSE = JSON.stringify({ stepStatus: 'continue' })
+  assert.equal((await postScenario()).status, 502)
+})
+
+test('lab-answer: a negative verdict whose every claim was fabricated records no verdict', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse({
+    technical: { verdict: 'incorrect', accurate: [], wrong: [{ claim: 'something the learner never said', why: 'x', whyPersian: '' }], missing: [], confidence: 0.9 },
+  })
+
+  const body = await (await postLab()).json()
+
+  assert.equal(body.evaluation.technical.verdict, 'cannot-judge')
+  assert.equal(body.evaluation.technical.needsHumanCheck, true)
+})
+
+test('lab-answer: "partly" still stands when a real omission backs it', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse({
+    technical: { verdict: 'partly', accurate: [], wrong: [], missing: ['the write cost'], confidence: 0.8 },
+  })
+
+  assert.equal((await (await postLab()).json()).evaluation.technical.verdict, 'partly')
+})
+
+test('lab-scenario: a negative verdict whose every claim was fabricated records no verdict', async () => {
+  process.env.AI_TEST_RESPONSE = scenarioResponse({
+    technical: { verdict: 'incorrect', wrong: [{ claim: 'never said this', why: 'x', whyPersian: '' }] },
+  })
+
+  const body = await (await postScenario()).json()
+
+  assert.equal(body.turn.technical.verdict, 'cannot-judge')
+  assert.deepEqual(body.turn.technical.wrong, [])
+  /* The character still replies: honesty about the verdict must not break the conversation. */
+  assert.ok(body.turn.reply.length > 0)
+})

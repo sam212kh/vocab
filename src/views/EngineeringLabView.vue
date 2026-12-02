@@ -3,18 +3,20 @@ import { computed, onMounted, ref } from 'vue'
 
 import PageHeader from '../components/ui/PageHeader.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
-import { loadLabLesson, loadLabManifest } from '../services/engineeringLabContent'
+import { loadLabLesson, loadLabManifest, loadScenario, loadScenarioManifest } from '../services/engineeringLabContent'
 import { isLabPreviewEnabled, visibleModules } from '../services/labExpressions'
 import { lexKey } from '../services/evidenceBridge'
+import { labNumber } from '../services/labLocale'
 import { useLocale } from '../services/locale'
 import { useEngineeringLabStore, LAB_STEPS } from '../stores/engineeringLab'
 import { useLearningEvidenceStore } from '../stores/learningEvidence'
 
 import { LAB_TRACK_IDS } from '../types/engineeringLab'
 
-import type { LabLesson, LabModuleManifest, LabTrackId } from '../types/engineeringLab'
+import type { LabLesson, LabModuleManifest, LabScenarioManifestEntry, LabTrackId } from '../types/engineeringLab'
 
 const { t, isPersian } = useLocale()
+const n = (value: number) => labNumber(value, isPersian.value)
 const lab = useEngineeringLabStore()
 const ledger = useLearningEvidenceStore()
 
@@ -22,6 +24,8 @@ const preview = isLabPreviewEnabled()
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 const modules = ref<LabModuleManifest[]>([])
 const lessons = ref<Record<string, LabLesson>>({})
+const scenarios = ref<LabScenarioManifestEntry[]>([])
+const scenarioSteps = ref<Record<string, number>>({})
 
 async function load() {
     status.value = 'loading'
@@ -32,6 +36,18 @@ async function load() {
         const loaded = await Promise.all(modules.value.map(module => loadLabLesson(module).then(lesson => [module.id, lesson] as const)))
 
         lessons.value = Object.fromEntries(loaded)
+
+        /* Scenarios are optional content: a failure there must not blank the whole page. */
+        try {
+            scenarios.value = (await loadScenarioManifest()).filter(entry => !!entry.file && (entry.status === 'live' || preview))
+
+            const counts = await Promise.all(scenarios.value.map(async entry => [entry.id, (await loadScenario(entry)).steps.length] as const))
+
+            scenarioSteps.value = Object.fromEntries(counts)
+        } catch {
+            scenarios.value = []
+        }
+
         status.value = 'ready'
     } catch {
         status.value = 'error'
@@ -66,6 +82,16 @@ const tracks = computed(() =>
         .filter(track => track.modules.length > 0),
 )
 
+/** Simulation progress is evidence-shaped too: goals reached unaided, not steps clicked through. */
+function scenarioProgressLabel(id: string): string {
+    const state = lab.scenarioState(id)
+    const total = scenarioSteps.value[id] ?? 0
+
+    if (!state) return t('lab.sc.intro')
+
+    return t('lab.sc.doneSummary', { met: n(state.metSteps.length), total: n(total) })
+}
+
 const title = (module: LabModuleManifest) => (isPersian.value ? module.titlePersian : module.title)
 </script>
 
@@ -77,7 +103,7 @@ const title = (module: LabModuleManifest) => (isPersian.value ? module.titlePers
 
         <StateBlock v-if="status === 'loading'" kind="loading" :title="t('lab.title')" />
         <StateBlock v-else-if="status === 'error'" kind="error" :title="t('lab.loadError')" :action-label="t('lab.retry')" @action="load" />
-        <StateBlock v-else-if="!modules.length" kind="empty" :title="t('lab.empty')" />
+        <StateBlock v-else-if="!modules.length && !scenarios.length" kind="empty" :title="t('lab.empty')" />
 
         <template v-else>
 
@@ -97,10 +123,26 @@ const title = (module: LabModuleManifest) => (isPersian.value ? module.titlePers
                             <span class="min-w-0">
                                 <span class="block font-medium text-gray-900">{{ title(module) }}</span>
                                 <span class="block text-xs text-gray-500">
-                                    {{ t('lab.progress', { done: independentCount(module.id).done, total: independentCount(module.id).total }) }}
+                                    {{ t('lab.progress', { done: n(independentCount(module.id).done), total: n(independentCount(module.id).total) }) }}
                                     ·
-                                    {{ t('lab.stepsDone', { done: lab.stepsDone(module.id).length, total: LAB_STEPS.length }) }}
+                                    {{ t('lab.stepsDone', { done: n(lab.stepsDone(module.id).length), total: n(LAB_STEPS.length) }) }}
                                 </span>
+                            </span>
+                            <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
+                        </RouterLink>
+                    </li>
+                </ul>
+            </section>
+
+            <section v-if="scenarios.length" aria-labelledby="lab-scenarios">
+                <h2 id="lab-scenarios" class="text-lg font-semibold text-gray-900">{{ t('lab.sc.heading') }}</h2>
+                <p class="mt-1 text-sm text-gray-600">{{ t('lab.sc.intro') }}</p>
+                <ul class="mt-3 divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
+                    <li v-for="entry in scenarios" :key="entry.id">
+                        <RouterLink :to="`/engineering-lab/scenario/${entry.id}`" class="flex min-h-16 items-center justify-between gap-4 px-4 py-3 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30">
+                            <span class="min-w-0">
+                                <span class="block font-medium text-gray-900">{{ isPersian ? entry.titlePersian : entry.title }}</span>
+                                <span class="block text-xs text-gray-500">{{ scenarioProgressLabel(entry.id) }}</span>
                             </span>
                             <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
                         </RouterLink>

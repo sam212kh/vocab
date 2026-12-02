@@ -37,6 +37,7 @@ const OnboardingView = () => import('../views/OnboardingView.vue')
 const PlacementView = () => import('../views/PlacementView.vue')
 const EngineeringLabView = () => import('../views/EngineeringLabView.vue')
 const EngineeringLabModuleView = () => import('../views/EngineeringLabModuleView.vue')
+const EngineeringLabScenarioView = () => import('../views/EngineeringLabScenarioView.vue')
 const LearningPathView = () => import('../views/LearningPathView.vue')
 
 /*
@@ -226,6 +227,12 @@ const router = createRouter({
             path: '/engineering-lab',
             name: 'engineering-lab',
             component: EngineeringLabView,
+        },
+        {
+            path: '/engineering-lab/scenario/:scenarioId',
+            name: 'engineering-lab-scenario',
+            component: EngineeringLabScenarioView,
+            meta: { focusLayout: true },
         },
         {
             path: '/engineering-lab/:moduleId',

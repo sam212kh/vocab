@@ -30,6 +30,7 @@ const TITLES: Record<string, string> = {
     'real-life': 'Real-Life English',
     'engineering-lab': 'Engineering Lab',
     'engineering-lab-module': 'Engineering Lab',
+    'engineering-lab-scenario': 'Engineering Simulation',
     'career-english': 'Career English',
     onboarding: 'Welcome',
     placement: 'Placement Test',
