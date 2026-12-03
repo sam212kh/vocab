@@ -19,6 +19,8 @@ import type {
     SkillName,
     SkillProfile,
     SkillState,
+    AssessedSkillEstimate,
+    LearningStartSelection,
 } from '../types/skillProfile'
 
 const STORAGE_KEY = 'english-upgrade-skill-profile'
@@ -86,6 +88,28 @@ export const useSkillProfileStore = defineStore(
             context?: LearningContext
         ) {
             recordEstimate(skill, level, 'verified', confidence, notes, context)
+        }
+
+        /** Records placement evidence without changing the learner's current observed skill. */
+        function recordAssessed(skill: SkillName, estimate: AssessedSkillEstimate) {
+            const state = profile.value.skills[skill]
+            const now = Date.now()
+            profile.value = {
+                ...profile.value,
+                skills: { ...profile.value.skills, [skill]: { ...state, assessed: estimate } },
+                updatedAt: now,
+            }
+            save()
+        }
+
+        function setLearningStart(selection: LearningStartSelection) {
+            profile.value = { ...profile.value, learningStart: selection, updatedAt: Date.now() }
+            save()
+        }
+
+        function recordAssessedOverall(estimate: AssessedSkillEstimate) {
+            profile.value = { ...profile.value, assessedOverall: estimate, updatedAt: Date.now() }
+            save()
         }
 
         /**
@@ -161,6 +185,9 @@ export const useSkillProfileStore = defineStore(
             selfReportLevel,
             recordObserved,
             recordVerified,
+            recordAssessed,
+            setLearningStart,
+            recordAssessedOverall,
             setStrengthsAndWeaknesses,
             clear,
         }
@@ -197,6 +224,8 @@ function migrateStoredSkillProfile(
 
     return {
         skills,
+        learningStart: sanitizeLearningStart(value.learningStart),
+        assessedOverall: sanitizeAssessed(value.assessedOverall),
         createdAt:
             typeof value.createdAt === 'number' && Number.isFinite(value.createdAt)
                 ? value.createdAt
@@ -218,6 +247,7 @@ function sanitizeSkillState(skill: SkillName, raw: unknown): SkillState | null {
     return {
         skill,
         current: sanitizeEstimate(value.current),
+        assessed: sanitizeAssessed(value.assessed),
         contexts: sanitizeContexts(value.contexts),
         history: Array.isArray(value.history)
             ? value.history
@@ -231,6 +261,30 @@ function sanitizeSkillState(skill: SkillName, raw: unknown): SkillState | null {
             ? value.weaknesses.filter((item): item is string => typeof item === 'string')
             : [],
     }
+}
+
+function sanitizeAssessed(raw: unknown): AssessedSkillEstimate | null {
+    if (!raw || typeof raw !== 'object') return null
+    const value = raw as Record<string, unknown>
+    const status = value.status === 'assessed' || value.status === 'provisional' || value.status === 'not_assessed' ? value.status : null
+    const evidenceQuality = value.evidenceQuality === 'insufficient' || value.evidenceQuality === 'low' || value.evidenceQuality === 'moderate' || value.evidenceQuality === 'good' ? value.evidenceQuality : null
+    if (!status || !evidenceQuality || !isCefrLevel(value.level) && value.level !== null || typeof value.assessmentId !== 'string') return null
+    return {
+        level: value.level,
+        confidence: typeof value.confidence === 'number' ? Math.min(1, Math.max(0, value.confidence)) : 0,
+        status,
+        evidenceQuality,
+        recordedAt: typeof value.recordedAt === 'number' ? value.recordedAt : Date.now(),
+        assessmentId: value.assessmentId,
+        notes: Array.isArray(value.notes) ? value.notes.filter((item): item is string => typeof item === 'string') : [],
+    }
+}
+
+function sanitizeLearningStart(raw: unknown): LearningStartSelection | null {
+    if (!raw || typeof raw !== 'object') return null
+    const value = raw as Record<string, unknown>
+    if (!isCefrLevel(value.level) || !['recommended', 'beginner', 'manual'].includes(String(value.mode))) return null
+    return { level: value.level, mode: value.mode as LearningStartSelection['mode'], chosenAt: typeof value.chosenAt === 'number' ? value.chosenAt : Date.now() }
 }
 
 function sanitizeEstimate(raw: unknown): SkillState['current'] {

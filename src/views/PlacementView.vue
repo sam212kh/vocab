@@ -21,6 +21,8 @@ import { useLearnerProfileStore } from '../stores/learnerProfile'
 import { useSkillProfileStore } from '../stores/skillProfile'
 import { buildRoadmap, currentRoadmapStage } from '../services/roadmap'
 import { useJourneyStore } from '../stores/journey'
+import { computeOverallPlacement } from '../services/adaptivePlacement'
+import { SKILL_NAMES } from '../types/skillProfile'
 
 import type { AssessmentAnswer, AssessmentProgress, AssessmentSkill, SanitizedAssessmentItem, SkillEstimateResult } from '../types/assessment'
 
@@ -246,6 +248,28 @@ async function finishCurrentSkill() {
 
         assessmentsStore.recordResult(sessionId.value, result.result)
         results.value = { ...results.value, [currentSkill.value]: result.result }
+
+        skillProfileStore.recordAssessed(currentSkill.value, {
+            level: result.result.level,
+            confidence: result.result.confidence,
+            status: result.result.level
+                ? (result.result.evidenceQuality === 'good' || result.result.evidenceQuality === 'moderate' ? 'assessed' : 'provisional')
+                : 'not_assessed',
+            evidenceQuality: result.result.evidenceQuality,
+            recordedAt: result.completedAt,
+            assessmentId: sessionId.value,
+            notes: result.result.notes,
+        })
+        const overall = computeOverallPlacement(Object.fromEntries(SKILL_NAMES.map(skill => [skill, skillProfileStore.profile.skills[skill].assessed])))
+        skillProfileStore.recordAssessedOverall({
+            level: overall.level,
+            confidence: overall.confidence,
+            status: overall.status,
+            evidenceQuality: overall.status === 'assessed' ? 'good' : overall.status === 'provisional' ? 'moderate' : 'insufficient',
+            recordedAt: Date.now(),
+            assessmentId: sessionId.value,
+            notes: overall.notes,
+        })
 
         const { strengths, weaknesses } = describeEstimate(result.result)
 

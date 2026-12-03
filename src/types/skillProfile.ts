@@ -28,6 +28,25 @@ export const SKILL_NAMES: SkillName[] = [
  */
 export type ProficiencySource = 'self-reported' | 'observed' | 'verified'
 
+export type AssessmentStatus = 'not_assessed' | 'provisional' | 'assessed'
+
+/** Immutable snapshot from a placement/skill-check attempt. */
+export interface AssessedSkillEstimate {
+    level: CefrLevel | null
+    confidence: number
+    status: AssessmentStatus
+    evidenceQuality: 'insufficient' | 'low' | 'moderate' | 'good'
+    recordedAt: number
+    assessmentId: string
+    notes: string[]
+}
+
+export interface LearningStartSelection {
+    level: CefrLevel
+    mode: 'recommended' | 'beginner' | 'manual'
+    chosenAt: number
+}
+
 /**
  * The two learning tracks (Sprint 1 of the dual-track plan). This is a
  * SEPARATE axis from skill (vocabulary/speaking/etc) — a learner can be
@@ -63,6 +82,8 @@ export interface SkillState {
     skill: SkillName
     /** null means genuinely not yet assessed in any way — never invented. */
     current: ProficiencyEstimate | null
+    /** Latest placement estimate. This is never overwritten by learning progress. */
+    assessed: AssessedSkillEstimate | null
     /**
      * Per-track estimates. null means genuinely not yet assessed FOR THAT
      * TRACK — never inherited from `current` or from the other track, and
@@ -78,6 +99,10 @@ export interface SkillState {
 
 export interface SkillProfile {
     skills: Record<SkillName, SkillState>
+    /** Independent learner-selected starting point for path generation. */
+    learningStart: LearningStartSelection | null
+    /** Overall placement summary; individual skill snapshots remain authoritative. */
+    assessedOverall: AssessedSkillEstimate | null
     createdAt: number
     updatedAt: number
 }
@@ -93,6 +118,7 @@ export function createDefaultSkillProfile(now = Date.now()): SkillProfile {
         skills[skill] = {
             skill,
             current: null,
+            assessed: null,
             contexts: emptyContexts(),
             history: [],
             strengths: [],
@@ -100,5 +126,5 @@ export function createDefaultSkillProfile(now = Date.now()): SkillProfile {
         }
     }
 
-    return { skills, createdAt: now, updatedAt: now }
+    return { skills, learningStart: null, assessedOverall: null, createdAt: now, updatedAt: now }
 }
