@@ -1,0 +1,11 @@
+{
+  "skill": "listening",
+  "items": [
+    {"id":"li-a1-001","type":"listening-comprehension","skill":"listening","cefrLevel":"A1","difficulty":1,"audioText":"The meeting starts at nine.","prompt":"When does the meeting start?","options":["At eight","At nine","At ten","At noon"],"correctIndex":1},
+    {"id":"li-a2-001","type":"listening-comprehension","skill":"listening","cefrLevel":"A2","difficulty":2,"audioText":"Please leave the package with the neighbour if I am not home.","prompt":"What should happen if the speaker is away?","options":["Return the package","Leave it with the neighbour","Call the office","Wait outside"],"correctIndex":1},
+    {"id":"li-b1-001","type":"listening-comprehension","skill":"listening","cefrLevel":"B1","difficulty":2,"audioText":"I planned to walk, but the forecast changed, so I took the train instead.","prompt":"Why did the speaker take the train?","options":["The station was closed","The forecast changed","The walk was shorter","The train was free"],"correctIndex":1},
+    {"id":"li-b2-001","type":"listening-comprehension","skill":"listening","cefrLevel":"B2","difficulty":3,"audioText":"We can approve the design today, provided the accessibility review raises no serious objections.","prompt":"What condition is mentioned?","options":["The price must fall","The review must find no serious problem","The design must be delayed","The team must expand"],"correctIndex":1},
+    {"id":"li-c1-001","type":"listening-comprehension","skill":"listening","cefrLevel":"C1","difficulty":4,"audioText":"The speaker did not reject the proposal outright; she questioned whether its benefits would justify the disruption during the transition.","prompt":"What is the speaker mainly questioning?","options":["The proposal's existence","The timing of the meeting","Whether the benefits justify the disruption","Whether the transition is possible"],"correctIndex":2},
+    {"id":"li-c2-001","type":"listening-comprehension","skill":"listening","cefrLevel":"C2","difficulty":5,"audioText":"What appeared to be a concession was, on closer inspection, a way of shifting the burden of proof back to the opposing side.","prompt":"What was the apparent concession actually doing?","options":["Ending the debate","Changing who had to provide evidence","Reducing the burden for both sides","Accepting the opposing claim"],"correctIndex":1}
+  ]
+}
