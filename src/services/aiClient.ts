@@ -57,7 +57,7 @@ export interface GatewayEvaluationResponse {
         durationMs: number
         fallbackUsed: boolean
         warnings: string[]
-        usage: {
+        usage?: {
             promptTokens: number | null
             completionTokens: number | null
             totalTokens: number | null

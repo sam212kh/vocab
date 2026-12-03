@@ -12,6 +12,7 @@
     "test:tts": "node --test tts-service/server.test.mjs",
     "start:tts": "node tts-service/server.mjs",
     "test:ai": "node --test ai-service/server.test.mjs ai-service/gateway.test.mjs ai-service/models.test.mjs ai-service/decisions.test.mjs",
+    "test:ai:live": "node --env-file-if-exists=.env.ai.local --test ai-service/live-gateway-check.mjs",
     "test:assessment": "node --test ai-service/assessment/assessment.test.mjs ai-service/assessment/banks.test.mjs",
     "start:ai": "node --env-file-if-exists=.env.ai.local ai-service/server.mjs",
     "validate:content": "node scripts/validate-content.mjs",
