@@ -2,6 +2,91 @@
 
 This project runs the AI gateway as a private Node service. The browser calls the application origin at `/api/ai/*`; the service calls the OpenAI-compatible Gateway at `https://ai.tetraflow.cloud/v1`.
 
+## Separate AI server
+
+`ai-service` can run on a different server from the frontend. The AI server needs Node.js, the repository's `ai-service/` directory, the server-side assessment banks, and outbound HTTPS access to the Gateway. The frontend server does not need the Gateway API key.
+
+### Install on the AI server
+
+```bash
+git clone <repository-url> /opt/english-upgrade
+cd /opt/english-upgrade
+npm ci
+```
+
+Create `/etc/english-upgrade-ai.env`:
+
+```env
+AI_HOST=0.0.0.0
+AI_SERVICE_PORT=8788
+AI_PROVIDER=cloud
+AI_ALLOWED_ORIGINS=https://frontend-domain.example
+
+AI_GATEWAY_URL=https://ai.tetraflow.cloud/v1
+AI_GATEWAY_API_KEY=replace-with-the-server-key
+AI_GATEWAY_MODEL=gemini-tutor
+AI_GATEWAY_MODELS=gemini-tutor,gemini-default
+
+ASSESSMENT_STATE_DIR=/var/lib/english-upgrade-assessment
+ASSESSMENT_BANKS_DIR=/opt/english-upgrade/ai-service/assessment/banks
+```
+
+Use `AI_HOST=127.0.0.1` when a reverse proxy runs on the same AI server. Use `0.0.0.0` only when the frontend server reaches the AI server through a private network or a firewall-restricted address.
+
+Verify the external Gateway before starting the service:
+
+```bash
+cd /opt/english-upgrade
+set -a
+. /etc/english-upgrade-ai.env
+set +a
+npm run verify:gateway
+```
+
+### Run with systemd
+
+```bash
+sudo install -d -o english-ai -g english-ai -m 0750 /var/lib/english-upgrade-assessment
+sudo cp ai-service/english-upgrade-ai.service.example /etc/systemd/system/english-upgrade-ai.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now english-upgrade-ai.service
+sudo systemctl status english-upgrade-ai.service
+```
+
+Local health check on the AI server:
+
+```bash
+curl http://127.0.0.1:8788/api/ai/health
+```
+
+### Connect the separate frontend server
+
+On the frontend server's HTTPS virtual host, proxy these paths to the private AI server:
+
+```nginx
+location ^~ /api/ai/ {
+    proxy_pass http://AI_SERVER_PRIVATE_IP:8788;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+
+location ^~ /api/assessment/ {
+    proxy_pass http://AI_SERVER_PRIVATE_IP:8788;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+Then set `AI_ALLOWED_ORIGINS` to the exact public frontend origin, open port `8788` only between the two servers, and verify from the frontend server:
+
+```bash
+curl https://frontend-domain.example/api/ai/health
+```
+
+Never expose `AI_GATEWAY_API_KEY` to the frontend server or a `VITE_*` variable.
+
 ## 1. Build and install
 
 ```bash
