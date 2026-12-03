@@ -16,6 +16,8 @@ import { useLocale } from '../../services/locale'
  */
 const props = withDefaults(defineProps<{
     word: string
+    baseForm?: string
+    surfaceForm?: string
     meaning: string
     pos?: string
     synonyms?: SynonymSense[]
@@ -36,6 +38,7 @@ const props = withDefaults(defineProps<{
     usage: '',
     showSave: true,
     showAudio: true,
+    surfaceForm: '',
 })
 
 /* Reactive — props.meaning/synonyms change when the caller advances to the next word while this component instance stays mounted (e.g. Hard Words "Next →"). A plain non-reactive const here would silently keep showing the previous word's meanings. */
@@ -47,9 +50,10 @@ const { t } = useLocale()
     <div class="space-y-3">
         <div class="flex flex-wrap items-center gap-2">
             <h3 class="wrap-anywhere text-2xl font-bold text-gray-900" dir="ltr" lang="en">{{ word }}</h3>
+            <span v-if="baseForm && baseForm.toLowerCase() !== word.toLowerCase()" class="text-sm text-gray-500" dir="ltr">→ {{ baseForm }}</span>
             <span v-if="pos" class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">{{ pos }}</span>
             <AudioPlayer v-if="showAudio" :text="word" size="sm" :label="word" />
-            <HardWordButton v-if="showSave" :word-id="word" :meaning="meaning" :meanings="meanings.map(entry => entry.text)" :source="source" />
+            <HardWordButton v-if="showSave" :word-id="surfaceForm || word" :meaning="meaning" :meanings="meanings.map(entry => entry.text)" :source="source" />
         </div>
 
         <p class="fa-text text-lg text-gray-900" lang="fa">

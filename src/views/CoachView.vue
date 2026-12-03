@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 import PageHeader from '../components/ui/PageHeader.vue'
+import AudioPlayer from '../components/learn/AudioPlayer.vue'
 import { requestCoachAnswer } from '../services/conversationService'
 import { AIClientError } from '../services/aiClient'
 import { useAISettingsStore } from '../stores/aiSettings'
@@ -100,7 +101,12 @@ async function ask(value = question.value) {
         <section v-if="answer || error" class="surface p-5 sm:p-6" aria-live="polite">
             <h2 class="label">Coach response</h2>
             <p v-if="error" class="mt-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-800">{{ error }}</p>
-            <div v-else class="mt-4 whitespace-pre-wrap leading-relaxed text-gray-800">{{ answer }}</div>
+            <div v-else class="mt-4">
+                <div class="flex items-start gap-3">
+                    <div class="min-w-0 flex-1 whitespace-pre-wrap leading-relaxed text-gray-800" dir="auto">{{ answer }}</div>
+                    <AudioPlayer :text="answer" size="sm" label="Play coach response" tone="practice" />
+                </div>
+            </div>
         </section>
     </div>
 </template>

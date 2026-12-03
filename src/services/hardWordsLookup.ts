@@ -1,5 +1,6 @@
 import { loadLesson } from './vocabulary'
 import type { Manifest, Word } from '../types/vocabulary'
+import { coreVocabulary, resolveVocabularyWord } from './vocabularyResolver'
 
 /**
  * The one authoritative way to turn saved Hard Words (plain
@@ -61,7 +62,10 @@ export async function resolveFullHardWords(
                     ...(word.relatedExpressions ?? []),
                 ].map(value => value.trim().toLowerCase())
 
-                if (targets.has(key) && !foundByKey.has(key)) foundByKey.set(key, word)
+                for (const target of targets) {
+                    const resolved = resolveVocabularyWord(target, [word])
+                    if (resolved && !foundByKey.has(target)) foundByKey.set(target, resolved.word)
+                }
                 for (const target of targets) {
                     if (expressions.includes(target) && !foundByKey.has(target)) foundByKey.set(target, word)
                 }
@@ -69,6 +73,13 @@ export async function resolveFullHardWords(
         }
 
         if (foundByKey.size >= targets.size) break
+    }
+
+    for (const target of targets) {
+        if (!foundByKey.has(target)) {
+            const resolved = resolveVocabularyWord(target, coreVocabulary())
+            if (resolved) foundByKey.set(target, resolved.word)
+        }
     }
 
     const unmatched = [...targets].filter(key => !foundByKey.has(key))

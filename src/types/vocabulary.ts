@@ -17,6 +17,8 @@ export interface Word {
     courseId: string
     lessonId: string
     word: string
+    /** Canonical dictionary form when this record is an inflected surface form. */
+    lemma?: string
     meaning: string
     level: string
     pos: string
@@ -31,6 +33,8 @@ export interface Word {
     relatedExpressions?: string[]
     /** Author-provided usage guidance, when available. */
     usage?: string
+    /** Reviewed context-specific senses, kept separate from the general meaning list. */
+    contextMeanings?: { context: string; meaning: string }[]
     icon?: string
 }
 

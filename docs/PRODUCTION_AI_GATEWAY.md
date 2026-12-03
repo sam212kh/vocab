@@ -1,0 +1,100 @@
+# Production AI Gateway Deployment
+
+This project runs the AI gateway as a private Node service. The browser calls the application origin at `/api/ai/*`; the service calls the OpenAI-compatible Gateway at `https://ai.tetraflow.cloud/v1`.
+
+## 1. Build and install
+
+```bash
+cd /opt/english-upgrade
+npm ci
+npm run build
+```
+
+## 2. Configure secrets
+
+Create `/etc/english-upgrade-ai.env` with mode `640`. Never put the key in `VITE_*` variables or committed files.
+
+```env
+AI_HOST=127.0.0.1
+AI_SERVICE_PORT=8788
+AI_PROVIDER=cloud
+AI_ALLOWED_ORIGINS=https://your-domain.example
+
+AI_GATEWAY_URL=https://ai.tetraflow.cloud/v1
+AI_GATEWAY_API_KEY=replace-with-the-server-key
+AI_GATEWAY_MODEL=gemini-tutor
+AI_GATEWAY_MODELS=gemini-tutor,gemini-default
+AI_REQUEST_TIMEOUT_MS=90000
+AI_RATE_LIMIT_PER_MINUTE=10
+AI_MAX_SUBMISSION_CHARS=8000
+AI_MAX_BODY_BYTES=65536
+
+ASSESSMENT_STATE_DIR=/var/lib/english-upgrade-assessment
+ASSESSMENT_BANKS_DIR=/opt/english-upgrade/ai-service/assessment/banks
+ASSESSMENT_RATE_LIMIT_PER_MINUTE=60
+```
+
+```bash
+sudo install -o root -g english-ai -m 0640 /tmp/english-upgrade-ai.env /etc/english-upgrade-ai.env
+sudo install -d -o english-ai -g english-ai -m 0750 /var/lib/english-upgrade-assessment
+```
+
+## 3. Verify the provider before starting
+
+Run this from the project directory with the environment file available to the process:
+
+```bash
+set -a
+. /etc/english-upgrade-ai.env
+set +a
+npm run verify:gateway
+```
+
+The check must report `GET /models` successfully and list `gemini-tutor` or another configured model. It never prints the API key.
+
+## 4. Install the systemd service
+
+The repository unit is [english-upgrade-ai.service.example](../ai-service/english-upgrade-ai.service.example). Update `/opt/english-upgrade` if the installation path differs.
+
+```bash
+sudo cp ai-service/english-upgrade-ai.service.example /etc/systemd/system/english-upgrade-ai.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now english-upgrade-ai.service
+sudo systemctl status english-upgrade-ai.service
+```
+
+Useful diagnostics:
+
+```bash
+sudo journalctl -u english-upgrade-ai.service -n 100 --no-pager
+curl -fsS http://127.0.0.1:8788/api/ai/health
+```
+
+Expected health response:
+
+```json
+{"status":"ok","defaultProvider":"cloud","fallbackConfigured":false}
+```
+
+## 5. Reverse proxy
+
+Proxy `/api/ai/` and `/api/assessment/` to `http://127.0.0.1:8788`. Do not expose port `8788` publicly. The browser origin must exactly match `AI_ALLOWED_ORIGINS`.
+
+## 6. Frontend deployment
+
+```bash
+npm run build
+```
+
+Serve `dist/` from the HTTPS virtual host. After deployment verify the health endpoint through the public host and test an AI request from the application UI.
+
+## 7. Rollback and key rotation
+
+Deploy a previous application revision, restart the service, and verify health. If a key is exposed, revoke it at the Gateway immediately, replace `AI_GATEWAY_API_KEY`, then run `systemctl restart english-upgrade-ai.service` and `npm run verify:gateway`.
+
+## Security requirements
+
+- Keep the service bound to `127.0.0.1`.
+- Keep Gateway credentials server-side only.
+- Use HTTPS for the public application.
+- Set a real authenticated boundary before multi-user deployment; an origin allowlist is not authentication.

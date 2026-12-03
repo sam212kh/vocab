@@ -19,6 +19,8 @@ interface RawWord {
     collocations?: unknown
     relatedExpressions?: unknown
     usage?: unknown
+    lemma?: unknown
+    contextMeanings?: unknown
     icon?: unknown
 }
 
@@ -135,6 +137,7 @@ function normalizeWord(
         courseId: lesson.courseId ?? '',
         lessonId: lesson.id,
         word: canonicalWord(String(raw.word ?? '')),
+        lemma: typeof raw.lemma === 'string' ? canonicalWord(raw.lemma) : undefined,
         meaning: String(raw.meaning ?? '').trim(),
         level: String(raw.level ?? '').trim(),
         pos: String(raw.pos ?? '').trim(),
@@ -145,6 +148,12 @@ function normalizeWord(
         collocations: list(raw.collocations),
         relatedExpressions: list(raw.relatedExpressions),
         usage: typeof raw.usage === 'string' ? raw.usage.trim() : undefined,
+        contextMeanings: Array.isArray(raw.contextMeanings)
+            ? raw.contextMeanings.filter(item => item && typeof item === 'object').map(item => ({
+                context: String((item as Record<string, unknown>).context ?? '').trim(),
+                meaning: String((item as Record<string, unknown>).meaning ?? '').trim(),
+            })).filter(item => item.context && item.meaning)
+            : undefined,
         icon: typeof raw.icon === 'string' && raw.icon
             ? raw.icon
             : undefined,

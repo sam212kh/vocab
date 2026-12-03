@@ -5,6 +5,8 @@ import WordMeaningsBlock from '../learn/WordMeaningsBlock.vue'
 import HardWordButton from './HardWordButton.vue'
 import { loadManifest } from '../../services/vocabulary'
 import { resolveFullHardWords } from '../../services/hardWordsLookup'
+import { resolveVocabularyWord } from '../../services/vocabularyResolver'
+import { recordMissingVocabulary } from '../../services/missingVocabulary'
 import { useLocale } from '../../services/locale'
 
 import type { Word } from '../../types/vocabulary'
@@ -15,6 +17,8 @@ const open = ref(false)
 const loading = ref(false)
 const selected = ref('')
 const word = ref<Word | null>(null)
+const baseForm = ref('')
+const contextualMeaning = ref('')
 const context = ref('')
 const position = ref({ top: 0, left: 0 })
 let lookupSequence = 0
@@ -73,6 +77,8 @@ async function inspectSelection(target?: EventTarget | null) {
     selected.value = text
     context.value = sourceContext(range)
     word.value = null
+    baseForm.value = ''
+    contextualMeaning.value = ''
     open.value = true
     loading.value = true
 
@@ -90,7 +96,11 @@ async function inspectSelection(target?: EventTarget | null) {
 
     const key = text.toLowerCase()
     if (cachedLookups.has(key)) {
-        word.value = cachedLookups.get(key) ?? null
+        const found = cachedLookups.get(key) ?? null
+        const resolved = found ? resolveVocabularyWord(text, [found], context.value) : null
+        word.value = resolved?.word ?? found
+        baseForm.value = resolved?.lemma ?? found?.lemma ?? found?.word ?? ''
+        contextualMeaning.value = resolved?.contextualMeaning ?? ''
         loading.value = false
         return
     }
@@ -101,8 +111,20 @@ async function inspectSelection(target?: EventTarget | null) {
         if (sequence !== lookupSequence) return
 
         const found = result.found[0] ?? null
+        const resolved = found ? resolveVocabularyWord(text, [found], context.value) : null
         cachedLookups.set(key, found)
-        word.value = found
+        word.value = resolved?.word ?? found
+        baseForm.value = resolved?.lemma ?? found?.lemma ?? found?.word ?? ''
+        contextualMeaning.value = resolved?.contextualMeaning ?? ''
+        if (!word.value) {
+            recordMissingVocabulary({
+                surfaceForm: text,
+                suggestedLemma: '',
+                exampleSentence: context.value,
+                context: context.value,
+                missingInformation: 'verified dictionary record and Persian meaning',
+            })
+        }
     } catch {
         if (sequence === lookupSequence) word.value = null
     } finally {
@@ -113,6 +135,8 @@ async function inspectSelection(target?: EventTarget | null) {
 function close() {
     open.value = false
     word.value = null
+    baseForm.value = ''
+    contextualMeaning.value = ''
     selected.value = ''
 }
 
@@ -171,7 +195,9 @@ onUnmounted(() => {
         <template v-else-if="word">
             <div class="mt-3">
                 <WordMeaningsBlock
-                    :word="word.word"
+                    :word="selected"
+                    :base-form="word.word"
+                    :surface-form="selected"
                     :meaning="word.meaning"
                     :pos="word.pos"
                     :synonyms="word.synonyms"
@@ -181,6 +207,7 @@ onUnmounted(() => {
                     :usage="word.usage"
                     :source="{ context, module: 'global-lookup', courseId: word.courseId, lessonId: word.lessonId }"
                 />
+                <p v-if="contextualMeaning" class="fa-text mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" lang="fa">معنی در این جمله: {{ contextualMeaning }}</p>
             </div>
             <p v-if="context" class="mt-3 border-t border-gray-100 pt-3 text-xs leading-5 text-gray-500" dir="ltr" lang="en">
                 {{ context }}

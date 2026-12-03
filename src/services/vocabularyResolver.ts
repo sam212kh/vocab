@@ -1,0 +1,114 @@
+import type { Word } from '../types/vocabulary'
+
+export type VocabularyMatch = 'exact' | 'lemma' | 'core'
+
+export interface VocabularyResolution {
+    surfaceForm: string
+    lemma: string
+    word: Word
+    match: VocabularyMatch
+    contextualMeaning?: string
+}
+
+const CORE_WORDS: Word[] = [
+    {
+        courseId: 'core', lessonId: 'core-vocabulary', word: 'prove', lemma: 'prove', meaning: 'ثابت کردن؛ اثبات کردن؛ نشان دادن؛ معلوم شدن', level: 'core', pos: 'verb', synonyms: [],
+        examples: [{ english: 'Patience proved essential during the long and often fruitless negotiations.', persian: 'در جریان مذاکرات طولانی و اغلب بی‌نتیجه، صبر و شکیبایی ضروری بود.' }], miniContext: '',
+        contextMeanings: [{ context: 'proved essential', meaning: 'معلوم شد / ثابت شد' }],
+    },
+    {
+        courseId: 'core', lessonId: 'core-vocabulary', word: 'negotiation', lemma: 'negotiation', meaning: 'مذاکره؛ گفت‌وگو برای رسیدن به توافق', level: 'core', pos: 'noun', synonyms: [], examples: [], miniContext: '',
+    },
+    {
+        courseId: 'core', lessonId: 'core-vocabulary', word: 'fruitless', lemma: 'fruitless', meaning: 'بی‌نتیجه؛ بی‌ثمر', level: 'core', pos: 'adjective', synonyms: [], examples: [], miniContext: '',
+    },
+    {
+        courseId: 'core', lessonId: 'core-vocabulary', word: 'wait', lemma: 'wait', meaning: 'منتظر ماندن؛ صبر کردن', level: 'core', pos: 'verb', synonyms: [], examples: [], miniContext: '',
+    },
+    {
+        courseId: 'core', lessonId: 'core-vocabulary', word: 'customer', lemma: 'customer', meaning: 'مشتری', level: 'core', pos: 'noun', synonyms: [], examples: [], miniContext: '',
+    },
+    { courseId: 'core', lessonId: 'function-words', word: 'the', meaning: 'حرف تعریف معین؛ اشاره به چیزی مشخص', level: 'core', pos: 'article', synonyms: [], examples: [], miniContext: '', usage: 'در فارسی معمولاً معادل مستقل ندارد و مشخص‌بودن اسم را نشان می‌دهد.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'a', meaning: 'حرف تعریف نامعین؛ یک', level: 'core', pos: 'article', synonyms: [], examples: [], miniContext: '', usage: 'پیش از اسم مفرد قابل‌شمارش و برای اشاره‌ای غیرمشخص می‌آید.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'an', meaning: 'حرف تعریف نامعین؛ یک', level: 'core', pos: 'article', synonyms: [], examples: [], miniContext: '', usage: 'همان نقش a را پیش از صدای واکه دارد.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'of', meaning: 'حرف اضافهٔ وابستگی، تعلق یا بخشی از چیزی', level: 'core', pos: 'preposition', synonyms: [], examples: [], miniContext: '', usage: 'ترجمهٔ دقیق آن به رابطهٔ جمله بستگی دارد.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'to', meaning: 'به؛ برای؛ نشانهٔ مصدر', level: 'core', pos: 'preposition / infinitive marker', synonyms: [], examples: [], miniContext: '', usage: 'نقش آن در جمله می‌تواند حرف اضافه یا نشانهٔ مصدر باشد.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'for', meaning: 'برای؛ به‌مدت', level: 'core', pos: 'preposition', synonyms: [], examples: [], miniContext: '', usage: 'معنی دقیق آن با هدف، گیرنده یا مدت زمان مشخص می‌شود.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'with', meaning: 'با؛ همراهِ', level: 'core', pos: 'preposition', synonyms: [], examples: [], miniContext: '', usage: 'برای همراهی، ابزار یا ارتباط به کار می‌رود.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'during', meaning: 'در طول؛ هنگامِ', level: 'core', pos: 'preposition', synonyms: [], examples: [], miniContext: '', usage: 'برای اشاره به بازه‌ای از زمان استفاده می‌شود.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'although', meaning: 'اگرچه؛ با اینکه', level: 'core', pos: 'conjunction', synonyms: [], examples: [], miniContext: '', usage: 'برای بیان تضاد میان دو بخش جمله به کار می‌رود.' },
+    { courseId: 'core', lessonId: 'function-words', word: 'while', meaning: 'درحالی‌که؛ وقتی که', level: 'core', pos: 'conjunction', synonyms: [], examples: [], miniContext: '', usage: 'معنی دقیق آن از رابطهٔ زمانی یا تضاد جمله مشخص می‌شود.' },
+]
+
+const IRREGULAR: Record<string, string> = {
+    was: 'be', were: 'be', been: 'be', am: 'be', is: 'be', are: 'be',
+    had: 'have', has: 'have', did: 'do', done: 'do', went: 'go', gone: 'go',
+    came: 'come', come: 'come', saw: 'see', seen: 'see', took: 'take', taken: 'take',
+    made: 'make', got: 'get', gotten: 'get', gave: 'give', given: 'give',
+    found: 'find', thought: 'think', brought: 'bring', bought: 'buy',
+    said: 'say', told: 'tell', wrote: 'write', written: 'write', read: 'read',
+    proved: 'prove',
+}
+
+export function normalizeLookupForm(value: string): string {
+    return value.normalize('NFC').toLowerCase().trim().replace(/^[^a-z]+|[^a-z]+$/gi, '')
+}
+
+/** Candidate lemmas are only accepted when a real vocabulary record exists. */
+export function lemmaCandidates(surface: string): string[] {
+    const word = normalizeLookupForm(surface)
+    if (!word) return []
+    const candidates = new Set<string>([word])
+    const irregular = IRREGULAR[word]
+    if (irregular) candidates.add(irregular)
+
+    if (word.endsWith('ies') && word.length > 4) candidates.add(`${word.slice(0, -3)}y`)
+    if (word.endsWith('ves') && word.length > 4) candidates.add(`${word.slice(0, -3)}f`)
+    if (word.endsWith('es') && word.length > 3) candidates.add(word.slice(0, -2))
+    if (word.endsWith('s') && !word.endsWith('ss') && word.length > 3) candidates.add(word.slice(0, -1))
+    if (word.endsWith('ied') && word.length > 4) candidates.add(`${word.slice(0, -3)}y`)
+    if (word.endsWith('ed') && word.length > 4) {
+        candidates.add(word.slice(0, -2))
+        candidates.add(word.slice(0, -1))
+        candidates.add(`${word.slice(0, -2)}e`)
+    }
+    if (word.endsWith('ing') && word.length > 5) {
+        candidates.add(word.slice(0, -3))
+        candidates.add(word.slice(0, -3) + 'e')
+        candidates.add(word.slice(0, -3).replace(/(.)\1$/u, '$1'))
+    }
+    if (word.endsWith('er') && word.length > 4) candidates.add(word.slice(0, -2))
+    if (word.endsWith('est') && word.length > 5) candidates.add(word.slice(0, -3))
+    return [...candidates]
+}
+
+function contextMeaning(word: Word, context: string): string | undefined {
+    const haystack = context.toLowerCase()
+    return word.contextMeanings?.find(item => haystack.includes(item.context.toLowerCase()))?.meaning
+}
+
+export function resolveVocabularyWord(surface: string, words: readonly Word[], context = ''): VocabularyResolution | null {
+    const normalized = normalizeLookupForm(surface)
+    const pool = [...words, ...CORE_WORDS]
+    for (const candidate of lemmaCandidates(normalized)) {
+        const match = pool.find(word => normalizeLookupForm(word.word) === candidate || normalizeLookupForm(word.lemma ?? '') === candidate)
+        if (!match) continue
+        const lemma = normalizeLookupForm(match.lemma ?? match.word)
+        return {
+            surfaceForm: normalized,
+            lemma,
+            word: match,
+            match: match.courseId === 'core' ? 'core' : candidate === normalized ? 'exact' : 'lemma',
+            contextualMeaning: contextMeaning(match, context),
+        }
+    }
+    return null
+}
+
+export function coreVocabulary(): Word[] {
+    return CORE_WORDS.map(word => ({ ...word, examples: [...word.examples], synonyms: [...word.synonyms] }))
+}
+
+export function vocabularyTokens(text: string): string[] {
+    return text.match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g) ?? []
+}
