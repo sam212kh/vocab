@@ -175,6 +175,7 @@ export function sanitizeItem(item, sessionId) {
     case 'reading-comprehension':
       base.prompt = item.prompt
       base.options = item.options
+      if (item.type === 'reading-comprehension') base.source = item.source
       if (item.type === 'listening-comprehension') base.audioText = item.audioText
       break
 

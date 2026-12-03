@@ -38,6 +38,6 @@ function levelRank(level: string): number {
 }
 
 /** Skills this app can currently placement-test — see docs/PHASE11_PLACEMENT_ASSESSMENT.md §2. */
-export const PLACEMENT_SKILLS = ['vocabulary', 'grammar'] as const
+export const PLACEMENT_SKILLS = ['vocabulary', 'grammar', 'reading', 'listening'] as const
 
-export const NOT_YET_ASSESSED_SKILLS = ['listening', 'reading', 'writing', 'speaking'] as const
+export const NOT_YET_ASSESSED_SKILLS = ['writing', 'speaking'] as const

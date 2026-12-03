@@ -14,12 +14,17 @@ import { useLocale } from '../services/locale'
 import { loadGrammarManifest } from '../services/grammarContent'
 import { nextGrammarLesson } from '../services/grammarCurriculum'
 import { useGrammarProgressStore } from '../stores/grammarProgress'
+import { SKILL_NAMES } from '../types/skillProfile'
+import type { CefrLevel } from '../types/cefr'
+import { buildPersonalizedPath } from '../services/personalizedPath'
+import type { PathCandidate } from '../services/personalizedPath'
 
 const router = useRouter()
 const journeyStore = useJourneyStore()
 const skillProfileStore = useSkillProfileStore()
 const { t } = useLocale()
 const grammarProgressStore = useGrammarProgressStore()
+const pathStart = ref<CefrLevel>('A1')
 
 const courses = ref<CourseManifest[]>([])
 const grammarManifest = ref<Awaited<ReturnType<typeof loadGrammarManifest>> | null>(null)
@@ -69,6 +74,45 @@ const CEFR_BANDS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
 const oxfordCourses = computed(() => courses.value.filter(course => course.id.startsWith('oxford-')))
 const guidedCourse = computed(() => courses.value.find(course => course.id === 'oxford-elementary') ?? courses.value[0] ?? null)
 
+const recommendedStart = computed<CefrLevel>(() => skillProfileStore.profile.assessedOverall?.level ?? skillProfileStore.profile.skills.grammar.assessed?.level ?? 'A1')
+
+const personalizedPath = computed(() => {
+    const candidates: PathCandidate[] = courses.value.flatMap(course => course.lessons.map(lesson => ({
+        id: `vocab:${course.id}:${lesson.id}`,
+        skill: 'vocabulary' as const,
+        level: (lesson.cefrLevel?.split('-')[0] as CefrLevel | undefined) ?? 'A1',
+        title: lesson.title,
+        route: `/courses/${course.id}/lessons/${lesson.id}`,
+    })))
+    if (grammarManifest.value) {
+        for (const topic of grammarManifest.value.topics) candidates.push({
+            id: `grammar:${topic.id}`,
+            skill: 'grammar' as const,
+            level: (topic.cefrLevel?.split('-')[0] as CefrLevel | undefined) ?? 'A1',
+            title: topic.title,
+            route: '/grammar',
+        })
+    }
+    const selected = skillProfileStore.profile.learningStart ?? { level: pathStart.value, mode: 'manual' as const, chosenAt: Date.now() }
+    return buildPersonalizedPath({
+        learningStart: selected,
+        skills: SKILL_NAMES.map(skill => ({
+            skill,
+            assessedLevel: skillProfileStore.profile.skills[skill].assessed?.level,
+            currentLevel: skillProfileStore.profile.skills[skill].current?.level,
+            weaknesses: skillProfileStore.profile.skills[skill].weaknesses,
+        })),
+        candidates,
+        completedIds: [],
+        masteredIds: [],
+    })
+})
+
+function chooseStart(mode: 'recommended' | 'beginner' | 'manual', level: CefrLevel) {
+    pathStart.value = level
+    skillProfileStore.setLearningStart({ level, mode, chosenAt: Date.now() })
+}
+
 function bandsOf(label: string | undefined): string[] {
     if (!label) return []
     const indexes = label.split('-').map(part => CEFR_BANDS.indexOf(part.trim().toUpperCase() as typeof CEFR_BANDS[number]))
@@ -90,6 +134,42 @@ function bandsOf(label: string | undefined): string[] {
                 <button type="button" class="btn-secondary" @click="router.push('/daily-journey')">{{ t('roadmap.startJourney') }}</button>
             </div>
         </PageHeader>
+
+        <section class="surface space-y-4 p-5 sm:p-6" aria-labelledby="learning-start-title">
+            <div>
+                <p class="label">Learning start</p>
+                <h2 id="learning-start-title" class="mt-1 text-lg font-semibold text-gray-900">Choose where your path begins</h2>
+                <p class="mt-1 text-sm text-gray-500">This choice never changes your assessment history or current skill evidence.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" class="btn-secondary" @click="chooseStart('recommended', recommendedStart)">Recommended: {{ recommendedStart }}</button>
+                <button type="button" class="btn-secondary" @click="chooseStart('beginner', 'A1')">Start from beginner (A1)</button>
+                <label class="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm">
+                    <span>Choose level</span>
+                    <select class="field min-h-10 py-1" :value="skillProfileStore.profile.learningStart?.level ?? pathStart" @change="chooseStart('manual', ($event.target as HTMLSelectElement).value as CefrLevel)">
+                        <option v-for="level in CEFR_BANDS" :key="level" :value="level">{{ level }}</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+
+        <section class="space-y-3" aria-label="Personalized skill paths">
+            <div v-for="skill in SKILL_NAMES" :key="skill" class="surface p-5">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <p class="label">{{ skill }}</p>
+                        <p class="text-sm text-gray-500">Assessed: {{ skillProfileStore.profile.skills[skill].assessed?.level ?? 'Not assessed' }} · Current: {{ skillProfileStore.profile.skills[skill].current?.level ?? 'Evidence pending' }}</p>
+                    </div>
+                    <RouterLink v-if="personalizedPath.next.find(item => item.skill === skill)" :to="personalizedPath.next.find(item => item.skill === skill)!.route" class="btn-primary">Continue</RouterLink>
+                </div>
+                <p v-if="!personalizedPath.bySkill[skill].length" class="mt-3 text-sm text-gray-500">No mapped content yet; evidence remains unassessed.</p>
+                <ul v-else class="mt-3 space-y-2">
+                    <li v-for="item in personalizedPath.bySkill[skill].slice(0, 4)" :key="item.id" class="flex items-center justify-between gap-3 rounded-lg bg-gray-50 px-3 py-2 text-sm">
+                        <span>{{ item.title }}</span><span class="chip">{{ item.level }} · {{ item.status }}</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
         <section :aria-label="t('roadmap.thematic')">
             <RoadmapTimeline :roadmap="roadmap" :current-stage="currentStage" />

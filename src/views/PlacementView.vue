@@ -6,6 +6,7 @@ import PageHeader from '../components/ui/PageHeader.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
 import ActivityBar from '../components/practice/ActivityBar.vue'
 import AnswerFeedback from '../components/practice/AnswerFeedback.vue'
+import AudioPlayer from '../components/learn/AudioPlayer.vue'
 
 import {
     completeAssessment,
@@ -325,9 +326,7 @@ function finishAndGoToDashboard() {
                 <p class="text-sm text-gray-600">
                     This test adapts as you go: it gets harder when you're doing well and easier
                     when you're not, and stops once it has enough evidence for a level. It covers
-                    <strong>vocabulary and grammar</strong> today — we don't yet have placement
-                    content for listening, reading, writing or speaking, so those will show as
-                    "not yet assessed" afterwards rather than a guessed level.
+                    <strong>vocabulary, grammar, reading and listening</strong> today. Writing and speaking remain explicitly not assessed when speech or open-response evidence is unavailable.
                 </p>
                 <p class="text-sm text-gray-500">It's an estimate to help you start in the right place, not a certified score.</p>
 
@@ -355,7 +354,9 @@ function finishAndGoToDashboard() {
                 </div>
                 <p class="eyebrow">{{ currentSkill }} · {{ currentItem.cefrLevel }}</p>
 
-                <div v-if="currentItem.type === 'multiple-choice'" class="space-y-2">
+                <div v-if="['multiple-choice', 'reading-comprehension', 'listening-comprehension'].includes(currentItem.type)" class="space-y-2">
+                    <AudioPlayer v-if="currentItem.type === 'listening-comprehension'" :text="currentItem.audioText ?? ''" size="md" label="Play listening item" tone="practice" />
+                    <p v-if="currentItem.type === 'reading-comprehension'" class="rounded-xl bg-gray-50 p-4 text-base leading-7 text-gray-800" dir="ltr">{{ currentItem.source }}</p>
                     <p class="text-lg font-medium text-gray-900">{{ currentItem.prompt }}</p>
                     <button
                         v-for="(option, index) in currentItem.options"
