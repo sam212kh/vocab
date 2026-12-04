@@ -423,7 +423,7 @@ onMounted(async () => {
                     <div v-if="evaluating" class="rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm">
                         <div class="inline-block h-6 w-6 animate-spin rounded-full border-2 border-gray-300 border-t-gray-900" />
                         <p class="mt-3 text-sm text-gray-500">
-                            Evaluating with {{ aiSettingsStore.settings.provider === 'ollama' ? 'the local model' : 'the cloud model' }}...
+                            Evaluating with the AI gateway...
                             this can take a while.
                         </p>
                     </div>

@@ -21,6 +21,16 @@ const selectedProviderStatus = computed<AIProviderStatus | null>(() =>
     providersInfo.value?.providers.find(p => p.id === settings.value.provider) ?? null
 )
 
+/**
+ * Ollama is not offered: the deployment routes everything through the server's
+ * cloud gateway. The server still reports Ollama in /api/ai/providers, so it is
+ * filtered out here rather than hidden in the template.
+ */
+const selectableProviders = computed<AIProviderStatus[]>(() => {
+    const reported = providersInfo.value?.providers.filter(p => p.id === 'cloud') ?? []
+    return reported.length ? reported : ([{ id: 'cloud' }] as AIProviderStatus[])
+})
+
 const availableModels = computed(() => {
     const status = selectedProviderStatus.value
     if (!status) return []
@@ -64,8 +74,9 @@ async function refreshProviders(notify = false) {
     }
 }
 
-function setProvider(provider: 'ollama' | 'cloud') {
-    aiSettingsStore.update({ provider, model: '' })
+/* The gateway is the only selectable provider, so this takes no argument. */
+function selectGateway() {
+    aiSettingsStore.update({ provider: 'cloud', model: '' })
 }
 
 onMounted(() => refreshProviders())
@@ -129,21 +140,19 @@ onMounted(() => refreshProviders())
                 </button>
             </div>
 
-            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div class="mt-4 grid gap-3">
                 <button
-                    v-for="provider in (providersInfo?.providers ?? [{ id: 'ollama' }, { id: 'cloud' }] as AIProviderStatus[])"
+                    v-for="provider in selectableProviders"
                     :key="provider.id"
                     type="button"
                     class="rounded-xl border p-4 text-left transition"
                     :class="settings.provider === provider.id
                         ? 'border-accent bg-accent text-white'
                         : 'border-gray-200 hover:bg-gray-50'"
-                    @click="setProvider(provider.id)"
+                    @click="selectGateway()"
                 >
                     <div class="flex items-center justify-between">
-                        <p class="font-semibold">
-                            {{ provider.id === 'ollama' ? 'Local (Ollama)' : 'Cloud API' }}
-                        </p>
+                        <p class="font-semibold">AI Gateway</p>
                         <span
                             v-if="providersInfo"
                             class="rounded-full px-2 py-0.5 text-xs"
@@ -158,9 +167,7 @@ onMounted(() => refreshProviders())
                         class="mt-1 text-xs"
                         :class="settings.provider === provider.id ? 'text-gray-300' : 'text-gray-400'"
                     >
-                        {{ provider.id === 'ollama'
-                            ? 'Your text stays on your own machine.'
-                            : 'Your text is sent to the configured cloud API.' }}
+                        Your text is sent to the gateway configured on the server.
                     </p>
                 </button>
             </div>
@@ -171,9 +178,7 @@ onMounted(() => refreshProviders())
             >
                 {{ selectedProviderStatus.configured
                     ? selectedProviderStatus.detail ?? 'The provider is configured but not responding.'
-                    : selectedProviderStatus.id === 'cloud'
-                        ? 'The AI gateway is not configured on the server. See .env.example in the AI service for the settings it needs.'
-                        : 'Ollama is not configured on the server. See .env.example in the AI service for the settings it needs.' }}
+                    : 'The AI gateway is not configured on the server. See ai-service/.env.example for the settings it needs.' }}
             </p>
 
             <!-- Model -->
@@ -203,7 +208,7 @@ onMounted(() => refreshProviders())
                     @change="aiSettingsStore.update({ allowFallback: ($event.target as HTMLInputElement).checked })"
                 />
                 <span class="text-gray-600">
-                    If {{ settings.provider }} fails, allow evaluation via
+                    If the gateway fails, allow evaluation via
                     <strong>{{ providersInfo.fallbackProvider }}</strong>.
                     Your text will be sent to that provider — you'll be told when this happens.
                 </span>

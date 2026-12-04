@@ -8,10 +8,10 @@ beforeEach(() => {
 })
 
 describe('aiSettings store', () => {
-    it('starts with safe defaults: local provider, fallback off', () => {
+    it('starts with safe defaults: gateway provider, fallback off', () => {
         const store = useAISettingsStore()
 
-        expect(store.settings.provider).toBe('ollama')
+        expect(store.settings.provider).toBe('cloud')
         expect(store.settings.allowFallback).toBe(false)
         expect(store.settings.explanationLanguage).toBe('follow-profile')
         expect(store.settings.feedbackDetail).toBe('standard')
@@ -40,9 +40,22 @@ describe('aiSettings store', () => {
 
         const store = useAISettingsStore()
 
-        expect(store.settings.provider).toBe('ollama')
+        expect(store.settings.provider).toBe('cloud')
         expect(store.settings.feedbackDetail).toBe('standard')
         expect('apiKey' in store.settings).toBe(false)
+    })
+
+    it('migrates a stored ollama choice to the gateway', () => {
+        /* Ollama is not offered any more; the deployed server only has the
+           cloud gateway, so a v1 'ollama' value would fail every request. */
+        localStorage.setItem(
+            'english-upgrade-ai-settings',
+            JSON.stringify({ __version: 1, data: { provider: 'ollama', model: 'qwen2.5:7b-instruct' } })
+        )
+
+        const store = useAISettingsStore()
+
+        expect(store.settings.provider).toBe('cloud')
     })
 
     it('never persists anything that looks like a credential', () => {

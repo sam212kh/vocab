@@ -9,6 +9,11 @@ import { createVersionedRepository } from '../persistence/versionedStorage'
  * AI gateway's server environment and are never stored here.
  */
 
+/**
+ * Only 'cloud' is selectable in the UI — it routes through the server's AI
+ * gateway. 'ollama' remains in the type because the server still accepts it
+ * for a local development deployment, but this app never requests it.
+ */
 export type AIProviderId = 'ollama' | 'cloud'
 
 export type AIExplanationLanguage = 'persian' | 'english' | 'follow-profile'
@@ -32,12 +37,17 @@ export interface AISettings {
 
 const STORAGE_KEY = 'english-upgrade-ai-settings'
 
-const STORAGE_VERSION = 1
+/**
+ * v2 dropped Ollama. The deployed gateway (ais.tetraflow.cloud) only has the
+ * cloud provider configured, so a stored `provider: 'ollama'` produced
+ * `not-configured` on every request. The migration rewrites it to 'cloud'.
+ */
+const STORAGE_VERSION = 2
 
 function defaults(): AISettings {
     return {
         enabled: true,
-        provider: 'ollama',
+        provider: 'cloud',
         model: '',
         explanationLanguage: 'follow-profile',
         feedbackDetail: 'standard',
@@ -79,7 +89,8 @@ function migrateStored(raw: unknown, _storedVersion: number | null): AISettings 
 
     return {
         enabled: typeof value.enabled === 'boolean' ? value.enabled : fallback.enabled,
-        provider: value.provider === 'cloud' ? 'cloud' : 'ollama',
+        /* Ollama is no longer offered; any stored value becomes 'cloud'. */
+        provider: 'cloud',
         model: typeof value.model === 'string' ? value.model : '',
         explanationLanguage:
             value.explanationLanguage === 'persian' || value.explanationLanguage === 'english'
