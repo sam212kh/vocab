@@ -18,6 +18,7 @@
     "validate:content": "node scripts/validate-content.mjs",
     "report:content": "node scripts/content-gap-report.mjs --out docs/CONTENT_GAPS.md",
     "report:vocabulary-quality": "node scripts/vocabulary-quality-report.mjs --out docs/VOCABULARY_QUALITY_REPORT.md",
+    "report:vocabulary-recovery": "node scripts/vocabulary-meaning-recovery-audit.mjs --out docs/VOCABULARY_MEANING_AND_RECOVERY_AUDIT.md",
     "report:vocabulary-coverage": "node scripts/vocabulary-coverage-report.mjs",
     "report:translation-quality": "node scripts/translation-quality-report.mjs",
     "report:cloze": "node scripts/cloze-coverage.mjs",

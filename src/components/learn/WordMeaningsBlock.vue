@@ -56,9 +56,12 @@ const { t } = useLocale()
             <HardWordButton v-if="showSave" :word-id="surfaceForm || word" :meaning="meaning" :meanings="meanings.map(entry => entry.text)" :source="source" />
         </div>
 
-        <p class="fa-text text-lg text-gray-900" lang="fa">
-            {{ meanings.length ? meanings.map(entry => entry.text).join(' - ') : meaning }}
-        </p>
+        <ul v-if="meanings.length" class="fa-text space-y-1 text-lg text-gray-900" lang="fa">
+            <li v-for="(entry, index) in meanings" :key="`${entry.text}-${index}`" class="flex gap-2">
+                <span aria-hidden="true">•</span><span>{{ entry.text }}</span>
+            </li>
+        </ul>
+        <p v-else class="fa-text text-lg text-amber-800" lang="fa">{{ meaning || 'ترجمهٔ فارسی برای بررسی محتوا ثبت نشده است.' }}</p>
 
         <p v-if="usage" class="fa-text rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" lang="fa">
             {{ usage }}
@@ -89,7 +92,8 @@ const { t } = useLocale()
                         <p class="wrap-anywhere flex-1 text-sm text-gray-800" dir="ltr" lang="en">{{ example.english }}</p>
                         <AudioPlayer :text="example.english" size="sm" :label="example.english" />
                     </div>
-                    <p class="fa-text wrap-anywhere mt-0.5 text-sm text-gray-500" lang="fa">{{ example.persian }}</p>
+                    <p v-if="example.persian" class="fa-text wrap-anywhere mt-0.5 text-sm text-gray-500" lang="fa">{{ example.persian }}</p>
+                    <p v-else class="mt-0.5 text-xs text-amber-700" lang="fa">ترجمهٔ فارسی این مثال نیازمند بررسی است.</p>
                 </li>
             </ul>
         </details>

@@ -16,6 +16,9 @@ import type { EvidenceMode } from '../types/evidence'
 import type { SkillName } from '../types/skillProfile'
 
 import type {
+    Example,
+    VocabularyRecovery,
+    VocabularyRecoveryStatus,
     WordProgress,
     WordStatus,
 } from '../types/vocabulary'
@@ -23,7 +26,7 @@ import type {
 const STORAGE_KEY =
     'english-upgrade-word-progress'
 
-const STORAGE_VERSION = 1
+const STORAGE_VERSION = 2
 
 const VALID_STATUSES: WordStatus[] = [
     'new',
@@ -306,6 +309,103 @@ export const useWordProgressStore =
                 save()
             }
 
+            function recordRecoveryFailure(input: {
+                word: string
+                lemma?: string
+                meaning?: string
+                pos?: string
+                examples?: Example[]
+                courseId?: string
+                lessonId?: string
+                sourceRoute?: string
+                sourceSessionId?: string
+                context?: string
+                assisted?: boolean
+            }): VocabularyRecovery {
+                const progressItem = getProgress(input.lemma || input.word, input.courseId, input.lessonId)
+                const now = Date.now()
+                const existing = progressItem.recovery
+                const context = input.context?.trim()
+                const next: VocabularyRecovery = existing ?? {
+                    surfaceForm: input.word.trim(),
+                    lemma: (input.lemma || input.word).trim().toLowerCase(),
+                    meaning: input.meaning?.trim() ?? '',
+                    pos: input.pos?.trim() ?? '',
+                    examples: input.examples ?? [],
+                    sourceRoute: input.sourceRoute ?? '/session',
+                    sourceSessionId: input.sourceSessionId ?? '',
+                    sourceContexts: [],
+                    firstIncorrectAt: now,
+                    lastIncorrectAt: now,
+                    incorrectAttemptCount: 0,
+                    status: 'needs_review',
+                    lastIndependentRetrievalAt: null,
+                    nextReviewAt: null,
+                    assistedAttemptCount: 0,
+                }
+
+                next.surfaceForm = input.word.trim() || next.surfaceForm
+                next.lemma = (input.lemma || next.lemma || input.word).trim().toLowerCase()
+                if (input.meaning?.trim()) next.meaning = input.meaning.trim()
+                if (input.pos?.trim()) next.pos = input.pos.trim()
+                if (input.examples?.length) next.examples = input.examples
+                if (input.sourceRoute) next.sourceRoute = input.sourceRoute
+                if (input.sourceSessionId) next.sourceSessionId = input.sourceSessionId
+                if (context && !next.sourceContexts.includes(context)) next.sourceContexts.push(context)
+                next.lastIncorrectAt = now
+                next.incorrectAttemptCount += 1
+                next.status = 'needs_review'
+                next.nextReviewAt = null
+                if (input.assisted) next.assistedAttemptCount += 1
+                progressItem.recovery = next
+                save()
+                return next
+            }
+
+            function recordRecoveryAttempt(
+                word: string,
+                independent: boolean,
+                correct: boolean,
+            ): VocabularyRecovery | null {
+                const item = progress.value.find(progressItem => normalizeWord(progressItem.wordId) === normalizeWord(word) || normalizeWord(progressItem.recovery?.surfaceForm ?? '') === normalizeWord(word))
+                const recovery = item?.recovery
+                if (!recovery) return null
+
+                if (!independent) {
+                    recovery.assistedAttemptCount += 1
+                    recovery.status = 'in_progress'
+                    save()
+                    return recovery
+                }
+
+                if (correct) {
+                    recovery.status = 'recovered'
+                    recovery.lastIndependentRetrievalAt = Date.now()
+                    recovery.nextReviewAt = item?.nextReviewAt ?? null
+                } else {
+                    recovery.status = 'needs_review'
+                    recovery.lastIncorrectAt = Date.now()
+                    recovery.incorrectAttemptCount += 1
+                    recovery.nextReviewAt = null
+                }
+                save()
+                return recovery
+            }
+
+            function getActiveRecovery(): VocabularyRecovery[] {
+                const now = Date.now()
+                return progress.value
+                    .map(item => item.recovery)
+                    .filter((item): item is VocabularyRecovery => {
+                        if (!item || item.status === 'recovered') return false
+                        return item.status !== 'scheduled_review' || item.nextReviewAt === null || item.nextReviewAt <= now
+                    })
+                    .sort((a, b) => {
+                        if (b.incorrectAttemptCount !== a.incorrectAttemptCount) return b.incorrectAttemptCount - a.incorrectAttemptCount
+                        return b.lastIncorrectAt - a.lastIncorrectAt
+                    })
+            }
+
             function isDue(
                 word: string
             ): boolean {
@@ -405,6 +505,10 @@ export const useWordProgressStore =
                 recordCorrect,
 
                 recordWrong,
+
+                recordRecoveryFailure,
+                recordRecoveryAttempt,
+                getActiveRecovery,
 
                 isDue,
 
@@ -619,5 +723,36 @@ function normalizeStoredProgress(
             )
                 ? Math.max(0, value.intervalDays)
                 : 0,
+
+        ...(normalizeRecovery(value.recovery)),
+    }
+}
+
+function normalizeRecovery(value: unknown): { recovery?: VocabularyRecovery } {
+    if (!value || typeof value !== 'object') return {}
+    const item = value as Partial<VocabularyRecovery>
+    const statuses: VocabularyRecoveryStatus[] = ['needs_review', 'in_progress', 'recovered', 'scheduled_review']
+    const status = statuses.includes(item.status as VocabularyRecoveryStatus) ? item.status as VocabularyRecoveryStatus : 'needs_review'
+    const surfaceForm = typeof item.surfaceForm === 'string' ? item.surfaceForm.trim() : ''
+    const lemma = typeof item.lemma === 'string' ? item.lemma.trim().toLowerCase() : ''
+    if (!surfaceForm || !lemma) return {}
+    return {
+        recovery: {
+            surfaceForm,
+            lemma,
+            meaning: typeof item.meaning === 'string' ? item.meaning : '',
+            pos: typeof item.pos === 'string' ? item.pos : '',
+            examples: Array.isArray(item.examples) ? item.examples.filter((example): example is Example => !!example && typeof example === 'object' && typeof example.english === 'string' && typeof example.persian === 'string') : [],
+            sourceRoute: typeof item.sourceRoute === 'string' ? item.sourceRoute : '/session',
+            sourceSessionId: typeof item.sourceSessionId === 'string' ? item.sourceSessionId : '',
+            sourceContexts: Array.isArray(item.sourceContexts) ? item.sourceContexts.filter((context): context is string => typeof context === 'string') : [],
+            firstIncorrectAt: Number(item.firstIncorrectAt) || Date.now(),
+            lastIncorrectAt: Number(item.lastIncorrectAt) || Date.now(),
+            incorrectAttemptCount: Math.max(0, Number(item.incorrectAttemptCount) || 0),
+            status,
+            lastIndependentRetrievalAt: typeof item.lastIndependentRetrievalAt === 'number' ? item.lastIndependentRetrievalAt : null,
+            nextReviewAt: typeof item.nextReviewAt === 'number' ? item.nextReviewAt : null,
+            assistedAttemptCount: Math.max(0, Number(item.assistedAttemptCount) || 0),
+        },
     }
 }

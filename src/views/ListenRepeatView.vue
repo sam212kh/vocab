@@ -18,12 +18,13 @@ import type {
 
 import { useListenRepeat } from '../composables/useListenRepeat'
 import { useHardWordsStore } from '../stores/hardWords'
+import { useWordProgressStore } from '../stores/wordProgress'
 
 import HardWordButton from '../components/vocabulary/HardWordButton.vue'
 import HardWordsMemoryLab from '../components/vocabulary/HardWordsMemoryLab.vue'
 import { useLocale } from '../services/locale'
 
-type RepeatMode = 'lesson' | 'hard'
+type RepeatMode = 'lesson' | 'hard' | 'recovery'
 
 const { t, isPersian } = useLocale()
 
@@ -40,6 +41,7 @@ const selectedLessonId = ref('')
 
 const lessonWords = ref<Word[]>([])
 const allHardWords = ref<Word[]>([])
+const recoveryWords = ref<Word[]>([])
 
 const lesson = ref<LessonManifest | null>(null)
 
@@ -57,6 +59,7 @@ const hardWordsLoaded = ref(false)
 */
 
 const hardWordsStore = useHardWordsStore()
+const wordProgressStore = useWordProgressStore()
 
 /*
 |--------------------------------------------------------------------------
@@ -94,6 +97,7 @@ const availableLessons = computed(() => {
 */
 
 const playableWords = computed<Word[]>(() => {
+    if (mode.value === 'recovery') return recoveryWords.value
     if (mode.value === 'hard') {
         return allHardWords.value
     }
@@ -212,6 +216,36 @@ async function loadAllHardWords() {
     }
 }
 
+async function loadRecoveryWords() {
+    const active = wordProgressStore.getActiveRecovery()
+    if (!active.length) {
+        recoveryWords.value = []
+        reset()
+        return
+    }
+
+    loading.value = true
+    error.value = ''
+    try {
+        const { found } = await resolveFullHardWords(
+            active.map(item => item.lemma),
+            { version: 1, courses: courses.value },
+        )
+        const byLemma = new Map(found.map(word => [(word.lemma ?? word.word).trim().toLowerCase(), word]))
+        recoveryWords.value = active.flatMap(item => {
+            const word = byLemma.get(item.lemma)
+            if (!word) return []
+            return [{ ...word, word: item.surfaceForm, lemma: item.lemma, meaning: item.meaning || word.meaning, pos: item.pos || word.pos, examples: item.examples.length ? item.examples : word.examples }]
+        })
+        reset()
+    } catch (err) {
+        console.error('Failed to load recovery words:', err)
+        error.value = 'Recovery words could not be loaded.'
+    } finally {
+        loading.value = false
+    }
+}
+
 /*
 |--------------------------------------------------------------------------
 | Change Repeat Mode
@@ -233,6 +267,11 @@ async function changeMode(
 
     if (newMode === 'hard') {
         await loadAllHardWords()
+        return
+    }
+
+    if (newMode === 'recovery') {
+        await loadRecoveryWords()
         return
     }
 
@@ -321,6 +360,8 @@ onMounted(async () => {
 
         courses.value =
             manifest.courses
+        await loadRecoveryWords()
+        if (recoveryWords.value.length) mode.value = 'recovery'
     } catch (err) {
         console.error(err)
 
@@ -370,7 +411,7 @@ onMounted(async () => {
             </label>
 
             <div
-                class="grid grid-cols-1 gap-3 sm:grid-cols-2"
+                class="grid grid-cols-1 gap-3 sm:grid-cols-3"
             >
                 <!-- Lesson Words -->
 
@@ -406,6 +447,21 @@ onMounted(async () => {
                             >
                                 {{ t('listenRepeat.lessonWordsDescription') }}
                             </div>
+                        </div>
+                    </div>
+                </button>
+
+                <button
+                    type="button"
+                    class="rounded-xl border p-4 text-left transition"
+                    :class="mode === 'recovery' ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-white hover:bg-gray-50'"
+                    @click="changeMode('recovery')"
+                >
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">↻</span>
+                        <div>
+                            <div class="font-semibold">Recovery / نیازمند مرور</div>
+                            <div class="mt-1 text-sm text-gray-500">اشتباه‌های اخیر و واژه‌های بازیابی‌نشده</div>
                         </div>
                     </div>
                 </button>
@@ -526,7 +582,7 @@ onMounted(async () => {
         ========================================================== -->
 
         <div
-            v-else
+            v-else-if="mode === 'hard'"
             class="mb-8 rounded-xl border border-yellow-200 bg-yellow-50 p-4"
         >
             <div
@@ -571,6 +627,16 @@ onMounted(async () => {
                 <RouterLink to="/hard-words" class="font-semibold underline">{{ t('listenRepeat.hardWordsPractice') }}</RouterLink>
                 {{ t('listenRepeat.hardAvailabilityEnd') }}
             </p>
+        </div>
+
+        <div v-else class="mb-8 rounded-xl border border-red-200 bg-red-50 p-4">
+            <div class="flex items-center justify-between gap-4">
+                <div>
+                    <p class="font-semibold text-red-800">بازیابی پویا</p>
+                    <p class="mt-1 text-sm text-red-700">این واژه‌ها از پاسخ‌های نادرست شما در /session آمده‌اند.</p>
+                </div>
+                <div class="text-center"><div class="text-2xl font-bold text-red-700">{{ recoveryWords.length }}</div><div class="text-xs text-red-600">واژه باقی‌مانده</div></div>
+            </div>
         </div>
 
         <!-- =========================================================
@@ -646,7 +712,7 @@ onMounted(async () => {
         <div
             v-if="
                 !loading &&
-                mode === 'lesson' &&
+                mode !== 'hard' &&
                 currentWord
             "
             class="mx-auto max-w-2xl"
@@ -813,6 +879,11 @@ onMounted(async () => {
                             lessonId: currentWord.lessonId,
                         }"
                     />
+
+                    <template v-if="mode === 'recovery'">
+                        <button type="button" class="rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800" @click="wordProgressStore.recordRecoveryAttempt(currentWord.word, true, true); loadRecoveryWords()">بازیابی مستقل شد</button>
+                        <button type="button" class="rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800" @click="wordProgressStore.recordRecoveryAttempt(currentWord.word, true, false); loadRecoveryWords()">نیاز به مرور بیشتر</button>
+                    </template>
                 </div>
             </div>
         </div>

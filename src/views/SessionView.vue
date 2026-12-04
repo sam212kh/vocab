@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppIcon from '../components/ui/AppIcon.vue'
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { useLocale } from '../services/locale'
 
 import { useWordProgressStore } from '../stores/wordProgress'
@@ -46,6 +47,8 @@ const MAX_LESSONS_SCANNED_FOR_NEW_WORDS = 20
 
 const wordProgressStore =
     useWordProgressStore()
+const route = useRoute()
+const sessionId = String(route.params.sessionId ?? `session-${Date.now()}`)
 
 const sessionSettingsStore = useSessionSettingsStore()
 const { t, isPersian } = useLocale()
@@ -281,18 +284,31 @@ function submitRecall() {
 
     if (recallCorrect.value) {
         wordProgressStore.recordCorrect(
-            currentWord.value.word,
+            currentWord.value.lemma ?? currentWord.value.word,
             progress.courseId,
             progress.lessonId,
             { mode: 'recall', ctx: 'session' }
         )
+        wordProgressStore.recordRecoveryAttempt(currentWord.value.word, true, true)
     } else {
         wordProgressStore.recordWrong(
-            currentWord.value.word,
+            currentWord.value.lemma ?? currentWord.value.word,
             progress.courseId,
             progress.lessonId,
             { mode: 'recall', ctx: 'session' }
         )
+        wordProgressStore.recordRecoveryFailure({
+            word: currentWord.value.word,
+            lemma: currentWord.value.lemma ?? currentWord.value.word,
+            meaning: currentWord.value.meaning,
+            pos: currentWord.value.pos,
+            examples: currentWord.value.examples,
+            courseId: progress.courseId,
+            lessonId: progress.lessonId,
+            sourceRoute: '/session',
+            sourceSessionId: sessionId,
+            context: currentWord.value.examples?.[0]?.english,
+        })
     }
 
     answerRecorded.value = true

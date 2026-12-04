@@ -59,6 +59,32 @@ export interface WordProgress {
     practicePriority: number
     easeFactor: number
     intervalDays: number
+    /** Mistake-driven recovery state, persisted with the existing SRS record. */
+    recovery?: VocabularyRecovery
+}
+
+export type VocabularyRecoveryStatus =
+    | 'needs_review'
+    | 'in_progress'
+    | 'recovered'
+    | 'scheduled_review'
+
+export interface VocabularyRecovery {
+    surfaceForm: string
+    lemma: string
+    meaning: string
+    pos: string
+    examples: Example[]
+    sourceRoute: string
+    sourceSessionId: string
+    sourceContexts: string[]
+    firstIncorrectAt: number
+    lastIncorrectAt: number
+    incorrectAttemptCount: number
+    status: VocabularyRecoveryStatus
+    lastIndependentRetrievalAt: number | null
+    nextReviewAt: number | null
+    assistedAttemptCount: number
 }
 
 export type SkillTag =

@@ -2,8 +2,25 @@ export function normalizeAnswer(value: string): string {
     return value
         .trim()
         .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, '')
+        .normalize('NFC')
+        .replace(/[يى]/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/[ۀة]/g, 'ه')
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[\u200C\u200D]/g, '')
+        .replace(/[^\p{L}\p{N}\s-]/gu, '')
         .replace(/\s+/g, ' ')
+}
+
+/** Safe Persian/English meaning comparison; keeps language characters and ignores harmless typography. */
+export function meaningAnswerMatches(answer: string, meanings: readonly string[]): boolean {
+    const normalized = normalizeAnswer(answer)
+    if (!normalized) return false
+    const compact = normalized.replace(/\s+/g, '')
+    return meanings.some(meaning => {
+        const candidate = normalizeAnswer(meaning)
+        return candidate === normalized || candidate.replace(/\s+/g, '') === compact
+    })
 }
 
 /**
