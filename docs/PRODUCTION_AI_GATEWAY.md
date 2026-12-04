@@ -4,6 +4,10 @@ This project runs the AI gateway as a private Node service. The browser calls th
 
 ## Separate AI server
 
+> For the live deployment on its own hostname — `ais.tetraflow.cloud` serving the
+> `vocab.tetrahost.ir` frontend — follow [AI_SERVICE_DOMAIN_DEPLOY.md](AI_SERVICE_DOMAIN_DEPLOY.md).
+> It has the DNS, TLS, CORS and `VITE_AI_API_BASE_URL` steps this section omits.
+
 `ai-service` can run on a different server from the frontend. The AI server needs Node.js, the repository's `ai-service/` directory, the server-side assessment banks, and outbound HTTPS access to the Gateway. The frontend server does not need the Gateway API key.
 
 ### Install on the AI server

@@ -91,7 +91,15 @@ export class AIClientError extends Error {
     }
 }
 
-const BASE_URL = '/api/ai'
+/**
+ * Absolute origin of the AI service when it runs on its own hostname
+ * (e.g. https://ais.tetraflow.cloud). Empty — the default — keeps relative
+ * paths, so the Vite dev proxy and a same-origin nginx `/api/ai` location
+ * both keep working untouched.
+ */
+const API_ORIGIN = (import.meta.env.VITE_AI_API_BASE_URL ?? '').replace(/\/+$/, '')
+
+const BASE_URL = `${API_ORIGIN}/api/ai`
 
 /** Generous — local models are slow; the gateway enforces its own timeout too. */
 const CLIENT_TIMEOUT_MS = 150000

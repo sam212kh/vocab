@@ -16,7 +16,10 @@ import type {
  * and computes results — this client only transports sanitized data.
  */
 
-const BASE_URL = '/api/assessment'
+/** Same service, same origin rule as aiClient — see VITE_AI_API_BASE_URL. */
+const API_ORIGIN = (import.meta.env.VITE_AI_API_BASE_URL ?? '').replace(/\/+$/, '')
+
+const BASE_URL = `${API_ORIGIN}/api/assessment`
 
 const TIMEOUT_MS = 15000
 
