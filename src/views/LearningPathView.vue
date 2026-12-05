@@ -17,7 +17,15 @@ import { useGrammarProgressStore } from '../stores/grammarProgress'
 import { SKILL_NAMES } from '../types/skillProfile'
 import type { CefrLevel } from '../types/cefr'
 import { buildPersonalizedPath } from '../services/personalizedPath'
-import type { PathCandidate } from '../services/personalizedPath'
+import type { CandidateLevel, PathCandidate } from '../services/personalizedPath'
+
+const CEFR_SINGLE: CefrLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+
+/** Map a manifest CEFR tag (single or range) to a single band, or 'unknown' — never a guessed A1. */
+function bandOf(label: string | undefined): CandidateLevel {
+    const first = label?.split('-')[0]?.trim().toUpperCase()
+    return (CEFR_SINGLE as string[]).includes(first ?? '') ? (first as CefrLevel) : 'unknown'
+}
 
 const router = useRouter()
 const journeyStore = useJourneyStore()
@@ -80,7 +88,8 @@ const personalizedPath = computed(() => {
     const candidates: PathCandidate[] = courses.value.flatMap(course => course.lessons.map(lesson => ({
         id: `vocab:${course.id}:${lesson.id}`,
         skill: 'vocabulary' as const,
-        level: (lesson.cefrLevel?.split('-')[0] as CefrLevel | undefined) ?? 'A1',
+        // No per-lesson CEFR tag exists yet → 'unknown', NEVER a false A1 (P0-3).
+        level: bandOf(lesson.cefrLevel ?? course.cefrLevel),
         title: lesson.title,
         route: `/courses/${course.id}/lessons/${lesson.id}`,
     })))
@@ -88,7 +97,7 @@ const personalizedPath = computed(() => {
         for (const topic of grammarManifest.value.topics) candidates.push({
             id: `grammar:${topic.id}`,
             skill: 'grammar' as const,
-            level: (topic.cefrLevel?.split('-')[0] as CefrLevel | undefined) ?? 'A1',
+            level: bandOf(topic.cefrLevel),
             title: topic.title,
             route: '/grammar',
         })

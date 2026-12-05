@@ -14,6 +14,7 @@ import {
 
 import type {
     LearningContext,
+    ObservedSkillEstimate,
     ProficiencyEstimate,
     ProficiencySource,
     SkillName,
@@ -25,7 +26,8 @@ import type {
 
 const STORAGE_KEY = 'english-upgrade-skill-profile'
 
-const STORAGE_VERSION = 1
+/** v2 adds observed / selfReported / learningStartBySkill (three-level model). */
+const STORAGE_VERSION = 2
 
 const SELF_REPORTED_CONFIDENCE = 0.3
 
@@ -107,6 +109,42 @@ export const useSkillProfileStore = defineStore(
             save()
         }
 
+        function setLearningStartForSkill(skill: SkillName, selection: LearningStartSelection) {
+            profile.value = {
+                ...profile.value,
+                learningStartBySkill: { ...profile.value.learningStartBySkill, [skill]: selection },
+                updatedAt: Date.now(),
+            }
+            save()
+        }
+
+        /**
+         * Persist the evidence-derived current levels produced by the pure
+         * projection (services/currentSkillLevel.ts). Writes ONLY `observed`;
+         * it never touches `assessed`, `selfReported`, history, or any other
+         * store. `current` is refreshed from the observed estimate when the
+         * projection actually resolved a level, so the evolving level wins
+         * over a stale placement/self-report read — but a null projection
+         * leaves the previous `current` untouched (absence of evidence is not
+         * evidence of regression).
+         */
+        function applyObservedLevels(byskill: Partial<Record<SkillName, ObservedSkillEstimate>>) {
+            const now = Date.now()
+            const skills = { ...profile.value.skills }
+
+            for (const [skill, observed] of Object.entries(byskill) as [SkillName, ObservedSkillEstimate][]) {
+                if (!observed) continue
+                const state = skills[skill]
+                const current: ProficiencyEstimate | null = observed.level
+                    ? { level: observed.level, source: 'observed', confidence: observed.confidence, recordedAt: observed.derivedAt }
+                    : state.current
+                skills[skill] = { ...state, observed, current }
+            }
+
+            profile.value = { ...profile.value, skills, updatedAt: now }
+            save()
+        }
+
         function recordAssessedOverall(estimate: AssessedSkillEstimate) {
             profile.value = { ...profile.value, assessedOverall: estimate, updatedAt: Date.now() }
             save()
@@ -130,17 +168,38 @@ export const useSkillProfileStore = defineStore(
             const now = Date.now()
 
             const state = profile.value.skills[skill]
-            const estimate = { level, source, confidence, recordedAt: now }
+            const estimate: ProficiencyEstimate = { level, source, confidence, recordedAt: now }
 
-            const nextState: SkillState = {
+            const historyEntry = {
                 ...state,
-                ...(context
-                    ? { contexts: { ...state.contexts, [context]: estimate } }
-                    : { current: estimate }),
                 history: [
                     ...state.history,
                     { skill, level, source, confidence, recordedAt: now, notes, ...(context ? { context } : {}) },
                 ],
+            }
+
+            let nextState: SkillState
+
+            if (context) {
+                /* Context-tagged estimate writes ONLY that track. */
+                nextState = { ...historyEntry, contexts: { ...state.contexts, [context]: estimate } }
+            } else if (source === 'self-reported') {
+                /*
+                 * A self-report is the learner's own guess. Keep it apart in
+                 * `selfReported`, and let it fill `current` ONLY when nothing
+                 * stronger is there — a verified placement result or an
+                 * evidence-derived observed estimate must never be overwritten
+                 * by a guess (the state-ownership conflict the audit flagged).
+                 */
+                const canFillCurrent = state.current === null || state.current.source === 'self-reported'
+                nextState = {
+                    ...historyEntry,
+                    selfReported: estimate,
+                    ...(canFillCurrent ? { current: estimate } : {}),
+                }
+            } else {
+                /* Observed / verified estimates are evidence and own `current`. */
+                nextState = { ...historyEntry, current: estimate }
             }
 
             profile.value = {
@@ -187,6 +246,8 @@ export const useSkillProfileStore = defineStore(
             recordVerified,
             recordAssessed,
             setLearningStart,
+            setLearningStartForSkill,
+            applyObservedLevels,
             recordAssessedOverall,
             setStrengthsAndWeaknesses,
             clear,
@@ -225,6 +286,7 @@ function migrateStoredSkillProfile(
     return {
         skills,
         learningStart: sanitizeLearningStart(value.learningStart),
+        learningStartBySkill: sanitizeLearningStartBySkill(value.learningStartBySkill),
         assessedOverall: sanitizeAssessed(value.assessedOverall),
         createdAt:
             typeof value.createdAt === 'number' && Number.isFinite(value.createdAt)
@@ -244,10 +306,23 @@ function sanitizeSkillState(skill: SkillName, raw: unknown): SkillState | null {
 
     const value = raw as Partial<SkillState>
 
+    const current = sanitizeEstimate(value.current)
+
+    /*
+     * v1 → v2 backfill: v1 kept only `current`. A v1 self-reported `current`
+     * is the learner's guess, so surface it in the new `selfReported` field
+     * too; `observed` stays null because v1 stored no evidence-derived level
+     * and absence of evidence must not become A1.
+     */
+    const selfReported = sanitizeEstimate(value.selfReported)
+        ?? (current && current.source === 'self-reported' ? current : null)
+
     return {
         skill,
-        current: sanitizeEstimate(value.current),
+        current,
         assessed: sanitizeAssessed(value.assessed),
+        observed: sanitizeObserved(value.observed),
+        selfReported,
         contexts: sanitizeContexts(value.contexts),
         history: Array.isArray(value.history)
             ? value.history
@@ -285,6 +360,38 @@ function sanitizeLearningStart(raw: unknown): LearningStartSelection | null {
     const value = raw as Record<string, unknown>
     if (!isCefrLevel(value.level) || !['recommended', 'beginner', 'manual'].includes(String(value.mode))) return null
     return { level: value.level, mode: value.mode as LearningStartSelection['mode'], chosenAt: typeof value.chosenAt === 'number' ? value.chosenAt : Date.now() }
+}
+
+function sanitizeLearningStartBySkill(raw: unknown): Partial<Record<SkillName, LearningStartSelection>> {
+    const result: Partial<Record<SkillName, LearningStartSelection>> = {}
+    if (!raw || typeof raw !== 'object') return result
+    const value = raw as Record<string, unknown>
+    for (const skill of SKILL_NAMES) {
+        const selection = sanitizeLearningStart(value[skill])
+        if (selection) result[skill] = selection
+    }
+    return result
+}
+
+function sanitizeObserved(raw: unknown): ObservedSkillEstimate | null {
+    if (!raw || typeof raw !== 'object') return null
+    const value = raw as Record<string, unknown>
+    const status = value.status === 'assessed' || value.status === 'provisional' || value.status === 'not_assessed' ? value.status : null
+    if (!status) return null
+    if (value.level !== null && !isCefrLevel(value.level)) return null
+    return {
+        level: isCefrLevel(value.level) ? value.level : null,
+        confidence: typeof value.confidence === 'number' ? Math.min(1, Math.max(0, value.confidence)) : 0,
+        status,
+        observations: typeof value.observations === 'number' ? value.observations : 0,
+        distinctDays: typeof value.distinctDays === 'number' ? value.distinctDays : 0,
+        derivedAt: typeof value.derivedAt === 'number' ? value.derivedAt : Date.now(),
+        reason: typeof value.reason === 'string' ? value.reason : '',
+        basis: Array.isArray(value.basis)
+            ? value.basis.filter((item): item is ObservedSkillEstimate['basis'][number] =>
+                !!item && typeof item === 'object' && typeof (item as Record<string, unknown>).dimension === 'string')
+            : [],
+    }
 }
 
 function sanitizeEstimate(raw: unknown): SkillState['current'] {

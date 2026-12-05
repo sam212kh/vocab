@@ -380,8 +380,14 @@ function finishAndGoToDashboard() {
                 </div>
 
                 <div v-else-if="currentItem.type === 'short-answer'" class="space-y-3">
-                    <p class="text-lg font-medium text-gray-900">{{ currentItem.prompt }}</p>
+                    <p class="text-lg font-medium text-gray-900" dir="ltr">{{ currentItem.prompt }}</p>
                     <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" dir="ltr" />
+                </div>
+
+                <div v-else-if="currentItem.type === 'dictation'" class="space-y-3">
+                    <p class="text-sm text-gray-500">Listen and type exactly what you hear:</p>
+                    <AudioPlayer :text="currentItem.audioText ?? ''" size="md" label="Play dictation" tone="practice" />
+                    <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" placeholder="Type what you hear…" dir="ltr" />
                 </div>
 
                 <div v-else-if="currentItem.type === 'grammar-correction'" class="space-y-3">

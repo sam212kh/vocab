@@ -48,6 +48,31 @@ export interface LearningStartSelection {
 }
 
 /**
+ * Evidence-derived CURRENT skill level — the third independent concept of the
+ * three-level model (assessed / learning-start / current). Produced ONLY by
+ * the pure projection in services/currentSkillLevel.ts from the learning
+ * evidence ledger + skill-gap report. It is anchored on the assessed level
+ * (the only absolute CEFR signal) and may be confirmed or lowered by
+ * independent evidence, but a self-report or a lesson completion can never
+ * raise it. `level: null` means genuinely not derivable yet — never A1 by
+ * default.
+ */
+export interface ObservedSkillEstimate {
+    level: CefrLevel | null
+    /** 0..1, capped; reported independently of the level. */
+    confidence: number
+    status: AssessmentStatus
+    /** Independent, verified observations behind this estimate. */
+    observations: number
+    distinctDays: number
+    derivedAt: number
+    /** Plain-language reason — always states the evidence it rests on. */
+    reason: string
+    /** The gap dimensions that produced it (provenance, not prose). */
+    basis: { dimension: string; estimate: number | null; observations: number }[]
+}
+
+/**
  * The two learning tracks (Sprint 1 of the dual-track plan). This is a
  * SEPARATE axis from skill (vocabulary/speaking/etc) — a learner can be
  * strong at everyday speaking and have unknown professional speaking, or
@@ -80,10 +105,20 @@ export interface AssessmentResult {
 
 export interface SkillState {
     skill: SkillName
-    /** null means genuinely not yet assessed in any way — never invented. */
+    /**
+     * Derived "best available" read, kept for existing consumers. Precedence:
+     * a verified placement result or an evidence-derived observed estimate is
+     * never overwritten by a self-report (enforced in the store). Prefer the
+     * explicit `assessed` / `observed` / `selfReported` fields for new code.
+     * null means genuinely not yet known in any way — never invented.
+     */
     current: ProficiencyEstimate | null
     /** Latest placement estimate. This is never overwritten by learning progress. */
     assessed: AssessedSkillEstimate | null
+    /** Evidence-derived current level (three-level model). null until derivable. */
+    observed: ObservedSkillEstimate | null
+    /** The learner's own guess. Kept apart so it can never masquerade as evidence. */
+    selfReported: ProficiencyEstimate | null
     /**
      * Per-track estimates. null means genuinely not yet assessed FOR THAT
      * TRACK — never inherited from `current` or from the other track, and
@@ -101,6 +136,8 @@ export interface SkillProfile {
     skills: Record<SkillName, SkillState>
     /** Independent learner-selected starting point for path generation. */
     learningStart: LearningStartSelection | null
+    /** Optional per-skill override of the global learning start (empty by default). */
+    learningStartBySkill: Partial<Record<SkillName, LearningStartSelection>>
     /** Overall placement summary; individual skill snapshots remain authoritative. */
     assessedOverall: AssessedSkillEstimate | null
     createdAt: number
@@ -119,6 +156,8 @@ export function createDefaultSkillProfile(now = Date.now()): SkillProfile {
             skill,
             current: null,
             assessed: null,
+            observed: null,
+            selfReported: null,
             contexts: emptyContexts(),
             history: [],
             strengths: [],
@@ -126,5 +165,12 @@ export function createDefaultSkillProfile(now = Date.now()): SkillProfile {
         }
     }
 
-    return { skills, learningStart: null, assessedOverall: null, createdAt: now, updatedAt: now }
+    return {
+        skills,
+        learningStart: null,
+        learningStartBySkill: {},
+        assessedOverall: null,
+        createdAt: now,
+        updatedAt: now,
+    }
 }

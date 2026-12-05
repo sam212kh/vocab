@@ -103,6 +103,100 @@ describe('skillProfile store', () => {
             expect(store.profile.skills.vocabulary.contexts.professional).toBeNull()
         })
 
+        it('a self-report never overwrites a verified placement level in `current`', () => {
+            const store = useSkillProfileStore()
+
+            // Placement writes a verified current (as PlacementView does today).
+            store.recordVerified('vocabulary', 'B2', 0.7, 'placement')
+            expect(store.profile.skills.vocabulary.current?.source).toBe('verified')
+
+            // A later self-report must NOT clobber the verified level...
+            store.selfReportLevel('vocabulary', 'A1', { silent: true })
+            expect(store.profile.skills.vocabulary.current?.level).toBe('B2')
+            expect(store.profile.skills.vocabulary.current?.source).toBe('verified')
+
+            // ...but it is still recorded, apart, as the learner's own guess.
+            expect(store.profile.skills.vocabulary.selfReported?.level).toBe('A1')
+            expect(store.profile.skills.vocabulary.selfReported?.source).toBe('self-reported')
+        })
+
+        it('applyObservedLevels writes `observed` and refreshes `current`, touching nothing else', () => {
+            const store = useSkillProfileStore()
+            store.recordAssessed('reading', {
+                level: 'B1', confidence: 0.6, status: 'assessed', evidenceQuality: 'moderate',
+                recordedAt: 1, assessmentId: 's1', notes: [],
+            })
+
+            store.applyObservedLevels({
+                reading: {
+                    level: 'A2', confidence: 0.5, status: 'provisional', observations: 10,
+                    distinctDays: 3, derivedAt: 2, reason: 'weakness in reading', basis: [],
+                },
+            })
+
+            expect(store.profile.skills.reading.observed?.level).toBe('A2')
+            expect(store.profile.skills.reading.current?.level).toBe('A2')
+            expect(store.profile.skills.reading.current?.source).toBe('observed')
+            // assessed snapshot is untouched — the three concepts stay independent.
+            expect(store.profile.skills.reading.assessed?.level).toBe('B1')
+        })
+
+        it('a null observed projection leaves the previous `current` untouched', () => {
+            const store = useSkillProfileStore()
+            store.recordVerified('grammar', 'B1', 0.6, 'placement')
+
+            store.applyObservedLevels({
+                grammar: {
+                    level: null, confidence: 0, status: 'not_assessed', observations: 0,
+                    distinctDays: 0, derivedAt: 2, reason: 'no evidence', basis: [],
+                },
+            })
+
+            expect(store.profile.skills.grammar.observed?.level).toBeNull()
+            expect(store.profile.skills.grammar.current?.level).toBe('B1')
+        })
+
+        it('migrates a v1 profile: verified current preserved, self-reported backfilled to selfReported, observed stays null', () => {
+            localStorage.setItem(
+                'english-upgrade-skill-profile',
+                JSON.stringify({
+                    __version: 1,
+                    data: {
+                        skills: {
+                            vocabulary: {
+                                skill: 'vocabulary',
+                                current: { level: 'B2', source: 'verified', confidence: 0.7, recordedAt: 1 },
+                                history: [],
+                                strengths: [],
+                                weaknesses: [],
+                            },
+                            speaking: {
+                                skill: 'speaking',
+                                current: { level: 'A2', source: 'self-reported', confidence: 0.3, recordedAt: 1 },
+                                history: [],
+                                strengths: [],
+                                weaknesses: [],
+                            },
+                        },
+                        createdAt: 1,
+                        updatedAt: 1,
+                    },
+                })
+            )
+
+            const store = useSkillProfileStore()
+
+            expect(store.profile.skills.vocabulary.current?.level).toBe('B2')
+            expect(store.profile.skills.vocabulary.observed).toBeNull()
+            expect(store.profile.skills.vocabulary.selfReported).toBeNull()
+
+            expect(store.profile.skills.speaking.current?.level).toBe('A2')
+            expect(store.profile.skills.speaking.selfReported?.level).toBe('A2')
+            expect(store.profile.skills.speaking.observed).toBeNull()
+
+            expect(store.profile.learningStartBySkill).toEqual({})
+        })
+
         it('migrates a legacy stored profile (no contexts field at all) to explicit nulls, not zeros', () => {
             localStorage.setItem(
                 'english-upgrade-skill-profile',

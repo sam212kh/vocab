@@ -226,15 +226,21 @@ function restart() {
 
         <template v-else-if="scenario && state">
             <header>
-                <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">{{ isPersian ? scenario.titlePersian : scenario.title }}</h1>
-                <p class="mt-1 text-sm text-gray-600"><span class="font-semibold">{{ t('lab.sc.yourRole') }}:</span> <span dir="ltr" lang="en">{{ scenario.learnerRole }}</span></p>
+                <div class="flex items-start gap-2">
+                    <h1 class="flex-1 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">{{ isPersian ? scenario.titlePersian : scenario.title }}</h1>
+                    <SpeechButton :text="scenario.title" :label="scenario.title" />
+                </div>
+                <p class="mt-1 flex items-center gap-1 text-sm text-gray-600"><span class="font-semibold">{{ t('lab.sc.yourRole') }}:</span> <span dir="ltr" lang="en">{{ scenario.learnerRole }}</span><SpeechButton :text="scenario.learnerRole" :label="scenario.learnerRole" /></p>
             </header>
 
             <details class="surface p-4">
                 <summary class="cursor-pointer text-sm font-semibold text-gray-700 select-none">{{ t('lab.sc.situation') }}</summary>
-                <p class="mt-2 text-sm text-gray-800" dir="ltr" lang="en">{{ scenario.situation }}</p>
+                <div class="mt-2 flex items-start gap-2">
+                    <p class="flex-1 text-sm text-gray-800" dir="ltr" lang="en">{{ scenario.situation }}</p>
+                    <SpeechButton :text="scenario.situation" :label="scenario.situation" />
+                </div>
                 <p class="fa-text mt-2 text-sm text-gray-600" lang="fa">{{ scenario.situationPersian }}</p>
-                <p class="mt-3 text-xs text-gray-500"><span class="font-semibold">{{ t('lab.sc.criteria') }}:</span> <span dir="ltr" lang="en">{{ scenario.completionCriteria }}</span></p>
+                <p class="mt-3 flex items-start gap-1 text-xs text-gray-500"><span class="font-semibold">{{ t('lab.sc.criteria') }}:</span> <span class="flex-1" dir="ltr" lang="en">{{ scenario.completionCriteria }}</span><SpeechButton :text="scenario.completionCriteria" :label="scenario.completionCriteria" /></p>
             </details>
 
             <p v-if="!aiSettings.settings.enabled" class="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900" role="note">{{ t('lab.sc.aiOff') }}</p>
@@ -245,9 +251,12 @@ function restart() {
                     <p id="lab-sc-objective" class="eyebrow text-accent-ink">{{ t('lab.sc.objective') }} · {{ t('lab.sc.step', { n: n(progress.done + 1), total: n(progress.total) }) }}</p>
                     <p class="text-xs text-accent-ink">{{ turnsLeft === 1 ? t('lab.sc.lastTurn') : t('lab.sc.turnsLeft', { n: n(turnsLeft) }) }}</p>
                 </div>
-                <p class="mt-1 text-gray-900" dir="ltr" lang="en">{{ step.objective }}</p>
+                <div class="mt-1 flex items-start gap-2">
+                    <p class="flex-1 text-gray-900" dir="ltr" lang="en">{{ step.objective }}</p>
+                    <SpeechButton :text="step.objective" :label="step.objective" />
+                </div>
                 <p class="fa-text mt-1 text-sm text-gray-700" lang="fa">{{ step.objectivePersian }}</p>
-                <p v-if="step.audience" class="mt-2 text-xs text-gray-600"><span class="font-semibold">{{ t('lab.sc.audience') }}:</span> <span dir="ltr" lang="en">{{ step.audience }}</span></p>
+                <p v-if="step.audience" class="mt-2 flex items-start gap-1 text-xs text-gray-600"><span class="font-semibold">{{ t('lab.sc.audience') }}:</span> <span class="flex-1" dir="ltr" lang="en">{{ step.audience }}</span><SpeechButton :text="step.audience" :label="step.audience" /></p>
             </section>
 
             <pre v-if="step?.snippet" class="surface overflow-x-auto p-4 text-xs leading-relaxed text-gray-800" dir="ltr" :aria-label="t('lab.sc.snippet')"><code>{{ step.snippet }}</code></pre>
@@ -274,7 +283,7 @@ function restart() {
             <section v-if="technicalPushback.length" class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
                 <p class="font-semibold text-amber-900">{{ t('lab.sc.technicalNote') }}</p>
                 <div v-for="item in technicalPushback" :key="item.claim" class="mt-2">
-                    <p class="text-amber-900" dir="ltr" lang="en">“{{ item.claim }}” — {{ item.why }}</p>
+                    <p class="flex items-start gap-1 text-amber-900"><span class="flex-1" dir="ltr" lang="en">“{{ item.claim }}” — {{ item.why }}</span><SpeechButton :text="`${item.claim}. ${item.why}`" :label="item.claim" /></p>
                     <p v-if="item.whyPersian" class="fa-text mt-0.5 text-amber-800" lang="fa">{{ item.whyPersian }}</p>
                 </div>
                 <p class="mt-2 text-xs text-amber-700">{{ t('lab.sc.judged') }}</p>
@@ -307,7 +316,7 @@ function restart() {
                 </div>
 
                 <p v-if="hintShown && step?.hint" class="mt-2 text-sm text-amber-800">
-                    <span dir="ltr" lang="en">{{ step.hint }}</span>
+                    <span class="inline-flex items-start gap-1"><span dir="ltr" lang="en">{{ step.hint }}</span><SpeechButton :text="step.hint" :label="step.hint" /></span>
                     <span class="fa-text block text-xs" lang="fa">{{ step.hintPersian }}</span>
                     <span class="block text-xs text-gray-500">{{ t('lab.sc.hintNote') }}</span>
                 </p>

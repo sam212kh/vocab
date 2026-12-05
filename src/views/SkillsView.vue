@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import { onMounted } from 'vue'
 import { useSkillProfileStore } from '../stores/skillProfile'
 import { useWordProgressStore } from '../stores/wordProgress'
+import { useCurrentSkillLevels } from '../composables/useCurrentSkillLevels'
+import { useWeaknessRecovery } from '../composables/useWeaknessRecovery'
 import { CEFR_LEVELS } from '../types/cefr'
 import type { CefrLevel } from '../types/cefr'
 import { SKILL_NAMES } from '../types/skillProfile'
@@ -10,6 +13,11 @@ import type { SkillName } from '../types/skillProfile'
 
 const skillProfileStore = useSkillProfileStore()
 const wordProgressStore = useWordProgressStore()
+const { levels: observedLevels, persist: persistObserved } = useCurrentSkillLevels()
+const { activeForSkill } = useWeaknessRecovery()
+
+/* Refresh the evidence-derived current levels when the learner opens Skills. */
+onMounted(() => persistObserved())
 
 const SKILL_LABELS: Record<SkillName, string> = {
     vocabulary: 'Vocabulary',
@@ -87,6 +95,22 @@ function selfReport(skill: SkillName, level: CefrLevel) {
                 >
                     Last updated {{ formatDate(skillProfileStore.profile.skills[skill].current!.recordedAt) }}
                     · confidence {{ Math.round(skillProfileStore.profile.skills[skill].current!.confidence * 100) }}%
+                </p>
+
+                <p
+                    v-if="observedLevels[skill].level || observedLevels[skill].observations"
+                    class="mt-2 text-xs text-gray-500"
+                >
+                    <span class="font-medium text-gray-600">Current (from evidence):</span>
+                    {{ observedLevels[skill].level ?? 'not derivable yet' }} — {{ observedLevels[skill].reason }}
+                </p>
+
+                <p
+                    v-if="activeForSkill(skill).length"
+                    class="mt-2 text-xs text-amber-700"
+                >
+                    {{ activeForSkill(skill).length }} item{{ activeForSkill(skill).length === 1 ? '' : 's' }}
+                    in recovery (next: {{ activeForSkill(skill)[0].suggestedMode }} practice)
                 </p>
 
                 <p

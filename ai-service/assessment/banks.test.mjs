@@ -244,3 +244,96 @@ test('no bank content is referenced from frontend source', () => {
 
   assert.deepEqual(offenders, [], 'frontend source must not import or fetch assessment banks')
 })
+
+/* ------------------------------------------------------------------ */
+/* Reading + listening banks (Phase 23 Stage 2).                       */
+/*                                                                      */
+/* These are not held to the 12-item / 3-type PILOT bar, but they MUST  */
+/* clear the engine's own sufficiency bar (>= MIN_ITEMS_PER_LEVEL items */
+/* and >= MIN_TYPES_PER_LEVEL distinct types per tested level) or they  */
+/* can never return a level — the P0-1 finding this stage fixes.        */
+/* ------------------------------------------------------------------ */
+
+import { createSelectorState, selectNextItem, recordAnswer, estimateLevel } from './engine.mjs'
+
+const COMPREHENSION_SKILLS = ['reading', 'listening']
+const COMPREHENSION_LEVELS = ['A1', 'A2', 'B1', 'B2']
+const ENGINE_MIN_ITEMS = 6
+const ENGINE_MIN_TYPES = 2
+
+const comprehensionBanks = Object.fromEntries(COMPREHENSION_SKILLS.map(skill => [skill, loadBank(skill)]))
+
+test('reading/listening banks exist and are server-side only', () => {
+  for (const skill of COMPREHENSION_SKILLS) {
+    assert.ok(Array.isArray(comprehensionBanks[skill].items), `${skill}: items array`)
+    assert.ok(!existsSync(join(projectRoot, 'public', 'data', 'assessment', `${skill}.json`)))
+  }
+})
+
+test('reading/listening meet the engine sufficiency bar at every tested level', () => {
+  for (const skill of COMPREHENSION_SKILLS) {
+    for (const level of COMPREHENSION_LEVELS) {
+      const atLevel = comprehensionBanks[skill].items.filter(item => item.cefrLevel === level)
+      const types = new Set(atLevel.map(item => item.type))
+      assert.ok(atLevel.length >= ENGINE_MIN_ITEMS, `${skill}/${level}: >= ${ENGINE_MIN_ITEMS} items (got ${atLevel.length})`)
+      assert.ok(types.size >= ENGINE_MIN_TYPES, `${skill}/${level}: >= ${ENGINE_MIN_TYPES} types (got ${types.size})`)
+    }
+  }
+})
+
+test('reading/listening items have well-formed, non-leaking metadata', () => {
+  for (const skill of COMPREHENSION_SKILLS) {
+    const seen = new Set()
+    for (const item of comprehensionBanks[skill].items) {
+      const label = `${skill}/${item.id}`
+      assert.equal(item.skill, skill, `${label}: skill`)
+      assert.ok(!seen.has(item.id), `${label}: unique id`)
+      seen.add(item.id)
+      assert.ok(CEFR_LADDER.includes(item.cefrLevel), `${label}: single valid cefrLevel`)
+      assert.ok(Number.isInteger(item.difficulty) && item.difficulty >= 1 && item.difficulty <= 5, `${label}: difficulty 1-5`)
+      assert.ok(typeof item.explanation === 'string' && item.explanation.length > 5, `${label}: explanation`)
+      assert.ok(/[؀-ۿ]/.test(item.explanationPersian ?? ''), `${label}: Persian explanation`)
+
+      const { item: sanitized } = sanitizeItem(item, 'leak-check')
+      assert.equal(sanitized.correctIndex, undefined, `${label}: correctIndex not leaked`)
+      assert.equal(sanitized.acceptedAnswers, undefined, `${label}: acceptedAnswers not leaked`)
+
+      if (item.type === 'reading-comprehension' || item.type === 'listening-comprehension') {
+        assert.ok(item.options.length >= 3, `${label}: >= 3 options`)
+        assert.ok(Number.isInteger(item.correctIndex) && item.correctIndex >= 0 && item.correctIndex < item.options.length, `${label}: correctIndex in range`)
+      }
+      if (item.type === 'short-answer' || item.type === 'dictation') {
+        assert.ok(Array.isArray(item.acceptedAnswers) && item.acceptedAnswers.length > 0, `${label}: acceptedAnswers`)
+      }
+    }
+  }
+})
+
+test('every reading/listening canonical answer passes real server-side scoring', () => {
+  for (const skill of COMPREHENSION_SKILLS) {
+    for (const item of comprehensionBanks[skill].items) {
+      const { presentation } = sanitizeItem(item, 'score-check')
+      let answer
+      if (item.type === 'reading-comprehension' || item.type === 'listening-comprehension') {
+        answer = { kind: 'choice', index: item.correctIndex }
+      } else {
+        answer = { kind: 'text', text: item.acceptedAnswers[0] }
+      }
+      assert.equal(scoreAnswer(item, answer, presentation).correct, true, `${skill}/${item.id}: canonical answer scores correct`)
+    }
+  }
+})
+
+test('reading/listening placement returns a level on an all-correct run (P0-1 regression)', () => {
+  for (const skill of COMPREHENSION_SKILLS) {
+    const bank = comprehensionBanks[skill].items
+    let state = createSelectorState('B1')
+    let item
+    let guard = 0
+    while ((item = selectNextItem(state, bank)) && guard++ < 40) {
+      state = recordAnswer(state, item, true)
+    }
+    const result = estimateLevel(state.records)
+    assert.ok(result.level !== null, `${skill}: all-correct run must resolve a level, got null`)
+  }
+})

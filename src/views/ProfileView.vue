@@ -226,8 +226,8 @@ function reset() {
             <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-semibold text-gray-900">Placement test</h2>
                 <p class="mt-1 text-sm text-gray-500">
-                    A short adaptive test for a verified vocabulary and grammar level
-                    (the two skills we currently have placement content for).
+                    A short adaptive test for a verified vocabulary, grammar, reading and
+                    listening level. Writing and speaking are not placement-tested yet.
                 </p>
 
                 <div v-if="verifiedSkills.length" class="mt-4 flex flex-wrap gap-2">
