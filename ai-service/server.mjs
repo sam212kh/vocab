@@ -41,6 +41,7 @@ import {
 import { createDecisionClient, validateDecisionRequest } from './decisions.mjs'
 import { createModelCatalog, familyOf, fallbackFor, resolveFeature, FEATURES } from './models.mjs'
 import { createAssessmentModule } from './assessment/routes.mjs'
+import { createAuthModule } from './auth/routes.mjs'
 
 const { config, problems } = loadConfig()
 
@@ -58,6 +59,11 @@ const assessment = createAssessmentModule({
   stateDir: config.assessment.stateDir,
   banksDir: config.assessment.banksDir,
   rateLimitPerMinute: config.assessment.rateLimitPerMinute,
+  log: (event, fields) => log(event, fields),
+})
+
+const auth = createAuthModule({
+  stateDir: config.assessment.stateDir,
   log: (event, fields) => log(event, fields),
 })
 
@@ -1027,6 +1033,17 @@ const server = createServer(async (req, res) => {
     } catch (error) {
       log('assessment.unhandled.error', { code: 'internal-error' })
       if (!res.headersSent) reply(res, 500, { error: 'Internal assessment error' })
+      return
+    }
+  }
+
+  if (url.pathname.startsWith('/api/auth/')) {
+    try {
+      const handled = await auth.handle(req, res, url, { reply, readBody })
+      if (handled) return
+    } catch (error) {
+      log('auth.unhandled.error', { code: 'internal-error' })
+      if (!res.headersSent) reply(res, 500, { error: 'Internal auth error' })
       return
     }
   }
