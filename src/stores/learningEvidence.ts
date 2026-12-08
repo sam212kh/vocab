@@ -73,7 +73,6 @@ export const useLearningEvidenceStore = defineStore('learningEvidence', () => {
             item = { key, kind: input.kind, firstSeenAt: at, lastAt: at, counts: emptyCounts(), exposures: 0, entries: [] }
             items.value[key] = item
         }
-
         if (input.mode === 'view') {
             const previous = [...item.entries].reverse().find(entry => entry.mode === 'view' && (entry.ctx ?? '') === (input.ctx ?? ''))
 
@@ -107,12 +106,16 @@ export const useLearningEvidenceStore = defineStore('learningEvidence', () => {
             if (input.q === NO_ANSWER) counts.noAnswer++
         }
 
-        /* Lifetime help-evidence split — survives the entry cap. */
+        /* Lifetime help-evidence split — survives the entry cap. Appended after `entries` so
+         * an older item (which lacks it) gains the field exactly where a new one writes it:
+         * a stored ledger must round-trip byte-for-byte. */
         const category = helpCategory({ mode: input.mode, ok: input.ok, independent, q: input.q, assistance: input.assistance })
 
         if (category) {
-            item.help ??= emptyHelpTally()
-            item.help[HELP_CATEGORY_KEY[category]]++
+            const help = item.help ?? emptyHelpTally()
+
+            help[HELP_CATEGORY_KEY[category]]++
+            item.help = help
         }
 
         item.firstSeenAt = Math.min(item.firstSeenAt || at, at)
@@ -260,18 +263,19 @@ export function migrateStored(raw: unknown): LedgerState {
             const item = value as Partial<ItemEvidence>
             const entries = (Array.isArray(item.entries) ? item.entries : []).map(sanitizeEntry).filter((entry): entry is EvidenceEntry => !!entry)
             const times = entries.map(entry => entry.t)
-            /* An item stored before the help split existed gets its tally rebuilt from the entries still kept. */
-            const help = sanitizeHelp(item.help) ?? tallyHelp({ entries })
 
+            /* Field order MUST match what the live store writes (counts, exposures, entries,
+             * then help), so a stored ledger round-trips byte-for-byte. An item stored before
+             * the help split existed gets its tally rebuilt from the entries still kept. */
             items[key] = {
                 key,
                 kind: typeof item.kind === 'string' ? item.kind : 'word',
                 firstSeenAt: typeof item.firstSeenAt === 'number' ? item.firstSeenAt : times.length ? Math.min(...times) : 0,
                 lastAt: typeof item.lastAt === 'number' ? item.lastAt : times.length ? Math.max(...times) : 0,
                 counts: sanitizeCounts(item.counts),
-                help,
                 exposures: typeof item.exposures === 'number' && item.exposures >= 0 ? Math.floor(item.exposures) : 0,
                 entries: entries.slice(-EVIDENCE_RULES.maxEntries),
+                help: sanitizeHelp(item.help) ?? tallyHelp({ entries }),
                 ...(item.legacy && typeof item.legacy.correct === 'number' ? { legacy: { correct: item.legacy.correct, wrong: Number(item.legacy.wrong) || 0 } } : {}),
             }
         }
