@@ -2,10 +2,11 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
 import { createVersionedRepository } from '../persistence/versionedStorage'
-import { emptyCounts, summarizeItem, EVIDENCE_RULES } from '../services/evidenceEngine'
+import { emptyCounts, emptyHelpTally, helpCategory, summarizeItem, tallyHelp, EVIDENCE_RULES } from '../services/evidenceEngine'
 import { normalizeKey } from '../services/evidenceBridge'
 
-import type { EvidenceEntry, EvidenceInput, EvidenceMode, ItemEvidence, ItemSummary } from '../types/evidence'
+import { HELP_CATEGORY_KEY, NO_ANSWER } from '../types/evidence'
+import type { EvidenceEntry, EvidenceInput, EvidenceMode, HelpEvidenceTally, ItemEvidence, ItemSummary } from '../types/evidence'
 
 /**
  * The evidence ledger: compact per-item entries. It holds FACTS about what the
@@ -88,6 +89,7 @@ export const useLearningEvidenceStore = defineStore('learningEvidence', () => {
             ...(input.ctx ? { ctx: input.ctx } : {}),
             ...(input.skill ? { skill: input.skill } : {}),
             ...(input.q ? { q: input.q } : {}),
+            ...(input.assistance ? { assistance: input.assistance } : {}),
         }
 
         item.entries.push(entry)
@@ -100,7 +102,18 @@ export const useLearningEvidenceStore = defineStore('learningEvidence', () => {
         if (input.mode === 'view') item.exposures++
         else if (input.ok === true && independent && verified) counts.independentSuccess++
         else if (input.ok === true) counts.assistedSuccess++
-        else if (input.ok === false) counts.failures++
+        else if (input.ok === false) {
+            counts.failures++
+            if (input.q === NO_ANSWER) counts.noAnswer++
+        }
+
+        /* Lifetime help-evidence split — survives the entry cap. */
+        const category = helpCategory({ mode: input.mode, ok: input.ok, independent, q: input.q, assistance: input.assistance })
+
+        if (category) {
+            item.help ??= emptyHelpTally()
+            item.help[HELP_CATEGORY_KEY[category]]++
+        }
 
         item.firstSeenAt = Math.min(item.firstSeenAt || at, at)
         item.lastAt = Math.max(item.lastAt, at)
@@ -178,11 +191,36 @@ function sanitizeCounts(raw: unknown): ItemEvidence['counts'] {
         if (!source || typeof source !== 'object') continue
 
         const num = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0)
+        const failures = num(source.failures)
 
-        counts[mode] = { attempts: num(source.attempts), independentSuccess: num(source.independentSuccess), assistedSuccess: num(source.assistedSuccess), failures: num(source.failures) }
+        counts[mode] = {
+            attempts: num(source.attempts),
+            independentSuccess: num(source.independentSuccess),
+            assistedSuccess: num(source.assistedSuccess),
+            failures,
+            /* Never trust a counter that over-reports help need: a no-answer is always a failure. */
+            noAnswer: Math.min(num(source.noAnswer), failures),
+        }
     }
 
     return counts
+}
+
+function sanitizeHelp(raw: unknown): HelpEvidenceTally | undefined {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
+
+    const tally = emptyHelpTally()
+    const source = raw as Record<string, unknown>
+
+    for (const category of Object.keys(tally) as (keyof HelpEvidenceTally)[]) {
+        const value = source[category]
+
+        if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return undefined
+
+        tally[category] = Math.floor(value)
+    }
+
+    return tally
 }
 
 function sanitizeEntry(raw: unknown): EvidenceEntry | null {
@@ -203,6 +241,7 @@ function sanitizeEntry(raw: unknown): EvidenceEntry | null {
         ...(typeof value.ctx === 'string' ? { ctx: value.ctx } : {}),
         ...(typeof value.skill === 'string' ? { skill: value.skill } : {}),
         ...(typeof value.q === 'string' ? { q: value.q } : {}),
+        ...(value.assistance === 'hint' || value.assistance === 'model' ? { assistance: value.assistance } : {}),
     }
 }
 
@@ -221,6 +260,8 @@ export function migrateStored(raw: unknown): LedgerState {
             const item = value as Partial<ItemEvidence>
             const entries = (Array.isArray(item.entries) ? item.entries : []).map(sanitizeEntry).filter((entry): entry is EvidenceEntry => !!entry)
             const times = entries.map(entry => entry.t)
+            /* An item stored before the help split existed gets its tally rebuilt from the entries still kept. */
+            const help = sanitizeHelp(item.help) ?? tallyHelp({ entries })
 
             items[key] = {
                 key,
@@ -228,6 +269,7 @@ export function migrateStored(raw: unknown): LedgerState {
                 firstSeenAt: typeof item.firstSeenAt === 'number' ? item.firstSeenAt : times.length ? Math.min(...times) : 0,
                 lastAt: typeof item.lastAt === 'number' ? item.lastAt : times.length ? Math.max(...times) : 0,
                 counts: sanitizeCounts(item.counts),
+                help,
                 exposures: typeof item.exposures === 'number' && item.exposures >= 0 ? Math.floor(item.exposures) : 0,
                 entries: entries.slice(-EVIDENCE_RULES.maxEntries),
                 ...(item.legacy && typeof item.legacy.correct === 'number' ? { legacy: { correct: item.legacy.correct, wrong: Number(item.legacy.wrong) || 0 } } : {}),

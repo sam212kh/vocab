@@ -10,6 +10,7 @@ import {
   buildInterviewAnswerPrompt,
   buildLabAnswerPrompt,
   buildLabScenarioPrompt,
+  buildModelAnswerPrompt,
   buildPromptEvaluationPrompt,
   buildRepairPrompt,
   buildSentenceEvaluationPrompt,
@@ -32,6 +33,8 @@ import {
   validateLabAnswerResponse,
   validateLabScenarioRequest,
   validateLabScenarioResponse,
+  validateModelAnswerRequest,
+  validateModelAnswerResponse,
   validatePromptEvaluationRequest,
   validatePromptEvaluationResponse,
   validateSentenceEvaluationRequest,
@@ -990,6 +993,41 @@ async function handleEvaluateSentence(req, res) {
   })
 }
 
+async function handleModelAnswer(req, res) {
+  const body = await readBody(req, res)
+  if (body === null) return
+
+  const validation = validateModelAnswerRequest(body)
+
+  if (!validation.ok) {
+    return reply(res, 400, { error: validation.errors.join('; ') })
+  }
+
+  const request = validation.value
+  const prompt = buildModelAnswerPrompt(request)
+  const started = Date.now()
+
+  const outcome = await runGeneration(res, {
+    feature: 'conversation',
+    body,
+    requestedProvider: request.provider,
+    requestedModel: request.model,
+    prompt,
+    maxTokens: 1200,
+    temperature: 0.5,
+    validate: validateModelAnswerResponse,
+  })
+
+  if (!outcome) return
+
+  log('ai.model-answer.ok', { provider: outcome.provider.id, durationMs: Date.now() - started, inConversation: !!request.context })
+
+  reply(res, 200, {
+    help: outcome.value,
+    meta: meta(outcome, prompt.promptVersion, started),
+  })
+}
+
 const POST_ROUTES = new Map([
   ['/api/ai/interview-answer', handleInterviewAnswer],
   ['/api/ai/evaluate-writing', handleEvaluateWriting],
@@ -998,6 +1036,7 @@ const POST_ROUTES = new Map([
   ['/api/ai/assist', handleAssist],
   ['/api/ai/express', handleExpress],
   ['/api/ai/evaluate-sentence', handleEvaluateSentence],
+  ['/api/ai/model-answer', handleModelAnswer],
   ['/api/ai/lab-evaluate-answer', handleLabAnswer],
   ['/api/ai/lab-scenario-turn', handleLabScenarioTurn],
   ['/api/ai/evaluate-prompt', handlePromptEvaluation],

@@ -42,15 +42,41 @@ export interface EvidenceEntry {
     ctx?: string
     /** Skill the activity exercised, when known. */
     skill?: SkillName
-    /** Sentence-evaluation outcome label for production entries (e.g. 'unnatural'). */
+    /**
+     * Outcome label. `q: 'no-answer'` marks an "I don't know": the learner could not
+     * produce anything unaided. It is a failed retrieval (never mastery), but is tallied
+     * apart from a wrong answer so help can be scheduled rather than a correction shown.
+     */
     q?: string
+    /**
+     * What help the learner used before answering. Absent = none. Kept on the entry so
+     * hint-assisted and model-answer-assisted responses stay distinguishable (both are
+     * non-independent; they are scheduled differently).
+     */
+    assistance?: EvidenceAssistance
 }
+
+/** The kind of help used for an answer. Only 'none' is independent. */
+export type EvidenceAssistance = 'hint' | 'model'
+
+/** Outcome label for an "I don't know" response. */
+export const NO_ANSWER = 'no-answer'
+
+/** True when the entry is an explicit "I don't know" rather than a wrong answer. */
+export function isNoAnswer(entry: Pick<EvidenceEntry, 'q'>): boolean {
+    return entry.q === NO_ANSWER
+}
+
+/** The five help-evidence categories, tracked separately. */
+export type HelpEvidenceCategory = 'independent-correct' | 'incorrect' | 'hint-assisted' | 'model-assisted' | 'no-answer'
 
 export interface ModeCounts {
     attempts: number
     independentSuccess: number
     assistedSuccess: number
     failures: number
+    /** Subset of failures where the learner gave no answer ("I don't know"). */
+    noAnswer: number
 }
 
 export interface ItemEvidence {
@@ -60,6 +86,8 @@ export interface ItemEvidence {
     lastAt: number
     /** Lifetime totals — survive the entry cap, so counts stay honest. */
     counts: Record<EvidenceMode, ModeCounts>
+    /** Lifetime help-evidence split. Absent on items stored before it existed (derived from entries then). */
+    help?: HelpEvidenceTally
     exposures: number
     /** Most recent entries, newest last (capped). */
     entries: EvidenceEntry[]
@@ -93,6 +121,8 @@ export interface ItemSummary {
     independentSuccesses: number
     assistedSuccesses: number
     unverifiedSuccesses: number
+    /** Per-mode split of how attempts were produced — the five help-evidence categories. */
+    help: HelpEvidenceTally
     /** 0..1, lower bound of a recency-weighted success estimate; 0 without independent evidence. */
     confidence: number
     strength: EvidenceStrength
@@ -116,5 +146,26 @@ export interface EvidenceInput {
     ctx?: string
     skill?: SkillName
     q?: string
+    assistance?: EvidenceAssistance
     at?: number
+}
+
+/** Lifetime counts of the five help-evidence categories (see HelpEvidenceCategory). */
+export interface HelpEvidenceTally {
+    independentCorrect: number
+    incorrect: number
+    hintAssisted: number
+    modelAssisted: number
+    noAnswer: number
+}
+
+/** Tallied per category; the tally is keyed by the camelCase form of each category. */
+export type HelpTallyKey = 'independentCorrect' | 'incorrect' | 'hintAssisted' | 'modelAssisted' | 'noAnswer'
+
+export const HELP_CATEGORY_KEY: Record<HelpEvidenceCategory, HelpTallyKey> = {
+    'independent-correct': 'independentCorrect',
+    incorrect: 'incorrect',
+    'hint-assisted': 'hintAssisted',
+    'model-assisted': 'modelAssisted',
+    'no-answer': 'noAnswer',
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { findNextLesson, guidedStepStatuses, eligibleForMeaningRecall, lessonComplete, nextGuidedStep } from './guidedLearning'
+import { emptyHelpTally } from './evidenceEngine'
 
 import type { ItemSummary } from '../types/evidence'
 import type { Word, WordProgress } from '../types/vocabulary'
@@ -20,7 +21,7 @@ const summary = (contexts: string[], ladderStage: ItemSummary['ladderStage'] = '
     key: 'lex:approach', kind: 'word', ladderStage, stage: ladderStage,
     stages: { exposed: { satisfied: true, qualifyingSuccesses: 0, distinctDays: 1, distinctContexts: 1, missing: [] }, recognized: { satisfied: false, qualifyingSuccesses: 0, distinctDays: 0, distinctContexts: 0, missing: [] }, recalled: { satisfied: false, qualifyingSuccesses: 0, distinctDays: 0, distinctContexts: 0, missing: [] }, produced: { satisfied: false, qualifyingSuccesses: 0, distinctDays: 0, distinctContexts: 0, missing: [] }, applied: { satisfied: false, qualifyingSuccesses: 0, distinctDays: 0, distinctContexts: 0, missing: [] } },
     evidenceCount: contexts.length, lastObservedAt: Date.now(), firstSeenAt: Date.now(), independentSuccesses: 0,
-    assistedSuccesses: 0, unverifiedSuccesses: 0, confidence: 0, strength: 'insufficient', conflicting: false,
+    assistedSuccesses: 0, unverifiedSuccesses: 0, help: emptyHelpTally(), confidence: 0, strength: 'insufficient', conflicting: false,
     contradicted: false, recent: { attempts: 0, successes: 0 }, historical: { attempts: 0, successes: 0 }, longestRetainedDays: null,
     history: contexts.map(ctx => ({ t: Date.now(), mode: 'recall', ok: true, independent: true, verified: true, ctx })),
 })

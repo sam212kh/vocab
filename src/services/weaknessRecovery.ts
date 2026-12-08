@@ -51,7 +51,18 @@ export interface WeaknessItem {
     /** The next task type to practise — a mode not yet passed independently. */
     suggestedMode: EvidenceMode
     reason: string
+    /** "I don't know" responses so far — a distinct signal from wrong answers. */
+    noAnswers: number
+    /** How much help to offer next. Falls as independent evidence accumulates; never below 'none' by guesswork. */
+    assistance: AssistanceLevel
 }
+
+/**
+ * The ladder of help offered for a weak item, most to least. A learner who keeps needing
+ * help is met with the most support; as independent correct answers accumulate the help is
+ * withdrawn one step at a time, so the item is never "solved" by revealing the answer.
+ */
+export type AssistanceLevel = 'model' | 'hint' | 'none'
 
 export interface RecoveryQueueInput {
     summaries: ItemSummary[]
@@ -99,6 +110,22 @@ function suggestedMode(summary: ItemSummary): EvidenceMode {
     return MODE_LADDER.find(mode => !passed.has(mode)) ?? 'application'
 }
 
+/**
+ * How much help to offer for an item next time. PURE.
+ *
+ *  - Two or more independent correct answers: no help is pushed (it stays available on request).
+ *  - One independent correct answer: a hint only — enough to prompt, not to reveal.
+ *  - No independent success yet: the full model answer, UNLESS the learner has already been
+ *    shown it, in which case only a hint. Repeatedly revealing a complete answer teaches
+ *    recognition, not production, so the help is withdrawn one step once it has been taught.
+ */
+export function nextAssistance(summary: Pick<ItemSummary, 'independentSuccesses' | 'help'>): AssistanceLevel {
+    if (summary.independentSuccesses >= 2) return 'none'
+    if (summary.independentSuccesses === 1) return 'hint'
+
+    return summary.help.modelAssisted > 0 ? 'hint' : 'model'
+}
+
 function statusFor(summary: ItemSummary, due: boolean): RecoveryStatus {
     if (isMastered(summary)) return 'mastered'
     if (due) return 'scheduled_review'
@@ -120,6 +147,8 @@ function priorityFor(summary: ItemSummary, due: boolean, now: number): number {
     if (due) priority += 8
     if (summary.contradicted) priority += 6
     if (summary.assistedSuccesses > 0 && summary.independentSuccesses === 0) priority += 4
+    /* A blank is a stronger signal than a near-miss: nothing came to mind at all. */
+    priority += summary.help.noAnswer * 2
 
     /* Decay by staleness so a long-untouched item does not dominate forever. */
     if (summary.lastObservedAt) {
@@ -178,6 +207,8 @@ export function deriveRecoveryQueue(input: RecoveryQueueInput): RecoveryQueue {
             due,
             suggestedMode: suggestedMode(summary),
             reason: reasonFor(status, recentFailures, due, summary),
+            noAnswers: summary.help.noAnswer,
+            assistance: nextAssistance(summary),
         })
     }
 
@@ -188,6 +219,7 @@ export function deriveRecoveryQueue(input: RecoveryQueueInput): RecoveryQueue {
 
 function reasonFor(status: RecoveryStatus, recentFailures: number, due: boolean, summary: ItemSummary): string {
     if (due) return 'Due for spaced review.'
+    if (summary.help.noAnswer > 0 && summary.independentSuccesses === 0) return 'You said “I don’t know” here — you’ll be shown how to say it, then asked to try yourself.'
     if (recentFailures > 0) return `${recentFailures} recent miss${recentFailures === 1 ? '' : 'es'}; needs independent retrieval in a new context.`
     if (summary.contradicted) return 'Recent attempts contradict earlier success; re-practise to reconfirm.'
     if (summary.assistedSuccesses > 0 && summary.independentSuccesses === 0) return 'Only succeeded with help so far; practise unaided.'

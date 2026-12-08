@@ -1,4 +1,4 @@
-import { EVIDENCE_STAGES } from '../types/evidence'
+import { EVIDENCE_STAGES, HELP_CATEGORY_KEY, isNoAnswer } from '../types/evidence'
 
 import type {
     DerivedStage,
@@ -6,6 +6,8 @@ import type {
     EvidenceMode,
     EvidenceStage,
     EvidenceStrength,
+    HelpEvidenceCategory,
+    HelpEvidenceTally,
     ItemEvidence,
     ItemSummary,
     StageEvidence,
@@ -84,6 +86,19 @@ export function isQualifyingSuccess(entry: EvidenceEntry): boolean {
 /** A real, unaided, verified attempt (success or failure) — failures count against the learner. */
 export function isQualifyingAttempt(entry: EvidenceEntry): boolean {
     return entry.ok !== null && entry.independent && entry.verified && entry.mode !== 'view'
+}
+
+/**
+ * Which of the five help-evidence categories an attempt belongs to. PURE, and the ONLY
+ * place this classification is made. A model answer or assisted response is never
+ * independent mastery; an "I don't know" is never counted as a normal wrong answer.
+ */
+export function helpCategory(entry: Pick<EvidenceEntry, 'mode' | 'ok' | 'independent' | 'q' | 'assistance'>): HelpEvidenceCategory | null {
+    if (entry.mode === 'view' || entry.ok === null) return null
+
+    if (entry.ok === false) return isNoAnswer(entry) ? 'no-answer' : 'incorrect'
+
+    return entry.independent ? 'independent-correct' : entry.assistance === 'model' ? 'model-assisted' : 'hint-assisted'
 }
 
 function qualifyingAtLeast(entries: EvidenceEntry[], mode: EvidenceMode): EvidenceEntry[] {
@@ -265,6 +280,8 @@ export function summarizeItem(item: ItemEvidence, now: number): ItemSummary {
     const assistedSuccesses = entries.filter(entry => entry.ok === true && !entry.independent).length
     const unverifiedSuccesses = entries.filter(entry => entry.ok === true && entry.independent && !entry.verified).length
 
+    const help = tallyHelp(item)
+
     let strength: EvidenceStrength
 
     if (!independentAttempts.length) strength = entries.length ? 'insufficient' : 'none'
@@ -290,6 +307,7 @@ export function summarizeItem(item: ItemEvidence, now: number): ItemSummary {
         independentSuccesses,
         assistedSuccesses,
         unverifiedSuccesses,
+        help,
         confidence: Number(confidence.toFixed(3)),
         strength,
         conflicting,
@@ -302,7 +320,30 @@ export function summarizeItem(item: ItemEvidence, now: number): ItemSummary {
 }
 
 export function emptyCounts(): ItemEvidence['counts'] {
-    const zero = () => ({ attempts: 0, independentSuccess: 0, assistedSuccess: 0, failures: 0 })
+    const zero = () => ({ attempts: 0, independentSuccess: 0, assistedSuccess: 0, failures: 0, noAnswer: 0 })
 
     return { view: zero(), recognition: zero(), recall: zero(), production: zero(), application: zero() }
+}
+
+export function emptyHelpTally(): HelpEvidenceTally {
+    return { independentCorrect: 0, incorrect: 0, hintAssisted: 0, modelAssisted: 0, noAnswer: 0 }
+}
+
+/**
+ * The five help-evidence categories for an item. Reads the LIFETIME `help` counter, which
+ * the ledger maintains alongside `counts` so the split survives the entry cap. Falls back
+ * to the capped entries only for items written before the counter existed.
+ */
+export function tallyHelp(item: Pick<ItemEvidence, 'help' | 'entries'>): HelpEvidenceTally {
+    if (item.help) return { ...item.help }
+
+    const tally = emptyHelpTally()
+
+    for (const entry of item.entries) {
+        const category = helpCategory(entry)
+
+        if (category) tally[HELP_CATEGORY_KEY[category]]++
+    }
+
+    return tally
 }

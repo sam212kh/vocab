@@ -305,8 +305,20 @@ const router = createRouter({
  * cheap store reads and naturally stops mattering once onboardingCompletedAt
  * is set.
  */
+const PLACEMENT_GATED = new Set(['dashboard', 'learning-path', 'daily-journey', 'practice', 'meaning-recall', 'lesson', 'courses', 'lessons', 'grammar', 'reading', 'listening', 'writing', 'speaking-practice', 'guided-speaking', 'review', 'session', 'hard-words', 'listen-repeat', 'progress', 'skills'])
+
+async function hasValidPlacement(): Promise<boolean> {
+    const { useSkillProfileStore } = await import('../stores/skillProfile')
+    const profile = useSkillProfileStore().profile
+    return Boolean(
+        profile.assessedOverall &&
+        profile.assessedOverall.level &&
+        profile.assessedOverall.status !== 'not_assessed'
+    )
+}
+
 router.beforeEach(async to => {
-    if (to.name === 'onboarding' || to.name === 'not-found') return true
+    if (to.name === 'onboarding' || to.name === 'not-found' || to.name === 'placement') return true
 
     const [{ useLearnerProfileStore }, { useWordProgressStore }, { useJourneyStore }] = await Promise.all([
         import('../stores/learnerProfile'),
@@ -324,6 +336,12 @@ router.beforeEach(async to => {
         /* Treat an existing learner as implicitly onboarded rather than ever interrupting them. */
         profile.update({ onboardingCompletedAt: Date.now() })
         return true
+    }
+
+    /* Mandatory placement: a learner without a valid placement result may not
+     * enter the normal learning path. Placement itself is always allowed. */
+    if (PLACEMENT_GATED.has(to.name as string) && !(await hasValidPlacement())) {
+        return { name: 'placement' }
     }
 
     return { name: 'onboarding' }

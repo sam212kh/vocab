@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'vitest'
 
 import { computeXp } from './xp'
+import { emptyCounts } from './evidenceEngine'
 import type { ItemEvidence, ModeCounts } from '../types/evidence'
 
 const counts = (over: Partial<Record<keyof ItemEvidence['counts'], Partial<ModeCounts>>> = {}): ItemEvidence['counts'] => {
-    const empty: ModeCounts = { attempts: 0, independentSuccess: 0, assistedSuccess: 0, failures: 0 }
+    const base = emptyCounts()
 
     return {
-        view: { ...empty, ...over.view },
-        recognition: { ...empty, ...over.recognition },
-        recall: { ...empty, ...over.recall },
-        production: { ...empty, ...over.production },
-        application: { ...empty, ...over.application },
+        view: { ...base.view, ...over.view },
+        recognition: { ...base.recognition, ...over.recognition },
+        recall: { ...base.recall, ...over.recall },
+        production: { ...base.production, ...over.production },
+        application: { ...base.application, ...over.application },
     }
 }
 

@@ -1355,3 +1355,73 @@ test('the decision route is POST-only and separate from chat completions', async
 
   assert.equal(wrongMethod.status, 404)
 })
+
+test('model-answer: returns a validated model answer with Persian meaning, vocabulary and patterns', async () => {
+  process.env.AI_TEST_RESPONSE = JSON.stringify({
+    modelAnswer: "Yes, I'll have the chicken, please.",
+    modelAnswerPersian: 'بله، مرغ می‌خورم لطفاً.',
+    hint: 'How do you politely say "yes" and name the dish?',
+    hintPersian: 'چطور مؤدبانه بله بگویی و نام غذا را بگویی؟',
+    opening: "Yes, I'll have",
+    openingPersian: 'بله، می‌خورم',
+    vocabulary: [{ english: 'I’ll have…', persian: '…می‌خورم', why: 'The natural way to order.', whyPersian: 'روش طبیعی سفارش دادن.' }],
+    patterns: [{ pattern: "I'll have + noun, please.", persian: 'اسم + می‌خورم، لطفاً.', example: "I'll have the salad, please.", examplePersian: 'سالاد می‌خورم لطفاً.' }],
+    grammarNote: `"'ll" is short for "will".`,
+    grammarNotePersian: '«\'ll» شکل کوتاه «will» است.',
+  })
+
+  const ok = await post('/api/ai/model-answer', {
+    task: { promptEnglish: 'The waiter asks: Are you ready to order?', promptPersian: 'گارسون می‌پرسد: آماده سفارش هستید؟', targetExpressions: ["I'll have"] },
+    context: { kind: 'scenario', turns: [{ role: 'partner', text: 'Are you ready to order?' }] },
+    learner: { selfReportedLevel: 'A2' },
+  })
+  const body = await ok.json()
+
+  assert.equal(ok.status, 200)
+  assert.equal(body.help.schemaVersion, 'model-answer-v1')
+  assert.equal(body.help.modelAnswer, "Yes, I'll have the chicken, please.")
+  assert.equal(body.help.modelAnswerPersian, 'بله، مرغ می‌خورم لطفاً.')
+  assert.equal(body.help.patterns.length, 1)
+  assert.equal(body.meta.promptVersion, 'model-answer-v1')
+})
+
+test('model-answer: a hint or opening that is the whole answer is discarded, not revealed', async () => {
+  process.env.AI_TEST_RESPONSE = JSON.stringify({
+    modelAnswer: "Yes, I'll have the chicken, please.",
+    modelAnswerPersian: 'بله، مرغ می‌خورم لطفاً.',
+    hint: "Yes, I'll have the chicken, please.",
+    hintPersian: 'x',
+    opening: "YES, I'LL HAVE THE CHICKEN, PLEASE.",
+    openingPersian: 'x',
+    vocabulary: [{ english: 'broken' }],
+    patterns: 'not a list',
+  })
+
+  const body = await (await post('/api/ai/model-answer', { task: { promptEnglish: 'Order a meal.' } })).json()
+
+  assert.equal(body.help.hint, '')
+  assert.equal(body.help.opening, '')
+  /* malformed list items are dropped; the answer itself survives */
+  assert.equal(body.help.vocabulary.length, 0)
+  assert.equal(body.help.patterns.length, 0)
+  assert.equal(body.help.modelAnswer, "Yes, I'll have the chicken, please.")
+})
+
+test('model-answer: missing model answer or Persian meaning fails safe (502), never fabricates', async () => {
+  process.env.AI_TEST_RESPONSE = JSON.stringify({ modelAnswer: 'Hello.', modelAnswerPersian: '' })
+  assert.equal((await post('/api/ai/model-answer', { task: { promptEnglish: 'Greet.' } })).status, 502)
+
+  process.env.AI_TEST_RESPONSE = JSON.stringify({ modelAnswerPersian: 'سلام' })
+  assert.equal((await post('/api/ai/model-answer', { task: { promptEnglish: 'Greet.' } })).status, 502)
+})
+
+test('model-answer: request validation and context trimming', async () => {
+  assert.equal((await post('/api/ai/model-answer', {})).status, 400)
+  assert.equal((await post('/api/ai/model-answer', { task: { promptPersian: 'سفارش بده' }, provider: 'bogus' })).status, 400)
+  assert.equal((await post('/api/ai/model-answer', { task: { promptEnglish: 'x' }, explanationLanguage: 'klingon' })).status, 400)
+
+  /* A task given only in Persian is valid; provider, model and language are optional. */
+  process.env.AI_TEST_RESPONSE = JSON.stringify({ modelAnswer: 'A table for two, please.', modelAnswerPersian: 'یک میز برای دو نفر، لطفاً.' })
+  const ok = await post('/api/ai/model-answer', { task: { promptPersian: 'یک میز رزرو کن' } })
+  assert.equal(ok.status, 200)
+})

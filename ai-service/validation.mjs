@@ -1383,3 +1383,106 @@ export function validatePromptEvaluationResponse(raw, ctx) {
     },
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Guided help: model answer / hint                                    */
+/* ------------------------------------------------------------------ */
+
+export const MODEL_ANSWER_SCHEMA_VERSION = 'model-answer-v1'
+
+const HELP_LIMITS = { taskChars: 500, situationChars: 300, targets: 6, contextTurns: 8, turnChars: 500, vocabulary: 5, patterns: 3, field: 400 }
+
+export function validateModelAnswerRequest(body) {
+  if (!body || typeof body !== 'object') {
+    return { ok: false, errors: ['Body must be a JSON object'] }
+  }
+
+  const task = body.task && typeof body.task === 'object' ? body.task : {}
+  const promptEnglish = str(task.promptEnglish, HELP_LIMITS.taskChars)
+  const promptPersian = str(task.promptPersian, HELP_LIMITS.taskChars)
+  const errors = []
+
+  if (!promptEnglish && !promptPersian) errors.push('a task (task.promptEnglish or task.promptPersian) is required')
+  if (body.provider !== undefined && !['ollama', 'cloud'].includes(body.provider)) errors.push('provider must be "ollama" or "cloud"')
+  if (body.explanationLanguage !== undefined && !['english', 'persian', 'bilingual'].includes(body.explanationLanguage)) errors.push('explanationLanguage must be english, persian or bilingual')
+
+  if (errors.length) return { ok: false, errors }
+
+  const rawContext = body.context && typeof body.context === 'object' ? body.context : null
+  const turns = rawContext && Array.isArray(rawContext.turns) ? rawContext.turns : []
+
+  /* Only the most recent turns are sent: enough to know what was just said, never the whole log. */
+  const context = rawContext && turns.length
+    ? {
+        kind: rawContext.kind === 'scenario' ? 'scenario' : 'conversation',
+        turns: turns.slice(-HELP_LIMITS.contextTurns)
+          .filter(turn => turn && typeof turn === 'object' && str(turn.text) && ['learner', 'partner'].includes(turn.role))
+          .map(turn => ({ role: turn.role, text: str(turn.text, HELP_LIMITS.turnChars) })),
+      }
+    : null
+
+  const learner = body.learner && typeof body.learner === 'object' ? body.learner : {}
+
+  return {
+    ok: true,
+    value: {
+      task: {
+        promptEnglish,
+        promptPersian,
+        situation: str(task.situation, HELP_LIMITS.situationChars),
+        targetExpressions: stringList(task.targetExpressions, HELP_LIMITS.targets, 100),
+      },
+      context,
+      explanationLanguage: ['english', 'persian', 'bilingual'].includes(body.explanationLanguage) ? body.explanationLanguage : 'bilingual',
+      provider: body.provider,
+      model: typeof body.model === 'string' && body.model.length <= 100 ? body.model : undefined,
+      learner: { selfReportedLevel: clip(learner.selfReportedLevel, 10) },
+    },
+  }
+}
+
+function helpPairs(value, limit, fields) {
+  return (Array.isArray(value) ? value : [])
+    .filter(item => item && typeof item === 'object' && str(item[fields[0]]) && str(item[fields[1]]))
+    .slice(0, limit)
+    .map(item => Object.fromEntries(fields.map(name => [name, str(item[name], HELP_LIMITS.field)])))
+}
+
+/**
+ * Model output is untrusted. The complete model answer and its Persian meaning are HARD
+ * (no help is better than fabricated help); the smaller fields and lists are dropped if
+ * malformed. A "hint" or "opening" that is really the whole answer is discarded rather than
+ * shown, so a hint can never reveal what a hint must not.
+ */
+export function validateModelAnswerResponse(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { ok: false, errors: ['response is not a JSON object'] }
+  }
+
+  const modelAnswer = str(raw.modelAnswer, HELP_LIMITS.field)
+  const modelAnswerPersian = str(raw.modelAnswerPersian, HELP_LIMITS.field)
+
+  if (!modelAnswer) return { ok: false, errors: ['missing "modelAnswer"'] }
+  if (!modelAnswerPersian) return { ok: false, errors: ['missing "modelAnswerPersian"'] }
+
+  const isWholeAnswer = value => !!value && (value === modelAnswer || modelAnswer.toLowerCase().includes(value.toLowerCase()))
+  const partial = value => (isWholeAnswer(value) ? '' : str(value, HELP_LIMITS.field))
+
+  return {
+    ok: true,
+    errors: [],
+    value: {
+      schemaVersion: MODEL_ANSWER_SCHEMA_VERSION,
+      modelAnswer,
+      modelAnswerPersian,
+      hint: partial(raw.hint),
+      hintPersian: partial(raw.hintPersian),
+      opening: partial(raw.opening),
+      openingPersian: partial(raw.openingPersian),
+      vocabulary: helpPairs(raw.vocabulary, HELP_LIMITS.vocabulary, ['english', 'persian', 'why', 'whyPersian']),
+      patterns: helpPairs(raw.patterns, HELP_LIMITS.patterns, ['pattern', 'persian', 'example', 'examplePersian']),
+      grammarNote: str(raw.grammarNote, HELP_LIMITS.field),
+      grammarNotePersian: str(raw.grammarNotePersian, HELP_LIMITS.field),
+    },
+  }
+}

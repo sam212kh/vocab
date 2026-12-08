@@ -743,3 +743,86 @@ Rules you must follow:
     promptVersion: PROMPT_EVAL_PROMPT_VERSION,
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Guided help: "I don't know" / hint / model answer                   */
+/* ------------------------------------------------------------------ */
+
+export const MODEL_ANSWER_PROMPT_VERSION = 'model-answer-v1'
+
+/**
+ * One source of help for every activity where the learner must produce English. The learner
+ * has said they cannot do it unaided, so this TEACHES: a level-appropriate model answer with
+ * its Persian meaning, the language it uses, and a reusable pattern — and, separately, a
+ * hint small enough to let the learner still do the thinking.
+ */
+const MODEL_ANSWER_SCHEMA = `Respond with ONLY a single JSON object, no markdown fences:
+{
+  "modelAnswer": string,        // a complete, natural answer the learner could give. At the learner's level.
+  "modelAnswerPersian": string, // Persian (Farsi) translation of modelAnswer
+  "hint": string,               // a SMALL nudge, NOT the answer: a question to think about, or the first few words
+  "hintPersian": string,        // Persian translation of hint
+  "opening": string,            // the first few words of a natural answer, e.g. "Yes, I'll have…" — enough to start, not the whole
+  "openingPersian": string,     // Persian translation of opening
+  "vocabulary": [               // 2-5 key words or expressions used in modelAnswer
+    { "english": string, "persian": string, "why": string, "whyPersian": string }
+  ],
+  "patterns": [                 // 1-3 reusable sentence patterns from modelAnswer
+    { "pattern": string, "persian": string, "example": string, "examplePersian": string }
+  ],
+  "grammarNote": string,        // ONE short note on the most important grammar used, simple English
+  "grammarNotePersian": string
+}
+Rules: the modelAnswer must actually answer THIS task, in THIS situation. Never invent facts the task did not give. Keep it short enough to say aloud or type. The hint and the opening must never be the complete answer.`
+
+const LEVEL_GUIDES = {
+  A1: 'very short simple sentences, the most common words, present tense mostly',
+  A2: 'short simple sentences, everyday vocabulary, simple past/future',
+  B1: 'everyday speech, common idioms, moderate sentence length, some variety of structure',
+  B2: 'natural speech with idioms and phrasal verbs, varied structures',
+  C1: 'natural, nuanced vocabulary and subtle register',
+  C2: 'sophisticated, fully natural phrasing',
+}
+
+function conversationContextBlock(context) {
+  if (!context) return ''
+
+  const lines = context.turns.map(turn => `${turn.role === 'learner' ? 'Learner' : 'Partner'}: ${turn.text}`)
+
+  return [
+    `This turn is part of a ${context.kind}. The conversation so far (last ${context.turns.length} turns):`,
+    ...lines,
+    context.kind === 'conversation'
+      ? 'The modelAnswer is what the LEARNER says next. It must fit what was just said to them and keep the conversation going.'
+      : 'The modelAnswer is what the LEARNER says next. It must be one manageable thing to say, not a speech.',
+  ].join('\n')
+}
+
+/**
+ * @param {{ task: {promptEnglish: string, promptPersian: string, situation?: string, targetExpressions: string[]},
+ *           context: {kind: string, turns: {role: string, text: string}[]} | null,
+ *           learner: {selfReportedLevel: string}, explanationLanguage: string }} input
+ */
+export function buildModelAnswerPrompt({ task, context, learner, explanationLanguage }) {
+  const level = LEVEL_GUIDES[learner.selfReportedLevel] ? learner.selfReportedLevel : 'B1'
+
+  const taskBlock = [
+    `The learner was asked to: ${task.promptEnglish || task.promptPersian}`,
+    task.promptPersian ? `Same task in Persian (the learner's language): ${task.promptPersian}` : '',
+    task.situation ? `Situation: ${task.situation}` : '',
+    task.targetExpressions.length ? `Expressions this task is practising (use them if natural): ${task.targetExpressions.join(', ')}` : '',
+  ].filter(Boolean).join('\n')
+
+  const system = [
+    'You are a patient English teacher for a Persian-speaking learner who has just said "I don\'t know" — they could not produce an answer. Your job is to teach them how, without shaming them and without doing all the thinking for them. This is informal teaching help, never an assessment — never state or imply a CEFR level.',
+    MODEL_ANSWER_SCHEMA,
+    `Learner level (self-reported, unverified): ${level}. Write modelAnswer at this level: ${LEVEL_GUIDES[level]}. Do not use words or structures far above it.`,
+    explanationLanguage === 'english' ? 'Set every Persian field to "".' : 'Fill every Persian field with clear, natural Persian (Farsi).',
+  ].join('\n\n')
+
+  return {
+    system,
+    user: [taskBlock, conversationContextBlock(context), 'Teach the learner how to answer.'].filter(Boolean).join('\n\n'),
+    promptVersion: MODEL_ANSWER_PROMPT_VERSION,
+  }
+}
