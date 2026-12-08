@@ -590,3 +590,43 @@ export interface GatewayDecisionResponse {
 export function sendDecision(payload: DecisionRequest): Promise<GatewayDecisionResponse> {
     return postJson<GatewayDecisionResponse>('/decision', payload, 'decision')
 }
+
+/* ---------------- Guided help: "I don't know" / hint / example ---------------- */
+
+/** A complete, level-appropriate model answer with its Persian meaning and the language it uses. */
+export interface ModelAnswerHelp {
+    schemaVersion: 'model-answer-v1'
+    modelAnswer: string
+    modelAnswerPersian: string
+    /** A small nudge — never the complete answer. '' when the model produced none usable. */
+    hint: string
+    hintPersian: string
+    /** The first few words of a natural answer — enough to start. */
+    opening: string
+    openingPersian: string
+    vocabulary: { english: string; persian: string; why: string; whyPersian: string }[]
+    patterns: { pattern: string; persian: string; example: string; examplePersian: string }[]
+    grammarNote: string
+    grammarNotePersian: string
+}
+
+export interface ModelAnswerRequest {
+    task: { promptEnglish: string; promptPersian: string; situation?: string; targetExpressions?: string[] }
+    /** The last few turns, so a conversational reply fits what was just said. */
+    context?: { kind: 'conversation' | 'scenario'; turns: { role: 'learner' | 'partner'; text: string }[] } | null
+    explanationLanguage: 'english' | 'persian' | 'bilingual'
+    provider?: 'ollama' | 'cloud'
+    model?: string
+    allowFallback: boolean
+    learner: { selfReportedLevel: string }
+}
+
+export interface GatewayModelAnswerResponse {
+    help: ModelAnswerHelp
+    meta: GatewayEvaluationResponse['meta']
+}
+
+/** One source of help for every activity where the learner must produce English. */
+export function requestModelAnswer(payload: ModelAnswerRequest): Promise<GatewayModelAnswerResponse> {
+    return postJson<GatewayModelAnswerResponse>('/model-answer', payload, 'help')
+}

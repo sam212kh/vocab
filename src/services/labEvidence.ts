@@ -1,5 +1,6 @@
 import { conceptKey, lexKey, objectiveKey } from './evidenceBridge'
 
+import { NO_ANSWER } from '../types/evidence'
 import type { RecordPerformanceInput } from '../stores/performance'
 import type { EvidenceInput } from '../types/evidence'
 import type { LabAnswerOutcome } from '../types/engineeringLab'
@@ -89,4 +90,25 @@ export function evidenceForLabAnswer(input: LabAnswerEvidenceInput): LabAnswerEv
 /** Opening or finishing a lesson is exposure, never knowledge. */
 export function exposureInputs(expressionTexts: string[], ctx: string, at?: number): EvidenceInput[] {
     return expressionTexts.map(text => ({ key: lexKey(text), kind: 'expression' as const, mode: 'view' as const, ok: null, ctx, at }))
+}
+
+/**
+ * What an "I don't know" on a Lab production task evidences. PURE.
+ *
+ * The learner produced nothing, so there is NO technical verdict and NO language judgement —
+ * neither is invented. The objective and the target expressions are recorded as a NO-ANSWER
+ * (`q: 'no-answer'`): a failed production, tallied apart from a wrong answer, so the item
+ * joins the recovery queue and is re-taught rather than corrected.
+ */
+export function noAnswerEvidenceForLabTask(input: Omit<LabAnswerEvidenceInput, 'verified' | 'outcome' | 'expressions'> & { expressions?: string[] }): EvidenceInput[] {
+    const skill = input.inputMethod === 'voice' ? 'speaking' : 'writing'
+    const base = { mode: input.level, ok: false, independent: true, verified: true, q: NO_ANSWER, ctx: input.ctx, skill, at: input.at } as const
+
+    const evidence: EvidenceInput[] = []
+
+    if (input.objectiveId) evidence.push({ ...base, key: objectiveKey(input.moduleKey, input.objectiveId), kind: 'objective' })
+
+    for (const text of input.expressions ?? []) evidence.push({ ...base, key: lexKey(text), kind: 'expression' })
+
+    return evidence
 }

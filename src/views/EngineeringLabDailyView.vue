@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
+import HelpPanel from '../components/help/HelpPanel.vue'
 import LabAnswerFeedback from '../components/lab/LabAnswerFeedback.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
 import { evaluateLabAnswer, sendPromptEvaluation } from '../services/aiClient'
@@ -8,7 +9,8 @@ import { resolveExplanationLanguage } from '../services/conversationService'
 import { loadDailyItem, loadDailyManifest, loadPromptChallenge, loadPromptManifest } from '../services/engineeringLabContent'
 import { buildLabAnswerRequest, outcomeFromEvaluation, requestLabAnswerEvaluation } from '../services/labAnswerEvaluation'
 import { completeDaily, currentStreak, dayKey, emptyDailyState, evaluatorFor, poolProgress, selectDaily } from '../services/labDaily'
-import { evidenceForLabAnswer } from '../services/labEvidence'
+import { assistanceFor } from '../services/guidedHelp'
+import { evidenceForLabAnswer, noAnswerEvidenceForLabTask } from '../services/labEvidence'
 import { labNumber } from '../services/labLocale'
 import { useLocale } from '../services/locale'
 import { dimensionsFor, evidenceForPromptAttempt } from '../services/promptWorkshop'
@@ -20,6 +22,8 @@ import { useLearningEvidenceStore } from '../stores/learningEvidence'
 import { usePerformanceStore } from '../stores/performance'
 
 import type { LabAnswerEvaluation, PromptEvaluationResult } from '../services/aiClient'
+import type { EvidenceAssistance } from '../types/evidence'
+import type { HelpContext, HelpKind, HelpTask } from '../services/guidedHelp'
 import type { LabDailyItem, LabDailyState } from '../types/engineeringLab'
 
 const { t, isPersian } = useLocale()
@@ -39,6 +43,13 @@ const alreadyDone = ref(false)
 const draft = ref('')
 const sending = ref(false)
 const message = ref('')
+
+/**
+ * Help state. `assistance` is the strongest help the learner has SEEN for the answer now in
+ * the box — the next submission is recorded as assisted practice, never as independent work.
+ */
+const assistance = ref<EvidenceAssistance | null>(null)
+const helpDisabled = computed(() => sending.value || alreadyDone.value)
 const answerResult = ref<{ evaluation: LabAnswerEvaluation; provider: string; model: string; fallbackUsed: boolean } | null>(null)
 const promptResult = ref<PromptEvaluationResult | null>(null)
 /** Dimensions to judge an `improve-prompt` item against, borrowed from its workshop challenge. */
@@ -83,6 +94,37 @@ const settings = () => ({
     allowFallback: aiSettings.settings.allowFallback,
     explanationLanguage: resolveExplanationLanguage(),
 })
+
+/** What the help request needs to know about today's task. */
+const helpTask = computed<HelpTask | null>(() => {
+    const active = item.value
+
+    return active
+        ? { promptEnglish: active.prompt, promptPersian: active.promptPersian, ...(active.audience ? { situation: active.audience } : {}), ...(active.snippet ? { situation: active.snippet } : {}) }
+        : null
+})
+
+function onHelped(kind: HelpKind) {
+    assistance.value = assistanceFor(kind)
+
+    const active = item.value
+
+    /* "I don't know" is a real signal that must be scheduled, not a wrong answer: record a
+     * no-answer on the objective the task assesses. A hint alone reveals nothing, so it is
+     * only an assistance marker, not a no-answer. */
+    if (kind !== 'dont-know' || !active) return
+
+    ledger.recordMany(noAnswerEvidenceForLabTask({
+        moduleKey: `engineering-lab/daily/${active.id}`,
+        objectiveId: active.kind,
+        ctx: `daily:${active.id}`,
+        level: 'application',
+        inputMethod: 'text',
+        independent: true,
+    }))
+}
+
+function retry() {
 
 function markDone() {
     const next = completeDaily(state.value, today)
