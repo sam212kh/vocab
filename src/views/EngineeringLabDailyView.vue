@@ -100,7 +100,11 @@ const helpTask = computed<HelpTask | null>(() => {
     const active = item.value
 
     return active
-        ? { promptEnglish: active.prompt, promptPersian: active.promptPersian, ...(active.audience ? { situation: active.audience } : {}), ...(active.snippet ? { situation: active.snippet } : {}) }
+        ? {
+            promptEnglish: active.prompt,
+            promptPersian: active.promptPersian,
+            situation: [active.audience ? `Audience: ${active.audience}` : '', active.snippet ? `Code/log the learner is reacting to:\n${active.snippet}` : ''].filter(Boolean).join('\n\n') || undefined,
+        }
         : null
 })
 
@@ -123,8 +127,6 @@ function onHelped(kind: HelpKind) {
         independent: true,
     }))
 }
-
-function retry() {
 
 function markDone() {
     const next = completeDaily(state.value, today)
@@ -158,12 +160,14 @@ async function submitAnswer(active: LabDailyItem, text: string) {
         ctx: `daily:${active.id}`,
         level: 'application',
         inputMethod: 'text',
-        independent: true,
+        /* Helped answers are practice, never independent work. */
+        independent: assistance.value === null,
         verified: true,
         outcome: outcomeFromEvaluation(result.evaluation, active.concept?.id),
     })
 
-    ledger.recordMany(evidence)
+    /* Tag HOW the answer was produced so hint- and model-assisted stay distinguishable. */
+    ledger.recordMany(evidence.map(entry => (assistance.value ? { ...entry, assistance: assistance.value } : entry)))
     for (const event of events) performance.record(event)
     markDone()
 }
@@ -184,10 +188,11 @@ async function submitPrompt(active: LabDailyItem, text: string) {
     const { evidence, performance: events } = evidenceForPromptAttempt({
         challengeId: `daily/${active.id}`,
         evaluation: result.evaluation,
-        afterReveal: false,
+        /* Seeing the model answer before answering is the same fact as a reveal. */
+        afterReveal: assistance.value !== null,
     })
 
-    ledger.recordMany(evidence)
+    ledger.recordMany(evidence.map(entry => (assistance.value ? { ...entry, assistance: assistance.value } : entry)))
     for (const event of events) performance.record(event)
     markDone()
 }
@@ -210,6 +215,7 @@ async function submit() {
     }
 }
 
+/* Help already seen stays seen: a retry after help is still assisted practice. */
 function retry() {
     answerResult.value = null
     promptResult.value = null
@@ -279,6 +285,18 @@ const verdictLabel = (verdict: string) =>
                         {{ t('lab.daily.submit') }}
                     </button>
                     <span v-if="sending" class="text-sm text-gray-500" role="status">{{ t('lab.daily.evaluating') }}</span>
+                </div>
+
+                <!-- "I don't know" / "Give me a hint" / "Show an example": always within reach, never a wrong answer. -->
+                <div v-if="!alreadyDone" class="mt-4">
+                    <p v-if="!aiSettings.settings.enabled" class="text-xs text-gray-400">{{ t('help.aiOff') }}</p>
+                    <HelpPanel
+                        v-else
+                        :task="helpTask!"
+                        :settings="{ ...settings(), selfReportedLevel: learnerProfile.profile.selfReportedLevel ?? '' }"
+                        :disabled="helpDisabled"
+                        @helped="onHelped"
+                    />
                 </div>
             </section>
 

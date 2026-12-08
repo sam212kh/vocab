@@ -505,7 +505,6 @@ export const LAB_MESSAGES: { en: Record<string, string>; fa: Record<string, stri
         'lab.voice.transcript': 'گفتار تشخیص‌داده‌شده — اگر واژه‌ای اشتباه ثبت شده ویرایش کنید.',
         'lab.produce.mode.text': 'تایپ',
         'lab.produce.mode.voice': 'گفتار',
-    },
         'help.dontKnow': 'نمی\u200cدانم',
         'help.hint': 'راهنمایی کن',
         'help.example': 'یک نمونه نشان بده',
@@ -523,7 +522,7 @@ export const LAB_MESSAGES: { en: Record<string, string>; fa: Record<string, stri
         'help.tryTitle': 'حالا خودتان امتحان کنید',
         'help.tryNote': 'از نمونه به\u200cعنوان راهنما استفاده کنید و پاسخ خودتان را بنویسید. این تلاش به\u200cعنوان تمرین با کمک ثبت می\u200cشود.',
         'help.hintNote': 'با راهنما، این پاسخ تمرین است، نه یادآوری مستقل.',
-
+    },
 }
 
 /**
