@@ -15,10 +15,17 @@ import { usePerformanceStore } from '../stores/performance'
 import { useAISettingsStore } from '../stores/aiSettings'
 import { useMistakesStore } from '../stores/mistakes'
 import { useToastStore } from '../stores/toast'
+import { useLearnerProfileStore } from '../stores/learnerProfile'
+import { resolveExplanationLanguage } from '../services/conversationService'
+import { useLocale } from '../services/locale'
 
 import WritingFeedback from '../components/writing/WritingFeedback.vue'
+import HelpPanel from '../components/help/HelpPanel.vue'
+import { assistanceFor } from '../services/guidedHelp'
 
 import type { WritingEvaluation, WritingPrompt, WritingSubmission } from '../types/writing'
+import type { EvidenceAssistance } from '../types/evidence'
+import type { HelpKind, HelpTask } from '../services/guidedHelp'
 import type { WritingResponseExercise } from '../types/exercise'
 import { writingEvidenceInput } from '../services/writingEvidence'
 
@@ -28,6 +35,8 @@ const performanceStore = usePerformanceStore()
 const aiSettingsStore = useAISettingsStore()
 const mistakesStore = useMistakesStore()
 const toastStore = useToastStore()
+const learnerProfileStore = useLearnerProfileStore()
+const { t } = useLocale()
 
 const aiEvaluator = createAIWritingEvaluator()
 
@@ -46,6 +55,40 @@ function addAssistance(level: WritingSubmission['assistanceLevels'][number]) {
     if (!assistanceLevels.value.includes(level)) {
         assistanceLevels.value = [...assistanceLevels.value, level]
     }
+}
+
+/* ---------- guided help: "I don't know" / hint / example ---------- */
+/** Which AI help the learner has seen for the draft now being written. */
+const guidance = ref<EvidenceAssistance | null>(null)
+
+const helpTask = computed<HelpTask | null>(() => {
+    const prompt = activePrompt.value
+
+    return prompt
+        ? {
+            promptEnglish: prompt.instructions,
+            promptPersian: prompt.instructionsPersian ?? '',
+            targetExpressions: prompt.requiredElements ?? [],
+        }
+        : null
+})
+
+const helpSettings = computed(() => ({
+    provider: aiSettingsStore.settings.provider,
+    model: aiSettingsStore.settings.model,
+    allowFallback: aiSettingsStore.settings.allowFallback,
+    explanationLanguage: resolveExplanationLanguage(),
+    selfReportedLevel: learnerProfileStore.profile.selfReportedLevel ?? '',
+}))
+
+/**
+ * Every help control makes the submission non-independent. "I don't know" and "show an
+ * example" are the strongest kind (the full model is revealed) and are recorded as the
+ * existing 'example' assistance level, so the saved submission stays honest.
+ */
+function onHelped(kind: HelpKind) {
+    guidance.value = assistanceFor(kind)
+    addAssistance(kind === 'hint' ? 'structure' : 'example')
 }
 
 /* AI evaluation state — the learner's text is never touched by any of it. */
@@ -91,6 +134,7 @@ function openPrompt(prompt: WritingPrompt) {
     constraintIssues.value = []
     showExample.value = false
     assistanceLevels.value = []
+    guidance.value = null
     resetEvaluationState()
 }
 
@@ -139,12 +183,12 @@ function submit() {
     currentSubmissionId.value = submission.id
 
     /* Deterministic constraints are preserved as unverified evidence. */
-    learningEvidenceStore.record(writingEvidenceInput(
+    learningEvidenceStore.record(withGuidance(writingEvidenceInput(
         prompt.id,
         result.correct,
         assistanceLevels.value,
         'deterministic',
-    ))
+    )))
 
     performanceStore.record({
         skill: 'writing',
@@ -157,12 +201,18 @@ function submit() {
     submitted.value = true
 }
 
+/** Tag a writing entry with which kind of AI help was used, so hint- and model-assisted stay distinct. */
+function withGuidance(entry: ReturnType<typeof writingEvidenceInput>) {
+    return guidance.value ? { ...entry, assistance: guidance.value } : entry
+}
+
 function writeAgain() {
     draft.value = ''
     submitted.value = false
     constraintIssues.value = []
     showExample.value = false
     assistanceLevels.value = []
+    guidance.value = null
     resetEvaluationState()
 }
 
@@ -186,13 +236,13 @@ async function requestEvaluation() {
 
         const errorCategories = performanceCategoriesFromEvaluation(result)
 
-        learningEvidenceStore.record(writingEvidenceInput(
+        learningEvidenceStore.record(withGuidance(writingEvidenceInput(
             prompt.id,
             errorCategories.length === 0,
             assistanceLevels.value,
             'ai-verified',
             result.evaluatedAt,
-        ))
+        )))
 
         performanceStore.record({
             skill: 'writing',
@@ -371,6 +421,17 @@ onMounted(async () => {
             </div>
 
             <div v-if="!submitted" class="mt-4">
+                <!-- "I don't know" / "Give me a hint" / "Show an example" -->
+                <div class="mb-4" data-testid="writing-help">
+                    <p v-if="!aiSettingsStore.settings.enabled" class="text-xs text-gray-400">{{ t('help.aiOff') }}</p>
+                    <HelpPanel
+                        v-else-if="helpTask"
+                        :task="helpTask"
+                        :settings="helpSettings"
+                        @helped="onHelped"
+                    />
+                </div>
+
                 <textarea
                     v-model="draft"
                     rows="10"

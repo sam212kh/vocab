@@ -380,7 +380,8 @@ function submitMatching() {
                 Check
             </button>
 
-            <div v-if="hint" class="mt-2 text-center">
+            <!-- Authored hint (when the exercise has one): free to reveal, marks the answer hint-assisted -->
+            <div v-if="hint" class="mt-2 text-center" data-testid="authored-hint">
                 <button
                     v-if="!hintShown"
                     type="button"
@@ -393,10 +394,22 @@ function submitMatching() {
                 <div v-else class="rounded-xl bg-amber-50 p-3 text-sm text-amber-800" data-testid="hint-text">
                     <p>{{ hint.english }}</p>
                     <p v-if="hint.persian" class="mt-1" dir="rtl" lang="fa">{{ hint.persian }}</p>
-                    <p class="mt-1 text-xs text-amber-700">With a hint, this answer is practice, not independent recall.</p>
+                    <p class="mt-1 text-xs text-amber-700">{{ t('help.hintNote') }}</p>
                 </div>
             </div>
         </form>
+
+        <!-- "I don't know" / "Give me a hint" / "Show an example" for typed exercises.
+             Asking for help is never punished and never leaves this exercise. -->
+        <div v-if="isTextType && !answered" class="mt-3" data-testid="exercise-help">
+            <HelpPanel
+                :task="helpTask"
+                :settings="helpSettings"
+                :disabled="!helpEnabled"
+                @helped="onHelped"
+                @gave-up="giveUp"
+            />
+        </div>
 
         <!-- Sentence ordering -->
         <div v-else-if="exercise.type === 'sentence-ordering'" class="mt-6">
@@ -487,7 +500,10 @@ function submitMatching() {
              expected answer are always shown separately — one is never
              substituted for the other. -->
         <div v-if="answered" class="mt-6 rounded-2xl border p-4" :class="result!.correct ? 'border-good-600/25 bg-good-50' : 'border-bad-600/25 bg-bad-50'" role="status">
-            <p class="flex items-center gap-2 font-semibold" :class="result!.correct ? 'text-good-600' : 'text-bad-600'">
+            <p v-if="result!.noAnswer" class="font-semibold text-amber-800" data-testid="no-answer-status">
+                {{ t('help.modelTitle') }} — {{ t('help.tryTitle') }}
+            </p>
+            <p v-else class="flex items-center gap-2 font-semibold" :class="result!.correct ? 'text-good-600' : 'text-bad-600'">
                 <AppIcon :name="result!.correct ? 'check' : 'close'" :size="18" />
                 {{ result!.correct ? 'Correct! Well done.' : 'Not quite' }}
             </p>
@@ -552,7 +568,18 @@ function submitMatching() {
                 <p class="mt-1" dir="rtl" lang="fa">{{ result!.errorFeedback.persian }}</p>
             </div>
 
-            <p v-if="result!.hintUsed" class="mt-2 text-xs text-gray-500">You used the hint, so this answer does not count as independent.</p>
+            <p v-if="result!.hintUsed && !result!.noAnswer" class="mt-2 text-xs text-gray-500">{{ t('help.hintNote') }}</p>
+
+            <!-- After "I don't know" the correct answer above is the model: hand the turn back. -->
+            <button
+                v-if="result!.noAnswer"
+                type="button"
+                class="mt-3 inline-flex min-h-11 items-center rounded-xl border border-accent/30 bg-white px-3 py-2 text-sm font-medium text-accent-ink hover:bg-accent-soft"
+                data-testid="try-after-model"
+                @click="tryAgain"
+            >
+                {{ t('help.tryTitle') }}
+            </button>
 
             <p v-if="result!.feedback" class="mt-2 text-sm text-gray-600">
                 <span v-if="answerAnalysis" class="text-xs text-gray-500">Topic note: </span>{{ result!.feedback }}

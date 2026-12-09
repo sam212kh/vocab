@@ -20,10 +20,14 @@ import { useSavedExpressionsStore } from '../stores/savedExpressions'
 import { useToastStore } from '../stores/toast'
 
 import { useSpeakingPractice } from '../composables/useSpeakingPractice'
+import { useLearningEvidenceStore } from '../stores/learningEvidence'
 
 import MessageBubble from '../components/conversation/MessageBubble.vue'
+import HelpPanel from '../components/help/HelpPanel.vue'
+import { assistanceFor } from '../services/guidedHelp'
 
 import { CEFR_LEVELS } from '../types/cefr'
+import { NO_ANSWER } from '../types/evidence'
 import type { CefrLevel } from '../types/cefr'
 import type {
     ConversationMode,
@@ -31,6 +35,8 @@ import type {
     FeedbackMode,
     RoleplayScenario,
 } from '../types/conversation'
+import type { HelpContext, HelpKind, HelpTask } from '../services/guidedHelp'
+import type { ModelAnswerHelp } from '../services/aiClient'
 
 const conversationsStore = useConversationsStore()
 const learnerProfileStore = useLearnerProfileStore()
@@ -197,6 +203,91 @@ function resumeSession(existing: ConversationSession) {
     scrollToBottom()
 }
 
+/* ---------- guided help: "I don't know" / hint / example ---------- */
+
+const ledger = useLearningEvidenceStore()
+/** The model answer currently shown above the composer. Cleared once the learner sends a message. */
+const guidance = ref<ModelAnswerHelp | null>(null)
+const guidanceKind = ref<HelpKind | null>(null)
+/** True once help was shown for the message being composed — that message is assisted practice. */
+const turnAssisted = ref(false)
+
+/** What the learner needs to say next, with the last few turns so the answer fits the conversation. */
+const helpTask = computed<HelpTask | null>(() => {
+    const active = session.value
+
+    if (!active) return null
+
+    const scenario = activeScenario.value
+    const lastTutor = [...active.messages].reverse().find(message => message.role === 'tutor')
+
+    return {
+        promptEnglish: lastTutor?.text ?? 'Start the conversation.',
+        promptPersian: '',
+        situation: scenario
+            ? `Role-play. You are: ${scenario.learnerRole}. The other person is: ${scenario.aiRole}. Situation: ${scenario.context}. Your goal: ${scenario.objective}. The other person just said: "${lastTutor?.text ?? scenario.opening}"`
+            : `You are having a ${active.mode} conversation. The other person just said: "${lastTutor?.text ?? ''}"`,
+        targetExpressions: scenario?.vocabulary ?? [],
+    }
+})
+
+const helpContext = computed<HelpContext | null>(() => {
+    const active = session.value
+
+    if (!active) return null
+
+    const turns = active.messages.slice(-6).map(message => ({ role: message.role === 'learner' ? 'learner' as const : 'partner' as const, text: message.text }))
+
+    return turns.length ? { kind: activeScenario.value ? 'scenario' : 'conversation', turns } : null
+})
+
+const helpSettings = computed(() => ({
+    provider: aiSettingsStore.settings.provider,
+    model: aiSettingsStore.settings.model,
+    allowFallback: aiSettingsStore.settings.allowFallback,
+    explanationLanguage: resolveExplanationLanguage(),
+    selfReportedLevel: learnerProfileStore.profile.selfReportedLevel ?? '',
+}))
+
+/**
+ * Help is shown ABOVE the composer and the conversation is NOT ended: the learner reads the
+ * model, then types or says their own reply and sends it like any other turn.
+ */
+function onHelped(kind: HelpKind, help: ModelAnswerHelp) {
+    guidance.value = help
+    guidanceKind.value = kind
+    turnAssisted.value = true
+
+    /* Seed the box with the opening so the learner starts speaking instead of facing a blank
+     * page — then finishes the sentence in their own words. A hint-only reply is left to them. */
+    if (kind === 'hint') return
+
+    const opener = help.opening || help.modelAnswer
+
+    if (!draft.value.trim()) draft.value = opener
+    draftFromVoice.value = false
+    scrollToBottom()
+}
+
+/** An "I don't know" is a real signal: record a no-answer for the scenario, so it is re-taught, not treated as a wrong reply. */
+function onGaveUp() {
+    const active = session.value
+
+    if (!active) return
+
+    ledger.record({
+        key: `exercise:conversation:${active.scenarioId ?? active.mode}`,
+        kind: 'exercise',
+        mode: 'production',
+        ok: false,
+        independent: true,
+        verified: true,
+        q: NO_ANSWER,
+        ctx: active.scenarioId ?? active.mode,
+        skill: 'writing',
+    })
+}
+
 /* ---------- chat ---------- */
 
 function describeError(err: unknown): string {
@@ -223,6 +314,26 @@ async function sendDraft() {
     const text = draft.value.trim()
 
     if (!text) return
+
+    /* A reply written after help is practice, never independent production. Recorded on the
+     * scenario with the kind of help, so the recovery queue can reduce help step by step. */
+    if (turnAssisted.value && guidanceKind.value) {
+        ledger.record({
+            key: `exercise:conversation:${active.scenarioId ?? active.mode}`,
+            kind: 'exercise',
+            mode: 'production',
+            ok: true,
+            independent: false,
+            verified: false,
+            assistance: assistanceFor(guidanceKind.value),
+            ctx: active.scenarioId ?? active.mode,
+            skill: 'writing',
+        })
+    }
+
+    guidance.value = null
+    guidanceKind.value = null
+    turnAssisted.value = false
 
     const inputMethod = draftFromVoice.value ? 'voice' as const : 'text' as const
     const voiceConfidence = draftFromVoice.value ? draftVoiceConfidence.value : null

@@ -28,6 +28,8 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{
     /** Help was shown. `kind` tells the parent how to classify the next answer. */
     helped: [kind: HelpKind, help: ModelAnswerHelp]
+    /** The learner pressed "I don't know" and the model answer was shown. For fixed-answer exercises the parent reveals the correct answer and hands the turn back. */
+    gaveUp: [help: ModelAnswerHelp]
     /** Help could not be produced. Nothing was taught and nothing should be recorded. */
     failed: [message: string]
 }>()
@@ -60,6 +62,7 @@ async function ask(requested: HelpKind) {
     kind.value = requested
     help.value = result.help
     emit('helped', requested, result.help)
+    if (requested === 'dont-know') emit('gaveUp', result.help)
 }
 
 defineExpose({ reset: () => { help.value = null; kind.value = null; error.value = '' } })
