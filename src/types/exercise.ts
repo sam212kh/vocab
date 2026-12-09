@@ -1,4 +1,5 @@
 import type { SkillName } from './skillProfile'
+import type { EvidenceAssistance } from './evidence'
 
 /**
  * Unified exercise model shared by the Grammar, Reading, Listening and
@@ -201,8 +202,18 @@ export interface ExerciseResult {
     correct: boolean
     /** Canonical correct answer for display. */
     expected: string
-    /** The learner asked for the hint before answering. Such an answer is not independent. */
+    /**
+     * The learner asked for the hint before answering. Such an answer is not independent.
+     * Still set for backwards compatibility; `assistance` says WHICH kind of help was used.
+     */
     hintUsed?: boolean
+    /** Which help the learner used before answering. Absent = none (independent). */
+    assistance?: EvidenceAssistance
+    /**
+     * The learner pressed "I don't know" instead of answering. Nothing was produced, so this
+     * is a NO-ANSWER — never a wrong answer, never mastery — and the correct answer is shown.
+     */
+    noAnswer?: boolean
     /** Correct but a less natural wording than the canonical answer. */
     naturalness?: 'natural' | 'acceptable'
     naturalnessNote?: string

@@ -6,6 +6,12 @@ import { annotateNumbers } from '../../services/numbers'
 import { analyzeTextAnswer } from '../../services/answerDiff'
 import AppIcon from '../ui/AppIcon.vue'
 import AudioPlayer from '../learn/AudioPlayer.vue'
+import HelpPanel from '../help/HelpPanel.vue'
+import { assistanceFor } from '../../services/guidedHelp'
+import { useAISettingsStore } from '../../stores/aiSettings'
+import { useLearnerProfileStore } from '../../stores/learnerProfile'
+import { resolveExplanationLanguage } from '../../services/conversationService'
+import { useLocale } from '../../services/locale'
 
 import type { AnswerAnalysis } from '../../services/answerDiff'
 
@@ -14,6 +20,8 @@ import type {
     ExerciseAnswer,
     ExerciseResult,
 } from '../../types/exercise'
+import type { EvidenceAssistance } from '../../types/evidence'
+import type { HelpKind, HelpTask } from '../../services/guidedHelp'
 
 const props = defineProps<{
     exercise: Exercise
@@ -27,6 +35,70 @@ const result = ref<ExerciseResult | null>(null)
 const textAnswer = ref('')
 const chosenIndex = ref<number | null>(null)
 const hintShown = ref(false)
+
+/* ---------- guided help: "I don't know" / hint / example ---------- */
+const { t } = useLocale()
+const aiSettings = useAISettingsStore()
+const learnerProfile = useLearnerProfileStore()
+
+/** Which help the learner has used for the answer now being typed. Cleared with the exercise. */
+const assistance = ref<EvidenceAssistance | null>(null)
+/** Set when "I don't know" ended the attempt: the answer is revealed, then the learner may try again. */
+const noAnswerShown = ref(false)
+
+const helpEnabled = computed(() => aiSettings.settings.enabled && isTextType.value)
+
+/** The task as the help service needs it: the prompt, plus the answer this exercise teaches. */
+const helpTask = computed<HelpTask>(() => {
+    const exercise = props.exercise
+    let promptEnglish = ''
+    const promptPersian = 'promptPersian' in exercise && typeof exercise.promptPersian === 'string' ? exercise.promptPersian : ''
+
+    if (exercise.type === 'translation') promptEnglish = `Translate into English: "${exercise.source}"`
+    else if (exercise.type === 'fill-blank') promptEnglish = `Complete the sentence: "${exercise.before} ______ ${exercise.after}"`
+    else if (exercise.type === 'grammar-correction') promptEnglish = `Correct this sentence: "${exercise.incorrectSentence}"`
+    else if (exercise.type === 'dictation') promptEnglish = 'Type exactly what you hear.'
+    else if (exercise.type === 'sentence-construction') promptEnglish = `Write your own sentence. ${exercise.prompt}`
+    else if ('prompt' in exercise && typeof exercise.prompt === 'string') promptEnglish = exercise.prompt
+
+    /* The accepted answers ARE the correct answer for a fixed-answer exercise: telling the
+     * model what is expected keeps its model answer consistent with what counts as correct. */
+    const accepted = 'acceptedAnswers' in exercise ? exercise.acceptedAnswers : []
+
+    return {
+        promptEnglish,
+        promptPersian,
+        situation: accepted.length ? `The correct answer for this exercise is: ${accepted[0]}` : undefined,
+        targetExpressions: accepted.length ? [accepted[0]] : [],
+    }
+})
+
+const helpSettings = computed(() => ({
+    provider: aiSettings.settings.provider,
+    model: aiSettings.settings.model,
+    allowFallback: aiSettings.settings.allowFallback,
+    explanationLanguage: resolveExplanationLanguage(),
+    selfReportedLevel: learnerProfile.profile.selfReportedLevel ?? '',
+}))
+
+function onHelped(kind: HelpKind) {
+    assistance.value = assistanceFor(kind)
+}
+
+/** "I don't know": end the attempt with no answer. The result block shows the correct answer. */
+function giveUp() {
+    if (answered.value) return
+
+    noAnswerShown.value = true
+    submit({ kind: 'text', text: '' })
+}
+
+/** Try again after "I don't know": the correct answer stays visible as the model to work from. */
+function tryAgain() {
+    result.value = null
+    textAnswer.value = ''
+    noAnswerShown.value = false
+}
 
 /* sentence-ordering state: display order is shuffled; pickedPositions holds
  * indexes into the ORIGINAL segments array, in the order the learner clicked. */
@@ -48,6 +120,8 @@ function resetState() {
     textAnswer.value = ''
     chosenIndex.value = null
     hintShown.value = false
+    assistance.value = null
+    noAnswerShown.value = false
     pickedPositions.value = []
 
     if (props.exercise.type === 'sentence-ordering') {
@@ -116,7 +190,12 @@ const correctChoiceIndex = computed<number>(() => {
 function submit(answer: ExerciseAnswer) {
     if (answered.value) return
 
-    const validation = { ...validateAnswer(props.exercise, answer), ...(hintShown.value ? { hintUsed: true } : {}) }
+    const validation: ExerciseResult = {
+        ...validateAnswer(props.exercise, answer),
+        ...(hintShown.value || assistance.value ? { hintUsed: true } : {}),
+        ...(assistance.value ? { assistance: assistance.value } : {}),
+        ...(noAnswerShown.value ? { noAnswer: true, received: '(no answer)' } : {}),
+    }
 
     result.value = validation
 

@@ -1,3 +1,4 @@
+import { NO_ANSWER } from '../types/evidence'
 import type { EvidenceInput, EvidenceMode } from '../types/evidence'
 import type { Exercise, ExerciseResult } from '../types/exercise'
 import type { SkillName } from '../types/skillProfile'
@@ -122,14 +123,29 @@ export interface ExerciseEvidenceContext {
  *  - writing-response is judged elsewhere (length / evaluator) and records nothing here.
  *  - evidence goes to each target expression and, when the exercise names one, to its objective.
  */
-export function evidenceFromExercise(exercise: Exercise, result: Pick<ExerciseResult, 'correct' | 'hintUsed'>, context: ExerciseEvidenceContext): EvidenceInput[] {
+export function evidenceFromExercise(exercise: Exercise, result: Pick<ExerciseResult, 'correct' | 'hintUsed' | 'assistance' | 'noAnswer'>, context: ExerciseEvidenceContext): EvidenceInput[] {
     const mode = exerciseEvidenceMode(exercise.type)
 
     if (!mode) return []
 
-    const independent = result.hintUsed !== true
-    const verified = result.correct || !OPEN_TYPED.has(exercise.type)
-    const base = { mode, ok: result.correct, independent, verified, skill: exercise.skill, ctx: context.topicKey, at: context.at }
+    /* Help (hint or model answer) makes the answer non-independent; WHICH kind is kept so
+     * hint-assisted and model-assisted stay distinguishable in the ledger. */
+    const assisted = result.noAnswer === true || result.hintUsed === true || result.assistance !== undefined
+    const independent = !assisted
+    /* An "I don't know" is a verified fact that nothing was produced — unlike a shallow
+     * deterministic miss on an open-ended item, it must count as a (separate) failure. */
+    const verified = result.noAnswer === true || result.correct || !OPEN_TYPED.has(exercise.type)
+    const base = {
+        mode,
+        ok: result.noAnswer === true ? false : result.correct,
+        independent,
+        verified,
+        ...(result.noAnswer === true ? { q: NO_ANSWER } : {}),
+        ...(result.assistance ? { assistance: result.assistance } : {}),
+        skill: exercise.skill,
+        ctx: context.topicKey,
+        at: context.at,
+    }
     const inputs: EvidenceInput[] = []
 
     for (const target of exercise.targets ?? []) inputs.push({ ...base, key: lexKey(target), kind: 'expression' })
