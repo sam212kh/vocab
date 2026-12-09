@@ -83,6 +83,8 @@ function sanitizeScenario(raw: unknown): LabScenarioState | null {
         startedAt: typeof value.startedAt === 'number' ? value.startedAt : 0,
         incompleteSteps: strings(value.incompleteSteps),
         hintedSteps: strings(value.hintedSteps),
+        /* Absent in state saved before guided help existed: no step had the full model shown. */
+        modelAnsweredSteps: strings(value.modelAnsweredSteps),
         metSteps: strings(value.metSteps),
     }
 }

@@ -235,8 +235,10 @@ export interface LabScenarioState {
     startedAt: number
     /** Steps that ran out of turns without the objective being met. */
     incompleteSteps: string[]
-    /** Steps where the learner revealed the hint. */
+    /** Steps where the learner had help (hint or model answer). Every later turn there is assisted. */
     hintedSteps: string[]
+    /** Steps where the full model answer was shown — the strongest help, so help can be reduced step by step. Subset of hintedSteps. */
+    modelAnsweredSteps: string[]
     /** Steps whose objective the learner met unaided. */
     metSteps: string[]
 }

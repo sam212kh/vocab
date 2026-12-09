@@ -3,6 +3,8 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import AppIcon from '../components/ui/AppIcon.vue'
+import HelpPanel from '../components/help/HelpPanel.vue'
+import { assistanceFor } from '../services/guidedHelp'
 import SpeechButton from '../components/ui/SpeechButton.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
 import { sendLabScenarioTurn } from '../services/aiClient'
@@ -15,8 +17,10 @@ import {
     currentStep,
     evidenceForScenarioStep,
     revealHint,
+    noAnswerEvidenceForScenarioStep,
     scenarioProgress,
     startScenario,
+    stepAssistance,
     turnsLeftInStep,
 } from '../services/labSimulation'
 import { isLabPreviewEnabled } from '../services/labExpressions'
@@ -30,6 +34,8 @@ import { useLearningEvidenceStore } from '../stores/learningEvidence'
 import { usePerformanceStore } from '../stores/performance'
 
 import type { LabScenario, LabScenarioState } from '../types/engineeringLab'
+import type { HelpKind, HelpTask, HelpContext } from '../services/guidedHelp'
+import type { ModelAnswerHelp } from '../services/aiClient'
 
 const route = useRoute()
 const { t, isPersian } = useLocale()
@@ -91,8 +97,72 @@ const finished = computed(() => state.value?.status === 'completed')
 function showHint() {
     if (!state.value || !step.value) return
 
-    state.value = revealHint(state.value, step.value.id)
+    state.value = revealHint(state.value, step.value.id, 'hint')
     lab.saveScenario(state.value)
+}
+
+/* ---------- guided help: "I don't know" / hint / example ---------- */
+
+/** The help card shown above the composer. The conversation is NOT ended by asking for help. */
+const guidance = ref<{ kind: HelpKind; help: ModelAnswerHelp } | null>(null)
+
+const helpTask = computed<HelpTask | null>(() => {
+    const activeStep = step.value
+
+    return activeStep && scenario.value
+        ? {
+            promptEnglish: activeStep.objective,
+            promptPersian: activeStep.objectivePersian,
+            situation: [
+                `Role-play. You are: ${scenario.value.learnerRole}. The other person is: ${scenario.value.role}. Situation: ${scenario.value.situation}.`,
+                activeStep.audience ? `You are speaking to: ${activeStep.audience}.` : '',
+                activeStep.snippet ? `You are reacting to this code/log:\n${activeStep.snippet}` : '',
+            ].filter(Boolean).join('\n'),
+        }
+        : null
+})
+
+const helpContext = computed<HelpContext | null>(() => {
+    if (!scenario.value || !state.value) return null
+
+    const turns = state.value.turns.slice(-6).map(turn => ({ role: turn.role === 'learner' ? 'learner' as const : 'partner' as const, text: turn.text }))
+
+    return turns.length ? { kind: 'scenario', turns } : null
+})
+
+const helpSettings = computed(() => ({
+    provider: aiSettings.settings.provider,
+    model: aiSettings.settings.model,
+    allowFallback: aiSettings.settings.allowFallback,
+    explanationLanguage: resolveExplanationLanguage(),
+    selfReportedLevel: learnerProfile.profile.selfReportedLevel ?? '',
+}))
+
+/**
+ * Any help marks the step as assisted (the existing rule for a hinted step, unchanged), and
+ * records WHICH kind. "I don't know" and "show an example" also put the opening in the box so
+ * the learner says the line themselves and the role-play carries on.
+ */
+function onHelped(kind: HelpKind, help: ModelAnswerHelp) {
+    if (!state.value || !step.value) return
+
+    guidance.value = { kind, help }
+    state.value = revealHint(state.value, step.value.id, assistanceFor(kind))
+    lab.saveScenario(state.value)
+
+    if (kind === 'hint') return
+
+    if (!draft.value.trim()) {
+        draft.value = help.opening || help.modelAnswer
+        inputMethod.value = 'text'
+    }
+}
+
+/** "I don't know" is a real signal: a no-answer for this step, re-taught later — not a wrong turn. */
+function onGaveUp() {
+    if (!state.value || !step.value || !scenario.value) return
+
+    ledger.recordMany(noAnswerEvidenceForScenarioStep({ scenario: scenario.value, step: step.value }))
 }
 
 async function listen() {
@@ -190,6 +260,7 @@ async function send() {
             step: activeStep,
             met: !outcome.stepIncomplete,
             assisted: withLearner.hintedSteps.includes(activeStep.id),
+            assistance: stepAssistance(withLearner, activeStep.id),
             learnerTurns,
             technical: result.turn.technical.verdict,
         })
@@ -210,6 +281,7 @@ function restart() {
     notice.value = ''
     message.value = ''
     technicalPushback.value = []
+    guidance.value = null
     void scrollToEnd()
 }
 </script>
@@ -312,7 +384,39 @@ function restart() {
                         <AppIcon name="mic" :size="16" />
                         {{ listening ? t('lab.voice.listening') : t('lab.voice.start') }}
                     </button>
-                    <button v-if="step?.hint && !hintShown" type="button" class="min-h-11 text-sm text-gray-600 hover:text-gray-900" @click="showHint">{{ t('lab.sc.hint') }}</button>
+                </div>
+
+                <!-- "I don't know" / "Give me a hint" / "Show an example": the role-play continues afterwards. -->
+                <div v-if="aiSettings.settings.enabled" class="mt-2" data-testid="scenario-help">
+                    <HelpPanel
+                        v-if="helpTask"
+                        compact
+                        :task="helpTask"
+                        :settings="helpSettings"
+                        :context="helpContext"
+                        :disabled="sending"
+                        @helped="onHelped"
+                        @gave-up="onGaveUp"
+                    />
+                </div>
+
+                <!-- What to say next. A hint is a nudge; "I don't know" shows the full line, then the learner says it. -->
+                <div v-if="guidance" class="mt-2 rounded-xl border border-accent/30 bg-accent-soft/40 p-3" role="region" :aria-label="t('help.modelTitle')" data-testid="scenario-help-card">
+                    <template v-if="guidance.kind === 'hint'">
+                        <p class="eyebrow text-accent-ink">{{ t('help.hintTitle') }}</p>
+                        <p v-if="guidance.help.hint" class="mt-1 text-sm text-gray-900" dir="ltr" lang="en">{{ guidance.help.hint }}</p>
+                        <p v-if="guidance.help.hintPersian" class="fa-text text-xs text-gray-600" dir="rtl" lang="fa">{{ guidance.help.hintPersian }}</p>
+                        <p v-if="guidance.help.opening" class="mt-1 text-sm font-semibold text-gray-900" dir="ltr" lang="en">{{ t('help.openingTitle') }}: {{ guidance.help.opening }}…</p>
+                    </template>
+                    <template v-else>
+                        <p class="eyebrow text-accent-ink">{{ t('help.modelTitle') }}</p>
+                        <p class="mt-1 flex items-start gap-2">
+                            <span class="min-w-0 flex-1 text-sm font-semibold text-gray-900" dir="ltr" lang="en">{{ guidance.help.modelAnswer }}</span>
+                            <SpeechButton :text="guidance.help.modelAnswer" :label="guidance.help.modelAnswer" />
+                        </p>
+                        <p class="fa-text text-xs text-gray-700" dir="rtl" lang="fa">{{ guidance.help.modelAnswerPersian }}</p>
+                        <p class="mt-1 text-xs text-gray-600">{{ t('help.tryNote') }}</p>
+                    </template>
                 </div>
 
                 <p v-if="hintShown && step?.hint" class="mt-2 text-sm text-amber-800">

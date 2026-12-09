@@ -1,7 +1,9 @@
-import { conceptKey, objectiveKey } from './evidenceBridge'
+import { conceptKey, objectiveKey, exerciseKey } from './evidenceBridge'
+
+import { NO_ANSWER } from '../types/evidence'
 
 import type { RecordPerformanceInput } from '../stores/performance'
-import type { EvidenceInput } from '../types/evidence'
+import type { EvidenceAssistance, EvidenceInput } from '../types/evidence'
 import type { SkillName } from '../types/skillProfile'
 import type {
     LabScenario,
@@ -32,6 +34,7 @@ export function startScenario(scenario: LabScenario, now = Date.now()): LabScena
         startedAt: now,
         incompleteSteps: [],
         hintedSteps: [],
+        modelAnsweredSteps: [],
         metSteps: [],
     }
 }
@@ -55,9 +58,25 @@ export function turnsLeftInStep(scenario: LabScenario, state: LabScenarioState):
     return step ? Math.max(0, step.maxTurns - turnsInCurrentStep(scenario, state)) : 0
 }
 
-/** Reveals the step hint. Recorded, because every later turn in this step is assisted. */
-export function revealHint(state: LabScenarioState, stepId: string): LabScenarioState {
-    return state.hintedSteps.includes(stepId) ? state : { ...state, hintedSteps: [...state.hintedSteps, stepId] }
+/**
+ * Marks the step as helped. Recorded, because every later turn in this step is assisted.
+ * `kind` says how much help: 'hint' is a nudge, 'model' means the full answer was shown.
+ * The strongest help seen for a step is the one kept.
+ */
+export function revealHint(state: LabScenarioState, stepId: string, kind: EvidenceAssistance = 'hint'): LabScenarioState {
+    const base = state.hintedSteps.includes(stepId) ? state : { ...state, hintedSteps: [...state.hintedSteps, stepId] }
+
+    if (kind === 'model') return { ...base, modelAnsweredSteps: base.modelAnsweredSteps.includes(stepId) ? base.modelAnsweredSteps : [...base.modelAnsweredSteps, stepId] }
+
+    return base
+}
+
+/** How much help the learner has had in a step: none, a hint, or the full model answer. */
+export function stepAssistance(state: LabScenarioState, stepId: string): EvidenceAssistance | null {
+    if (state.modelAnsweredSteps.includes(stepId)) return 'model'
+    if (state.hintedSteps.includes(stepId)) return 'hint'
+
+    return null
 }
 
 export interface LearnerTurnInput {
@@ -157,6 +176,8 @@ export interface ScenarioStepEvidenceInput {
     met: boolean
     /** The learner revealed the hint during this step. */
     assisted: boolean
+    /** WHICH kind of help was used — so hint- and model-assisted turns stay distinguishable. */
+    assistance?: EvidenceAssistance | null
     /** The learner's own turns in this step. */
     learnerTurns: LabTurn[]
     /** Technical verdict for the step's concept, when the step had author-verified facts. */
@@ -180,7 +201,7 @@ export function evidenceForScenarioStep(input: ScenarioStepEvidenceInput): { evi
     const spoke = input.learnerTurns.some(turn => turn.inputMethod === 'voice')
     const skill: SkillName = spoke ? 'speaking' : 'writing'
     const ctx = `scenario:${scenario.id}/${step.id}`
-    const base = { mode: 'application' as const, independent: !input.assisted, verified: true, ctx, skill, at: input.at }
+    const base = { mode: 'application' as const, independent: !input.assisted, verified: true, ctx, skill, at: input.at, ...(input.assistance ? { assistance: input.assistance } : {}) }
 
     const evidence: EvidenceInput[] = [
         { ...base, key: objectiveKey(`engineering-lab/scenario/${scenario.id}`, step.id), kind: 'objective', ok: input.met },
@@ -204,4 +225,20 @@ export function evidenceForScenarioStep(input: ScenarioStepEvidenceInput): { evi
     }]
 
     return { evidence, performance }
+}
+
+/**
+ * What an "I don't know" in a scenario step evidences. PURE.
+ * The learner could not produce the turn, so the communication objective and the step's
+ * target concept are recorded as a NO-ANSWER — a failed production, tallied apart from a
+ * wrong answer — so the step is re-taught rather than marked wrong.
+ */
+export function noAnswerEvidenceForScenarioStep(input: { scenario: LabScenario; step: LabScenarioStep; at?: number }): EvidenceInput[] {
+    const ctx = `scenario:${input.scenario.id}/${input.step.id}`
+    const base = { mode: 'application' as const, ok: false, independent: true, verified: true, q: NO_ANSWER, ctx, skill: 'speaking' as const, at: input.at }
+
+    return [
+        { ...base, key: objectiveKey(`engineering-lab/scenario/${input.scenario.id}`, input.step.id), kind: 'objective' },
+        { ...base, key: exerciseKey(`scenario-turn:${input.scenario.id}/${input.step.id}`), kind: 'exercise' },
+    ]
 }
