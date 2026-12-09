@@ -6,6 +6,7 @@ import { loadScenarios } from '../services/conversationContent'
 import {
     requestSessionSummary,
     requestTutorTurn,
+    resolveExplanationLanguage,
 } from '../services/conversationService'
 import { evidenceForTurn } from '../services/conversationEvidence'
 import { AIClientError } from '../services/aiClient'
@@ -21,6 +22,7 @@ import { useToastStore } from '../stores/toast'
 
 import { useSpeakingPractice } from '../composables/useSpeakingPractice'
 import { useLearningEvidenceStore } from '../stores/learningEvidence'
+import { useLocale } from '../services/locale'
 
 import MessageBubble from '../components/conversation/MessageBubble.vue'
 import HelpPanel from '../components/help/HelpPanel.vue'
@@ -46,6 +48,7 @@ const mistakesStore = useMistakesStore()
 const performanceStore = usePerformanceStore()
 const savedExpressionsStore = useSavedExpressionsStore()
 const toastStore = useToastStore()
+const { t } = useLocale()
 
 const {
     isSupported: voiceSupported,
@@ -731,8 +734,40 @@ onMounted(async () => {
                 </div>
             </div>
 
+            <!-- Guided help: what to say next. Shown in the flow; the conversation continues below. -->
+            <div v-if="guidance && guidanceKind" class="mx-auto w-full max-w-2xl rounded-2xl border border-accent/30 bg-accent-soft/40 p-4" role="region" :aria-label="t('help.modelTitle')" data-testid="conversation-help-card">
+                <template v-if="guidanceKind === 'hint'">
+                    <p class="eyebrow text-accent-ink">{{ t('help.hintTitle') }}</p>
+                    <p v-if="guidance.hint" class="mt-1 text-gray-900" dir="ltr" lang="en">{{ guidance.hint }}</p>
+                    <p v-if="guidance.hintPersian" class="fa-text mt-1 text-sm text-gray-600" dir="rtl" lang="fa">{{ guidance.hintPersian }}</p>
+                    <p v-if="guidance.opening" class="mt-2 flex items-start gap-2">
+                        <span class="font-semibold text-gray-900" dir="ltr" lang="en">{{ t('help.openingTitle') }}: {{ guidance.opening }}…</span>
+                    </p>
+                </template>
+                <template v-else>
+                    <p class="eyebrow text-accent-ink">{{ t('help.modelTitle') }}</p>
+                    <p class="mt-1 font-display text-lg font-semibold text-gray-900" dir="ltr" lang="en">{{ guidance.modelAnswer }}</p>
+                    <p class="fa-text mt-1 text-gray-700" dir="rtl" lang="fa">{{ guidance.modelAnswerPersian }}</p>
+                    <p class="mt-2 text-xs text-gray-600">{{ t('help.tryNote') }}</p>
+                </template>
+            </div>
+
             <!-- Input -->
             <div v-if="session.endedAt === null" class="border-t pt-3">
+                <!-- "I don't know" / "Give me a hint" / "Show an example": always within reach. -->
+                <div v-if="aiSettingsStore.settings.enabled" class="mb-2" data-testid="conversation-help">
+                    <HelpPanel
+                        v-if="helpTask"
+                        :task="helpTask"
+                        :settings="helpSettings"
+                        :context="helpContext"
+                        :disabled="waitingForTutor"
+                        compact
+                        @helped="onHelped"
+                        @gave-up="onGaveUp"
+                    />
+                </div>
+
                 <p v-if="draftFromVoice" class="mb-1 text-xs text-gray-400">
                     Transcribed — edit before sending if the recognition made mistakes.
                 </p>

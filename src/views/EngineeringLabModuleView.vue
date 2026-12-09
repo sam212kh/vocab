@@ -3,6 +3,8 @@ import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import ExercisePlayer from '../components/exercise/ExercisePlayer.vue'
+import HelpPanel from '../components/help/HelpPanel.vue'
+import { assistanceFor } from '../services/guidedHelp'
 import LabExpressionCard from '../components/lab/LabExpressionCard.vue'
 import LabAnswerFeedback from '../components/lab/LabAnswerFeedback.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
@@ -12,7 +14,7 @@ import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
 import { evaluateLabAnswer } from '../services/aiClient'
 import { loadLabLesson, loadLabManifest } from '../services/engineeringLabContent'
 import { resolveExplanationLanguage } from '../services/conversationService'
-import { evidenceForLabAnswer, exposureInputs } from '../services/labEvidence'
+import { evidenceForLabAnswer, exposureInputs, noAnswerEvidenceForLabTask } from '../services/labEvidence'
 import { isLabPreviewEnabled, visibleModules } from '../services/labExpressions'
 import { labNumber } from '../services/labLocale'
 import { useLocale } from '../services/locale'
@@ -28,6 +30,8 @@ import { usePerformanceStore } from '../stores/performance'
 import type { LabStep } from '../stores/engineeringLab'
 import type { Exercise, ExerciseResult } from '../types/exercise'
 import type { LabAnswerEvaluation } from '../services/aiClient'
+import type { EvidenceAssistance } from '../types/evidence'
+import type { HelpKind, HelpTask } from '../services/guidedHelp'
 import type { LabConcept, LabLesson, LabTask } from '../types/engineeringLab'
 
 const MAX_ATTEMPTS = 3
@@ -135,6 +139,8 @@ interface TaskState {
     info: { provider: string; model: string; fallbackUsed: boolean }
     message: string
     seenCorrection: string | null
+    /** Which AI help (hint / model answer) the learner has seen for the text now in the box. */
+    assistance: EvidenceAssistance | null
 }
 
 const tasks = reactive<Record<string, TaskState>>({})
@@ -155,7 +161,45 @@ function stateFor(task: LabTask): TaskState {
         info: { provider: '', model: '', fallbackUsed: false },
         message: '',
         seenCorrection: null,
+        assistance: null,
     })
+}
+
+/* ---------- guided help: "I don't know" / hint / example, per task ---------- */
+
+function helpTaskFor(task: LabTask): HelpTask {
+    return {
+        promptEnglish: task.prompt,
+        promptPersian: task.promptPersian,
+        targetExpressions: task.targetExpressions ?? [],
+    }
+}
+
+const helpSettings = computed(() => ({
+    provider: aiSettings.settings.provider,
+    model: aiSettings.settings.model,
+    allowFallback: aiSettings.settings.allowFallback,
+    explanationLanguage: resolveExplanationLanguage(),
+    selfReportedLevel: learnerProfile.profile.selfReportedLevel ?? '',
+}))
+
+function onHelped(task: LabTask, kind: HelpKind) {
+    stateFor(task).assistance = assistanceFor(kind)
+}
+
+/** "I don't know" on a task: a no-answer for its objective and targets, so it is re-taught. */
+function onGaveUp(task: LabTask) {
+    if (!lesson.value) return
+
+    ledger.recordMany(noAnswerEvidenceForLabTask({
+        moduleKey: topicKey.value,
+        objectiveId: lesson.value.objectives[0]?.id,
+        ctx: `${moduleId.value}/${task.id}`,
+        level: task.kind === 'role-play' ? 'application' : 'production',
+        inputMethod: 'text',
+        independent: true,
+        expressions: task.targetExpressions ?? [],
+    }))
 }
 
 /** The author-verified concept behind a task, when it names one. Without it nothing technical is judged. */
@@ -235,7 +279,8 @@ async function submit(task: LabTask) {
     state.info = { provider: result.provider, model: result.model, fallbackUsed: result.fallbackUsed }
     state.phase = 'feedback'
 
-    const independent = classifyAssistance(state.text, { attempt: state.attempt, hintUsed: state.frameShown, seenCorrection: state.seenCorrection }) === 'none'
+    /* AI help (hint / model answer) is assistance exactly like the authored frame is. */
+    const independent = state.assistance === null && classifyAssistance(state.text, { attempt: state.attempt, hintUsed: state.frameShown, seenCorrection: state.seenCorrection }) === 'none'
 
     const { evidence, performance: events } = evidenceForLabAnswer({
         moduleKey: topicKey.value,
@@ -253,7 +298,7 @@ async function submit(task: LabTask) {
             .map(text => ({ text, ok: result.evaluation.language.correct })),
     })
 
-    ledger.recordMany(evidence)
+    ledger.recordMany(evidence.map(entry => (state.assistance ? { ...entry, assistance: state.assistance } : entry)))
     for (const event of events) performance.record(event)
 }
 
@@ -387,6 +432,16 @@ function finish() {
                     />
 
                     <p v-if="stateFor(task).attempt > 1 && stateFor(task).phase === 'writing'" class="mt-2 text-xs text-gray-500">{{ t('lab.produce.attempt', { n: n(stateFor(task).attempt) }) }}</p>
+
+                    <!-- "I don't know" / "Give me a hint" / "Show an example" -->
+                    <div v-if="aiSettings.settings.enabled && stateFor(task).phase === 'writing'" class="mt-3" :data-testid="`lab-help-${task.id}`">
+                        <HelpPanel
+                            :task="helpTaskFor(task)"
+                            :settings="helpSettings"
+                            @helped="onHelped(task, $event)"
+                            @gave-up="onGaveUp(task)"
+                        />
+                    </div>
 
                     <template v-if="task.frame">
                         <button v-if="!stateFor(task).frameShown" type="button" class="mt-2 inline-flex min-h-11 items-center text-sm text-gray-600 hover:text-gray-900" @click="stateFor(task).frameShown = true">{{ t('lab.produce.frame') }}</button>

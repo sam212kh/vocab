@@ -23,7 +23,12 @@ const props = withDefaults(defineProps<{
     /** Last few turns, so a conversational answer fits what was just said. */
     context?: HelpContext | null
     disabled?: boolean
-}>(), { context: null, disabled: false })
+    /**
+     * Render ONLY the three controls. For hosts that show the teaching card somewhere else
+     * (a chat shows it in the message flow), so the answer is not printed twice.
+     */
+    compact?: boolean
+}>(), { context: null, disabled: false, compact: false })
 
 const emit = defineEmits<{
     /** Help was shown. `kind` tells the parent how to classify the next answer. */
@@ -101,6 +106,7 @@ defineExpose({ reset: () => { help.value = null; kind.value = null; error.value 
             </button>
         </div>
 
+        <template v-if="!compact">
         <p v-if="loading" class="text-sm text-gray-500" role="status" aria-live="polite">{{ t('help.loading') }}</p>
 
         <div v-else-if="error" class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm" role="alert" data-testid="help-error">
@@ -182,5 +188,6 @@ defineExpose({ reset: () => { help.value = null; kind.value = null; error.value 
         </div>
 
         <p v-else class="text-xs text-gray-400">{{ t('help.note') }}</p>
+        </template>
     </div>
 </template>
