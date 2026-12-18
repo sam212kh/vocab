@@ -209,9 +209,10 @@ onUnmounted(() => {
                 />
                 <p v-if="contextualMeaning" class="fa-text mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" lang="fa">معنی در این جمله: {{ contextualMeaning }}</p>
             </div>
-            <p v-if="context" class="mt-3 border-t border-gray-100 pt-3 text-xs leading-5 text-gray-500" dir="ltr" lang="en">
-                {{ context }}
-            </p>
+            <div v-if="context" class="mt-3 border-t border-gray-100 pt-3">
+                <p class="text-xs leading-5 text-gray-500" dir="ltr" lang="en">{{ context }}</p>
+                <p v-if="!contextualMeaning" class="fa-text mt-1 text-xs text-gray-600" lang="fa">{{ word.word }}: {{ word.meaning }}</p>
+            </div>
         </template>
         <template v-else>
             <p class="mt-3 text-sm text-gray-600">{{ t('vocabulary.lookupNotFound') }}</p>
