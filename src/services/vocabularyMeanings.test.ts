@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getMeanings, glossedSynonyms, pickReviewPrompt, primaryMeaning, splitPrimarySenses } from './vocabularyMeanings'
+import { formatMeaningsInline, getMeanings, glossedSynonyms, pickReviewPrompt, primaryMeaning, splitPrimarySenses } from './vocabularyMeanings'
 import type { Word } from '../types/vocabulary'
 
 const word = (over: Partial<Word> = {}): Word => ({
@@ -145,6 +145,21 @@ describe('pickReviewPrompt — contextual prompts disambiguate similar words', (
         const b = word({ word: 'achieve', meaning: 'به دست آوردن', examples: [] })
 
         expect(pickReviewPrompt(a, [a, b]).contextExample).toBeNull()
+    })
+})
+
+describe('formatMeaningsInline — multiple meanings render inline, never as a list', () => {
+    it('joins several meanings on one line with the Persian comma', () => {
+        const meanings = getMeanings(word({ meaning: 'به دست آوردن؛ موفق شدن؛ کسب کردن' }))
+        expect(formatMeaningsInline(meanings)).toBe('به دست آوردن، موفق شدن، کسب کردن')
+    })
+
+    it('a single meaning renders as itself, with no separator', () => {
+        expect(formatMeaningsInline(getMeanings(word()))).toBe('به دست آوردن')
+    })
+
+    it('also accepts plain strings, for callers that already extracted the text', () => {
+        expect(formatMeaningsInline(['الف', 'ب'])).toBe('الف، ب')
     })
 })
 

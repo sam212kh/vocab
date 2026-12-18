@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppIcon from '../components/ui/AppIcon.vue'
+import SpeechButton from '../components/ui/SpeechButton.vue'
 import { computed, onMounted, ref } from 'vue'
 
 import {
@@ -8,7 +9,7 @@ import {
 } from '../services/vocabulary'
 
 import { resolveFullHardWords } from '../services/hardWordsLookup'
-import { getMeanings } from '../services/vocabularyMeanings'
+import { getMeanings, formatMeaningsInline } from '../services/vocabularyMeanings'
 
 import type {
     CourseManifest,
@@ -757,7 +758,7 @@ onMounted(async () => {
                     class="fa-text mt-3 text-lg text-gray-600"
                     lang="fa"
                 >
-                    {{ currentMeanings.map(entry => entry.text).join(' - ') || currentWord.meaning }}
+                    {{ formatMeaningsInline(currentMeanings) || currentWord.meaning }}
                 </div>
 
                 <details v-if="currentWord.examples?.length" class="mt-4 text-left group">
@@ -767,7 +768,10 @@ onMounted(async () => {
                     </summary>
                     <ul class="mt-2 space-y-3 border-t border-gray-100 pt-3">
                         <li v-for="(example, index) in currentWord.examples" :key="index">
-                            <p class="wrap-anywhere text-sm text-gray-800" dir="ltr" lang="en">{{ example.english }}</p>
+                            <p class="flex items-start gap-1.5 wrap-anywhere text-sm text-gray-800" dir="ltr" lang="en">
+                                <span class="flex-1">{{ example.english }}</span>
+                                <SpeechButton :text="example.english" lang="en-US" />
+                            </p>
                             <p class="fa-text wrap-anywhere mt-0.5 text-sm text-gray-500" lang="fa">{{ example.persian }}</p>
                         </li>
                     </ul>

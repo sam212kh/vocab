@@ -226,7 +226,10 @@ onMounted(async () => {
 
             <article class="surface p-5 sm:p-7">
                 <h2 class="font-display text-2xl font-semibold text-gray-900 sm:text-3xl">{{ activeTopic.title }}</h2>
-                <p class="mt-4 text-[1.05rem] leading-8 text-gray-800" dir="ltr" lang="en">{{ activeTopic.explanation }}</p>
+                <p class="mt-4 flex items-start gap-2 text-[1.05rem] leading-8 text-gray-800" dir="ltr" lang="en">
+                    <span class="flex-1">{{ activeTopic.explanation }}</span>
+                    <AudioPlayer :text="activeTopic.explanation" size="sm" tone="practice" :label="activeTopic.explanation" />
+                </p>
                 <p v-if="activeTopic.explanationPersian" class="fa-text mt-4 rounded-2xl bg-gray-50 p-4 text-gray-700" lang="fa">{{ activeTopic.explanationPersian }}</p>
                 <div v-if="activeTopic.pattern" class="mt-5 grid gap-4 sm:grid-cols-2">
                     <div class="rounded-2xl border border-practice-200 bg-practice-50 p-4">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppIcon from '../ui/AppIcon.vue'
+import SpeechButton from '../ui/SpeechButton.vue'
 
 /** Feedback panel shown after an answer: outcome, the correct answer when wrong, optional extra (audio, meaning). */
 defineProps<{
@@ -21,7 +22,10 @@ defineProps<{
         </p>
         <div v-if="!correct && answer" class="mt-2">
             <p class="text-xs text-gray-400">Correct answer</p>
-            <p class="wrap-anywhere text-lg font-semibold text-gray-900" dir="ltr">{{ answer }}</p>
+            <p class="flex items-start gap-1.5 wrap-anywhere text-lg font-semibold text-gray-900" dir="ltr">
+                <span class="flex-1">{{ answer }}</span>
+                <SpeechButton :text="answer" lang="en-US" />
+            </p>
         </div>
         <div v-if="$slots.default" class="mt-2 text-sm text-gray-600"><slot /></div>
     </div>

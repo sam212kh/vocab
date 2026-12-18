@@ -3,6 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue'
 
 import AppIcon from '../ui/AppIcon.vue'
 import HardWordButton from './HardWordButton.vue'
+import SpeechButton from '../ui/SpeechButton.vue'
 import SoundLab from './SoundLab.vue'
 
 import { useMemoryLabSession } from '../../composables/useMemoryLabSession'
@@ -10,7 +11,7 @@ import { useSpeakingPractice } from '../../composables/useSpeakingPractice'
 import { useListenRepeat } from '../../composables/useListenRepeat'
 import { getSpeechRate, speakAsync, stop as stopSpeech } from '../../services/speech'
 import { playPersianPronunciation, stopPersianPronunciation } from '../../services/persianPronunciation'
-import { getMeanings } from '../../services/vocabularyMeanings'
+import { getMeanings, formatMeaningsInline } from '../../services/vocabularyMeanings'
 import { SESSION_MODE_WORD_COUNT } from '../../services/hardWordsSession'
 import { SELF_ASSESSMENT_OPTIONS } from '../../services/memoryTechniques'
 import { useLocale } from '../../services/locale'
@@ -228,7 +229,7 @@ onUnmounted(() => {
             <template v-if="justListenCurrentWord">
                 <h2 class="text-3xl font-bold text-gray-900">{{ justListenCurrentWord.word }}</h2>
                 <div class="fa-text text-lg text-gray-600" lang="fa" dir="rtl">
-                    {{ getMeanings(justListenCurrentWord).map(m => m.text).join(' - ') }}
+                    {{ formatMeaningsInline(getMeanings(justListenCurrentWord)) }}
                 </div>
             </template>
 
@@ -284,20 +285,29 @@ onUnmounted(() => {
                     <p class="text-sm text-gray-500">{{ recallInstruction }}</p>
 
                     <template v-if="session.currentTechnique.value === 'reverse-recall'">
-                        <div class="fa-text text-lg text-gray-700" lang="fa">{{ session.currentMeanings.value.map(m => m.text).join(' - ') }}</div>
-                        <h2 v-if="revealed" class="text-3xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h2>
+                        <div class="fa-text text-lg text-gray-700" lang="fa">{{ formatMeaningsInline(session.currentMeanings.value) }}</div>
+                        <h2 v-if="revealed" class="flex items-center justify-center gap-1.5 text-3xl font-bold text-gray-900">
+                            {{ session.currentWord.value.word }}
+                            <SpeechButton :text="session.currentWord.value.word" lang="en-US" />
+                        </h2>
                     </template>
                     <template v-else-if="session.currentTechnique.value === 'audio-recall'">
                         <button type="button" class="btn-primary" @click="playWord(getSpeechRate())">▶ {{ t('memoryLab.listen.play') }}</button>
                         <h2 v-if="revealed" class="text-3xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h2>
                     </template>
                     <template v-else-if="session.currentTechnique.value === 'context-recall'">
-                        <p v-if="contextExample" class="wrap-anywhere text-lg text-gray-800" dir="ltr" lang="en" v-html="highlightedExample" />
-                        <div v-if="revealed" class="fa-text mt-2 text-gray-600" lang="fa">{{ session.currentMeanings.value.map(m => m.text).join(' - ') }}</div>
+                        <div v-if="contextExample" class="flex items-start gap-1.5">
+                            <p class="flex-1 wrap-anywhere text-lg text-gray-800" dir="ltr" lang="en" v-html="highlightedExample" />
+                            <SpeechButton :text="contextExample.english" lang="en-US" />
+                        </div>
+                        <div v-if="revealed" class="fa-text mt-2 text-gray-600" lang="fa">{{ formatMeaningsInline(session.currentMeanings.value) }}</div>
                     </template>
                     <template v-else>
-                        <h2 class="text-3xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h2>
-                        <div v-if="revealed" class="fa-text text-gray-600" lang="fa">{{ session.currentMeanings.value.map(m => m.text).join(' - ') }}</div>
+                        <h2 class="flex items-center justify-center gap-1.5 text-3xl font-bold text-gray-900">
+                            {{ session.currentWord.value.word }}
+                            <SpeechButton :text="session.currentWord.value.word" lang="en-US" />
+                        </h2>
+                        <div v-if="revealed" class="fa-text text-gray-600" lang="fa">{{ formatMeaningsInline(session.currentMeanings.value) }}</div>
                     </template>
 
                     <button v-if="!revealed" type="button" class="btn-ghost" @click="revealed = true">{{ t('memoryLab.reveal') }}</button>
@@ -343,11 +353,7 @@ onUnmounted(() => {
                 <!-- Step 4: Meaning Recall -->
                 <section v-else-if="currentStep === 'meaning-recall'" class="mt-4 space-y-4">
                     <h3 class="text-2xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h3>
-                    <p class="text-sm text-gray-500">
-                        {{ session.currentMeaningTarget.value.expectedCount > 1
-                            ? t('memoryLab.meaningRecall.promptMany', { count: session.currentMeaningTarget.value.expectedCount })
-                            : t('memoryLab.meaningRecall.promptOne') }}
-                    </p>
+                    <p class="text-sm text-gray-500">{{ t('memoryLab.meaningRecall.promptOne') }}</p>
 
                     <div v-if="!meaningResult" class="space-y-2">
                         <input
@@ -381,7 +387,10 @@ onUnmounted(() => {
                 <!-- Step 5: Context -->
                 <section v-else-if="currentStep === 'context'" class="mt-4 space-y-4 text-left" dir="ltr">
                     <template v-if="contextExample">
-                        <p class="wrap-anywhere text-lg text-gray-900" lang="en" v-html="highlightedExample" />
+                        <div class="flex items-start gap-1.5">
+                            <p class="flex-1 wrap-anywhere text-lg text-gray-900" lang="en" v-html="highlightedExample" />
+                            <SpeechButton :text="contextExample.english" lang="en-US" />
+                        </div>
                         <p class="fa-text wrap-anywhere text-gray-600" lang="fa" dir="rtl">{{ contextExample.persian }}</p>
                     </template>
                     <p v-else class="text-sm text-gray-500">{{ t('memoryLab.context.none') }}</p>
@@ -390,7 +399,10 @@ onUnmounted(() => {
 
                 <!-- Step 6: Independent Use -->
                 <section v-else-if="currentStep === 'independent-use'" class="mt-4 space-y-4">
-                    <h3 class="text-2xl font-bold text-gray-900">{{ session.currentWord.value.word }}</h3>
+                    <h3 class="flex items-center gap-1.5 text-2xl font-bold text-gray-900">
+                        {{ session.currentWord.value.word }}
+                        <SpeechButton :text="session.currentWord.value.word" lang="en-US" />
+                    </h3>
                     <p class="text-sm text-gray-500">{{ t('memoryLab.independentUse.prompt') }}</p>
 
                     <div v-if="sentenceResult === null" class="space-y-2">

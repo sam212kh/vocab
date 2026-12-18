@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import AudioPlayer from './AudioPlayer.vue'
 import HardWordButton from '../vocabulary/HardWordButton.vue'
-import { getMeanings } from '../../services/vocabularyMeanings'
+import { getMeanings, formatMeaningsInline } from '../../services/vocabularyMeanings'
 import type { Example, SynonymSense } from '../../types/vocabulary'
 import type { HardWordSource } from '../../stores/hardWords'
 import { useLocale } from '../../services/locale'
@@ -29,10 +29,7 @@ const props = withDefaults(defineProps<{
     source?: HardWordSource
     /** Word audio is optional — some callers (e.g. a prompt-only context) already show it elsewhere. */
     showAudio?: boolean
-    /** Render the meanings as one dash-separated line (matching the recall prompt) instead of a bulleted list. */
-    inline?: boolean
 }>(), {
-    inline: false,
     pos: '',
     synonyms: () => [],
     examples: () => [],
@@ -59,12 +56,7 @@ const { t } = useLocale()
             <HardWordButton v-if="showSave" :word-id="surfaceForm || word" :meaning="meaning" :meanings="meanings.map(entry => entry.text)" :source="source" />
         </div>
 
-        <p v-if="inline && meanings.length" class="fa-text wrap-anywhere text-lg text-gray-900" lang="fa">{{ meanings.map(entry => entry.text).join(' - ') }}</p>
-        <ul v-else-if="meanings.length" class="fa-text space-y-1 text-lg text-gray-900" lang="fa">
-            <li v-for="(entry, index) in meanings" :key="`${entry.text}-${index}`" class="flex gap-2">
-                <span aria-hidden="true">•</span><span>{{ entry.text }}</span>
-            </li>
-        </ul>
+        <p v-if="meanings.length" class="fa-text wrap-anywhere text-lg text-gray-900" lang="fa">{{ formatMeaningsInline(meanings) }}</p>
         <p v-else class="fa-text text-lg text-amber-800" lang="fa">{{ meaning || 'ترجمهٔ فارسی برای بررسی محتوا ثبت نشده است.' }}</p>
 
         <p v-if="usage" class="fa-text rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" lang="fa">

@@ -5,7 +5,7 @@ import { loadLesson, loadManifest } from '../services/vocabulary'
 import { useWordProgressStore } from '../stores/wordProgress'
 import { answersMatch } from '../services/textMatch'
 import { speakAsync, getSpeechRate } from '../services/speech'
-import { getMeanings } from '../services/vocabularyMeanings'
+import { getMeanings, formatMeaningsInline } from '../services/vocabularyMeanings'
 import type { CourseManifest, LessonManifest, Word } from '../types/vocabulary'
 import ActivityBar from '../components/practice/ActivityBar.vue'
 import ActivityPage from '../components/practice/ActivityPage.vue'
@@ -209,12 +209,9 @@ onMounted(async () => {
                 />
 
                 <AnswerFeedback v-if="revealed" class="mt-4" :correct="result === 'correct'" :answer="currentWord.word">
-                    <p v-if="currentMeanings.length <= 1" class="fa-text" lang="fa">
-                        {{ currentMeanings[0]?.text ?? currentWord.meaning }}
+                    <p class="fa-text" lang="fa">
+                        {{ currentMeanings.length ? formatMeaningsInline(currentMeanings) : currentWord.meaning }}
                     </p>
-                    <ol v-else class="fa-text list-inside list-decimal space-y-0.5" lang="fa">
-                        <li v-for="entry in currentMeanings" :key="entry.text">{{ entry.text }}</li>
-                    </ol>
 
                     <details v-if="currentWord.examples?.length" class="mt-2 group">
                         <summary class="inline-flex min-h-11 cursor-pointer items-center gap-1 text-sm font-medium text-accent-ink select-none">

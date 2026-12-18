@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { pickReviewPrompt } from '../../services/vocabularyMeanings'
+import { pickReviewPrompt, formatMeaningsInline } from '../../services/vocabularyMeanings'
 import type { Word } from '../../types/vocabulary'
 
 /**
@@ -22,7 +22,7 @@ const prompt = computed(() => pickReviewPrompt(props.word, props.pool))
 
 <template>
     <div>
-        <p class="fa-text wrap-anywhere text-lg text-gray-900" lang="fa">{{ prompt.meanings.join(' - ') }}</p>
+        <p class="fa-text wrap-anywhere text-lg text-gray-900" lang="fa">{{ formatMeaningsInline(prompt.meanings) }}</p>
         <p v-if="prompt.isAmbiguous && prompt.contextExample" class="fa-text mt-1.5 text-sm text-gray-400" lang="fa">
             {{ prompt.contextExample.persian }}
         </p>

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 
 import StateBlock from '../components/ui/StateBlock.vue'
+import SpeechButton from '../components/ui/SpeechButton.vue'
 import {
     loadDailyManifest,
     loadLabLesson,
@@ -147,7 +148,10 @@ const statusClass = (value: string) =>
 
                 <ul v-else class="mt-3 space-y-2">
                     <li v-for="concept in concepts" :key="concept.id" class="rounded-2xl border border-gray-200 bg-white p-4">
-                        <p class="font-medium text-gray-900" dir="ltr" lang="en">{{ concept.term }}</p>
+                        <p class="flex items-center gap-1.5 font-medium text-gray-900" dir="ltr" lang="en">
+                            {{ concept.term }}
+                            <SpeechButton :text="concept.term" lang="en-US" />
+                        </p>
                         <p v-if="concept.termPersian" class="fa-text text-sm text-gray-600" lang="fa">{{ concept.termPersian }}</p>
                         <ul class="mt-2 flex flex-wrap gap-2">
                             <li

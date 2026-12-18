@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import StateBlock from '../components/ui/StateBlock.vue'
+import SpeechButton from '../components/ui/SpeechButton.vue'
 import { sendPromptEvaluation } from '../services/aiClient'
 import { resolveExplanationLanguage } from '../services/conversationService'
 import { loadPromptChallenge, loadPromptManifest } from '../services/engineeringLabContent'
@@ -196,13 +197,19 @@ function showReference() {
 
             <section class="surface p-5" aria-labelledby="pw-brief">
                 <h2 id="pw-brief" class="text-sm font-semibold text-gray-700">{{ t('lab.pw.brief') }}</h2>
-                <p class="mt-1 text-gray-900" dir="ltr" lang="en">{{ challenge.brief }}</p>
+                <p class="mt-1 flex items-start gap-1.5 text-gray-900" dir="ltr" lang="en">
+                    <span class="flex-1">{{ challenge.brief }}</span>
+                    <SpeechButton :text="challenge.brief" lang="en-US" />
+                </p>
                 <p class="fa-text mt-1 text-sm text-gray-600" lang="fa">{{ challenge.briefPersian }}</p>
 
                 <h3 class="mt-4 text-sm font-semibold text-gray-700">{{ t('lab.pw.context') }}</h3>
                 <ul class="mt-1 space-y-1">
                     <li v-for="(fact, index) in challenge.context" :key="fact" class="text-sm">
-                        <span class="text-gray-800" dir="ltr" lang="en">• {{ fact }}</span>
+                        <span class="inline-flex items-start gap-1.5" dir="ltr" lang="en">
+                            <span>• {{ fact }}</span>
+                            <SpeechButton :text="fact" lang="en-US" />
+                        </span>
                         <span v-if="challenge.contextPersian[index]" class="fa-text block text-gray-600" lang="fa">{{ challenge.contextPersian[index] }}</span>
                     </li>
                 </ul>
@@ -255,7 +262,10 @@ function showReference() {
                             <span class="text-xs font-medium">{{ verdictLabel(dimension.verdict) }}</span>
                         </div>
                         <p v-if="dimension.quote" class="mt-1 text-xs italic" dir="ltr" lang="en">{{ t('lab.pw.quoted') }} “{{ dimension.quote }}”</p>
-                        <p v-if="dimension.why" class="mt-1 text-sm" dir="ltr" lang="en">{{ dimension.why }}</p>
+                        <p v-if="dimension.why" class="mt-1 flex items-start gap-1.5 text-sm" dir="ltr" lang="en">
+                            <span class="flex-1">{{ dimension.why }}</span>
+                            <SpeechButton :text="dimension.why" lang="en-US" />
+                        </p>
                         <p v-if="dimension.whyPersian" class="fa-text mt-0.5 text-sm" lang="fa">{{ dimension.whyPersian }}</p>
                         <p v-if="dimension.verdict === 'cannot-judge'" class="mt-1 text-xs">{{ t('lab.pw.cannotJudgeWhy') }}</p>
                     </li>
@@ -263,7 +273,10 @@ function showReference() {
 
                 <div v-if="evaluation.nextStep" class="mt-4 rounded-xl bg-accent-soft p-3">
                     <p class="eyebrow text-accent-ink">{{ t('lab.pw.nextStep') }}</p>
-                    <p class="mt-0.5 text-sm text-gray-900" dir="ltr" lang="en">{{ evaluation.nextStep }}</p>
+                    <p class="mt-0.5 flex items-start gap-1.5 text-sm text-gray-900" dir="ltr" lang="en">
+                        <span class="flex-1">{{ evaluation.nextStep }}</span>
+                        <SpeechButton :text="evaluation.nextStep" lang="en-US" />
+                    </p>
                     <p v-if="evaluation.nextStepPersian" class="fa-text text-sm text-gray-700" lang="fa">{{ evaluation.nextStepPersian }}</p>
                 </div>
 
@@ -296,7 +309,10 @@ function showReference() {
                     <h3 class="mt-4 text-sm font-semibold text-gray-700">{{ t('lab.pw.why') }}</h3>
                     <ul class="mt-1 space-y-2">
                         <li v-for="(note, index) in challenge.reference.notes" :key="note" class="text-sm">
-                            <span class="text-gray-800" dir="ltr" lang="en">• {{ note }}</span>
+                            <span class="inline-flex items-start gap-1.5" dir="ltr" lang="en">
+                                <span>• {{ note }}</span>
+                                <SpeechButton :text="note" lang="en-US" />
+                            </span>
                             <span v-if="challenge.reference.notesPersian[index]" class="fa-text block text-gray-600" lang="fa">{{ challenge.reference.notesPersian[index] }}</span>
                         </li>
                     </ul>
@@ -309,7 +325,10 @@ function showReference() {
                         <li v-for="(rung, index) in challenge.ladder" :key="rung.tier" class="rounded-xl border border-gray-200 p-3">
                             <p class="eyebrow text-accent-ink">{{ n(index + 1) }}. {{ t(`lab.pw.tier.${rung.tier}`) }}</p>
                             <pre class="mt-1 overflow-x-auto text-xs whitespace-pre-wrap text-gray-800" dir="ltr"><code>{{ rung.prompt }}</code></pre>
-                            <p class="mt-2 text-sm text-gray-700"><span class="font-semibold">{{ t('lab.pw.gap') }}:</span> <span dir="ltr" lang="en">{{ rung.gap }}</span></p>
+                            <p class="mt-2 flex items-start gap-1.5 text-sm text-gray-700">
+                                <span><span class="font-semibold">{{ t('lab.pw.gap') }}:</span> <span dir="ltr" lang="en">{{ rung.gap }}</span></span>
+                                <SpeechButton :text="rung.gap" lang="en-US" />
+                            </p>
                             <p class="fa-text text-sm text-gray-600" lang="fa">{{ rung.gapPersian }}</p>
                         </li>
                     </ol>

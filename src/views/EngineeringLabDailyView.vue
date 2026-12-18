@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 
 import AppIcon from '../components/ui/AppIcon.vue'
 import AudioPlayer from '../components/learn/AudioPlayer.vue'
+import SpeechButton from '../components/ui/SpeechButton.vue'
 import HelpPanel from '../components/help/HelpPanel.vue'
 import LabAnswerFeedback from '../components/lab/LabAnswerFeedback.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
@@ -294,8 +295,9 @@ const verdictLabel = (verdict: string) =>
 
                 <pre v-if="item.snippet" class="mt-3 overflow-x-auto rounded-xl bg-gray-50 p-3 text-xs text-gray-800" dir="ltr"><code>{{ item.snippet }}</code></pre>
 
-                <p v-if="item.audience" class="mt-3 text-xs text-gray-600">
-                    <span class="font-semibold">{{ t('lab.sc.audience') }}:</span> <span dir="ltr" lang="en">{{ item.audience }}</span>
+                <p v-if="item.audience" class="mt-3 flex items-start gap-1.5 text-xs text-gray-600">
+                    <span class="flex-1"><span class="font-semibold">{{ t('lab.sc.audience') }}:</span> <span dir="ltr" lang="en">{{ item.audience }}</span></span>
+                    <SpeechButton :text="item.audience" lang="en-US" />
                 </p>
                 <p class="mt-3 text-xs text-gray-400">{{ t('lab.daily.fixed') }}</p>
             </section>
@@ -379,7 +381,10 @@ const verdictLabel = (verdict: string) =>
                             <span class="text-xs text-gray-600">{{ verdictLabel(dimension.verdict) }}</span>
                         </div>
                         <p v-if="dimension.quote" class="mt-1 text-xs text-gray-500 italic" dir="ltr" lang="en">{{ t('lab.pw.quoted') }} “{{ dimension.quote }}”</p>
-                        <p v-if="dimension.why" class="mt-1 text-gray-800" dir="ltr" lang="en">{{ dimension.why }}</p>
+                        <p v-if="dimension.why" class="mt-1 flex items-start gap-1.5 text-gray-800" dir="ltr" lang="en">
+                            <span class="flex-1">{{ dimension.why }}</span>
+                            <SpeechButton :text="dimension.why" lang="en-US" />
+                        </p>
                         <p v-if="dimension.whyPersian" class="fa-text text-gray-600" lang="fa">{{ dimension.whyPersian }}</p>
                         <p v-if="dimension.verdict === 'cannot-judge'" class="mt-1 text-xs text-gray-500">{{ t('lab.pw.cannotJudgeWhy') }}</p>
                     </li>
@@ -387,7 +392,10 @@ const verdictLabel = (verdict: string) =>
 
                 <div v-if="promptResult.nextStep" class="mt-4 rounded-xl bg-accent-soft p-3">
                     <p class="eyebrow text-accent-ink">{{ t('lab.pw.nextStep') }}</p>
-                    <p class="mt-0.5 text-sm text-gray-900" dir="ltr" lang="en">{{ promptResult.nextStep }}</p>
+                    <p class="mt-0.5 flex items-start gap-1.5 text-sm text-gray-900" dir="ltr" lang="en">
+                        <span class="flex-1">{{ promptResult.nextStep }}</span>
+                        <SpeechButton :text="promptResult.nextStep" lang="en-US" />
+                    </p>
                     <p v-if="promptResult.nextStepPersian" class="fa-text text-sm text-gray-700" lang="fa">{{ promptResult.nextStepPersian }}</p>
                 </div>
 

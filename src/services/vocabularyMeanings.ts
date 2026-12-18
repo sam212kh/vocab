@@ -100,6 +100,11 @@ export function getMeanings(
     return entries
 }
 
+/** Every meaning on one line, Persian-comma-separated — never a numbered/bulleted list; a word's several glosses are one meaning phrased several ways, not separate meanings. */
+export function formatMeaningsInline(meanings: readonly (MeaningEntry | string)[]): string {
+    return meanings.map(entry => (typeof entry === 'string' ? entry : entry.text)).join('، ')
+}
+
 /** The single sense shown as the bare "what's the word?" prompt — always the first primary sense. */
 export function primaryMeaning(word: Pick<Word, 'meaning'>): string {
     return splitPrimarySenses(word.meaning)[0] ?? word.meaning.trim()

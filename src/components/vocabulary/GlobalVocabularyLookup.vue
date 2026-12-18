@@ -3,6 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref } from 'vue'
 
 import WordMeaningsBlock from '../learn/WordMeaningsBlock.vue'
 import HardWordButton from './HardWordButton.vue'
+import SpeechButton from '../ui/SpeechButton.vue'
 import { loadManifest } from '../../services/vocabulary'
 import { resolveFullHardWords } from '../../services/hardWordsLookup'
 import { resolveVocabularyWord } from '../../services/vocabularyResolver'
@@ -210,7 +211,10 @@ onUnmounted(() => {
                 <p v-if="contextualMeaning" class="fa-text mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" lang="fa">معنی در این جمله: {{ contextualMeaning }}</p>
             </div>
             <div v-if="context" class="mt-3 border-t border-gray-100 pt-3">
-                <p class="text-xs leading-5 text-gray-500" dir="ltr" lang="en">{{ context }}</p>
+                <p class="flex items-start gap-1.5 text-xs leading-5 text-gray-500" dir="ltr" lang="en">
+                    <span class="flex-1">{{ context }}</span>
+                    <SpeechButton :text="context" lang="en-US" />
+                </p>
                 <p v-if="!contextualMeaning" class="fa-text mt-1 text-xs text-gray-600" lang="fa">{{ word.word }}: {{ word.meaning }}</p>
             </div>
         </template>

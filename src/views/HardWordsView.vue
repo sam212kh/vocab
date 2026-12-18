@@ -16,7 +16,7 @@ import {
 
 import { loadManifest } from '../services/vocabulary'
 import { resolveFullHardWords } from '../services/hardWordsLookup'
-import { getMeanings } from '../services/vocabularyMeanings'
+import { getMeanings, formatMeaningsInline } from '../services/vocabularyMeanings'
 import type { Word } from '../types/vocabulary'
 
 import SpeechButton from '../components/ui/SpeechButton.vue'
@@ -542,7 +542,7 @@ function removeCurrentWord() {
                         <p
                             class="mt-5 text-lg text-gray-600"
                         >
-                            {{ currentUnenrichedMeanings.length ? currentUnenrichedMeanings.map(m => m.text).join(' - ') : currentWord.meaning }}
+                            {{ currentUnenrichedMeanings.length ? formatMeaningsInline(currentUnenrichedMeanings) : currentWord.meaning }}
                         </p>
 
                         <SpeechButton

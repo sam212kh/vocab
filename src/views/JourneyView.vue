@@ -44,7 +44,7 @@ import { useLocale } from '../services/locale'
 import ExercisePlayer from '../components/exercise/ExercisePlayer.vue'
 import SpeechButton from '../components/ui/SpeechButton.vue'
 import WordMeaningsBlock from '../components/learn/WordMeaningsBlock.vue'
-import { getMeanings } from '../services/vocabularyMeanings'
+import { getMeanings, formatMeaningsInline } from '../services/vocabularyMeanings'
 import SentenceFeedback from '../components/journey/SentenceFeedback.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import RoadmapTimeline from '../components/journey/RoadmapTimeline.vue'
@@ -861,7 +861,7 @@ const FLOW = [
                             <div class="flex items-start gap-2">
                                 <div class="min-w-0 flex-1">
                                     <p class="font-display wrap-anywhere text-xl font-semibold text-gray-900" dir="ltr" lang="en">{{ intro.english }}</p>
-                                    <p class="fa-text text-gray-600" lang="fa">{{ introMeanings(intro).map(m => m.text).join(' - ') }}</p>
+                                    <p class="fa-text text-gray-600" lang="fa">{{ formatMeaningsInline(introMeanings(intro)) }}</p>
                                     <p v-if="intro.example" class="mt-2 text-sm text-gray-700" dir="ltr" lang="en">{{ intro.example }}</p>
                                     <p v-if="intro.examplePersian" class="fa-text text-sm text-gray-500" lang="fa">{{ intro.examplePersian }}</p>
                                 </div>

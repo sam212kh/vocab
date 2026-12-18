@@ -358,8 +358,14 @@ function finishAndGoToDashboard() {
 
                 <div v-if="['multiple-choice', 'reading-comprehension', 'listening-comprehension'].includes(currentItem.type)" class="space-y-2">
                     <AudioPlayer v-if="currentItem.type === 'listening-comprehension'" :text="currentItem.audioText ?? ''" size="md" label="Play listening item" tone="practice" />
-                    <p v-if="currentItem.type === 'reading-comprehension'" class="rounded-xl bg-gray-50 p-4 text-base leading-7 text-gray-800" dir="ltr">{{ currentItem.source }}</p>
-                    <p class="text-lg font-medium text-gray-900">{{ currentItem.prompt }}</p>
+                    <div v-if="currentItem.type === 'reading-comprehension'" class="flex items-start gap-1.5 rounded-xl bg-gray-50 p-4">
+                        <p class="flex-1 text-base leading-7 text-gray-800" dir="ltr">{{ currentItem.source }}</p>
+                        <AudioPlayer :text="currentItem.source ?? ''" size="sm" tone="practice" label="Play passage" />
+                    </div>
+                    <p class="flex items-start gap-1.5 text-lg font-medium text-gray-900">
+                        <span class="flex-1">{{ currentItem.prompt }}</span>
+                        <AudioPlayer :text="currentItem.prompt ?? ''" size="sm" tone="practice" label="Play prompt" />
+                    </p>
                     <button
                         v-for="(option, index) in currentItem.options"
                         :key="index"
@@ -375,14 +381,20 @@ function finishAndGoToDashboard() {
                 </div>
 
                 <div v-else-if="currentItem.type === 'fill-blank'" class="space-y-3">
-                    <p class="wrap-anywhere text-lg leading-relaxed text-gray-900" dir="ltr">
-                        {{ currentItem.before }}<span class="mx-1 inline-block min-w-20 border-b-2 border-accent" />{{ currentItem.after }}
-                    </p>
+                    <div class="flex items-start gap-1.5">
+                        <p class="flex-1 wrap-anywhere text-lg leading-relaxed text-gray-900" dir="ltr">
+                            {{ currentItem.before }}<span class="mx-1 inline-block min-w-20 border-b-2 border-accent" />{{ currentItem.after }}
+                        </p>
+                        <AudioPlayer :text="`${currentItem.before ?? ''} ... ${currentItem.after ?? ''}`" size="sm" tone="practice" label="Play sentence" />
+                    </div>
                     <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" placeholder="Type the missing word…" dir="ltr" />
                 </div>
 
                 <div v-else-if="currentItem.type === 'short-answer'" class="space-y-3">
-                    <p class="text-lg font-medium text-gray-900" dir="ltr">{{ currentItem.prompt }}</p>
+                    <p class="flex items-start gap-1.5 text-lg font-medium text-gray-900" dir="ltr">
+                        <span class="flex-1">{{ currentItem.prompt }}</span>
+                        <AudioPlayer :text="currentItem.prompt ?? ''" size="sm" tone="practice" label="Play prompt" />
+                    </p>
                     <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" dir="ltr" />
                 </div>
 
@@ -394,7 +406,10 @@ function finishAndGoToDashboard() {
 
                 <div v-else-if="currentItem.type === 'grammar-correction'" class="space-y-3">
                     <p class="text-sm text-gray-500">Correct this sentence:</p>
-                    <p class="wrap-anywhere text-lg text-gray-900" dir="ltr">{{ currentItem.incorrectSentence }}</p>
+                    <p class="flex items-start gap-1.5 wrap-anywhere text-lg text-gray-900" dir="ltr">
+                        <span class="flex-1">{{ currentItem.incorrectSentence }}</span>
+                        <AudioPlayer :text="currentItem.incorrectSentence ?? ''" size="sm" tone="practice" label="Play sentence" />
+                    </p>
                     <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" dir="ltr" />
                 </div>
 

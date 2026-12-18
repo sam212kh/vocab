@@ -25,13 +25,13 @@ describe('normalizePersianText', () => {
 })
 
 describe('meaningRecallTarget', () => {
-    it('reports the real distinct meaning count, never a hardcoded number', () => {
+    it('always asks for one input, however many meanings are verified — but accepts any of them', () => {
         const target = meaningRecallTarget({
             meaning: 'کافی؛ مناسب',
             synonyms: [{ word: 'acceptable', meaning: 'قابل قبول' }],
         })
 
-        expect(target.expectedCount).toBe(3)
+        expect(target.expectedCount).toBe(1)
         expect(target.accepted).toEqual(['کافی', 'مناسب', 'قابل قبول'])
     })
 
@@ -41,13 +41,13 @@ describe('meaningRecallTarget', () => {
         expect(target.expectedCount).toBe(1)
     })
 
-    it('accepts every authored meaning instead of truncating after an arbitrary count', () => {
+    it('still exposes every authored meaning as accepted, instead of truncating after an arbitrary count', () => {
         const target = meaningRecallTarget({
             meaning: 'اول؛ دوم؛ سوم؛ چهارم',
             synonyms: [{ word: 'other', meaning: 'پنجم' }],
         })
 
-        expect(target.expectedCount).toBe(5)
+        expect(target.expectedCount).toBe(1)
         expect(target.accepted).toEqual(['اول', 'دوم', 'سوم', 'چهارم', 'پنجم'])
     })
 
@@ -58,6 +58,13 @@ describe('meaningRecallTarget', () => {
         })
 
         expect(target.expectedCount).toBe(1)
+    })
+
+    it('reports 0 when there is no verified meaning at all, never asking for an answer that cannot exist', () => {
+        const target = meaningRecallTarget({ meaning: '', synonyms: [] })
+
+        expect(target.expectedCount).toBe(0)
+        expect(target.accepted).toEqual([])
     })
 })
 
@@ -96,6 +103,12 @@ describe('checkMeaningRecall', () => {
         const result = checkMeaningRecall(['به دست آوردن'], ['به دست آوردن'])
 
         expect(result.allCorrect).toBe(true)
+    })
+
+    it('one input matching any one of several accepted meanings is enough — the learner is never asked to supply all of them', () => {
+        expect(checkMeaningRecall(['مناسب'], accepted).allCorrect).toBe(true)
+        expect(checkMeaningRecall(['کافی'], accepted).allCorrect).toBe(true)
+        expect(checkMeaningRecall(['قابل قبول'], accepted).allCorrect).toBe(true)
     })
 
     it('never invents acceptance for a plausible-sounding but unlisted paraphrase', () => {

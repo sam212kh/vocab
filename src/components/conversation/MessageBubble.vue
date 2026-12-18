@@ -117,8 +117,9 @@ function saveExpression() {
             <p v-if="message.translation" class="mt-1 rounded-lg bg-gray-50 p-2 text-sm text-gray-600" dir="rtl">
                 {{ message.translation }}
             </p>
-            <p v-if="assistReply" class="mt-1 whitespace-pre-wrap rounded-lg bg-gray-50 p-2 text-sm text-gray-600" dir="auto">
-                {{ assistReply }}
+            <p v-if="assistReply" class="mt-1 flex items-start gap-1.5 whitespace-pre-wrap rounded-lg bg-gray-50 p-2 text-sm text-gray-600" dir="auto">
+                <span class="flex-1">{{ assistReply }}</span>
+                <SpeechButton :text="assistReply" lang="en-US" />
             </p>
             <p v-if="assistError" class="mt-1 text-xs text-red-500">{{ assistError }}</p>
 
@@ -149,16 +150,24 @@ function saveExpression() {
                         </div>
 
                         <p class="mt-1.5 text-gray-500 line-through decoration-red-300">{{ correction.original }}</p>
-                        <p class="font-medium text-gray-900">{{ correction.corrected }}</p>
-                        <p v-if="correction.natural && correction.natural !== correction.corrected" class="text-gray-600">
-                            <span class="text-xs text-gray-400">more natural:</span> {{ correction.natural }}
+                        <p class="flex items-center gap-1.5 font-medium text-gray-900">
+                            <span dir="ltr">{{ correction.corrected }}</span>
+                            <SpeechButton :text="correction.corrected" lang="en-US" />
+                        </p>
+                        <p v-if="correction.natural && correction.natural !== correction.corrected" class="flex items-center gap-1.5 text-gray-600">
+                            <span class="text-xs text-gray-400">more natural:</span>
+                            <span dir="ltr">{{ correction.natural }}</span>
+                            <SpeechButton :text="correction.natural" lang="en-US" />
                         </p>
 
                         <p class="mt-1 text-gray-600">{{ correction.explanation }}</p>
                         <p v-if="correction.explanationPersian" class="mt-1 rounded bg-white/60 p-1.5 text-gray-600" dir="rtl">
                             {{ correction.explanationPersian }}
                         </p>
-                        <p v-if="correction.example" class="mt-1 text-xs text-gray-400">e.g. {{ correction.example }}</p>
+                        <p v-if="correction.example" class="mt-1 flex items-center gap-1.5 text-xs text-gray-400">
+                            <span dir="ltr">e.g. {{ correction.example }}</span>
+                            <SpeechButton :text="correction.example" lang="en-US" />
+                        </p>
                     </div>
                 </div>
             </div>

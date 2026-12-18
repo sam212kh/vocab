@@ -75,8 +75,14 @@ const communicationDimensions = computed(() => ([
             <div v-if="evaluation.technical.wrong.length" class="mt-3 space-y-2">
                 <p class="text-xs font-semibold uppercase tracking-wide">{{ t('lab.fb.wrong') }}</p>
                 <div v-for="item in evaluation.technical.wrong" :key="item.claim" class="rounded-xl bg-white/70 p-3 text-sm">
-                    <p class="font-medium" dir="ltr" lang="en">“{{ item.claim }}”</p>
-                    <p class="mt-1" dir="ltr" lang="en">{{ item.why }}</p>
+                    <p class="flex items-start gap-1.5 font-medium" dir="ltr" lang="en">
+                        <span class="flex-1">“{{ item.claim }}”</span>
+                        <SpeechButton :text="item.claim" lang="en-US" />
+                    </p>
+                    <p class="mt-1 flex items-start gap-1.5" dir="ltr" lang="en">
+                        <span class="flex-1">{{ item.why }}</span>
+                        <SpeechButton :text="item.why" lang="en-US" />
+                    </p>
                     <p v-if="item.whyPersian" class="fa-text mt-1 text-gray-600" lang="fa">{{ item.whyPersian }}</p>
                 </div>
             </div>
@@ -105,8 +111,14 @@ const communicationDimensions = computed(() => ([
 
             <ul v-else class="mt-3 space-y-2">
                 <li v-for="issue in evaluation.language.issues" :key="issue.original" class="rounded-xl bg-gray-50 p-3 text-sm">
-                    <p dir="ltr" lang="en"><s class="text-rose-700">{{ issue.original }}</s> → <b class="text-emerald-800">{{ issue.corrected }}</b></p>
-                    <p class="mt-1 text-gray-700" dir="ltr" lang="en">{{ issue.explanation }}</p>
+                    <p class="flex items-start gap-1.5" dir="ltr" lang="en">
+                        <span class="flex-1"><s class="text-rose-700">{{ issue.original }}</s> → <b class="text-emerald-800">{{ issue.corrected }}</b></span>
+                        <SpeechButton :text="issue.corrected" lang="en-US" />
+                    </p>
+                    <p class="mt-1 flex items-start gap-1.5 text-gray-700" dir="ltr" lang="en">
+                        <span class="flex-1">{{ issue.explanation }}</span>
+                        <SpeechButton :text="issue.explanation" lang="en-US" />
+                    </p>
                     <p v-if="issue.explanationPersian" class="fa-text mt-1 text-gray-600" lang="fa">{{ issue.explanationPersian }}</p>
                 </li>
             </ul>
@@ -143,9 +155,9 @@ const communicationDimensions = computed(() => ([
             </ul>
         </section>
 
-        <p v-if="evaluation.followUp" class="rounded-2xl border border-gray-200 bg-white p-4 text-sm">
-            <span class="font-semibold text-gray-500">{{ t('lab.fb.followUp') }}: </span>
-            <span class="text-gray-900" dir="ltr" lang="en">{{ evaluation.followUp }}</span>
+        <p v-if="evaluation.followUp" class="flex items-start gap-1.5 rounded-2xl border border-gray-200 bg-white p-4 text-sm">
+            <span class="flex-1"><span class="font-semibold text-gray-500">{{ t('lab.fb.followUp') }}: </span><span class="text-gray-900" dir="ltr" lang="en">{{ evaluation.followUp }}</span></span>
+            <SpeechButton :text="evaluation.followUp" lang="en-US" />
         </p>
 
         <div class="flex flex-wrap items-center justify-between gap-3">

@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import AppIcon from '../components/ui/AppIcon.vue'
 import WordMeaningsBlock from '../components/learn/WordMeaningsBlock.vue'
+import SpeechButton from '../components/ui/SpeechButton.vue'
 import PracticeProgress from '../components/practice/PracticeProgress.vue'
 
 import { loadLesson, loadManifest } from '../services/vocabulary'
@@ -248,10 +249,13 @@ onMounted(async () => {
                         <span v-if="currentWord.pos" class="ml-1 rounded-full bg-practice-100 px-2 py-0.5 normal-case tracking-normal">{{ currentWord.pos }}</span>
                     </p>
 
-                    <h2 class="wrap-anywhere mt-3 text-center text-4xl font-bold text-ink" dir="ltr" lang="en">{{ currentWord.word }}</h2>
+                    <h2 class="mt-3 flex items-center justify-center gap-2 wrap-anywhere text-center text-4xl font-bold text-ink" dir="ltr" lang="en">
+                        {{ currentWord.word }}
+                        <SpeechButton :text="currentWord.word" lang="en-US" />
+                    </h2>
 
                     <p class="fa-text mt-4 text-center text-sm text-ink-soft" lang="fa">
-                        {{ target.expectedCount <= 1 ? t('meaningRecall.promptOne') : t('meaningRecall.promptMany', { count: String(target.expectedCount) }) }}
+                        {{ t('meaningRecall.promptOne') }}
                     </p>
 
                     <form class="mt-6 space-y-3" @submit.prevent="revealed ? next() : inputs.some(v => v.trim()) && checkAnswer()">

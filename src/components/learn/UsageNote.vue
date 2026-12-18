@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { LearnMistake } from '../../services/learnItems'
+import SpeechButton from '../ui/SpeechButton.vue'
 
 /** Natural-usage guidance and common mistakes. Renders nothing without real content. */
 defineProps<{
@@ -21,6 +22,7 @@ defineProps<{
                 <span class="text-bad-600 line-through decoration-bad-600/40">{{ mistake.wrong }}</span>
                 <span class="mx-1.5 text-ink-faint">→</span>
                 <span class="font-medium text-learn-700">{{ mistake.right }}</span>
+                <SpeechButton :text="mistake.right" lang="en-US" />
                 <span v-if="mistake.why" class="mt-0.5 block text-ink-soft">{{ mistake.why }}</span>
             </li>
         </ul>

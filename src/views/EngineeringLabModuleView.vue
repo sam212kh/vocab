@@ -9,6 +9,7 @@ import LabExpressionCard from '../components/lab/LabExpressionCard.vue'
 import LabAnswerFeedback from '../components/lab/LabAnswerFeedback.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import AudioPlayer from '../components/learn/AudioPlayer.vue'
+import SpeechButton from '../components/ui/SpeechButton.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
 import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
 import { evaluateLabAnswer } from '../services/aiClient'
@@ -448,7 +449,10 @@ function finish() {
 
                     <template v-if="task.frame">
                         <button v-if="!stateFor(task).frameShown" type="button" class="mt-2 inline-flex min-h-11 items-center text-sm text-gray-600 hover:text-gray-900" @click="stateFor(task).frameShown = true">{{ t('lab.produce.frame') }}</button>
-                        <p v-else class="mt-2 text-sm text-amber-800"><span dir="ltr" lang="en">{{ task.frame }}</span> <span class="text-xs text-gray-500">({{ t('lab.produce.frameNote') }})</span></p>
+                        <p v-else class="mt-2 flex items-start gap-1.5 text-sm text-amber-800">
+                            <span class="flex-1"><span dir="ltr" lang="en">{{ task.frame }}</span> <span class="text-xs text-gray-500">({{ t('lab.produce.frameNote') }})</span></span>
+                            <SpeechButton :text="task.frame" lang="en-US" />
+                        </p>
                     </template>
 
                     <template v-if="stateFor(task).phase === 'writing'">

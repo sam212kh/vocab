@@ -30,11 +30,16 @@ export interface MeaningRecallTarget {
     accepted: string[]
 }
 
-/** The one place that decides how many meanings a recall question should ask for, and what counts as correct — always derived from the word's own data (never guessed, never padded). */
+/**
+ * The one place that decides how many meanings a recall question should ask
+ * for, and what counts as correct. Always a single input: the learner writes
+ * one Persian translation, and any one of the word's verified meanings is
+ * accepted — never a wall of input boxes, one per gloss.
+ */
 export function meaningRecallTarget(word: Pick<Word, 'meaning' | 'synonyms'>): MeaningRecallTarget {
     const accepted = getMeanings(word).map(entry => entry.text)
 
-    return { expectedCount: accepted.length, accepted }
+    return { expectedCount: accepted.length > 0 ? 1 : 0, accepted }
 }
 
 export interface MeaningRecallResult {

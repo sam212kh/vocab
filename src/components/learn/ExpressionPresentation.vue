@@ -5,7 +5,7 @@ import AppIcon from '../ui/AppIcon.vue'
 import AudioPlayer from './AudioPlayer.vue'
 import ContextualExample from './ContextualExample.vue'
 import UsageNote from './UsageNote.vue'
-import { getMeanings } from '../../services/vocabularyMeanings'
+import { getMeanings, formatMeaningsInline } from '../../services/vocabularyMeanings'
 
 import type { LearnItem, LexiconEntry } from '../../services/learnItems'
 
@@ -67,12 +67,9 @@ watch(() => props.item.id, () => { showAllExamples.value = false })
                 {{ item.text }}
             </h2>
 
-            <p v-if="meanings.length <= 1" class="fa-text wrap-anywhere mt-3 text-[1.35rem] text-ink sm:text-2xl" lang="fa">
-                {{ meanings[0]?.text ?? item.meaning }}
+            <p class="fa-text wrap-anywhere mt-3 text-[1.35rem] text-ink sm:text-2xl" lang="fa">
+                {{ meanings.length ? formatMeaningsInline(meanings) : item.meaning }}
             </p>
-            <ol v-else class="fa-text mt-3 list-inside list-decimal space-y-1 text-[1.25rem] text-ink sm:text-2xl" lang="fa">
-                <li v-for="entry in meanings" :key="entry.text">{{ entry.text }}</li>
-            </ol>
 
             <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <AudioPlayer :text="item.text" size="lg" slow label="Listen" />

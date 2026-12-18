@@ -257,7 +257,10 @@ onMounted(async () => {
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <p class="label">{{ t('reading.wordInContext') }}</p>
-                        <p class="mt-1 text-sm text-gray-500" dir="ltr" lang="en">{{ selectedContext }}</p>
+                        <p class="mt-1 flex items-start gap-1.5 text-sm text-gray-500" dir="ltr" lang="en">
+                            <span class="flex-1">{{ selectedContext }}</span>
+                            <AudioPlayer :text="selectedContext" size="sm" tone="practice" :label="selectedContext" />
+                        </p>
                     </div>
                     <button type="button" class="btn-ghost" @click="selectedVocabulary = null">{{ t('reading.closeWord') }}</button>
                 </div>
@@ -276,7 +279,10 @@ onMounted(async () => {
                     :source="{ context: selectedContext, module: 'reading', lessonId: activePassage.id }"
                 />
                 <div v-else class="mt-4">
-                    <p class="font-display text-xl font-semibold" dir="ltr" lang="en">{{ selectedVocabulary.word }}</p>
+                    <p class="flex items-center gap-1.5 font-display text-xl font-semibold" dir="ltr" lang="en">
+                        {{ selectedVocabulary.word }}
+                        <AudioPlayer :text="selectedVocabulary.word" size="sm" tone="practice" :label="selectedVocabulary.word" />
+                    </p>
                     <p v-if="selectedVocabulary.persian" class="fa-text mt-1 text-lg" lang="fa">{{ selectedVocabulary.persian }}</p>
                     <p class="mt-2 text-sm text-gray-500">{{ selectedVocabulary.meaning }}</p>
                     <HardWordButton

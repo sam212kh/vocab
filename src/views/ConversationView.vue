@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppIcon from '../components/ui/AppIcon.vue'
+import SpeechButton from '../components/ui/SpeechButton.vue'
 import { computed, nextTick, onMounted, ref } from 'vue'
 
 import { loadScenarios } from '../services/conversationContent'
@@ -738,15 +739,22 @@ onMounted(async () => {
             <div v-if="guidance && guidanceKind" class="mx-auto w-full max-w-2xl rounded-2xl border border-accent/30 bg-accent-soft/40 p-4" role="region" :aria-label="t('help.modelTitle')" data-testid="conversation-help-card">
                 <template v-if="guidanceKind === 'hint'">
                     <p class="eyebrow text-accent-ink">{{ t('help.hintTitle') }}</p>
-                    <p v-if="guidance.hint" class="mt-1 text-gray-900" dir="ltr" lang="en">{{ guidance.hint }}</p>
+                    <p v-if="guidance.hint" class="mt-1 flex items-start gap-1.5 text-gray-900" dir="ltr" lang="en">
+                        <span class="flex-1">{{ guidance.hint }}</span>
+                        <SpeechButton :text="guidance.hint" lang="en-US" />
+                    </p>
                     <p v-if="guidance.hintPersian" class="fa-text mt-1 text-sm text-gray-600" dir="rtl" lang="fa">{{ guidance.hintPersian }}</p>
-                    <p v-if="guidance.opening" class="mt-2 flex items-start gap-2">
+                    <p v-if="guidance.opening" class="mt-2 flex items-start gap-1.5">
                         <span class="font-semibold text-gray-900" dir="ltr" lang="en">{{ t('help.openingTitle') }}: {{ guidance.opening }}…</span>
+                        <SpeechButton :text="guidance.opening" lang="en-US" />
                     </p>
                 </template>
                 <template v-else>
                     <p class="eyebrow text-accent-ink">{{ t('help.modelTitle') }}</p>
-                    <p class="mt-1 font-display text-lg font-semibold text-gray-900" dir="ltr" lang="en">{{ guidance.modelAnswer }}</p>
+                    <p class="mt-1 flex items-start gap-1.5 font-display text-lg font-semibold text-gray-900" dir="ltr" lang="en">
+                        <span class="flex-1">{{ guidance.modelAnswer }}</span>
+                        <SpeechButton :text="guidance.modelAnswer" lang="en-US" />
+                    </p>
                     <p class="fa-text mt-1 text-gray-700" dir="rtl" lang="fa">{{ guidance.modelAnswerPersian }}</p>
                     <p class="mt-2 text-xs text-gray-600">{{ t('help.tryNote') }}</p>
                 </template>

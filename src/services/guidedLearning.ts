@@ -47,7 +47,7 @@ function hasContext(summary: ItemSummary | null, context: string): boolean {
 }
 
 export function eligibleForMeaningRecall(words: Word[]): Word[] {
-    return words.filter(word => meaningRecallTarget(word).expectedCount > 1)
+    return words.filter(word => meaningRecallTarget(word).accepted.length > 1)
 }
 
 export function guidedStepStatuses(
