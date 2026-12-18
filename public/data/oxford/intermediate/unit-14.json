@@ -56,7 +56,7 @@
     "courseId": "oxford-intermediate",
     "lessonId": "unit-14",
     "word": "approximately",
-    "meaning": "تقریبا",
+    "meaning": "تقریبا؛ حدوداً",
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
@@ -126,7 +126,7 @@
     "courseId": "oxford-intermediate",
     "lessonId": "unit-14",
     "word": "a great deal",
-    "meaning": "مقدار زیادی",
+    "meaning": "مقدار زیادی؛ به مقدار فراوان",
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
@@ -264,7 +264,7 @@
     "courseId": "oxford-intermediate",
     "lessonId": "unit-14",
     "word": "analysis",
-    "meaning": "تحلیل، آنالیز",
+    "meaning": "تحلیل، آنالیز؛ بررسی دقیق",
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [],

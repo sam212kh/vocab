@@ -63,7 +63,7 @@
   },
   {
     "word": "assess",
-    "meaning": "ارزیابی کردن",
+    "meaning": "ارزیابی کردن؛ سنجیدن",
     "level": "Hard",
     "pos": "verb",
     "synonyms": [
@@ -125,7 +125,10 @@
   },
   {
     "word": "cease",
-    "clozeVariants": ["ceased", "ceases"],
+    "clozeVariants": [
+      "ceased",
+      "ceases"
+    ],
     "meaning": "متوقف کردن؛ پایان یافتن",
     "level": "Hard",
     "pos": "verb",
@@ -157,7 +160,10 @@
   },
   {
     "word": "contemplate",
-    "clozeVariants": ["contemplating", "contemplates"],
+    "clozeVariants": [
+      "contemplating",
+      "contemplates"
+    ],
     "meaning": "با دقت در نظر گرفتن؛ فکر کردن به",
     "level": "Hard",
     "pos": "verb",
@@ -1181,7 +1187,10 @@
   },
   {
     "word": "yield",
-    "clozeVariants": ["yielded", "yields"],
+    "clozeVariants": [
+      "yielded",
+      "yields"
+    ],
     "meaning": "ایجاد کردن؛ بازده دادن؛ تسلیم شدن",
     "level": "Hard",
     "pos": "verb / noun",
