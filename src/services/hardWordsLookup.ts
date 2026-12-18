@@ -38,7 +38,16 @@ export async function resolveFullHardWords(
     if (!targets.size) return { found: [], unmatched: [] }
 
     const foundByKey = new Map<string, Word>()
-    const allLessons = manifest.courses.flatMap(course => course.lessons)
+
+    // Core vocabulary is in-memory and free — resolve against it before paying
+    // for any network fetch, instead of only falling back to it once the full
+    // (network-bound) lesson library has already been scanned and come up empty.
+    for (const target of targets) {
+        const resolved = resolveVocabularyWord(target, coreVocabulary())
+        if (resolved) foundByKey.set(target, resolved.word)
+    }
+
+    const allLessons = foundByKey.size >= targets.size ? [] : manifest.courses.flatMap(course => course.lessons)
 
     for (let start = 0; start < allLessons.length; start += LESSON_FETCH_CONCURRENCY) {
         const batch = allLessons.slice(start, start + LESSON_FETCH_CONCURRENCY)
@@ -73,13 +82,6 @@ export async function resolveFullHardWords(
         }
 
         if (foundByKey.size >= targets.size) break
-    }
-
-    for (const target of targets) {
-        if (!foundByKey.has(target)) {
-            const resolved = resolveVocabularyWord(target, coreVocabulary())
-            if (resolved) foundByKey.set(target, resolved.word)
-        }
     }
 
     const unmatched = [...targets].filter(key => !foundByKey.has(key))
