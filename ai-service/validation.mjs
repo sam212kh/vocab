@@ -621,6 +621,34 @@ export function validateExpressResponse(raw) {
 
 const ASSIST_KINDS = ['translate', 'explain', 'simplify', 'correct', 'coach']
 
+const ASSIST_HISTORY_LIMIT = 12
+
+/** Optional prior turns for the coach, so a follow-up question is answered in context. */
+export function validateAssistHistory(raw) {
+  if (raw === undefined || raw === null) return { ok: true, value: [] }
+
+  if (!Array.isArray(raw)) return { ok: false, errors: ['history must be an array'] }
+
+  if (raw.length > ASSIST_HISTORY_LIMIT) return { ok: false, errors: `history exceeds ${ASSIST_HISTORY_LIMIT} messages` }
+
+  const value = []
+
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') return { ok: false, errors: ['history entries must be objects'] }
+
+    if (item.role !== 'learner' && item.role !== 'coach') return { ok: false, errors: ['history role must be "learner" or "coach"'] }
+
+    const text = typeof item.text === 'string' ? item.text.trim() : ''
+
+    if (!text) return { ok: false, errors: ['history text is required'] }
+    if (text.length > 2000) return { ok: false, errors: ['history text exceeds 2000 characters'] }
+
+    value.push({ role: item.role, text })
+  }
+
+  return { ok: true, errors: [], value }
+}
+
 export function validateAssistRequest(body) {
   if (!body || typeof body !== 'object') {
     return { ok: false, errors: ['Body must be a JSON object'] }
@@ -636,6 +664,10 @@ export function validateAssistRequest(body) {
   if (text.length > 2000) errors.push('text exceeds 2000 characters')
   if (body.provider !== undefined && !['ollama', 'cloud'].includes(body.provider)) errors.push('provider must be "ollama" or "cloud"')
 
+  const history = validateAssistHistory(body.history)
+
+  if (!history.ok) return { ok: false, errors: errors.concat(history.errors) }
+
   if (errors.length) return { ok: false, errors }
 
   return {
@@ -647,6 +679,7 @@ export function validateAssistRequest(body) {
         ? body.explanationLanguage
         : 'bilingual',
       learnerContext: typeof body.learnerContext === 'string' ? body.learnerContext.slice(0, 9000) : '',
+      history: history.value,
       provider: body.provider,
       model: typeof body.model === 'string' && body.model.length <= 100 ? body.model : undefined,
     },

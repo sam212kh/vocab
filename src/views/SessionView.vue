@@ -319,10 +319,15 @@ function proceedToSpeak() {
         return
     }
 
-    /* Speaking step can be disabled — go straight to the result. */
-    phase.value = sessionSettingsStore.settings.speakingEnabled
-        ? 'speak'
-        : 'result'
+    /* With speaking off there is no pronunciation result to report, so a
+     * correct recall must never land on the "Result" screen (which would
+     * show the not-pronounced word as "keep practising"). */
+    if (!sessionSettingsStore.settings.speakingEnabled) {
+        nextWord()
+        return
+    }
+
+    phase.value = 'speak'
 }
 
 async function practiceCurrentWord() {
@@ -409,7 +414,7 @@ onMounted(() => {
                             <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl">{{ t('session.recallTitle') }}</h2><p class="mt-2 text-sm leading-6 text-gray-500">{{ t('session.recallInstruction') }}</p>
                             <div class="mt-7 rounded-2xl bg-[#f6f7f3] px-5 py-7 text-center sm:px-8"><p class="eyebrow text-gray-500">{{ t('session.meaningLabel') }}</p><div class="mt-4"><WordRecallPrompt :word="currentWord" :pool="words" /></div><SpeechButton :text="currentWord.meaning" lang="fa-IR" :label="t('session.playPersian')" /></div>
                             <form v-if="!recallRevealed" class="mt-5" @submit.prevent="submitRecall"><label for="session-answer" class="sr-only">{{ t('session.answerLabel') }}</label><input id="session-answer" v-model="recallAnswer" autofocus autocomplete="off" :placeholder="t('session.answerPlaceholder')" class="field min-h-14 w-full text-center text-xl" /><button type="submit" class="btn-primary btn-lg mt-4 w-full">{{ t('session.check') }}</button></form>
-                            <div v-else class="mt-6"><div class="rounded-2xl border border-gray-100 bg-gray-50/80 p-5"><WordMeaningsBlock :word="currentWord.word" :meaning="currentWord.meaning" :pos="currentWord.pos" :synonyms="currentWord.synonyms" :examples="currentWord.examples" show-save /></div><div class="mt-4 flex items-start gap-3 rounded-2xl bg-amber-50 px-4 py-3 text-amber-900" role="status"><AppIcon :name="recallCorrect ? 'check' : 'help'" :size="19" /><p class="text-sm font-semibold">{{ recallCorrect ? t('session.correct') : t('session.said', { answer: recallAnswer || t('session.noAnswer') }) }}</p></div><button type="button" class="btn-primary btn-lg mt-5 w-full" @click="proceedToSpeak">{{ sessionSettingsStore.settings.speakingEnabled ? t('session.continueSpeaking') : t('session.continue') }}</button></div>
+                            <div v-else class="mt-6"><div class="rounded-2xl border border-gray-100 bg-gray-50/80 p-5"><WordMeaningsBlock :word="currentWord.word" :meaning="currentWord.meaning" :pos="currentWord.pos" :synonyms="currentWord.synonyms" :examples="currentWord.examples" inline show-save /></div><div class="mt-4 flex items-start gap-3 rounded-2xl px-4 py-3" :class="recallCorrect ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-900'" role="status"><AppIcon :name="recallCorrect ? 'check' : 'help'" :size="19" /><p class="text-sm font-semibold">{{ recallCorrect ? t('session.correct') : t('session.said', { answer: recallAnswer || t('session.noAnswer') }) }}</p></div><button type="button" class="btn-primary btn-lg mt-5 w-full" @click="proceedToSpeak">{{ sessionSettingsStore.settings.speakingEnabled ? t('session.continueSpeaking') : t('session.continue') }}</button></div>
                         </div>
                         <div v-else-if="phase === 'speak'">
                             <div class="text-center"><p class="eyebrow text-accent-ink">{{ t('session.speakLabel') }}</p><h2 class="mt-3 font-display text-4xl font-semibold tracking-tight text-gray-950" dir="ltr" lang="en">{{ currentWord.word }}</h2><p class="mt-2 text-sm text-gray-500">{{ t('session.speakingInstruction') }}</p></div>

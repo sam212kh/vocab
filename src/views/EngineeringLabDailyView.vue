@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
+import AppIcon from '../components/ui/AppIcon.vue'
+import AudioPlayer from '../components/learn/AudioPlayer.vue'
 import HelpPanel from '../components/help/HelpPanel.vue'
 import LabAnswerFeedback from '../components/lab/LabAnswerFeedback.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
@@ -13,6 +15,7 @@ import { assistanceFor } from '../services/guidedHelp'
 import { evidenceForLabAnswer, noAnswerEvidenceForLabTask } from '../services/labEvidence'
 import { labNumber } from '../services/labLocale'
 import { useLocale } from '../services/locale'
+import { isSpeechRecognitionSupported, recognizeSpeech } from '../services/speechRecognition'
 import { dimensionsFor, evidenceForPromptAttempt } from '../services/promptWorkshop'
 import { requestPromptEvaluation } from '../services/promptWorkshopService'
 import { useAISettingsStore } from '../stores/aiSettings'
@@ -43,6 +46,38 @@ const alreadyDone = ref(false)
 const draft = ref('')
 const sending = ref(false)
 const message = ref('')
+
+const voiceSupported = isSpeechRecognitionSupported()
+const answerMode = ref<'text' | 'voice'>('text')
+const listening = ref(false)
+const voiceMessage = ref('')
+
+async function listen() {
+    if (listening.value || !voiceSupported) return
+
+    listening.value = true
+    voiceMessage.value = ''
+
+    try {
+        const result = await recognizeSpeech()
+
+        if (result?.transcript?.trim()) {
+            draft.value = result.transcript.trim()
+            answerMode.value = 'voice'
+        } else {
+            voiceMessage.value = t('lab.voice.failed')
+        }
+    } catch {
+        voiceMessage.value = t('lab.voice.failed')
+    } finally {
+        listening.value = false
+    }
+}
+
+function onDraftInput(text: string) {
+    if (answerMode.value === 'voice' && text !== draft.value) answerMode.value = 'text'
+    draft.value = text
+}
 
 /**
  * Help state. `assistance` is the strongest help the learner has SEEN for the answer now in
@@ -143,7 +178,7 @@ async function submitAnswer(active: LabDailyItem, text: string) {
             { prompt: active.prompt, ...(active.audience ? { audience: active.audience } : {}) },
             active.concept ?? null,
             text,
-            'text',
+            answerMode.value,
             { ...settings(), selfReportedLevel: learnerProfile.profile.selfReportedLevel ?? '' },
         ),
     )
@@ -159,7 +194,7 @@ async function submitAnswer(active: LabDailyItem, text: string) {
         objectiveId: active.kind,
         ctx: `daily:${active.id}`,
         level: 'application',
-        inputMethod: 'text',
+        inputMethod: answerMode.value,
         /* Helped answers are practice, never independent work. */
         independent: assistance.value === null,
         verified: true,
@@ -251,7 +286,10 @@ const verdictLabel = (verdict: string) =>
                     <p class="text-xs text-gray-500">{{ t('lab.daily.minutes', { n: n(item.estimatedMinutes) }) }}</p>
                 </div>
                 <h2 id="daily-task" class="mt-1 text-lg font-semibold text-gray-900">{{ isPersian ? item.titlePersian : item.title }}</h2>
-                <p class="mt-2 text-gray-900" dir="ltr" lang="en">{{ item.prompt }}</p>
+                <div class="mt-2 flex items-start gap-2">
+                    <p class="flex-1 text-gray-900" dir="ltr" lang="en">{{ item.prompt }}</p>
+                    <AudioPlayer :text="item.prompt" size="sm" :label="item.prompt" />
+                </div>
                 <p class="fa-text mt-1 text-sm text-gray-600" lang="fa">{{ item.promptPersian }}</p>
 
                 <pre v-if="item.snippet" class="mt-3 overflow-x-auto rounded-xl bg-gray-50 p-3 text-xs text-gray-800" dir="ltr"><code>{{ item.snippet }}</code></pre>
@@ -271,7 +309,7 @@ const verdictLabel = (verdict: string) =>
             <section aria-labelledby="daily-answer">
                 <h2 id="daily-answer" class="sr-only">{{ t('lab.daily.submit') }}</h2>
                 <textarea
-                    v-model="draft"
+                    :value="draft"
                     rows="8"
                     maxlength="4000"
                     dir="auto"
@@ -279,13 +317,27 @@ const verdictLabel = (verdict: string) =>
                     :placeholder="t('lab.daily.placeholder')"
                     :aria-label="isPersian ? item.titlePersian : item.title"
                     class="field w-full"
+                    @input="onDraftInput(($event.target as HTMLTextAreaElement).value)"
                 />
                 <div class="mt-2 flex flex-wrap items-center gap-3">
                     <button type="button" class="btn-primary btn-lg" :disabled="!draft.trim() || sending || !aiSettings.settings.enabled" @click="submit">
                         {{ t('lab.daily.submit') }}
                     </button>
+                    <button
+                        v-if="voiceSupported"
+                        type="button"
+                        class="btn-secondary inline-flex items-center gap-2"
+                        :disabled="listening || sending || !aiSettings.settings.enabled"
+                        @click="listen"
+                    >
+                        <AppIcon name="mic" :size="16" />
+                        {{ listening ? t('lab.voice.listening') : t('lab.voice.start') }}
+                    </button>
+                    <span v-if="answerMode === 'voice'" class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-ink">{{ t('lab.produce.mode.voice') }}</span>
                     <span v-if="sending" class="text-sm text-gray-500" role="status">{{ t('lab.daily.evaluating') }}</span>
                 </div>
+                <p v-if="!voiceSupported" class="mt-2 text-xs text-gray-500">{{ t('lab.voice.unsupported') }}</p>
+                <p v-if="voiceMessage" class="mt-2 text-xs text-gray-500" role="status">{{ voiceMessage }}</p>
 
                 <!-- "I don't know" / "Give me a hint" / "Show an example": always within reach, never a wrong answer. -->
                 <div v-if="!alreadyDone" class="mt-4">

@@ -229,6 +229,12 @@ export interface LabTurn {
 
 export interface LabScenarioState {
     scenarioId: string
+    /**
+     * Unique per saved run. Empty until the store first saves it; runs stored
+     * before run history existed keep their scenarioId as the runId, so old
+     * saved progress keeps its identity and resumes in place.
+     */
+    runId?: string
     stepIndex: number
     turns: LabTurn[]
     status: 'active' | 'completed'

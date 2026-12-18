@@ -36,6 +36,9 @@ export interface InitialLessonDecision {
     kind: InitialLessonDecisionKind
     route: string
     reason: string
+    /** Locale message key for the reason; DashboardView prefers it over `reason` for Persian output. */
+    reasonKey?: string
+    reasonParams?: Record<string, string>
     confidence: SelectionConfidence
     /**
      * The Oxford series (and every course this function can currently route
@@ -87,6 +90,7 @@ export function selectInitialLesson(input: InitialLessonSelectionInput): Initial
             kind: 'resume',
             route: `/courses/${courseId}/lessons/${lessonId}?w=${index + 1}`,
             reason: 'Continuing where you left off.',
+            reasonKey: 'lessonSelection.resume',
             confidence: 'verified',
             track: 'everyday',
             skillFocus: 'vocabulary',
@@ -104,6 +108,8 @@ export function selectInitialLesson(input: InitialLessonSelectionInput): Initial
             kind: 'placement-verified',
             route: `/courses/${courseId}`,
             reason: `Your placement test verified ${verifiedVocabulary.level} vocabulary — starting there.`,
+            reasonKey: 'lessonSelection.verified',
+            reasonParams: { level: verifiedVocabulary.level },
             confidence: 'verified',
             track: 'everyday',
             skillFocus: 'vocabulary',
@@ -119,6 +125,8 @@ export function selectInitialLesson(input: InitialLessonSelectionInput): Initial
             kind: 'self-reported-estimate',
             route: `/courses/${courseId}`,
             reason: `Based on your own ${input.selfReportedLevel} estimate (not verified) — take the placement test for a confirmed starting point.`,
+            reasonKey: 'lessonSelection.selfReported',
+            reasonParams: { level: input.selfReportedLevel ?? '' },
             confidence: 'estimated',
             track: 'everyday',
             skillFocus: 'vocabulary',
@@ -131,6 +139,7 @@ export function selectInitialLesson(input: InitialLessonSelectionInput): Initial
         kind: 'choice-needed',
         route: '/lessons',
         reason: "We don't have enough information yet to recommend a starting point — choose a course, or take the placement test.",
+        reasonKey: 'lessonSelection.noInfo',
         confidence: 'unknown',
         track: 'everyday',
         skillFocus: 'vocabulary',

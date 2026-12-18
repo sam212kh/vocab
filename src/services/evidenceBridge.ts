@@ -130,8 +130,7 @@ export function evidenceFromExercise(exercise: Exercise, result: Pick<ExerciseRe
 
     /* Help (hint or model answer) makes the answer non-independent; WHICH kind is kept so
      * hint-assisted and model-assisted stay distinguishable in the ledger. */
-    const assisted = result.noAnswer === true || result.hintUsed === true || result.assistance !== undefined
-    const independent = !assisted
+    const independent = !(result.hintUsed === true || result.assistance !== undefined)
     /* An "I don't know" is a verified fact that nothing was produced — unlike a shallow
      * deterministic miss on an open-ended item, it must count as a (separate) failure. */
     const verified = result.noAnswer === true || result.correct || !OPEN_TYPED.has(exercise.type)

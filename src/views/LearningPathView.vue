@@ -151,7 +151,7 @@ function bandsOf(label: string | undefined): string[] {
                 <p class="mt-1 text-sm text-gray-500">This choice never changes your assessment history or current skill evidence.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button type="button" class="btn-secondary" @click="chooseStart('recommended', recommendedStart)">Recommended: {{ recommendedStart }}</button>
+                <button type="button" class="btn-secondary" @click="chooseStart('recommended', recommendedStart)">{{ t('roadmap.recommendedStart', { level: recommendedStart }) }}</button>
                 <button type="button" class="btn-secondary" @click="chooseStart('beginner', 'A1')">Start from beginner (A1)</button>
                 <label class="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm">
                     <span>Choose level</span>
@@ -166,15 +166,15 @@ function bandsOf(label: string | undefined): string[] {
             <div v-for="skill in SKILL_NAMES" :key="skill" class="surface p-5">
                 <div class="flex items-center justify-between gap-3">
                     <div>
-                        <p class="label">{{ skill }}</p>
-                        <p class="text-sm text-gray-500">Assessed: {{ skillProfileStore.profile.skills[skill].assessed?.level ?? 'Not assessed' }} · Current: {{ skillProfileStore.profile.skills[skill].current?.level ?? 'Evidence pending' }}</p>
+                        <p class="label">{{ t(`roadmap.skill.${skill}`) }}</p>
+                        <p class="text-sm text-gray-500">{{ t('roadmap.assessedCurrent', { assessed: skillProfileStore.profile.skills[skill].assessed?.level ?? t('roadmap.notAssessed'), current: skillProfileStore.profile.skills[skill].current?.level ?? t('roadmap.evidencePending') }) }}</p>
                     </div>
                     <RouterLink v-if="personalizedPath.next.find(item => item.skill === skill)" :to="personalizedPath.next.find(item => item.skill === skill)!.route" class="btn-primary">Continue</RouterLink>
                 </div>
                 <p v-if="!personalizedPath.bySkill[skill].length" class="mt-3 text-sm text-gray-500">No mapped content yet; evidence remains unassessed.</p>
                 <ul v-else class="mt-3 space-y-2">
                     <li v-for="item in personalizedPath.bySkill[skill].slice(0, 4)" :key="item.id" class="flex items-center justify-between gap-3 rounded-lg bg-gray-50 px-3 py-2 text-sm">
-                        <span>{{ item.title }}</span><span class="chip">{{ item.level }} · {{ item.status }}</span>
+                        <span>{{ item.title }}</span><span class="chip">{{ t('roadmap.levelStatus', { level: item.level, status: t(`roadmap.status.${item.status}`) }) }}</span>
                     </li>
                 </ul>
             </div>

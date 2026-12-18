@@ -9,7 +9,7 @@ import { useLearnerProfileStore } from '../stores/learnerProfile'
 import { useMistakesStore } from '../stores/mistakes'
 import { buildLearnerContext, serializeLearnerContext } from './learnerContext'
 
-import type { ChatPayload } from './aiClient'
+import type { ChatPayload, CoachHistoryMessage } from './aiClient'
 import type {
     ConversationCorrection,
     ConversationMessage,
@@ -176,13 +176,17 @@ export async function requestAssist(
     return response.reply
 }
 
-export async function requestCoachAnswer(question: string): Promise<string> {
+export async function requestCoachAnswer(
+    question: string,
+    history: CoachHistoryMessage[] = []
+): Promise<string> {
     const settings = useAISettingsStore().settings
     const response = await assistWithMessage({
         kind: 'coach',
         text: question,
         explanationLanguage: resolveExplanationLanguage(),
         learnerContext: serializeLearnerContext(buildLearnerContext()),
+        history,
         provider: settings.provider,
         model: settings.model || undefined,
         allowFallback: settings.allowFallback,

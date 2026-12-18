@@ -2,7 +2,7 @@ import { conceptKey, lexKey, objectiveKey } from './evidenceBridge'
 
 import { NO_ANSWER } from '../types/evidence'
 import type { RecordPerformanceInput } from '../stores/performance'
-import type { EvidenceInput } from '../types/evidence'
+import type { EvidenceAssistance, EvidenceInput } from '../types/evidence'
 import type { LabAnswerOutcome } from '../types/engineeringLab'
 
 /**
@@ -36,6 +36,8 @@ export interface LabAnswerEvidenceInput {
     outcome: LabAnswerOutcome
     /** Target expressions the learner was asked to use, with whether each was used correctly. */
     expressions?: { text: string; ok: boolean }[]
+    /** WHICH kind of help was used before the answer. Kept so hint- and model-assisted stay distinguishable. */
+    assistance?: EvidenceAssistance
     at?: number
 }
 
@@ -52,7 +54,7 @@ export function evidenceForLabAnswer(input: LabAnswerEvidenceInput): LabAnswerEv
     const mode = input.level
     const { outcome } = input
 
-    const base = { mode, independent: input.independent, verified: input.verified, ctx: input.ctx, skill, at: input.at } as const
+    const base = { mode, independent: input.independent, verified: input.verified, ctx: input.ctx, skill, at: input.at, ...(input.assistance ? { assistance: input.assistance } : {}) } as const
 
     if (outcome.conceptId && outcome.technical !== 'cannot-judge') {
         evidence.push({ ...base, key: conceptKey(outcome.conceptId), kind: 'concept', ok: outcome.technical === 'correct', q: outcome.technical })

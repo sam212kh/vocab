@@ -227,11 +227,19 @@ export function summarizeConversation(
     return postJson<GatewaySummaryResponse>('/conversation-summary', payload, 'summary')
 }
 
+/** Prior turns of a coach conversation, so a follow-up is answered in context. */
+export interface CoachHistoryMessage {
+    role: 'learner' | 'coach'
+    text: string
+}
+
 export function assistWithMessage(payload: {
     kind: 'translate' | 'explain' | 'simplify' | 'correct' | 'coach'
     text: string
     explanationLanguage: 'english' | 'persian' | 'bilingual'
     learnerContext?: string
+    /** Coach only: the recent turns before `text`. */
+    history?: CoachHistoryMessage[]
     provider?: 'ollama' | 'cloud'
     model?: string
     allowFallback: boolean

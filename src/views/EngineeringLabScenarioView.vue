@@ -342,7 +342,7 @@ function restart() {
                         </p>
                         <div class="flex items-start gap-2">
                             <p class="flex-1 whitespace-pre-wrap" dir="ltr" lang="en">{{ turn.text }}</p>
-                            <SpeechButton v-if="turn.role === 'ai'" :text="turn.text" :label="turn.text" />
+                            <SpeechButton :text="turn.text" :label="turn.text" />
                         </div>
                     </div>
                 </div>

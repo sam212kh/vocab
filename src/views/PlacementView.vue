@@ -7,6 +7,7 @@ import StateBlock from '../components/ui/StateBlock.vue'
 import ActivityBar from '../components/practice/ActivityBar.vue'
 import AnswerFeedback from '../components/practice/AnswerFeedback.vue'
 import AudioPlayer from '../components/learn/AudioPlayer.vue'
+import { useLocale } from '../services/locale'
 
 import {
     completeAssessment,
@@ -32,6 +33,7 @@ const assessmentsStore = useAssessmentsStore()
 const learnerProfileStore = useLearnerProfileStore()
 const skillProfileStore = useSkillProfileStore()
 const journeyStore = useJourneyStore()
+const { t } = useLocale()
 
 type Phase = 'intro' | 'running' | 'error' | 'result'
 
@@ -303,9 +305,9 @@ const roadmapStage = computed(() =>
 )
 
 function confidenceLabel(confidence: number): string {
-    if (confidence >= 0.65) return 'fairly confident'
-    if (confidence >= 0.4) return 'a rough estimate'
-    return 'a very rough estimate — more practice will sharpen this'
+    if (confidence >= 0.65) return t('placement.confidence.fair')
+    if (confidence >= 0.4) return t('placement.confidence.rough')
+    return t('placement.confidence.veryRough')
 }
 
 function finishAndGoToDashboard() {
@@ -352,7 +354,7 @@ function finishAndGoToDashboard() {
                     <ActivityBar v-if="progress" :current="progress.answered" :total="progress.budget" />
                     <button type="button" class="btn-ghost shrink-0 text-sm" @click="pauseAndLeave">Pause</button>
                 </div>
-                <p class="eyebrow">{{ currentSkill }} · {{ currentItem.cefrLevel }}</p>
+                <p class="eyebrow">{{ t(`roadmap.skill.${currentSkill}`) }} · {{ currentItem.cefrLevel }}</p>
 
                 <div v-if="['multiple-choice', 'reading-comprehension', 'listening-comprehension'].includes(currentItem.type)" class="space-y-2">
                     <AudioPlayer v-if="currentItem.type === 'listening-comprehension'" :text="currentItem.audioText ?? ''" size="md" label="Play listening item" tone="practice" />
@@ -440,22 +442,22 @@ function finishAndGoToDashboard() {
 
             <div v-else-if="phase === 'result'" class="space-y-5">
                 <div v-for="skill in PLACEMENT_SKILLS" :key="skill" class="surface p-6">
-                    <p class="eyebrow">{{ skill }}</p>
+                    <p class="eyebrow">{{ t(`roadmap.skill.${skill}`) }}</p>
                     <h2 class="mt-1 text-2xl font-bold text-gray-900">
-                        {{ results[skill]?.level ?? 'Not enough evidence yet' }}
+                        {{ results[skill]?.level ?? t('placement.insufficientEvidence') }}
                     </h2>
                     <p v-if="results[skill]?.level" class="mt-1 text-sm text-gray-500">
                         {{ confidenceLabel(results[skill]!.confidence) }}
                     </p>
 
                     <div v-if="skillProfileStore.profile.skills[skill].strengths.length" class="mt-4">
-                        <p class="label">Strengths</p>
+                        <p class="label">{{ t('placement.strengths') }}</p>
                         <ul class="mt-1 list-inside list-disc text-sm text-gray-700">
                             <li v-for="item in skillProfileStore.profile.skills[skill].strengths" :key="item">{{ item }}</li>
                         </ul>
                     </div>
                     <div v-if="skillProfileStore.profile.skills[skill].weaknesses.length" class="mt-3">
-                        <p class="label">Areas to improve</p>
+                        <p class="label">{{ t('placement.weaknesses') }}</p>
                         <ul class="mt-1 list-inside list-disc text-sm text-gray-700">
                             <li v-for="item in skillProfileStore.profile.skills[skill].weaknesses" :key="item">{{ item }}</li>
                         </ul>
@@ -463,18 +465,17 @@ function finishAndGoToDashboard() {
                 </div>
 
                 <div class="surface p-6">
-                    <p class="label">Not yet assessed</p>
+                    <p class="label">{{ t('placement.notYetAssessed') }}</p>
                     <p class="mt-1 text-sm text-gray-500">
-                        We don't have placement content for {{ NOT_YET_ASSESSED_SKILLS.join(', ') }} yet.
-                        Your starting point for those uses your own self-assessment until we do.
+                        {{ t('placement.contentMissing', { skills: NOT_YET_ASSESSED_SKILLS.map(skill => t(`roadmap.skill.${skill}`)).join('، ') }) }}
                     </p>
                 </div>
 
                 <div class="surface p-6">
-                    <p class="label">Recommended next step</p>
-                    <p class="mt-1 text-base text-gray-900">{{ roadmapStage?.title ?? 'Everyday Foundations' }}</p>
-                    <p class="mt-1 text-sm text-gray-500">{{ roadmapStage?.description }}</p>
-                    <button type="button" class="btn-primary btn-lg mt-4" @click="finishAndGoToDashboard">Go to dashboard</button>
+                    <p class="label">{{ t('placement.recommendedNextStep') }}</p>
+                    <p class="mt-1 text-base text-gray-900">{{ roadmapStage ? t(`roadmap.stage.${roadmapStage.id}.title`) : t('roadmap.stage.everyday-foundations.title') }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ roadmapStage ? t(`roadmap.stage.${roadmapStage.id}.description`) : t('roadmap.stage.everyday-foundations.description') }}</p>
+                    <button type="button" class="btn-primary btn-lg mt-4" @click="finishAndGoToDashboard">{{ t('placement.goToDashboard') }}</button>
                 </div>
             </div>
 

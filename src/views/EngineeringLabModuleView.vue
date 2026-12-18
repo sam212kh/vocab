@@ -397,7 +397,10 @@ function finish() {
                 <p v-if="!aiSettings.settings.enabled" class="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900" role="note">{{ t('lab.produce.aiOff') }}</p>
 
                 <article v-for="task in lesson.produce" :key="task.id" class="surface p-4 sm:p-5">
-                    <p class="text-gray-900" dir="ltr" lang="en">{{ task.prompt }}</p>
+                    <div class="flex items-start gap-2">
+                        <p class="flex-1 text-gray-900" dir="ltr" lang="en">{{ task.prompt }}</p>
+                        <AudioPlayer :text="task.prompt" size="sm" :label="task.prompt" />
+                    </div>
                     <p class="fa-text mt-1 rounded-xl bg-gray-50 p-3 text-sm text-gray-600" lang="fa">{{ task.promptPersian }}</p>
                     <p v-if="task.targetExpressions?.length" class="mt-3 text-xs text-gray-500">{{ t('lab.produce.useTargets') }}: <b dir="ltr">{{ task.targetExpressions.join(', ') }}</b></p>
 

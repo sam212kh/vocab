@@ -10,7 +10,9 @@ process.env.AI_FALLBACK_PROVIDER = 'cloud'
 process.env.OLLAMA_MODEL = 'test-model'
 process.env.OLLAMA_MODELS = 'test-model'
 process.env.AI_GATEWAY_MODELS = 'test-model'
-process.env.AI_RATE_LIMIT_PER_MINUTE = '100'
+/* Test-env only: this file sends 80+ requests to one shared server, all from the same
+ * client IP, which the default limit of 10/min would refuse with 429. */
+process.env.AI_RATE_LIMIT_PER_MINUTE = '1000'
 process.env.AI_MAX_BODY_BYTES = '65536'
 process.env.AI_MAX_SUBMISSION_CHARS = '8000'
 process.env.AI_MAX_REPAIR_ATTEMPTS = '1'
@@ -1424,4 +1426,26 @@ test('model-answer: request validation and context trimming', async () => {
   process.env.AI_TEST_RESPONSE = JSON.stringify({ modelAnswer: 'A table for two, please.', modelAnswerPersian: 'یک میز برای دو نفر، لطفاً.' })
   const ok = await post('/api/ai/model-answer', { task: { promptPersian: 'یک میز رزرو کن' } })
   assert.equal(ok.status, 200)
+})
+
+test('assist coach: prior turns travel as history and are validated', async () => {
+  process.env.AI_TEST_RESPONSE = JSON.stringify({ reply: 'Follow up on the last answer.' })
+
+  const ok = await post('/api/ai/assist', {
+    kind: 'coach',
+    text: 'And what about my past-tense mistake?',
+    history: [
+      { role: 'learner', text: 'Why do I keep making this mistake?' },
+      { role: 'coach', text: 'Because the rule and the habit differ. Practise the pattern.' },
+    ],
+  })
+
+  assert.equal(ok.status, 200)
+  assert.ok((await ok.json()).reply.length > 0)
+
+  /* Bad history shapes are rejected, never silently dropped. */
+  assert.equal((await post('/api/ai/assist', { kind: 'coach', text: 'x', history: 'nope' })).status, 400)
+  assert.equal((await post('/api/ai/assist', { kind: 'coach', text: 'x', history: [{ role: 'tutor', text: 'x' }] })).status, 400)
+  assert.equal((await post('/api/ai/assist', { kind: 'coach', text: 'x', history: [{ role: 'learner', text: '' }] })).status, 400)
+  assert.equal((await post('/api/ai/assist', { kind: 'coach', text: 'x', history: new Array(13).fill({ role: 'learner', text: 'x' }) })).status, 400)
 })

@@ -27,6 +27,7 @@ import { buildSkillMeasurements } from '../services/progressMeasurement'
 import type { TransferPattern } from '../types/transfer'
 import type { GapDimension } from '../types/skillGap'
 import { useLocale } from '../services/locale'
+import { labNumber } from '../services/labLocale'
 
 const ledger = useLearningEvidenceStore()
 const performanceStore = usePerformanceStore()
@@ -353,10 +354,10 @@ function communicationStatus(classification: ReturnType<typeof dimension>['class
                     </tbody>
                 </table>
             </div>
-            <p v-if="!retention.tracked" class="mt-2 text-xs text-gray-400">No words are being tracked for retention yet: it starts after your first independent recall of a word. (Checkpoints: {{ RETENTION_HORIZONS.join(', ') }} days.)</p>
+            <p v-if="!retention.tracked" class="mt-2 text-xs text-gray-400">{{ t('progress.retentionUntracked', { horizons: RETENTION_HORIZONS.join('، ') }) }}</p>
 
             <p v-if="retention.srsOptimistic.length" class="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">
-                {{ retention.srsOptimistic.length }} word{{ retention.srsOptimistic.length === 1 ? ' is' : 's are' }} marked "mastered" by the review schedule without independent evidence yet. That label comes from review counts, not from proof.
+                {{ t('progress.srsOptimistic', { count: labNumber(retention.srsOptimistic.length, locale === 'fa'), verb: retention.srsOptimistic.length === 1 ? t('progress.wordIs') : t('progress.wordsAre') }) }}
             </p>
 
             <h3 v-if="transfer.length" class="label mt-6">Using patterns in new situations</h3>

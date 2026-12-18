@@ -298,7 +298,7 @@ const QUICK = [
                         {{ lastLesson ? t('dashboard.continueLearning') : initialLessonDecision.kind === 'choice-needed' ? t('dashboard.chooseStartingPoint') : t('dashboard.startFirstLesson') }}
                         <AppIcon name="chevron-right" :size="18" />
                     </RouterLink>
-                    <p v-if="!lastLesson" class="mt-2 text-xs text-white/60">{{ initialLessonDecision.reason }}</p>
+                    <p v-if="!lastLesson" class="mt-2 text-xs text-white/60">{{ activityReason(initialLessonDecision) }}</p>
                 </div>
             </div>
         </section>

@@ -7,11 +7,13 @@ import { useSkillProfileStore } from '../stores/skillProfile'
 import { CEFR_LEVELS } from '../types/cefr'
 import type { CefrLevel } from '../types/cefr'
 import { DAY_LABELS, DAY_ORDER, DURATIONS, GOAL_LABELS, GOAL_ORDER } from '../services/learnerProfileLabels'
+import { useLocale } from '../services/locale'
 import type { ExplanationLanguage, LearningGoalType, StudyDay } from '../types/learnerProfile'
 
 const profileStore = useLearnerProfileStore()
 const skillProfileStore = useSkillProfileStore()
 const router = useRouter()
+const { t } = useLocale()
 
 const verifiedSkills = computed(() =>
     (['vocabulary', 'grammar'] as const)
@@ -160,7 +162,7 @@ function reset() {
                     <span class="mb-1 block font-medium text-gray-700">Daily session length</span>
                     <select v-model.number="form.studyDurationMinutes" class="field w-full sm:w-48">
                         <option v-for="duration in DURATIONS" :key="duration" :value="duration">
-                            {{ duration }} minutes
+                            {{ t('profile.durationOption', { minutes: String(duration) }) }}
                         </option>
                     </select>
                 </label>
@@ -232,7 +234,7 @@ function reset() {
 
                 <div v-if="verifiedSkills.length" class="mt-4 flex flex-wrap gap-2">
                     <span v-for="row in verifiedSkills" :key="row.skill" class="chip" aria-pressed="true">
-                        {{ row.skill }}: {{ row.estimate.level }}
+                        {{ t(`roadmap.skill.${row.skill}`) }}: {{ row.estimate.level }}
                     </span>
                 </div>
                 <p v-else class="mt-3 text-sm text-gray-400">Not taken yet.</p>

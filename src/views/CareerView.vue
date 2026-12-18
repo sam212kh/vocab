@@ -18,6 +18,7 @@ import { useSavedExpressionsStore } from '../stores/savedExpressions'
 import { useToastStore } from '../stores/toast'
 
 import { useSpeakingPractice } from '../composables/useSpeakingPractice'
+import { useLocale } from '../services/locale'
 
 import SpeechButton from '../components/ui/SpeechButton.vue'
 
@@ -33,6 +34,7 @@ import type { ConversationSession } from '../types/conversation'
 
 const savedAnswersStore = useSavedAnswersStore()
 const historyStore = useInterviewHistoryStore()
+const { t } = useLocale()
 const performanceStore = usePerformanceStore()
 const aiSettingsStore = useAISettingsStore()
 const learnerProfileStore = useLearnerProfileStore()
@@ -695,7 +697,7 @@ const sectionIcon = (id: string) => SECTION_ICON[id] ?? 'briefcase'
                     <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-ink"><AppIcon :name="sectionIcon(section.id)" :size="22" /></span>
                     <p class="mt-2 font-semibold text-gray-900">{{ section.title }}</p>
                     <p class="text-sm text-gray-500" dir="rtl">{{ section.titlePersian }}</p>
-                    <p class="mt-1 text-xs text-gray-400">{{ section.cefrLevel }} · ~{{ section.estimatedDuration }} min each</p>
+                    <p class="mt-1 text-xs text-gray-400">{{ section.cefrLevel }} · {{ t('career.durationEach', { minutes: String(section.estimatedDuration) }) }}</p>
                 </button>
             </div>
 
