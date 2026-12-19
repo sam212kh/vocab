@@ -130,21 +130,23 @@ async function checkAnswer() {
     if (decision.action === 'finalize-correct') {
         result.value = 'correct'
         results.value.push('correct')
+        /* recordCorrect writes the matching evidence entry itself (wordProgress.ts's
+           writeEvidence) — a separate evidenceRecorder call here double-counted this
+           attempt under a conflicting independent value. */
         progressStore.recordCorrect(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'practice' })
-        evidenceRecorder.recordVocabularyRecall(word.word, true, 'practice')
         revealed.value = true
         await nextTick()
         continueButton.value?.focus({ preventScroll: true })
         return
     }
 
-    /* finalize-wrong-then-reveal: SRS/evidence fire exactly once here — the
-       forced final recall below is purely pedagogical, never a second SRS write. */
+    /* finalize-wrong-then-reveal: SRS/evidence fire exactly once here, via recordWrong's
+       own writeEvidence — the forced final recall below is purely pedagogical, never a
+       second SRS write. */
     result.value = 'wrong'
     results.value.push('wrong')
     missed.value.push({ word, answer: answer.value.trim() })
     progressStore.recordWrong(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'practice' })
-    evidenceRecorder.recordVocabularyRecall(word.word, false, 'practice')
 
     awaitingFinalRecall.value = true
     answer.value = ''

@@ -9,6 +9,7 @@ import PracticeProgress from '../components/practice/PracticeProgress.vue'
 
 import { loadLesson, loadManifest } from '../services/vocabulary'
 import { checkMeaningRecall, meaningRecallTarget } from '../services/meaningRecall'
+import { decideRecallAttempt } from '../services/recallAttempt'
 import { useWordProgressStore } from '../stores/wordProgress'
 import { useLocale } from '../services/locale'
 import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
@@ -35,6 +36,22 @@ const revealed = ref(false)
 const result = ref<'correct' | 'wrong' | null>(null)
 const matchedByInput = ref<boolean[]>([])
 
+/* Active recall correction, same engine as PracticeView.vue (services/recallAttempt.ts).
+   0 attempts before reveal preserves this view's existing single-shot behavior — a wrong
+   Check reveals immediately — while still getting the post-reveal confirmation recall for
+   free. "I don't know" forces that same reveal regardless of attemptsUsed. */
+const MAX_ATTEMPTS_BEFORE_REVEAL = 0
+const attemptsUsed = ref(0)
+const awaitingFinalRecall = ref(false)
+const finalRecallCorrect = ref<boolean | null>(null)
+const hintUsed = ref(false)
+const hintShown = ref(false)
+const gaveUp = ref(false)
+
+/* Hint or give-up taints this word's evidence as assisted for good — even the eventual
+   post-reveal confirmation recall, which is already always independent: false. */
+const independent = computed(() => !hintUsed.value && !gaveUp.value)
+
 const firstInput = ref<HTMLInputElement | null>(null)
 const continueButton = ref<HTMLButtonElement | null>(null)
 
@@ -58,6 +75,13 @@ const ringOffset = computed(() => RING * (1 - (words.value.length ? score.value 
 /* The one source of truth for how many meanings this word has and what counts as correct — never guessed, never padded. */
 const target = computed(() => (currentWord.value ? meaningRecallTarget(currentWord.value) : null))
 
+/* A nudge, not the answer: the first letter of the first verified meaning. Reuses the
+   same accepted-meanings data as the check itself — nothing invented. */
+const hintText = computed(() => {
+    const first = target.value?.accepted[0]?.trim() ?? ''
+    return first ? `${first[0]}…` : ''
+})
+
 async function focusFirstInput() {
     await nextTick()
     firstInput.value?.focus({ preventScroll: true })
@@ -68,6 +92,12 @@ function resetForCurrentWord() {
     revealed.value = false
     result.value = null
     matchedByInput.value = []
+    attemptsUsed.value = 0
+    awaitingFinalRecall.value = false
+    finalRecallCorrect.value = null
+    hintUsed.value = false
+    hintShown.value = false
+    gaveUp.value = false
 }
 
 watch(currentWord, () => resetForCurrentWord())
@@ -93,26 +123,75 @@ async function startPractice() {
     }
 }
 
+function evaluate(isCorrect: boolean) {
+    if (!currentWord.value || !target.value) return
+    const word = currentWord.value
+
+    const decision = decideRecallAttempt(
+        isCorrect,
+        { attemptsUsed: attemptsUsed.value, awaitingFinalRecall: awaitingFinalRecall.value },
+        MAX_ATTEMPTS_BEFORE_REVEAL
+    )
+
+    if (decision.action === 'retry') {
+        attemptsUsed.value++
+        inputs.value = inputs.value.map(() => '')
+        return
+    }
+
+    if (decision.action === 'record-final-recall') {
+        finalRecallCorrect.value = decision.correct
+        matchedByInput.value = inputs.value.map(() => decision.correct)
+        /* Assisted — they already saw the answer. Never upgraded to independent mastery. */
+        evidenceRecorder.recordVocabularyRecall(word.word, decision.correct, 'meaning-recall', false)
+        revealed.value = true
+        void nextTick().then(() => continueButton.value?.focus({ preventScroll: true }))
+        return
+    }
+
+    if (decision.action === 'finalize-correct') {
+        result.value = 'correct'
+        results.value.push('correct')
+        matchedByInput.value = inputs.value.map(() => true)
+        /* recordCorrect writes the matching evidence entry itself (wordProgress.ts's
+           writeEvidence) — a separate evidenceRecorder call here would double-count
+           this attempt under a conflicting independent value. */
+        progressStore.recordCorrect(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'meaning-recall', independent: independent.value })
+        revealed.value = true
+        void nextTick().then(() => continueButton.value?.focus({ preventScroll: true }))
+        return
+    }
+
+    /* finalize-wrong-then-reveal: SRS/evidence fire exactly once here, via recordWrong's
+       own writeEvidence — the forced final recall below (record-final-recall, above) is
+       purely pedagogical and records separately, never a second SRS write. */
+    result.value = 'wrong'
+    results.value.push('wrong')
+    matchedByInput.value = inputs.value.map(() => false)
+    progressStore.recordWrong(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'meaning-recall', independent: independent.value })
+
+    awaitingFinalRecall.value = true
+    inputs.value = inputs.value.map(() => '')
+}
+
 function checkAnswer() {
     if (!currentWord.value || !target.value || revealed.value) return
 
     const outcome = checkMeaningRecall(inputs.value, target.value.accepted)
+    evaluate(outcome.allCorrect)
+}
 
-    revealed.value = true
-    matchedByInput.value = outcome.matchedByInput
-    result.value = outcome.allCorrect ? 'correct' : 'wrong'
-    results.value.push(result.value)
+function giveUp() {
+    if (!currentWord.value || revealed.value || awaitingFinalRecall.value) return
+    gaveUp.value = true
+    inputs.value = inputs.value.map(() => '')
+    evaluate(false)
+}
 
-    const word = currentWord.value
-
-    if (outcome.allCorrect) {
-        progressStore.recordCorrect(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'meaning-recall' })
-    } else {
-        progressStore.recordWrong(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'meaning-recall' })
-    }
-    evidenceRecorder.recordVocabularyRecall(word.word, outcome.allCorrect, 'meaning-recall')
-
-    void nextTick().then(() => continueButton.value?.focus({ preventScroll: true }))
+function showHint() {
+    if (revealed.value) return
+    hintUsed.value = true
+    hintShown.value = true
 }
 
 async function next() {
@@ -258,6 +337,10 @@ onMounted(async () => {
                         {{ t('meaningRecall.promptOne') }}
                     </p>
 
+                    <p v-if="hintShown && !revealed" class="fa-text mt-2 text-center text-sm text-practice-700" role="status">
+                        {{ hintText }}
+                    </p>
+
                     <form class="mt-6 space-y-3" @submit.prevent="revealed ? next() : inputs.some(v => v.trim()) && checkAnswer()">
                         <input
                             v-for="(_, boxIndex) in inputs"
@@ -272,8 +355,8 @@ onMounted(async () => {
                             enterkeyhint="done"
                             dir="rtl"
                             lang="fa"
-                            :aria-label="`${t('meaningRecall.placeholder')} ${boxIndex + 1}`"
-                            :placeholder="t('meaningRecall.placeholder')"
+                            :aria-label="awaitingFinalRecall ? t('meaningRecall.confirmPlaceholder') : `${t('meaningRecall.placeholder')} ${boxIndex + 1}`"
+                            :placeholder="awaitingFinalRecall ? t('meaningRecall.confirmPlaceholder') : t('meaningRecall.placeholder')"
                             class="fa-text w-full rounded-2xl border bg-white px-4 py-4 text-center text-xl outline-none transition focus:ring-4"
                             :class="revealed
                                 ? matchedByInput[boxIndex]
@@ -282,6 +365,19 @@ onMounted(async () => {
                                 : 'border-work-line focus:border-practice-500 focus:ring-practice-500/20'"
                         />
                     </form>
+
+                    <!-- Attempts exhausted (or gave up): the answer is revealed, but the learner must still type it once more rather than just reading it. -->
+                    <div v-if="awaitingFinalRecall && !revealed" class="mt-4 rounded-2xl border border-practice-500/25 bg-practice-50 p-4 text-left">
+                        <p class="fa-text text-sm font-medium text-practice-700" lang="fa">{{ t('meaningRecall.confirmPrompt') }}</p>
+                        <WordMeaningsBlock
+                            :word="currentWord.word"
+                            :meaning="currentWord.meaning"
+                            :pos="currentWord.pos"
+                            :synonyms="currentWord.synonyms"
+                            :examples="currentWord.examples"
+                            class="mt-3"
+                        />
+                    </div>
                 </div>
 
                 <!-- Feedback + actions, anchored to the thumb zone -->
@@ -295,8 +391,14 @@ onMounted(async () => {
                     >
                         <p class="flex items-center gap-2 font-semibold" :class="result === 'correct' ? 'text-good-600' : 'text-bad-600'">
                             <AppIcon :name="result === 'correct' ? 'check' : 'close'" :size="18" />
-                            {{ result === 'correct' ? t('meaningRecall.correct') : t('meaningRecall.notQuite') }}
+                            {{ result === 'correct' ? t('meaningRecall.correct') : gaveUp ? t('meaningRecall.gaveUp') : t('meaningRecall.notQuite') }}
                         </p>
+
+                        <p v-if="result === 'wrong'" class="mt-2 text-sm" :class="finalRecallCorrect ? 'text-good-600' : 'text-ink-soft'">
+                            {{ finalRecallCorrect ? t('meaningRecall.confirmedCorrect') : t('meaningRecall.confirmedIncorrect') }}
+                        </p>
+
+                        <p v-if="hintUsed" class="fa-text mt-1 text-xs text-ink-faint" lang="fa">{{ t('meaningRecall.hintNote') }}</p>
 
                         <div class="mt-3 border-t pt-3" :class="result === 'correct' ? 'border-good-600/15' : 'border-bad-600/15'">
                             <p class="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">{{ t('meaningRecall.verifiedMeanings') }}</p>
@@ -315,13 +417,29 @@ onMounted(async () => {
 
                     <div class="flex gap-2">
                         <button
+                            v-if="!revealed && !awaitingFinalRecall"
+                            type="button"
+                            class="min-h-12 rounded-2xl border border-work-line bg-white px-4 text-sm font-medium text-ink-soft hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-practice-500/30"
+                            @click="showHint"
+                        >
+                            {{ t('meaningRecall.hint') }}
+                        </button>
+                        <button
+                            v-if="!revealed && !awaitingFinalRecall"
+                            type="button"
+                            class="min-h-12 rounded-2xl border border-work-line bg-white px-4 text-sm font-medium text-ink-soft hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-practice-500/30"
+                            @click="giveUp"
+                        >
+                            {{ t('meaningRecall.dontKnow') }}
+                        </button>
+                        <button
                             v-if="!revealed"
                             type="button"
                             class="min-h-12 flex-1 rounded-2xl bg-practice-600 px-4 font-semibold text-white transition hover:bg-practice-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-practice-500/40 disabled:bg-practice-600/40"
                             :disabled="!inputs.some(v => v.trim())"
                             @click="checkAnswer"
                         >
-                            {{ t('meaningRecall.check') }}
+                            {{ awaitingFinalRecall ? t('meaningRecall.confirm') : t('meaningRecall.check') }}
                         </button>
                         <button
                             v-else
