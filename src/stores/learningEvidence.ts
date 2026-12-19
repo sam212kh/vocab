@@ -142,6 +142,14 @@ export const useLearningEvidenceStore = defineStore('learningEvidence', () => {
         apply({ key, kind, mode: 'view', ok: null, ctx, at }, true)
     }
 
+    /** Same as `expose`, batched — one prune+save for the whole list instead of one per item. Use whenever a screen exposes several items at once (e.g. a lesson intro list). */
+    function exposeMany(inputs: { key: string; kind: EvidenceInput['kind']; ctx?: string; at?: number }[]) {
+        for (const input of inputs) apply({ ...input, mode: 'view', ok: null }, false)
+
+        prune()
+        save()
+    }
+
     function summaryFor(key: string, now = Date.now()): ItemSummary | null {
         const item = items.value[normalizedKey(key)]
 
@@ -174,7 +182,7 @@ export const useLearningEvidenceStore = defineStore('learningEvidence', () => {
         save()
     }
 
-    return { items, backfilled, record, recordMany, expose, summaryFor, summaries, adoptBackfill, clear }
+    return { items, backfilled, record, recordMany, expose, exposeMany, summaryFor, summaries, adoptBackfill, clear }
 })
 
 function normalizedKey(key: string): string {

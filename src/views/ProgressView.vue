@@ -140,6 +140,10 @@ function communicationStatus(classification: ReturnType<typeof dimension>['class
             description-persian="فقط بر اساس پاسخ‌هایی که خودت داده‌ای. راهنمایی، کمک هوش مصنوعی و کپی‌کردن اصلاحات جزو یادگیری حساب نمی‌شود."
         />
 
+        <RouterLink to="/progress/history" class="inline-flex items-center gap-1 text-sm font-semibold text-accent-ink hover:underline">
+            {{ t('history.viewFull') }} <AppIcon name="chevron-right" :size="15" />
+        </RouterLink>
+
         <!-- Insights -->
         <section class="surface p-5 sm:p-6" aria-labelledby="insights-title">
             <h2 id="insights-title" class="label">Insights</h2>

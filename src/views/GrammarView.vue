@@ -16,6 +16,7 @@ import ActivityResult from '../components/practice/ActivityResult.vue'
 import ExerciseSession from '../components/practice/ExerciseSession.vue'
 import ItemList from '../components/practice/ItemList.vue'
 import AudioPlayer from '../components/learn/AudioPlayer.vue'
+import ReportMistakeButton from '../components/report/ReportMistakeButton.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
 
@@ -225,7 +226,14 @@ onMounted(async () => {
             <button type="button" class="btn-ghost -ml-3" @click="backToList"><AppIcon name="arrow-left" :size="16" /> {{ t('grammar.allTopics') }}</button>
 
             <article class="surface p-5 sm:p-7">
-                <h2 class="font-display text-2xl font-semibold text-gray-900 sm:text-3xl">{{ activeTopic.title }}</h2>
+                <div class="flex items-start justify-between gap-2">
+                    <h2 class="font-display text-2xl font-semibold text-gray-900 sm:text-3xl">{{ activeTopic.title }}</h2>
+                    <ReportMistakeButton
+                        :content-id="activeTopic.id"
+                        :content-label="activeTopic.title"
+                        content-context="grammar-explanation"
+                    />
+                </div>
                 <p class="mt-4 flex items-start gap-2 text-[1.05rem] leading-8 text-gray-800" dir="ltr" lang="en">
                     <span class="flex-1">{{ activeTopic.explanation }}</span>
                     <AudioPlayer :text="activeTopic.explanation" size="sm" tone="practice" :label="activeTopic.explanation" />

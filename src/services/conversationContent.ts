@@ -1,9 +1,14 @@
 import type { RoleplayScenario, ScenarioManifest } from '../types/conversation'
 
-export async function loadScenarios(): Promise<RoleplayScenario[]> {
-    const response = await fetch('/data/conversation/scenarios.json', {
-        cache: 'no-store',
-    })
+/** In-memory, per-session cache — same fix as vocabulary.ts's loadManifest: static content, so every view mount re-fetching it over the network is pure waste. */
+let scenariosPromise: Promise<RoleplayScenario[]> | null = null
+
+export function clearConversationContentCache(): void {
+    scenariosPromise = null
+}
+
+async function fetchScenarios(): Promise<RoleplayScenario[]> {
+    const response = await fetch('/data/conversation/scenarios.json')
 
     if (!response.ok) {
         throw new Error(`Could not load conversation scenarios (${response.status})`)
@@ -33,4 +38,15 @@ export async function loadScenarios(): Promise<RoleplayScenario[]> {
     }
 
     return manifest.scenarios
+}
+
+export function loadScenarios(): Promise<RoleplayScenario[]> {
+    if (!scenariosPromise) {
+        scenariosPromise = fetchScenarios().catch(error => {
+            scenariosPromise = null
+            throw error
+        })
+    }
+
+    return scenariosPromise
 }

@@ -18,6 +18,7 @@ const TITLES: Record<string, string> = {
     profile: 'Profile',
     skills: 'Skill Levels',
     progress: 'Learning Progress',
+    'learning-history': 'Learning History',
     grammar: 'Grammar',
     reading: 'Reading',
     writing: 'Writing',

@@ -4,10 +4,17 @@ import type {
     ReadingPassageManifest,
 } from '../types/reading'
 
-export async function loadReadingManifest(): Promise<ReadingManifest> {
-    const response = await fetch('/data/reading/manifest.json', {
-        cache: 'no-store',
-    })
+/** In-memory, per-session cache — same fix as vocabulary.ts's loadManifest/loadLesson: static content, so re-fetching on every view mount is pure waste. */
+let manifestPromise: Promise<ReadingManifest> | null = null
+const passageCache = new Map<string, Promise<ReadingPassage>>()
+
+export function clearReadingContentCache(): void {
+    manifestPromise = null
+    passageCache.clear()
+}
+
+async function fetchReadingManifest(): Promise<ReadingManifest> {
+    const response = await fetch('/data/reading/manifest.json')
 
     if (!response.ok) {
         throw new Error(`Could not load reading manifest (${response.status})`)
@@ -22,11 +29,21 @@ export async function loadReadingManifest(): Promise<ReadingManifest> {
     return manifest
 }
 
-export async function loadReadingPassage(
-    passage: ReadingPassageManifest
-): Promise<ReadingPassage> {
-    const file = passage.file.replace(/^\.\//, '').replace(/^\//, '')
+export function loadReadingManifest(): Promise<ReadingManifest> {
+    if (!manifestPromise) {
+        manifestPromise = fetchReadingManifest().catch(error => {
+            manifestPromise = null
+            throw error
+        })
+    }
 
+    return manifestPromise
+}
+
+async function fetchReadingPassage(
+    passage: ReadingPassageManifest,
+    file: string
+): Promise<ReadingPassage> {
     const response = await fetch(`/data/reading/${file}`)
 
     if (!response.ok) {
@@ -47,4 +64,21 @@ export async function loadReadingPassage(
         exercises: Array.isArray(raw.exercises) ? raw.exercises : [],
         learningObjectives: raw.learningObjectives,
     }
+}
+
+export function loadReadingPassage(
+    passage: ReadingPassageManifest
+): Promise<ReadingPassage> {
+    const file = passage.file.replace(/^\.\//, '').replace(/^\//, '')
+
+    const cached = passageCache.get(file)
+    if (cached) return cached
+
+    const pending = fetchReadingPassage(passage, file).catch(error => {
+        passageCache.delete(file)
+        throw error
+    })
+
+    passageCache.set(file, pending)
+    return pending
 }

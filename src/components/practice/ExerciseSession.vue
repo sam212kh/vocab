@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ExercisePlayer from '../exercise/ExercisePlayer.vue'
+import ReportMistakeButton from '../report/ReportMistakeButton.vue'
 import ActivityBar from './ActivityBar.vue'
 
 import type { Exercise, ExerciseResult } from '../../types/exercise'
@@ -18,7 +19,15 @@ const emit = defineEmits<{ result: [result: ExerciseResult]; next: [] }>()
 
 <template>
     <div>
-        <p v-if="title" class="label mb-2 truncate">{{ title }}</p>
+        <div class="mb-2 flex items-center justify-between gap-2">
+            <p v-if="title" class="label truncate">{{ title }}</p>
+            <ReportMistakeButton
+                compact
+                :content-id="exercise.id"
+                :content-label="title || exercise.id"
+                content-context="exercise"
+            />
+        </div>
         <ActivityBar :current="index" :total="total" class="mb-4" />
 
         <article class="surface p-5 sm:p-7">

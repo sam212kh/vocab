@@ -459,8 +459,9 @@ function withTransfer<T extends object>(record: T, activity: JourneyActivity): T
 
 function completeIntro() {
     const activity = currentActivity.value
+    const introItems = activity?.introItems ?? []
 
-    for (const intro of activity?.introItems ?? []) evidenceRecorder.expose(intro.english, 'expression', activity?.sourceId)
+    if (introItems.length > 0) evidenceRecorder.exposeMany(introItems.map(intro => intro.english), 'expression', activity?.sourceId)
 
     finishActivity('completed')
 }

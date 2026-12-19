@@ -5,6 +5,7 @@ import { titleForRoute } from './titles'
 const DashboardView = () => import('../views/DashboardView.vue')
 const NotFoundView = () => import('../views/NotFoundView.vue')
 const ProgressView = () => import('../views/ProgressView.vue')
+const LearningHistoryView = () => import('../views/LearningHistoryView.vue')
 const PracticeView = () => import('../views/PracticeView.vue')
 const MeaningRecallView = () => import('../views/MeaningRecallView.vue')
 const ClozeView = () => import('../views/ClozeView.vue')
@@ -14,10 +15,10 @@ const QuizView = () => import('../views/QuizView.vue')
 const LessonsView = () => import('../views/LessonsView.vue')
 const LessonView = () => import('../views/LessonView.vue')
 const CourseView = () => import('../views/CourseView.vue')
-import ListenRepeat from '../views/ListenRepeatView.vue';
+const ListenRepeat = () => import('../views/ListenRepeatView.vue')
 const HardWordsView = () => import('../views/HardWordsView.vue')
 const SpeakingPracticeView = () => import('../views/SpeakingPracticeView.vue')
-import ReviewView from  '../views/ReviewView.vue'
+const ReviewView = () => import('../views/ReviewView.vue')
 const SessionView = () => import('../views/SessionView.vue')
 const ProfileView = () => import('../views/ProfileView.vue')
 const SkillsView = () => import('../views/SkillsView.vue')
@@ -291,6 +292,11 @@ const router = createRouter({
             component: ProgressView,
         },
         {
+            path: '/progress/history',
+            name: 'learning-history',
+            component: LearningHistoryView,
+        },
+        {
             path: '/:pathMatch(.*)*',
             name: 'not-found',
             component: NotFoundView,
@@ -305,7 +311,7 @@ const router = createRouter({
  * cheap store reads and naturally stops mattering once onboardingCompletedAt
  * is set.
  */
-const PLACEMENT_GATED = new Set(['dashboard', 'learning-path', 'daily-journey', 'practice', 'meaning-recall', 'lesson', 'courses', 'lessons', 'grammar', 'reading', 'listening', 'writing', 'speaking-practice', 'guided-speaking', 'review', 'session', 'hard-words', 'listen-repeat', 'progress', 'skills'])
+const PLACEMENT_GATED = new Set(['dashboard', 'learning-path', 'daily-journey', 'practice', 'meaning-recall', 'lesson', 'courses', 'lessons', 'grammar', 'reading', 'listening', 'writing', 'speaking-practice', 'guided-speaking', 'review', 'session', 'hard-words', 'listen-repeat', 'progress', 'skills', 'learning-history'])
 
 async function hasValidPlacement(): Promise<boolean> {
     const { useSkillProfileStore } = await import('../stores/skillProfile')

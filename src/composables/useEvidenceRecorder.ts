@@ -24,6 +24,11 @@ export function useEvidenceRecorder() {
             ledger.expose(lexKey(text), kind, ctx)
         },
 
+        /** Same as `expose`, for a whole list at once — one ledger write instead of one per item. Use for a lesson/activity intro list, not one-at-a-time viewport events. */
+        exposeMany(texts: string[], kind: 'word' | 'expression', ctx?: string) {
+            ledger.exposeMany(texts.map(text => ({ key: lexKey(text), kind, ctx })))
+        },
+
         /**
          * Vocabulary retrieval completed in a named lesson activity.
          * `independent` defaults true (the normal case — solved with no

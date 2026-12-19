@@ -8,12 +8,16 @@ import { buildSpeakingCurriculum } from '../services/speakingCurriculum'
 import { checkPronunciation, SPEAKING_PASS_SCORE } from '../services/pronunciation'
 import { useSpeakingPractice } from '../composables/useSpeakingPractice'
 import { usePerformanceStore } from '../stores/performance'
+import { useSpeakingProgressStore } from '../stores/speakingProgress'
 
 import SpeechButton from '../components/ui/SpeechButton.vue'
+import { useLocale } from '../services/locale'
 
 import type { SpeakingStep, SpeakingTopic } from '../types/speaking'
 
 const performanceStore = usePerformanceStore()
+const speakingProgressStore = useSpeakingProgressStore()
+const { t } = useLocale()
 
 const topics = ref<SpeakingTopic[]>([])
 const loading = ref(false)
@@ -60,6 +64,7 @@ function openTopic(topic: SpeakingTopic) {
     responseDraft.value = ''
     responseInputMethod.value = 'text'
     reset()
+    speakingProgressStore.touch(topic.id)
 }
 
 async function recordVoice() {
@@ -127,6 +132,7 @@ function nextStep() {
     if (!activeTopic.value) return
 
     reset()
+    speakingProgressStore.recordProgress(activeTopic.value.id, stepIndex.value + 1, activeTopic.value.steps.length)
 
     if (stepIndex.value < activeTopic.value.steps.length - 1) {
         stepIndex.value++
@@ -167,20 +173,18 @@ onMounted(async () => {
         <!-- LIST -->
         <div v-if="!activeTopic">
             <div class="mb-8">
-                <h1>Guided Speaking</h1>
+                <h1>{{ t('guidedSpeaking.title') }}</h1>
                 <p class="mt-2 text-gray-500">
-                    Topic-based speaking out loud: repeat model sentences, then answer open
-                    questions. For word-by-word pronunciation drills, use
-                    <RouterLink to="/speaking-practice" class="underline hover:text-black">Speaking Practice</RouterLink>.
+                    {{ t('guidedSpeaking.description') }}
+                    <RouterLink to="/speaking-practice" class="underline hover:text-black">{{ t('guidedSpeaking.speakingPracticeLink') }}</RouterLink>.
                 </p>
             </div>
 
             <p v-if="!isSupported" class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-700">
-                Speech recognition is not supported in this browser — you can still read the
-                prompts aloud, but transcripts won't be captured.
+                {{ t('guidedSpeaking.unsupported') }}
             </p>
 
-            <div v-if="loading" class="py-12 text-center text-gray-500">Loading...</div>
+            <div v-if="loading" class="py-12 text-center text-gray-500">{{ t('guidedSpeaking.loading') }}</div>
 
             <div class="grid gap-3">
                 <button
@@ -198,8 +202,10 @@ onMounted(async () => {
                     </div>
                     <p v-if="topic.description" class="mt-1 text-sm text-gray-500">{{ topic.description }}</p>
                     <p class="mt-2 text-xs text-gray-400">
-                        {{ topic.steps.length }} steps
-                        <span v-if="topic.estimatedDuration"> · ~{{ topic.estimatedDuration }} min</span>
+                        <span v-if="speakingProgressStore.forTopic(topic.id)?.completedAt" class="font-semibold text-green-600">{{ t('guidedSpeaking.completed') }}</span>
+                        <span v-else-if="speakingProgressStore.stepsDone(topic.id)">{{ t('guidedSpeaking.stepsProgress', { done: speakingProgressStore.stepsDone(topic.id), total: topic.steps.length }) }}</span>
+                        <span v-else>{{ t('guidedSpeaking.stepsCount', { count: topic.steps.length }) }}</span>
+                        <span v-if="topic.estimatedDuration"> · {{ t('guidedSpeaking.minutes', { count: topic.estimatedDuration }) }}</span>
                     </p>
                 </button>
             </div>
@@ -209,14 +215,14 @@ onMounted(async () => {
         <div v-else-if="finished">
             <div class="rounded-2xl border bg-white p-10 text-center shadow-sm">
                 <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-accent-ink"><AppIcon name="mic" :size="26" /></span>
-                <h2 class="mt-4 text-2xl font-bold">Topic complete</h2>
-                <p class="mt-2 text-gray-500">Review what you said below.</p>
+                <h2 class="mt-4 text-2xl font-bold">{{ t('guidedSpeaking.topicComplete') }}</h2>
+                <p class="mt-2 text-gray-500">{{ t('guidedSpeaking.reviewBelow') }}</p>
                 <button
                     type="button"
                     class="btn-primary btn-lg mt-6"
                     @click="backToList"
                 >
-                    All topics
+                    {{ t('guidedSpeaking.allTopics') }}
                 </button>
             </div>
 
@@ -227,9 +233,9 @@ onMounted(async () => {
                     class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
                 >
                     <p class="text-sm text-gray-500">{{ record.step.prompt }}</p>
-                    <p class="mt-2 font-medium text-gray-900">{{ record.transcript || '(no transcript)' }}</p>
+                    <p class="mt-2 font-medium text-gray-900">{{ record.transcript || t('guidedSpeaking.noTranscript') }}</p>
                     <p v-if="record.score !== null" class="mt-1 text-xs text-gray-400">
-                        Transcript match: {{ record.score }}%
+                        {{ t('guidedSpeaking.transcriptMatch', { score: record.score }) }}
                     </p>
                 </div>
             </div>
@@ -241,12 +247,12 @@ onMounted(async () => {
                 <button type="button" class="hover:text-black" @click="backToList">
                     ← {{ activeTopic.title }}
                 </button>
-                <span>Step {{ stepIndex + 1 }} / {{ activeTopic.steps.length }}</span>
+                <span>{{ t('guidedSpeaking.stepOf', { current: stepIndex + 1, total: activeTopic.steps.length }) }}</span>
             </div>
 
             <div class="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
                 <p class="text-sm font-medium uppercase tracking-wide text-gray-400">
-                    {{ currentStep.kind === 'repeat' ? 'Repeat the sentence' : 'Answer freely' }}
+                    {{ currentStep.kind === 'repeat' ? t('guidedSpeaking.repeatSentence') : t('guidedSpeaking.answerFreely') }}
                 </p>
 
                 <div class="mt-4 flex items-center justify-center gap-2">
@@ -274,8 +280,8 @@ onMounted(async () => {
                         v-model="responseDraft"
                         rows="3"
                         class="field w-full text-left"
-                        :placeholder="currentStep.kind === 'repeat' ? 'Type the sentence if you prefer…' : 'Prepare your answer here…'"
-                        aria-label="Your speaking response"
+                        :placeholder="currentStep.kind === 'repeat' ? t('guidedSpeaking.typePlaceholderRepeat') : t('guidedSpeaking.typePlaceholderOpen')"
+                        :aria-label="t('guidedSpeaking.responseAriaLabel')"
                         @input="responseInputMethod = 'text'"
                     />
 
@@ -287,10 +293,10 @@ onMounted(async () => {
                             :disabled="!isSupported"
                             @click="recordVoice"
                         >
-                            Record voice
+                            {{ t('guidedSpeaking.recordVoice') }}
                         </button>
                         <div v-else class="rounded-lg bg-gray-100 px-5 py-3 text-sm text-gray-600">
-                            Listening…
+                            {{ t('guidedSpeaking.listening') }}
                         </div>
                         <button
                             type="button"
@@ -298,12 +304,12 @@ onMounted(async () => {
                             :disabled="!responseDraft.trim() || isListening"
                             @click="submitResponse"
                         >
-                            Save response
+                            {{ t('guidedSpeaking.saveResponse') }}
                         </button>
                     </div>
 
                     <p class="mt-3 text-xs text-gray-400">
-                        Voice responses use the transcript for comparison. This is not phoneme-level pronunciation analysis.
+                        {{ t('guidedSpeaking.voiceDisclaimer') }}
                     </p>
                     <p v-if="speechError" class="mt-3 text-sm text-red-500">{{ speechError }}</p>
 
@@ -312,33 +318,33 @@ onMounted(async () => {
                         class="mt-6 block w-full text-sm text-gray-400 hover:text-black"
                         @click="nextStep"
                     >
-                        Skip this step →
+                        {{ t('guidedSpeaking.skipStep') }}
                     </button>
                 </div>
 
                 <!-- Result -->
                 <div v-else class="mt-8">
                     <div class="rounded-xl bg-gray-50 p-4 text-left">
-                        <p class="text-xs text-gray-500">Your {{ currentRecord.inputMethod }} response:</p>
+                        <p class="text-xs text-gray-500">{{ t(currentRecord.inputMethod === 'voice' ? 'guidedSpeaking.yourVoiceResponse' : 'guidedSpeaking.yourTextResponse') }}</p>
                         <p class="mt-1 font-medium text-gray-900">{{ currentRecord.transcript }}</p>
                     </div>
 
                     <p v-if="currentRecord.score !== null" class="mt-3 text-sm" :class="currentRecord.score >= 80 ? 'text-green-600' : 'text-amber-600'">
-                        Transcript match: {{ currentRecord.score }}%
+                        {{ t('guidedSpeaking.transcriptMatch', { score: currentRecord.score }) }}
                         <span class="block text-xs text-gray-400">
-                            (how closely the speech recognizer's transcript matches the model sentence — not phoneme-level pronunciation scoring)
+                            {{ t('guidedSpeaking.transcriptMatchNote') }}
                         </span>
                     </p>
                     <p v-else class="mt-3 text-sm text-gray-600">
-                        Response captured. Open answers are practice attempts; use Conversation Tutor for contextual language feedback.
+                        {{ t('guidedSpeaking.openResponseCaptured') }}
                     </p>
 
                     <div class="mt-6 flex justify-center gap-3">
                         <button type="button" class="rounded-xl border px-5 py-3 text-gray-600 hover:bg-gray-100" @click="retry">
-                            Try again
+                            {{ t('guidedSpeaking.tryAgain') }}
                         </button>
                         <button type="button" class="btn-primary btn-lg" @click="nextStep">
-                            {{ stepIndex === activeTopic.steps.length - 1 ? 'Finish' : 'Next' }}
+                            {{ stepIndex === activeTopic.steps.length - 1 ? t('guidedSpeaking.finish') : t('guidedSpeaking.next') }}
                         </button>
                     </div>
                 </div>

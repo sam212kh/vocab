@@ -1,7 +1,16 @@
 import type { ImmersiveManifest, ImmersiveScenario } from '../types/immersive'
 
-export async function loadImmersiveManifest() {
-    const response = await fetch('/data/immersive/manifest.json', { cache: 'no-store' })
+/** In-memory, per-session cache — same fix as vocabulary.ts's loadManifest/loadLesson: static content, so re-fetching on every view mount is pure waste. */
+let manifestPromise: Promise<ImmersiveManifest['scenarios']> | null = null
+const scenarioCache = new Map<string, Promise<ImmersiveScenario>>()
+
+export function clearImmersiveContentCache(): void {
+    manifestPromise = null
+    scenarioCache.clear()
+}
+
+async function fetchImmersiveManifest() {
+    const response = await fetch('/data/immersive/manifest.json')
     if (!response.ok) throw new Error(`Could not load immersive scenarios (${response.status})`)
 
     const manifest = (await response.json()) as ImmersiveManifest
@@ -9,8 +18,19 @@ export async function loadImmersiveManifest() {
     return manifest.scenarios
 }
 
-export async function loadImmersiveScenario(id: string): Promise<ImmersiveScenario> {
-    const response = await fetch(`/data/immersive/${encodeURIComponent(id)}.json`, { cache: 'no-store' })
+export function loadImmersiveManifest(): Promise<ImmersiveManifest['scenarios']> {
+    if (!manifestPromise) {
+        manifestPromise = fetchImmersiveManifest().catch(error => {
+            manifestPromise = null
+            throw error
+        })
+    }
+
+    return manifestPromise
+}
+
+async function fetchImmersiveScenario(id: string): Promise<ImmersiveScenario> {
+    const response = await fetch(`/data/immersive/${encodeURIComponent(id)}.json`)
     if (!response.ok) throw new Error(`Could not load immersive scenario (${response.status})`)
 
     const scenario = (await response.json()) as ImmersiveScenario
@@ -18,6 +38,19 @@ export async function loadImmersiveScenario(id: string): Promise<ImmersiveScenar
         throw new Error(`Invalid immersive scenario: ${id}`)
     }
     return scenario
+}
+
+export function loadImmersiveScenario(id: string): Promise<ImmersiveScenario> {
+    const cached = scenarioCache.get(id)
+    if (cached) return cached
+
+    const pending = fetchImmersiveScenario(id).catch(error => {
+        scenarioCache.delete(id)
+        throw error
+    })
+
+    scenarioCache.set(id, pending)
+    return pending
 }
 
 export function nextDifficulty(current: number, independentSuccesses: number, recentFailures: number): number {

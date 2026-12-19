@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import AudioPlayer from './AudioPlayer.vue'
 import HardWordButton from '../vocabulary/HardWordButton.vue'
+import ReportMistakeButton from '../report/ReportMistakeButton.vue'
 import { getMeanings, formatMeaningsInline } from '../../services/vocabularyMeanings'
 import type { Example, SynonymSense } from '../../types/vocabulary'
 import type { HardWordSource } from '../../stores/hardWords'
@@ -54,6 +55,12 @@ const { t } = useLocale()
             <span v-if="pos" class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500">{{ pos }}</span>
             <AudioPlayer v-if="showAudio" :text="word" size="sm" :label="word" />
             <HardWordButton v-if="showSave" :word-id="surfaceForm || word" :meaning="meaning" :meanings="meanings.map(entry => entry.text)" :source="source" />
+            <ReportMistakeButton
+                compact
+                :content-id="surfaceForm || word"
+                :content-label="word"
+                content-context="vocabulary"
+            />
         </div>
 
         <p v-if="meanings.length" class="fa-text wrap-anywhere text-lg text-gray-900" lang="fa">{{ formatMeaningsInline(meanings) }}</p>
