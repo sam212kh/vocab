@@ -358,6 +358,7 @@ export function validateChatResponse(raw, lastLearnerMessage, feedbackMode) {
     corrections.push({
       original,
       corrected,
+      correctedPersian: str(item.correctedPersian, 500),
       natural: str(item.natural, 500),
       category: MISTAKE_CATEGORIES.includes(item.category) ? item.category : 'other',
       kind,
@@ -391,6 +392,7 @@ export function validateSummaryResponse(raw) {
     .map(item => ({
       original: str(item.original, 500),
       corrected: str(item.corrected, 500),
+      correctedPersian: str(item.correctedPersian, 500),
       category: MISTAKE_CATEGORIES.includes(item.category) ? item.category : 'other',
       kind: item.kind === 'error' ? 'error' : 'style',
       explanation: str(item.explanation, 1000),
@@ -1103,6 +1105,7 @@ export function validateLabAnswerResponse(raw, ctx) {
   const communicationRaw = raw.communication && typeof raw.communication === 'object' ? raw.communication : {}
 
   const naturalVersion = str(raw.naturalVersion, 4000)
+  const naturalVersionPersian = str(raw.naturalVersionPersian, 4000)
 
   if (!naturalVersion) return { ok: false, errors: ['missing "naturalVersion"'] }
   if (!LAB_STATUSES.includes(languageRaw.grammar)) return { ok: false, errors: ['missing or invalid "language.grammar"'] }
@@ -1196,6 +1199,7 @@ export function validateLabAnswerResponse(raw, ctx) {
       language,
       communication,
       naturalVersion,
+      naturalVersionPersian,
       alternatives,
       followUp: str(raw.followUp, 400),
     },

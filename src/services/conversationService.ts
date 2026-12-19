@@ -88,6 +88,7 @@ function mapCorrection(raw: unknown): ConversationCorrection | null {
     return {
         original: item.original,
         corrected: item.corrected,
+        correctedPersian: typeof item.correctedPersian === 'string' ? item.correctedPersian : '',
         natural: typeof item.natural === 'string' ? item.natural : '',
         category: (item.category as MistakeCategory) ?? 'other',
         kind: item.kind === 'error' ? 'error' : 'style',

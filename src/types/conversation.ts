@@ -18,6 +18,7 @@ export type FeedbackMode = 'natural' | 'gentle' | 'teacher'
 export interface ConversationCorrection {
     original: string
     corrected: string
+    correctedPersian: string
     natural: string
     category: MistakeCategory
     kind: MistakeKind

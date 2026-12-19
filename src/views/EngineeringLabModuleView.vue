@@ -27,6 +27,7 @@ import { useEngineeringLabStore, LAB_STEPS } from '../stores/engineeringLab'
 import { useLearnerProfileStore } from '../stores/learnerProfile'
 import { useLearningEvidenceStore } from '../stores/learningEvidence'
 import { usePerformanceStore } from '../stores/performance'
+import { useLabAnswerHistoryStore } from '../stores/labAnswerHistory'
 
 import type { LabStep } from '../stores/engineeringLab'
 import type { Exercise, ExerciseResult } from '../types/exercise'
@@ -43,6 +44,7 @@ const n = (value: number) => labNumber(value, isPersian.value)
 const lab = useEngineeringLabStore()
 const ledger = useLearningEvidenceStore()
 const performance = usePerformanceStore()
+const labAnswerHistory = useLabAnswerHistoryStore()
 const aiSettings = useAISettingsStore()
 const learnerProfile = useLearnerProfileStore()
 const recorder = useEvidenceRecorder()
@@ -283,6 +285,10 @@ async function submit(task: LabTask) {
     /* AI help (hint / model answer) is assistance exactly like the authored frame is. */
     const independent = state.assistance === null && classifyAssistance(state.text, { attempt: state.attempt, hintUsed: state.frameShown, seenCorrection: state.seenCorrection }) === 'none'
 
+    /* Every attempt is kept, oldest first within a task — a retry never overwrites a previous submission or its evaluation. */
+    const historySubmission = labAnswerHistory.addSubmission(`${moduleId.value}/${task.id}`, state.text, state.assistance, independent)
+    labAnswerHistory.addEvaluation(historySubmission.id, result.evaluation)
+
     const { evidence, performance: events } = evidenceForLabAnswer({
         moduleKey: topicKey.value,
         objectiveId: lesson.value?.objectives[0]?.id,
@@ -405,6 +411,19 @@ function finish() {
                     <p class="fa-text mt-1 rounded-xl bg-gray-50 p-3 text-sm text-gray-600" lang="fa">{{ task.promptPersian }}</p>
                     <p v-if="task.targetExpressions?.length" class="mt-3 text-xs text-gray-500">{{ t('lab.produce.useTargets') }}: <b dir="ltr">{{ task.targetExpressions.join(', ') }}</b></p>
 
+                    <details v-if="labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length" class="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm">
+                        <summary class="cursor-pointer select-none font-medium text-gray-600">{{ t('lab.produce.previousAttempts', { count: labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length }) }}</summary>
+                        <ul class="mt-2 space-y-2">
+                            <li v-for="attempt in labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`)" :key="attempt.id" class="border-t border-gray-200 pt-2 first:border-t-0 first:pt-0">
+                                <p class="text-xs text-gray-400">{{ new Date(attempt.submittedAt).toLocaleString(isPersian ? 'fa-IR-u-ca-gregory' : 'en-US') }} · {{ attempt.independent ? t('lab.produce.independent') : t('lab.produce.assisted') }}</p>
+                                <p class="text-gray-800" dir="ltr" lang="en">{{ attempt.text }}</p>
+                                <p v-if="attempt.evaluations.length" class="mt-0.5 text-xs font-medium" :class="attempt.evaluations[attempt.evaluations.length - 1].technical.verdict === 'correct' ? 'text-green-700' : attempt.evaluations[attempt.evaluations.length - 1].technical.verdict === 'incorrect' ? 'text-red-700' : 'text-amber-700'">
+                                    {{ t(`lab.fb.verdict.${attempt.evaluations[attempt.evaluations.length - 1].technical.verdict}`) }}
+                                </p>
+                            </li>
+                        </ul>
+                    </details>
+
                     <div class="mt-3 flex flex-wrap items-center gap-2">
                         <button
                             v-if="voiceSupported"
@@ -474,6 +493,7 @@ function finish() {
                             :model="stateFor(task).info.model"
                             :fallback-used="stateFor(task).info.fallbackUsed"
                             :can-retry="stateFor(task).attempt < MAX_ATTEMPTS"
+                            :report-content-id="`lab-answer:${moduleId}/${task.id}`"
                             @retry="retry(task)"
                         />
                     </template>

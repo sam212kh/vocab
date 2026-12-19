@@ -1,5 +1,7 @@
 import type { ContentMetadata, Example } from './vocabulary'
 import type { Exercise } from './exercise'
+import type { EvidenceAssistance } from './evidence'
+import type { LabAnswerEvaluation } from '../services/aiClient'
 
 /**
  * Software Engineering & AI Communication Lab — content + derived-state types.
@@ -314,4 +316,24 @@ export interface LabDailyState {
     /** Consecutive days completed, recomputed from `lastCompletedDay`, never incremented blindly. */
     streak: number
     lastCompletedDay: string | null
+}
+
+/**
+ * One free-text produce-step submission and its AI evaluations. Not a mastery claim — that
+ * still lives only in the Learning Evidence ledger — this is the literal history so the
+ * learner can review a previous answer and compare it with a later attempt. Mirrors
+ * types/writing.ts's WritingSubmission: a new attempt always appends a new submission, and a
+ * retried evaluation always appends to `evaluations`; neither ever overwrites what came before.
+ */
+export interface LabAnswerSubmission {
+    id: string
+    /** `${moduleId}/${taskId}` for a module task, or `daily/${itemId}` for a Daily Lab item. */
+    taskKey: string
+    text: string
+    submittedAt: number
+    /** Explicit help used before this attempt, if any; never treated as independent mastery. */
+    assistance: EvidenceAssistance | null
+    /** Whether this specific attempt counted as independent production (see services/productionAssistance.ts). */
+    independent: boolean
+    evaluations: LabAnswerEvaluation[]
 }

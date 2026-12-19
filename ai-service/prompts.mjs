@@ -169,6 +169,7 @@ const CHAT_SCHEMA = `Respond with ONLY a single JSON object, no markdown fences:
     {
       "original": string,          // VERBATIM phrase/sentence from the learner's last message
       "corrected": string,
+      "correctedPersian": string,  // Persian translation of "corrected", so the learner sees what it means
       "natural": string,           // more natural phrasing, or "" if the correction already is
       "category": string,          // one of the allowed categories
       "kind": "error" | "style",
@@ -238,8 +239,8 @@ export function buildConversationPrompt({ messages, mode, scenario, difficulty, 
     FEEDBACK_MODE_INSTRUCTIONS[feedbackMode] ?? FEEDBACK_MODE_INSTRUCTIONS.gentle,
     CHAT_SCHEMA,
     explanationLanguage === 'english'
-      ? 'Write correction explanations in English; set "explanationPersian" to "".'
-      : 'Fill "explanationPersian" with a clear Persian (Farsi) explanation for every correction.',
+      ? 'Write correction explanations in English; set "explanationPersian" and "correctedPersian" to "".'
+      : 'Fill "explanationPersian" with a clear Persian (Farsi) explanation for every correction, and "correctedPersian" with the Persian translation of "corrected".',
     conversationLearnerBlock(learner),
   ].filter(Boolean).join('\n\n')
 
@@ -262,7 +263,7 @@ const SUMMARY_SCHEMA = `Respond with ONLY a single JSON object:
   "strengths": [ string ],           // up to 3 communication strengths actually shown
   "improvements": [ string ],        // up to 3 areas needing work, most important first
   "corrections": [                   // up to 5 MOST IMPORTANT corrections from the whole conversation
-    { "original": string, "corrected": string, "category": string, "kind": "error" | "style", "explanation": string, "explanationPersian": string }
+    { "original": string, "corrected": string, "correctedPersian": string, "category": string, "kind": "error" | "style", "explanation": string, "explanationPersian": string }
   ],
   "usefulExpressions": [             // up to 5 natural expressions worth remembering (from the conversation or near-misses)
     { "expression": string, "meaning": string, "meaningPersian": string }
@@ -572,6 +573,7 @@ const LAB_ANSWER_SCHEMA = `Respond with ONLY a single JSON object, no markdown f
     "notes": [string]            // max 3 short notes on HOW the point was communicated
   },
   "naturalVersion": string,      // the learner's OWN content, said the way a fluent engineer would say it
+  "naturalVersionPersian": string, // Persian translation of "naturalVersion"
   "alternatives": [ { "instead_of": string, "try": string } ],  // max 4 phrasing options
   "followUp": string             // ONE question a teammate or interviewer would ask next; "" if none fits
 }
@@ -608,7 +610,7 @@ Absolute rules:
       : '',
     explanationLanguage === 'english'
       ? 'Write explanations in English; set every Persian field to "".'
-      : 'Fill "explanationPersian" and "whyPersian" with clear Persian (Farsi).',
+      : 'Fill "explanationPersian", "whyPersian", and "naturalVersionPersian" with clear Persian (Farsi).',
     learner?.selfReportedLevel
       ? `Learner English level (self-reported, unverified): ${learner.selfReportedLevel}. Keep suggestions reachable; do not lower the TECHNICAL bar because of it.`
       : '',

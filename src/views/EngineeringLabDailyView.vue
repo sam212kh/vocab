@@ -366,6 +366,7 @@ const verdictLabel = (verdict: string) =>
                 :model="answerResult.model"
                 :fallback-used="answerResult.fallbackUsed"
                 :can-retry="true"
+                :report-content-id="`lab-answer:daily/${item?.id ?? 'unknown'}`"
                 @retry="retry"
             />
 

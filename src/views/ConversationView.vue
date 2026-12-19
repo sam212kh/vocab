@@ -871,6 +871,9 @@ onMounted(async () => {
                         >
                             <p class="text-gray-500 line-through decoration-red-300">{{ correction.original }}</p>
                             <p class="font-medium text-gray-900">{{ correction.corrected }}</p>
+                            <p v-if="correction.correctedPersian" class="rounded bg-gray-50 p-1.5 text-gray-700" dir="rtl">
+                                {{ correction.correctedPersian }}
+                            </p>
                             <p class="mt-1 text-gray-600">{{ correction.explanation }}</p>
                             <p v-if="correction.explanationPersian" class="mt-1 rounded bg-gray-50 p-1.5 text-gray-600" dir="rtl">
                                 {{ correction.explanationPersian }}

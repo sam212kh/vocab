@@ -10,7 +10,10 @@ export type ContentReportCategory =
     | 'meaning'
     | 'example'
     | 'grammar'
+    | 'vocabulary'
     | 'exercise'
+    | 'technical'
+    | 'unnatural'
     | 'audio'
     | 'other'
 
@@ -24,7 +27,10 @@ export const CONTENT_REPORT_CATEGORIES: ContentReportCategoryOption[] = [
     { value: 'meaning', label: 'معنی یا توضیح نادرست است' },
     { value: 'example', label: 'مثال نامناسب یا نادرست است' },
     { value: 'grammar', label: 'توضیح گرامری نادرست است' },
+    { value: 'vocabulary', label: 'انتخاب واژه نادرست یا نامناسب است' },
     { value: 'exercise', label: 'تمرین یا سؤال دارای اشکال است' },
+    { value: 'technical', label: 'توضیح فنی نادرست است' },
+    { value: 'unnatural', label: 'انگلیسی غیرطبیعی یا نچرال نیست' },
     { value: 'audio', label: 'مشکل در تلفظ یا صدا' },
     { value: 'other', label: 'مورد دیگر' },
 ]

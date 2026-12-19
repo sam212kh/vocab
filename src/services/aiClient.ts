@@ -396,6 +396,7 @@ export interface LabAnswerEvaluation {
         met: boolean
     }
     naturalVersion: string
+    naturalVersionPersian: string
     alternatives: { insteadOf: string; try: string }[]
     followUp: string
 }

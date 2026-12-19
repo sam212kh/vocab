@@ -5,7 +5,9 @@ import { requestAssist } from '../../services/conversationService'
 import { describeAIError } from '../../services/aiErrorMessages'
 import { useSavedExpressionsStore } from '../../stores/savedExpressions'
 import { useConversationsStore } from '../../stores/conversations'
+import { useLocale } from '../../services/locale'
 import SpeechButton from '../ui/SpeechButton.vue'
+import ReportMistakeButton from '../report/ReportMistakeButton.vue'
 
 import type { ConversationMessage } from '../../types/conversation'
 
@@ -16,6 +18,7 @@ const props = defineProps<{
 
 const savedExpressionsStore = useSavedExpressionsStore()
 const conversationsStore = useConversationsStore()
+const { t } = useLocale()
 
 const showActions = ref(false)
 const showCorrections = ref(true)
@@ -97,17 +100,23 @@ function saveExpression() {
 
                 <template v-if="showActions">
                     <button type="button" class="rounded px-1.5 py-0.5 text-gray-500 hover:bg-gray-100" :disabled="assistLoading" @click="translate">
-                        ترجمه
+                        {{ t('conversation.translate') }}
                     </button>
                     <button type="button" class="rounded px-1.5 py-0.5 text-gray-500 hover:bg-gray-100" :disabled="assistLoading" @click="assist('explain')">
-                        Explain
+                        {{ t('conversation.explain') }}
                     </button>
                     <button type="button" class="rounded px-1.5 py-0.5 text-gray-500 hover:bg-gray-100" :disabled="assistLoading" @click="assist('simplify')">
-                        Simpler
+                        {{ t('conversation.simpler') }}
                     </button>
                     <button type="button" class="rounded px-1.5 py-0.5 text-gray-500 hover:bg-gray-100" @click="saveExpression">
-                        ☆ Save
+                        ☆ {{ t('conversation.save') }}
                     </button>
+                    <ReportMistakeButton
+                        :content-id="`conversation:${sessionId}:${message.id}`"
+                        :content-label="message.text"
+                        content-context="conversation"
+                        compact
+                    />
                 </template>
 
                 <span v-if="assistLoading" class="text-gray-400">…</span>
@@ -131,7 +140,7 @@ function saveExpression() {
                     @click="showCorrections = !showCorrections"
                 >
                     {{ showCorrections ? '▾' : '▸' }} {{ message.corrections.length }}
-                    {{ message.corrections.length === 1 ? 'correction' : 'corrections' }}
+                    {{ message.corrections.length === 1 ? t('conversation.correction') : t('conversation.corrections') }}
                 </button>
 
                 <div v-if="showCorrections" class="mt-1 space-y-2">
@@ -145,7 +154,7 @@ function saveExpression() {
                             <span
                                 class="rounded-full px-1.5 py-0.5 font-medium"
                                 :class="correction.kind === 'error' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'"
-                            >{{ correction.kind === 'error' ? 'error' : 'style' }}</span>
+                            >{{ correction.kind === 'error' ? t('conversation.errorKind') : t('conversation.styleKind') }}</span>
                             <span class="text-gray-400">{{ correction.category }}</span>
                         </div>
 
@@ -154,8 +163,11 @@ function saveExpression() {
                             <span dir="ltr">{{ correction.corrected }}</span>
                             <SpeechButton :text="correction.corrected" lang="en-US" />
                         </p>
+                        <p v-if="correction.correctedPersian" class="mt-1 rounded bg-white/60 p-1.5 text-gray-700" dir="rtl">
+                            {{ correction.correctedPersian }}
+                        </p>
                         <p v-if="correction.natural && correction.natural !== correction.corrected" class="flex items-center gap-1.5 text-gray-600">
-                            <span class="text-xs text-gray-400">more natural:</span>
+                            <span class="text-xs text-gray-400">{{ t('conversation.moreNatural') }}</span>
                             <span dir="ltr">{{ correction.natural }}</span>
                             <SpeechButton :text="correction.natural" lang="en-US" />
                         </p>
@@ -165,9 +177,15 @@ function saveExpression() {
                             {{ correction.explanationPersian }}
                         </p>
                         <p v-if="correction.example" class="mt-1 flex items-center gap-1.5 text-xs text-gray-400">
-                            <span dir="ltr">e.g. {{ correction.example }}</span>
+                            <span dir="ltr">{{ t('conversation.example') }} {{ correction.example }}</span>
                             <SpeechButton :text="correction.example" lang="en-US" />
                         </p>
+                        <ReportMistakeButton
+                            :content-id="`conversation-correction:${sessionId}:${message.id}:${index}`"
+                            :content-label="correction.corrected"
+                            content-context="conversation"
+                            compact
+                        />
                     </div>
                 </div>
             </div>

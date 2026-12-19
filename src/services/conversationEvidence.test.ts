@@ -8,6 +8,7 @@ function correction(overrides: Partial<ConversationCorrection> = {}): Conversati
     return {
         original: 'I am working here since five years.',
         corrected: 'I have been working here for five years.',
+        correctedPersian: '',
         natural: '',
         category: 'tense',
         kind: 'error',
