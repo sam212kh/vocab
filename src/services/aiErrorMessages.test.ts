@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { AIClientError, type AIClientErrorCode } from './aiClient'
 import { describeAIError } from './aiErrorMessages'
+import { setLocale } from './locale'
 
 const CODES: AIClientErrorCode[] = [
     'unreachable', 'timeout', 'model-unavailable', 'auth', 'rate-limited',
@@ -39,5 +40,20 @@ describe('describeAIError', () => {
         expect(describeAIError(new TypeError(LEAKY))).toBe('Something went wrong. Please retry.')
         expect(describeAIError(LEAKY)).not.toContain('/opt/')
         expect(describeAIError(null)).toBe('Something went wrong. Please retry.')
+    })
+
+    it('every code and the generic fallback have a real Persian message, not a leftover English string', () => {
+        setLocale('fa')
+
+        try {
+            for (const code of [...CODES, 'brand-new-code' as AIClientErrorCode]) {
+                const message = describeAIError(new AIClientError(code, LEAKY))
+
+                expect(message.length).toBeGreaterThan(5)
+                expect(message).not.toMatch(/[A-Za-z]{4,}/)
+            }
+        } finally {
+            setLocale('en')
+        }
     })
 })

@@ -27,9 +27,10 @@ export function stopPersianPronunciation(): void {
 }
 
 export function playPersianPronunciation(
-    word: string
+    word: string,
+    signal?: AbortSignal
 ): Promise<void> {
-    return speakAsync(word, 'fa-IR', { provider: 'neural', voice: getPersianSpeechVoice() }).then(ok => {
+    return speakAsync(word, 'fa-IR', { provider: 'neural', voice: getPersianSpeechVoice(), signal }).then(ok => {
         if (!ok) throw new Error('Persian Piper audio is unavailable.')
     })
 }

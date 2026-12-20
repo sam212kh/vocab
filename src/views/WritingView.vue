@@ -331,7 +331,7 @@ onMounted(async () => {
                         </span>
                     </div>
                     <p class="mt-2 text-xs text-gray-400">
-                        {{ prompt.promptType }}
+                        {{ t(`writing.type.${prompt.promptType}`) }}
                         <span v-if="prompt.estimatedDuration"> · ~{{ prompt.estimatedDuration }} min</span>
                         <span v-if="writingHistoryStore.getSubmissionsForPrompt(prompt.id).length">
                             · {{ writingHistoryStore.getSubmissionsForPrompt(prompt.id).length }} written
@@ -514,6 +514,7 @@ onMounted(async () => {
                     v-if="evaluation"
                     :evaluation="evaluation"
                     :original-text="draft"
+                    :prompt-id="activePrompt.id"
                 />
 
                 <div v-if="activePrompt.exampleResponse">
@@ -563,6 +564,7 @@ onMounted(async () => {
                             <WritingFeedback
                                 :evaluation="item.evaluations[item.evaluations.length - 1]"
                                 :original-text="item.text"
+                                :prompt-id="item.promptId"
                             />
                         </div>
                     </details>

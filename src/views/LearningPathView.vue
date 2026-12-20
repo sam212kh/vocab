@@ -5,19 +5,32 @@ import { useRouter } from 'vue-router'
 import PageHeader from '../components/ui/PageHeader.vue'
 import RoadmapTimeline from '../components/journey/RoadmapTimeline.vue'
 import { buildRoadmap, currentRoadmapStage } from '../services/roadmap'
-import { loadManifest } from '../services/vocabulary'
-import type { CourseManifest } from '../types/vocabulary'
+import { loadManifest, loadLesson } from '../services/vocabulary'
+import type { CourseManifest, Word } from '../types/vocabulary'
 import { useJourneyStore } from '../stores/journey'
 import { useSkillProfileStore } from '../stores/skillProfile'
+import { useWordProgressStore } from '../stores/wordProgress'
+import { useLearningEvidenceStore } from '../stores/learningEvidence'
 import { PLACEMENT_SKILLS } from '../services/placementSummary'
 import { useLocale } from '../services/locale'
 import { loadGrammarManifest } from '../services/grammarContent'
 import { nextGrammarLesson } from '../services/grammarCurriculum'
 import { useGrammarProgressStore } from '../stores/grammarProgress'
+import { loadSpeakingManifest } from '../services/speakingContent'
+import { useSpeakingProgressStore } from '../stores/speakingProgress'
+import { loadWritingManifest } from '../services/writingContent'
+import { useWritingHistoryStore } from '../stores/writingHistory'
+import { loadReadingManifest } from '../services/readingContent'
+import { loadListeningManifest } from '../services/listeningContent'
+import { useContentProgressStore } from '../stores/contentProgress'
+import { guidedStepStatuses, lessonComplete } from '../services/guidedLearning'
 import { SKILL_NAMES } from '../types/skillProfile'
 import type { CefrLevel } from '../types/cefr'
 import { buildPersonalizedPath } from '../services/personalizedPath'
 import type { CandidateLevel, PathCandidate } from '../services/personalizedPath'
+
+/** Levels a learner can actually choose to start from — excludes C2, which has no course or assessment content anywhere (Stage 8 §8). */
+const SELECTABLE_START_LEVELS: CefrLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1']
 
 const CEFR_SINGLE: CefrLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 
@@ -30,12 +43,23 @@ function bandOf(label: string | undefined): CandidateLevel {
 const router = useRouter()
 const journeyStore = useJourneyStore()
 const skillProfileStore = useSkillProfileStore()
+const wordProgressStore = useWordProgressStore()
+const evidenceStore = useLearningEvidenceStore()
 const { t } = useLocale()
 const grammarProgressStore = useGrammarProgressStore()
+const speakingProgressStore = useSpeakingProgressStore()
+const writingHistoryStore = useWritingHistoryStore()
+const contentProgressStore = useContentProgressStore()
 const pathStart = ref<CefrLevel>('A1')
 
 const courses = ref<CourseManifest[]>([])
 const grammarManifest = ref<Awaited<ReturnType<typeof loadGrammarManifest>> | null>(null)
+const speakingManifest = ref<Awaited<ReturnType<typeof loadSpeakingManifest>> | null>(null)
+const writingManifest = ref<Awaited<ReturnType<typeof loadWritingManifest>> | null>(null)
+const readingManifest = ref<Awaited<ReturnType<typeof loadReadingManifest>> | null>(null)
+const listeningManifest = ref<Awaited<ReturnType<typeof loadListeningManifest>> | null>(null)
+/** `${courseId}:${lessonId}` → that lesson's words, loaded via the same cached loadLesson() CourseView.vue uses. */
+const lessonWordsByKey = ref<Record<string, Word[]>>({})
 
 onMounted(async () => {
     try {
@@ -48,6 +72,34 @@ onMounted(async () => {
     } catch {
         grammarManifest.value = null
     }
+    try {
+        speakingManifest.value = await loadSpeakingManifest()
+    } catch {
+        speakingManifest.value = null
+    }
+    try {
+        writingManifest.value = await loadWritingManifest()
+    } catch {
+        writingManifest.value = null
+    }
+    try {
+        readingManifest.value = await loadReadingManifest()
+    } catch {
+        readingManifest.value = null
+    }
+    try {
+        listeningManifest.value = await loadListeningManifest()
+    } catch {
+        listeningManifest.value = null
+    }
+    const entries = await Promise.all(courses.value.flatMap(course => course.lessons.map(async lesson => {
+        try {
+            return [`${course.id}:${lesson.id}`, await loadLesson(lesson)] as const
+        } catch {
+            return [`${course.id}:${lesson.id}`, []] as const
+        }
+    })))
+    lessonWordsByKey.value = Object.fromEntries(entries)
 })
 
 const nextGrammar = computed(() => grammarManifest.value
@@ -84,6 +136,58 @@ const guidedCourse = computed(() => courses.value.find(course => course.id === '
 
 const recommendedStart = computed<CefrLevel>(() => skillProfileStore.profile.assessedOverall?.level ?? skillProfileStore.profile.skills.grammar.assessed?.level ?? 'A1')
 
+/**
+ * Real completion signal reused from CourseView.vue's own logic (same
+ * guidedStepStatuses/lessonComplete call), not a new scoring model —
+ * fixes Stage 8 §8 item 9 (completed lessons were previously always
+ * re-shown as new because this view hardcoded empty arrays here).
+ */
+const completedVocabLessonIds = computed(() => {
+    const ids: string[] = []
+    for (const course of courses.value) {
+        for (const lesson of course.lessons) {
+            const words = lessonWordsByKey.value[`${course.id}:${lesson.id}`] ?? []
+            if (!words.length) continue
+            const statuses = guidedStepStatuses(
+                words,
+                wordProgressStore.progress.filter(item => item.courseId === course.id && item.lessonId === lesson.id),
+                key => evidenceStore.summaryFor(key),
+            )
+            if (lessonComplete(statuses)) ids.push(`vocab:${course.id}:${lesson.id}`)
+        }
+    }
+    return ids
+})
+
+/** Grammar topics the existing SM-2 tracker already calls 'mastered' — same signal GrammarView uses, not a new one. */
+const masteredGrammarTopicIds = computed(() => grammarProgressStore.progress
+    .filter(item => item.status === 'mastered')
+    .map(item => `grammar:${item.topicId}`))
+
+/** Speaking topics GuidedSpeakingView already marks completedAt on — same signal it shows as a completed badge (Stage 8.1 §8). */
+const completedSpeakingTopicIds = computed(() => (speakingManifest.value?.topics ?? [])
+    .filter(topic => speakingProgressStore.forTopic(topic.id)?.completedAt)
+    .map(topic => `speaking:${topic.id}`))
+
+/**
+ * A writing prompt counts as done once it has a real AI-evaluated submission
+ * — never on a draft or a failed/pending attempt (Stage 9 Final §7). This is
+ * path-progress only (lets the slot stop being "next"), the same role
+ * completedSpeakingTopicIds plays above; it is NOT the independent/assisted
+ * evidence distinction, which stays owned by writingEvidence.ts untouched.
+ */
+const completedWritingPromptIds = computed(() => (writingManifest.value?.prompts ?? [])
+    .filter(prompt => writingHistoryStore.getSubmissionsForPrompt(prompt.id).some(submission => submission.evaluations.length > 0))
+    .map(prompt => `writing:${prompt.id}`))
+
+/** A passage/activity is done once contentProgress has actually seen it through to 'completed' — never merely opened (Stage 9 Final §7). */
+const completedReadingPassageIds = computed(() => (readingManifest.value?.passages ?? [])
+    .filter(passage => contentProgressStore.statusFor('reading', passage.id) === 'completed')
+    .map(passage => `reading:${passage.id}`))
+const completedListeningActivityIds = computed(() => (listeningManifest.value?.activities ?? [])
+    .filter(activity => contentProgressStore.statusFor('listening', activity.id) === 'completed')
+    .map(activity => `listening:${activity.id}`))
+
 const personalizedPath = computed(() => {
     const candidates: PathCandidate[] = courses.value.flatMap(course => course.lessons.map(lesson => ({
         id: `vocab:${course.id}:${lesson.id}`,
@@ -102,6 +206,42 @@ const personalizedPath = computed(() => {
             route: '/grammar',
         })
     }
+    if (speakingManifest.value) {
+        for (const topic of speakingManifest.value.topics) candidates.push({
+            id: `speaking:${topic.id}`,
+            skill: 'speaking' as const,
+            level: bandOf(topic.cefrLevel),
+            title: topic.title,
+            route: '/guided-speaking',
+        })
+    }
+    if (writingManifest.value) {
+        for (const prompt of writingManifest.value.prompts) candidates.push({
+            id: `writing:${prompt.id}`,
+            skill: 'writing' as const,
+            level: bandOf(prompt.cefrLevel),
+            title: prompt.title,
+            route: '/writing',
+        })
+    }
+    if (readingManifest.value) {
+        for (const passage of readingManifest.value.passages) candidates.push({
+            id: `reading:${passage.id}`,
+            skill: 'reading' as const,
+            level: bandOf(passage.cefrLevel),
+            title: passage.title,
+            route: '/reading',
+        })
+    }
+    if (listeningManifest.value) {
+        for (const activity of listeningManifest.value.activities) candidates.push({
+            id: `listening:${activity.id}`,
+            skill: 'listening' as const,
+            level: bandOf(activity.cefrLevel),
+            title: activity.title,
+            route: '/listening',
+        })
+    }
     const selected = skillProfileStore.profile.learningStart ?? { level: pathStart.value, mode: 'manual' as const, chosenAt: Date.now() }
     return buildPersonalizedPath({
         learningStart: selected,
@@ -112,8 +252,14 @@ const personalizedPath = computed(() => {
             weaknesses: skillProfileStore.profile.skills[skill].weaknesses,
         })),
         candidates,
-        completedIds: [],
-        masteredIds: [],
+        completedIds: [
+            ...completedVocabLessonIds.value,
+            ...completedSpeakingTopicIds.value,
+            ...completedWritingPromptIds.value,
+            ...completedReadingPassageIds.value,
+            ...completedListeningActivityIds.value,
+        ],
+        masteredIds: masteredGrammarTopicIds.value,
     })
 })
 
@@ -156,7 +302,7 @@ function bandsOf(label: string | undefined): string[] {
                 <label class="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm">
                     <span>Choose level</span>
                     <select class="field min-h-10 py-1" :value="skillProfileStore.profile.learningStart?.level ?? pathStart" @change="chooseStart('manual', ($event.target as HTMLSelectElement).value as CefrLevel)">
-                        <option v-for="level in CEFR_BANDS" :key="level" :value="level">{{ level }}</option>
+                        <option v-for="level in SELECTABLE_START_LEVELS" :key="level" :value="level">{{ level }}</option>
                     </select>
                 </label>
             </div>
@@ -171,7 +317,7 @@ function bandsOf(label: string | undefined): string[] {
                     </div>
                     <RouterLink v-if="personalizedPath.next.find(item => item.skill === skill)" :to="personalizedPath.next.find(item => item.skill === skill)!.route" class="btn-primary">Continue</RouterLink>
                 </div>
-                <p v-if="!personalizedPath.bySkill[skill].length" class="mt-3 text-sm text-gray-500">No mapped content yet; evidence remains unassessed.</p>
+                <p v-if="!personalizedPath.bySkill[skill].length" class="mt-3 text-sm text-gray-500">{{ t('learningPath.noMappedContent') }}</p>
                 <ul v-else class="mt-3 space-y-2">
                     <li v-for="item in personalizedPath.bySkill[skill].slice(0, 4)" :key="item.id" class="flex items-center justify-between gap-3 rounded-lg bg-gray-50 px-3 py-2 text-sm">
                         <span>{{ item.title }}</span><span class="chip">{{ t('roadmap.levelStatus', { level: item.level, status: t(`roadmap.status.${item.status}`) }) }}</span>

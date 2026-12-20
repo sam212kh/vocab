@@ -93,11 +93,11 @@ describe('interviewHistory store', () => {
 
         const first = store.addAttempt({
             questionId: 'gen-01', question: 'Tell me about yourself.', answer: 'My original answer text.',
-            answerMode: 'text', mockSessionId: null,
+            answerMode: 'text', mockSessionId: null, assistance: 'independent',
         })
         store.addAttempt({
             questionId: 'gen-01', question: 'Tell me about yourself.', answer: 'A second attempt.',
-            answerMode: 'voice', mockSessionId: null,
+            answerMode: 'voice', mockSessionId: null, assistance: 'independent',
         })
 
         store.setEvaluation(first.id, {
@@ -115,9 +115,9 @@ describe('interviewHistory store', () => {
     it('groups mock-interview answers by session', () => {
         const store = useInterviewHistoryStore()
 
-        store.addAttempt({ questionId: 'mock-1', question: 'Q1', answer: 'A1', answerMode: 'text', mockSessionId: 'mock-1' })
-        store.addAttempt({ questionId: 'mock-1', question: 'Q2', answer: 'A2', answerMode: 'text', mockSessionId: 'mock-1' })
-        store.addAttempt({ questionId: 'gen-01', question: 'Q', answer: 'A', answerMode: 'text', mockSessionId: null })
+        store.addAttempt({ questionId: 'mock-1', question: 'Q1', answer: 'A1', answerMode: 'text', mockSessionId: 'mock-1', assistance: 'independent' })
+        store.addAttempt({ questionId: 'mock-1', question: 'Q2', answer: 'A2', answerMode: 'text', mockSessionId: 'mock-1', assistance: 'independent' })
+        store.addAttempt({ questionId: 'gen-01', question: 'Q', answer: 'A', answerMode: 'text', mockSessionId: null, assistance: 'independent' })
 
         expect(store.forMockSession('mock-1')).toHaveLength(2)
     })

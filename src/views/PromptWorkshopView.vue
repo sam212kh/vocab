@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import StateBlock from '../components/ui/StateBlock.vue'
 import SpeechButton from '../components/ui/SpeechButton.vue'
+import ReportMistakeButton from '../components/report/ReportMistakeButton.vue'
 import { sendPromptEvaluation } from '../services/aiClient'
 import { resolveExplanationLanguage } from '../services/conversationService'
 import { loadPromptChallenge, loadPromptManifest } from '../services/engineeringLabContent'
@@ -250,7 +251,15 @@ function showReference() {
             <section v-if="evaluation && progress" class="surface p-5" aria-labelledby="pw-results">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <h2 id="pw-results" class="text-lg font-semibold text-gray-900">{{ t('lab.pw.results') }}</h2>
-                    <p class="text-xs text-gray-500">{{ t('lab.pw.attempt', { n: n(progress.attempts) }) }}</p>
+                    <div class="flex items-center gap-2">
+                        <p class="text-xs text-gray-500">{{ t('lab.pw.attempt', { n: n(progress.attempts) }) }}</p>
+                        <ReportMistakeButton
+                            :content-id="`prompt-workshop:${challengeId}:${attempt?.submissions.length ?? 0}`"
+                            content-label="prompt workshop evaluation"
+                            content-context="prompt-workshop"
+                            compact
+                        />
+                    </div>
                 </div>
 
                 <p v-if="evaluation.needsHumanCheck" class="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">{{ t('lab.pw.needsCheck') }}</p>

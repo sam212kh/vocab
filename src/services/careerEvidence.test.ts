@@ -23,7 +23,7 @@ const ISSUE = { original: 'I am work here', corrected: 'I work here', category: 
 describe('evidenceForInterviewAnswer', () => {
     it('typed answers NEVER create speaking evidence', () => {
         const events = evidenceForInterviewAnswer({
-            questionId: 'gen-01', answerMode: 'text', voiceConfidence: null, evaluation: evaluation(),
+            questionId: 'gen-01', answerMode: 'text', voiceConfidence: null, evaluation: evaluation(), assistance: 'independent',
         })
 
         expect(events.some(event => event.skill === 'speaking')).toBe(false)
@@ -31,7 +31,7 @@ describe('evidenceForInterviewAnswer', () => {
 
     it('voice answers create exactly one speaking event with recognizer confidence', () => {
         const events = evidenceForInterviewAnswer({
-            questionId: 'gen-01', answerMode: 'voice', voiceConfidence: 0.82, evaluation: evaluation(),
+            questionId: 'gen-01', answerMode: 'voice', voiceConfidence: 0.82, evaluation: evaluation(), assistance: 'independent',
         })
 
         const speaking = events.filter(event => event.skill === 'speaking')
@@ -43,10 +43,10 @@ describe('evidenceForInterviewAnswer', () => {
     it('language issues produce an incorrect grammar event; a clean answer produces a correct one', () => {
         const withIssue = evidenceForInterviewAnswer({
             questionId: 'q', answerMode: 'text', voiceConfidence: null,
-            evaluation: evaluation({ languageIssues: [ISSUE] }),
+            evaluation: evaluation({ languageIssues: [ISSUE] }), assistance: 'independent',
         })
         const clean = evidenceForInterviewAnswer({
-            questionId: 'q', answerMode: 'text', voiceConfidence: null, evaluation: evaluation(),
+            questionId: 'q', answerMode: 'text', voiceConfidence: null, evaluation: evaluation(), assistance: 'independent',
         })
 
         expect(withIssue.find(e => e.skill === 'grammar')!.result).toBe('incorrect')
@@ -60,6 +60,7 @@ describe('evidenceForInterviewAnswer', () => {
                 contentSuggestions: ['Add a concrete example', 'State the result'],
                 dimensions: [{ dimension: 'structure', kind: 'content', assessment: 'Thin', suggestion: 'Use STAR' }],
             }),
+            assistance: 'independent',
         })
 
         expect(events.find(e => e.skill === 'grammar')!.result).toBe('correct')
@@ -68,5 +69,19 @@ describe('evidenceForInterviewAnswer', () => {
 
     it('hasContentWeakness is false for a fully clean evaluation', () => {
         expect(hasContentWeakness(evaluation())).toBe(false)
+    })
+
+    it('a model-assisted or unknown-assistance attempt produces no performance events at all (Stage 9 Final §5)', () => {
+        const modelAssisted = evidenceForInterviewAnswer({
+            questionId: 'q', answerMode: 'voice', voiceConfidence: 0.9,
+            evaluation: evaluation({ languageIssues: [ISSUE] }), assistance: 'model',
+        })
+        const unknown = evidenceForInterviewAnswer({
+            questionId: 'q', answerMode: 'voice', voiceConfidence: 0.9,
+            evaluation: evaluation({ languageIssues: [ISSUE] }), assistance: 'unknown',
+        })
+
+        expect(modelAssisted).toEqual([])
+        expect(unknown).toEqual([])
     })
 })

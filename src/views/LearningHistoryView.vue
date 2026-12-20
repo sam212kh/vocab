@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 import PageHeader from '../components/ui/PageHeader.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
@@ -7,6 +7,7 @@ import AudioPlayer from '../components/learn/AudioPlayer.vue'
 
 import { useLearningEvidenceStore } from '../stores/learningEvidence'
 import { useWritingHistoryStore } from '../stores/writingHistory'
+import { useLabAnswerHistoryStore } from '../stores/labAnswerHistory'
 
 import {
     buildLearningHistory,
@@ -25,6 +26,7 @@ import { labNumber } from '../services/labLocale'
 
 const ledger = useLearningEvidenceStore()
 const writingHistoryStore = useWritingHistoryStore()
+const labAnswerHistoryStore = useLabAnswerHistoryStore()
 const { t, locale, isPersian } = useLocale()
 
 const promptTitles = ref<Record<string, string>>({})
@@ -78,10 +80,59 @@ function resetFilters() {
     untilDate.value = ''
 }
 
-/* Indicators are computed from the full ledger, not the current filter selection — a filtered-down table should not quietly distort the headline numbers. */
-const accuracy = computed(() => overallAccuracy(allRows.value))
-const firstAttempt = computed(() => firstAttemptAccuracy(allRows.value))
-const independence = computed(() => summarizeIndependence(allRows.value))
+/* Ordering and filters stay exactly as computed above — pagination only limits how many
+ * of the already-filtered, already-ordered rows get rendered at once. */
+const PAGE_SIZE = 50
+const visibleCount = ref(PAGE_SIZE)
+const pagedRows = computed(() => filteredRows.value.slice(0, visibleCount.value))
+const hasMoreRows = computed(() => filteredRows.value.length > visibleCount.value)
+
+watch([bucketFilter, skillFilter, resultFilter, independenceFilter, repeatedOnly, sinceDate, untilDate], () => {
+    visibleCount.value = PAGE_SIZE
+})
+
+function loadMoreRows() {
+    visibleCount.value += PAGE_SIZE
+}
+
+/* Separate, read-only list of the learner's own Engineering Lab written/spoken answers.
+ * Deliberately NOT merged into allRows/overallAccuracy: each submission here already has a
+ * matching concept/objective entry in the evidence ledger, counted once in the Professional
+ * accuracy above. Listing the raw submissions here too would not change any score — this is
+ * for reading back what was written, not a second scored view of the same event. */
+const labAnswerSubmissions = computed(() => labAnswerHistoryStore.allSubmissions())
+const labAnswerVisibleCount = ref(PAGE_SIZE)
+const pagedLabAnswerSubmissions = computed(() => labAnswerSubmissions.value.slice(0, labAnswerVisibleCount.value))
+const hasMoreLabAnswers = computed(() => labAnswerSubmissions.value.length > labAnswerVisibleCount.value)
+
+function loadMoreLabAnswers() {
+    labAnswerVisibleCount.value += PAGE_SIZE
+}
+
+function labAnswerIndependenceLabel(submission: { independent: boolean; assistance: 'hint' | 'model' | null }) {
+    if (submission.independent) return t('history.independence.independent')
+    return submission.assistance === 'model' ? t('history.independence.model') : t('history.independence.hint')
+}
+
+/*
+ * Indicators are computed from the full ledger, not the current filter
+ * selection — a filtered-down table should not quietly distort the headline
+ * numbers. But 'language' and 'professional' are fundamentally different
+ * evidence types (vocabulary/grammar correctness vs. Engineering Lab
+ * technical-accuracy/communication verdicts) and must never be blended into
+ * one score (Stage 8 §6), so headline stats are always split by bucket,
+ * never combined, regardless of the bucket filter above.
+ */
+const languageRows = computed(() => filterHistory(allRows.value, { bucket: 'language' }))
+const professionalRows = computed(() => filterHistory(allRows.value, { bucket: 'professional' }))
+const hasProfessionalEvidence = computed(() => professionalRows.value.length > 0)
+
+const languageAccuracy = computed(() => overallAccuracy(languageRows.value))
+const professionalAccuracy = computed(() => overallAccuracy(professionalRows.value))
+const languageFirstAttempt = computed(() => firstAttemptAccuracy(languageRows.value))
+const professionalFirstAttempt = computed(() => firstAttemptAccuracy(professionalRows.value))
+const languageIndependence = computed(() => summarizeIndependence(languageRows.value))
+const professionalIndependence = computed(() => summarizeIndependence(professionalRows.value))
 
 const dateFormatter = computed(() => new Intl.DateTimeFormat(isPersian.value ? 'fa-IR-u-ca-gregory' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }))
 const formatWhen = (at: number) => dateFormatter.value.format(new Date(at))
@@ -116,26 +167,43 @@ function count(value: number) {
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
                 <div class="rounded-2xl border border-gray-100 bg-gray-50 p-4">
                     <p class="text-xs text-gray-400">{{ t('history.indicators.accuracy') }}</p>
-                    <p class="mt-1 text-lg font-semibold text-gray-900">
-                        <span v-if="accuracy.total">{{ t('history.indicators.correctOf', { correct: count(accuracy.correct), total: count(accuracy.total) }) }}</span>
-                        <span v-else class="text-sm font-normal text-gray-400">{{ t('history.indicators.insufficientEvidence') }}</span>
+                    <p class="mt-1 text-sm font-semibold text-gray-900">
+                        {{ t('history.filter.bucketLanguage') }}:
+                        <span v-if="languageAccuracy.total">{{ t('history.indicators.correctOf', { correct: count(languageAccuracy.correct), total: count(languageAccuracy.total) }) }}</span>
+                        <span v-else class="font-normal text-gray-400">{{ t('history.indicators.insufficientEvidence') }}</span>
+                    </p>
+                    <p v-if="hasProfessionalEvidence" class="mt-1 text-sm font-semibold text-gray-900">
+                        {{ t('history.filter.bucketProfessional') }}:
+                        <span v-if="professionalAccuracy.total">{{ t('history.indicators.correctOf', { correct: count(professionalAccuracy.correct), total: count(professionalAccuracy.total) }) }}</span>
+                        <span v-else class="font-normal text-gray-400">{{ t('history.indicators.insufficientEvidence') }}</span>
                     </p>
                 </div>
 
                 <div class="rounded-2xl border border-gray-100 bg-gray-50 p-4">
                     <p class="text-xs text-gray-400">{{ t('history.indicators.firstAttempt') }}</p>
-                    <p class="mt-1 text-lg font-semibold text-gray-900">
-                        <span v-if="firstAttempt.total">{{ t('history.indicators.correctOf', { correct: count(firstAttempt.correct), total: count(firstAttempt.total) }) }}</span>
-                        <span v-else class="text-sm font-normal text-gray-400">{{ t('history.indicators.insufficientEvidence') }}</span>
+                    <p class="mt-1 text-sm font-semibold text-gray-900">
+                        {{ t('history.filter.bucketLanguage') }}:
+                        <span v-if="languageFirstAttempt.total">{{ t('history.indicators.correctOf', { correct: count(languageFirstAttempt.correct), total: count(languageFirstAttempt.total) }) }}</span>
+                        <span v-else class="font-normal text-gray-400">{{ t('history.indicators.insufficientEvidence') }}</span>
+                    </p>
+                    <p v-if="hasProfessionalEvidence" class="mt-1 text-sm font-semibold text-gray-900">
+                        {{ t('history.filter.bucketProfessional') }}:
+                        <span v-if="professionalFirstAttempt.total">{{ t('history.indicators.correctOf', { correct: count(professionalFirstAttempt.correct), total: count(professionalFirstAttempt.total) }) }}</span>
+                        <span v-else class="font-normal text-gray-400">{{ t('history.indicators.insufficientEvidence') }}</span>
                     </p>
                 </div>
 
                 <div class="rounded-2xl border border-gray-100 bg-gray-50 p-4">
                     <p class="text-xs text-gray-400">{{ t('history.indicators.independenceSplit') }}</p>
                     <p class="mt-1 text-sm text-gray-700">
-                        {{ t('history.independence.independent') }}: {{ count(independence.independentCorrect) }}/{{ count(independence.independentAttempts) }}
+                        {{ t('history.filter.bucketLanguage') }} — {{ t('history.independence.independent') }}: {{ count(languageIndependence.independentCorrect) }}/{{ count(languageIndependence.independentAttempts) }}
                         ·
-                        {{ t('history.filter.assistedOnly') }}: {{ count(independence.assistedCorrect) }}/{{ count(independence.assistedAttempts) }}
+                        {{ t('history.filter.assistedOnly') }}: {{ count(languageIndependence.assistedCorrect) }}/{{ count(languageIndependence.assistedAttempts) }}
+                    </p>
+                    <p v-if="hasProfessionalEvidence" class="mt-1 text-sm text-gray-700">
+                        {{ t('history.filter.bucketProfessional') }} — {{ t('history.independence.independent') }}: {{ count(professionalIndependence.independentCorrect) }}/{{ count(professionalIndependence.independentAttempts) }}
+                        ·
+                        {{ t('history.filter.assistedOnly') }}: {{ count(professionalIndependence.assistedCorrect) }}/{{ count(professionalIndependence.assistedAttempts) }}
                     </p>
                 </div>
 
@@ -217,7 +285,7 @@ function count(value: number) {
             <p v-if="!filteredRows.length" class="mt-4 text-sm text-gray-500">{{ t('history.empty') }}</p>
 
             <ul v-else class="mt-4 divide-y divide-gray-100">
-                <li v-for="row in filteredRows" :key="row.id" class="py-3.5" :data-history-row="row.id">
+                <li v-for="row in pagedRows" :key="row.id" class="py-3.5" :data-history-row="row.id">
                     <div class="flex flex-wrap items-start justify-between gap-2">
                         <div class="min-w-0">
                             <p class="text-xs text-gray-400">{{ formatWhen(row.at) }} · {{ row.skill ? skillLabel(row.skill) : row.kind }}</p>
@@ -252,6 +320,36 @@ function count(value: number) {
                     </dl>
                 </li>
             </ul>
+
+            <div v-if="hasMoreRows" class="mt-4 text-center">
+                <button type="button" class="btn-secondary" @click="loadMoreRows">{{ t('history.loadMore') }}</button>
+            </div>
+        </section>
+
+        <section v-if="labAnswerSubmissions.length" class="surface p-5">
+            <h2 class="text-lg font-semibold text-gray-900">{{ t('history.labAnswers.title') }}</h2>
+            <p class="mt-1 text-sm text-gray-500">{{ t('history.labAnswers.description') }}</p>
+
+            <ul class="mt-4 divide-y divide-gray-100">
+                <li v-for="submission in pagedLabAnswerSubmissions" :key="submission.id" class="py-3.5">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="text-xs text-gray-400">{{ formatWhen(submission.submittedAt) }} · {{ submission.taskKey }}</p>
+                        </div>
+                        <span class="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600">
+                            {{ labAnswerIndependenceLabel(submission) }}
+                        </span>
+                    </div>
+                    <p class="mt-2 wrap-anywhere text-sm text-gray-700">{{ submission.text }}</p>
+                    <p v-if="submission.evaluations.length" class="mt-1 wrap-anywhere text-sm text-gray-500">
+                        {{ t(`history.labAnswers.verdict.${submission.evaluations[submission.evaluations.length - 1].technical.verdict}`) }}
+                    </p>
+                </li>
+            </ul>
+
+            <div v-if="hasMoreLabAnswers" class="mt-4 text-center">
+                <button type="button" class="btn-secondary" @click="loadMoreLabAnswers">{{ t('history.loadMore') }}</button>
+            </div>
         </section>
     </div>
 </template>

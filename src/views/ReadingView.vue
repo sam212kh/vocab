@@ -7,6 +7,7 @@ import { loadManifest } from '../services/vocabulary'
 import { resolveFullHardWords } from '../services/hardWordsLookup'
 import { useLocale } from '../services/locale'
 import { usePerformanceStore } from '../stores/performance'
+import { useContentProgressStore } from '../stores/contentProgress'
 import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
 
 
@@ -24,6 +25,7 @@ import WordMeaningsBlock from '../components/learn/WordMeaningsBlock.vue'
 import HardWordButton from '../components/vocabulary/HardWordButton.vue'
 
 const performanceStore = usePerformanceStore()
+const contentProgressStore = useContentProgressStore()
 const { t, isPersian } = useLocale()
 
 const passages = ref<ReadingPassageManifest[]>([])
@@ -115,6 +117,7 @@ async function openPassage(manifest: ReadingPassageManifest) {
     try {
         activePassage.value = await loadReadingPassage(manifest)
         activeManifest.value = manifest
+        contentProgressStore.markOpened('reading', activePassage.value.id)
         phase.value = 'read'
         exerciseIndex.value = 0
         sessionResults.value = []
@@ -132,6 +135,7 @@ async function openPassage(manifest: ReadingPassageManifest) {
 
 function startQuestions() {
     attempted.value = true
+    if (activePassage.value) contentProgressStore.markAttempted('reading', activePassage.value.id)
     phase.value = 'exercises'
 }
 
@@ -165,6 +169,7 @@ function nextExercise() {
         return
     }
 
+    contentProgressStore.markCompleted('reading', activePassage.value.id)
     phase.value = 'summary'
 }
 

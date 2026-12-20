@@ -9,6 +9,13 @@ import type { InterviewAnswerEvaluation } from '../services/aiClient'
  * Practice history: one record per evaluated answer attempt. The original
  * answer is immutable; retries append. Mock-interview runs share a
  * mockSessionId so a full run can be reviewed together.
+ *
+ * assistance: whether the learner had seen the study panel's "example
+ * answer" (CareerView's showModel toggle) before writing this attempt.
+ * Mock-interview turns never offer that toggle, so they are always
+ * 'independent' by construction. 'unknown' is for attempts recorded before
+ * this field existed — never backfilled as 'independent', since that would
+ * fabricate a classification the original record never captured.
  */
 
 export interface InterviewAttempt {
@@ -19,12 +26,13 @@ export interface InterviewAttempt {
     answerMode: 'text' | 'voice'
     mockSessionId: string | null
     evaluation: InterviewAnswerEvaluation | null
+    assistance: 'independent' | 'model' | 'unknown'
     createdAt: number
 }
 
 const STORAGE_KEY = 'english-upgrade-interview-history'
 
-const STORAGE_VERSION = 1
+const STORAGE_VERSION = 2
 
 const MAX_ATTEMPTS = 150
 
@@ -99,12 +107,19 @@ function migrateStored(raw: unknown, _storedVersion: number | null): InterviewAt
         return []
     }
 
-    return raw.filter(
-        (item): item is InterviewAttempt =>
-            !!item &&
-            typeof item === 'object' &&
-            typeof (item as InterviewAttempt).id === 'string' &&
-            typeof (item as InterviewAttempt).questionId === 'string' &&
-            typeof (item as InterviewAttempt).answer === 'string'
-    )
+    return raw
+        .filter(
+            (item): item is InterviewAttempt =>
+                !!item &&
+                typeof item === 'object' &&
+                typeof (item as InterviewAttempt).id === 'string' &&
+                typeof (item as InterviewAttempt).questionId === 'string' &&
+                typeof (item as InterviewAttempt).answer === 'string'
+        )
+        .map(item => ({
+            ...item,
+            /* Pre-existing records never captured whether an example answer was shown first —
+             * 'unknown' preserves that gap instead of fabricating 'independent'. */
+            assistance: item.assistance ?? 'unknown',
+        }))
 }

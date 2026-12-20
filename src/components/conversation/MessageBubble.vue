@@ -87,7 +87,7 @@ function saveExpression() {
                     v-if="message.role === 'learner' && message.inputMethod === 'voice'"
                     class="mt-1 text-xs text-gray-400"
                 >
-                    spoken
+                    {{ t('conversation.spoken') }}
                 </p>
             </div>
 

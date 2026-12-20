@@ -24,6 +24,7 @@ import { useSpeakingPractice } from '../composables/useSpeakingPractice'
 
 import ExercisePlayer from '../components/exercise/ExercisePlayer.vue'
 import SpeechButton from '../components/ui/SpeechButton.vue'
+import ReportMistakeButton from '../components/report/ReportMistakeButton.vue'
 import LearnStage from '../components/learn/LearnStage.vue'
 import LearningIllustration from '../components/art/LearningIllustration.vue'
 import { itemFromExpression } from '../services/learnItems'
@@ -661,6 +662,13 @@ watch(() => [route.query.scenario, route.query.step], () => { void applyRouteQue
                             >
                                 {{ message.text }}
                                 <SpeechButton v-if="message.role === 'tutor'" :text="message.text" lang="en-US" />
+                                <ReportMistakeButton
+                                    v-if="message.role === 'tutor'"
+                                    :content-id="`real-life-roleplay:${activeScenario?.id}:${index}`"
+                                    :content-label="message.text"
+                                    content-context="real-life-roleplay"
+                                    compact
+                                />
                             </div>
                         </div>
                         <p v-if="roleplayWaiting" class="text-sm text-gray-400">thinking…</p>
@@ -787,9 +795,17 @@ watch(() => [route.query.scenario, route.query.step], () => { void applyRouteQue
 
                 <div v-if="myLifeResult" class="mt-4 space-y-3">
                     <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                        <p class="text-xs text-gray-400">
-                            {{ myLifeResult.provider }} · {{ myLifeResult.model }} — AI suggestion, check the note if unsure
-                        </p>
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-xs text-gray-400">
+                                {{ myLifeResult.provider }} · {{ myLifeResult.model }} — AI suggestion, check the note if unsure
+                            </p>
+                            <ReportMistakeButton
+                                :content-id="`real-life-my-life:${myLifeResult.generatedAt}`"
+                                :content-label="myLifeResult.natural"
+                                content-context="real-life-my-life"
+                                compact
+                            />
+                        </div>
 
                         <div class="mt-3 space-y-3">
                             <div v-if="myLifeResult.literal">

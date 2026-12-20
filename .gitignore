@@ -36,8 +36,6 @@ ai-service/.assessment-state/
 .vitest/
 /.qa-screenshots/
 .*
-tests
-*.test.*
 # Environment: real env files hold the gateway key and must never be committed.
 # The public template is the one deliberate exception.
 .env

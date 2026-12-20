@@ -20,7 +20,9 @@ export interface SpeakingStep {
 export interface SpeakingTopic extends ContentMetadata {
     id: string
     title: string
+    titlePersian?: string
     description?: string
+    descriptionPersian?: string
     steps: SpeakingStep[]
 }
 

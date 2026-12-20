@@ -6,6 +6,8 @@ export interface InterviewEvidenceInput {
     answerMode: 'text' | 'voice'
     voiceConfidence: number | null
     evaluation: InterviewAnswerEvaluation
+    /** Whether the model example answer was shown before this attempt. */
+    assistance: 'independent' | 'model' | 'unknown'
 }
 
 /**
@@ -17,8 +19,15 @@ export interface InterviewEvidenceInput {
  * - Language correctness is graded from LANGUAGE issues only. Content
  *   weaknesses (structure, relevance, a short answer) are not language
  *   errors and never produce 'incorrect' language events.
+ * - Model-assisted and unknown-assistance attempts produce no performance
+ *   events at all — same "skip, don't tag" convention every other skill
+ *   already uses for a hint-assisted answer (e.g. GrammarView's
+ *   `if (result.hintUsed) return` before its own `performance.record`).
+ *   An 'unknown' legacy record is never reinterpreted as independent.
  */
 export function evidenceForInterviewAnswer(input: InterviewEvidenceInput): RecordPerformanceInput[] {
+    if (input.assistance !== 'independent') return []
+
     const events: RecordPerformanceInput[] = []
 
     const activityId = `career-${input.questionId}`

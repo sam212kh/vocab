@@ -60,6 +60,11 @@ export const useLabAnswerHistoryStore = defineStore('labAnswerHistory', () => {
             .sort((a, b) => b.submittedAt - a.submittedAt)
     }
 
+    /** Every submission across every task, newest first. Read-only visibility — never feeds a scored aggregate, since each one is already counted once in the evidence ledger as its own concept/objective entry. */
+    function allSubmissions(): LabAnswerSubmission[] {
+        return [...submissions.value].sort((a, b) => b.submittedAt - a.submittedAt)
+    }
+
     function clear() {
         submissions.value = []
         save()
@@ -74,6 +79,7 @@ export const useLabAnswerHistoryStore = defineStore('labAnswerHistory', () => {
         addSubmission,
         addEvaluation,
         getSubmissionsForTask,
+        allSubmissions,
         clear,
     }
 })

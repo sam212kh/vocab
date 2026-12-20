@@ -208,7 +208,7 @@ onMounted(async () => {
                     :class="revealed ? (result === 'correct' ? '!border-green-600 !bg-green-50' : '!border-red-600 !bg-red-50') : ''"
                 />
 
-                <AnswerFeedback v-if="revealed" class="mt-4" :correct="result === 'correct'" :answer="currentWord.word">
+                <AnswerFeedback v-if="revealed" class="mt-4" :correct="result === 'correct'" :answer="currentWord.word" :report-content-id="`vocab-word:${currentWord.courseId}:${currentWord.lessonId}:${currentWord.word}`">
                     <p class="fa-text" lang="fa">
                         {{ currentMeanings.length ? formatMeaningsInline(currentMeanings) : currentWord.meaning }}
                     </p>

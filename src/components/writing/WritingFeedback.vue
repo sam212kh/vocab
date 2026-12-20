@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 
 import ExercisePlayer from '../exercise/ExercisePlayer.vue'
 import { useToastStore } from '../../stores/toast'
+import ReportMistakeButton from '../report/ReportMistakeButton.vue'
+import { useLocale } from '../../services/locale'
 
 import type { Exercise } from '../../types/exercise'
 import type { FollowUpExercise, WritingEvaluation } from '../../types/writing'
@@ -10,9 +12,11 @@ import type { FollowUpExercise, WritingEvaluation } from '../../types/writing'
 const props = defineProps<{
     evaluation: WritingEvaluation
     originalText: string
+    promptId: string
 }>()
 
 const toastStore = useToastStore()
+const { t } = useLocale()
 
 const activeVersion = ref<'original' | 'corrected' | 'natural'>('corrected')
 const practiceIndex = ref<number | null>(null)
@@ -94,16 +98,22 @@ const practiceExercises = computed(() =>
                 <span class="rounded-full bg-gray-100 px-2 py-0.5">{{ evaluation.provider }} · {{ evaluation.model }}</span>
                 <span>{{ (evaluation.durationMs / 1000).toFixed(1) }}s</span>
                 <span v-if="evaluation.fallbackUsed" class="rounded-full bg-amber-100 px-2 py-0.5 text-amber-700">
-                    evaluated via fallback provider
+                    {{ t('writing.feedback.fallbackProvider') }}
                 </span>
                 <span class="text-gray-300">AI teaching feedback — not a certified assessment</span>
+                <ReportMistakeButton
+                    :content-id="`writing:${promptId}:${evaluation.evaluatedAt}`"
+                    content-label="writing evaluation"
+                    content-context="writing-evaluation"
+                    compact
+                />
             </div>
 
             <p class="mt-3 text-gray-800">{{ evaluation.overall }}</p>
 
             <p class="mt-2 text-sm text-gray-500">
-                {{ errorCount }} actual {{ errorCount === 1 ? 'error' : 'errors' }}
-                <span v-if="styleCount"> · {{ styleCount }} optional style {{ styleCount === 1 ? 'suggestion' : 'suggestions' }}</span>
+                {{ errorCount }} {{ t('writing.feedback.actual') }} {{ errorCount === 1 ? t('writing.feedback.error') : t('writing.feedback.errors') }}
+                <span v-if="styleCount"> · {{ styleCount }} {{ t('writing.feedback.optionalStyle') }} {{ styleCount === 1 ? t('writing.feedback.suggestion') : t('writing.feedback.suggestions') }}</span>
             </p>
         </div>
 
@@ -124,7 +134,7 @@ const practiceExercises = computed(() =>
                 </div>
 
                 <button type="button" class="text-sm text-gray-500 hover:text-black" @click="copyVersion">
-                    ⧉ Copy
+                    ⧉ {{ t('writing.feedback.copy') }}
                 </button>
             </div>
 
@@ -146,7 +156,7 @@ const practiceExercises = computed(() =>
                         class="rounded-full px-2 py-0.5 font-medium"
                         :class="sentence.kind === 'error' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'"
                     >
-                        {{ sentence.kind === 'error' ? 'error' : 'style suggestion' }}
+                        {{ sentence.kind === 'error' ? t('writing.feedback.error') : t('writing.feedback.styleSuggestion') }}
                     </span>
                     <span class="text-gray-400">{{ sentence.category }}</span>
                 </div>
@@ -159,13 +169,13 @@ const practiceExercises = computed(() =>
                     {{ sentence.explanationPersian }}
                 </p>
                 <p v-if="sentence.example" class="mt-2 text-xs text-gray-400">
-                    Example: {{ sentence.example }}
+                    {{ t('writing.feedback.example') }} {{ sentence.example }}
                 </p>
             </div>
         </div>
 
         <div v-else class="rounded-2xl border border-green-200 bg-green-50 p-5 text-sm text-green-800">
-            No sentence-level errors were found in this text.
+            {{ t('writing.feedback.noErrors') }}
         </div>
 
         <!-- Vocabulary -->
@@ -208,7 +218,7 @@ const practiceExercises = computed(() =>
         <!-- Follow-up practice -->
         <div v-if="practiceExercises.length" class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
             <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-400">
-                Practice your mistakes ({{ practiceExercises.length }})
+                {{ t('writing.feedback.practiceYourMistakes', { count: practiceExercises.length }) }}
             </h3>
 
             <div v-if="practiceIndex === null" class="mt-3">

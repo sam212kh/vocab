@@ -71,6 +71,26 @@ describe('ledger store', () => {
 
         expect(Object.keys(store.items).sort()).toEqual(['exercise:e1', 'lex:d'])
     })
+
+    /*
+     * Every non-view mode trusts the caller to submit an attempt exactly once — there is
+     * no attempt-id here to dedupe against. This is deliberate (see Final Project Audit:
+     * "evidence idempotency"), because the actual call sites already make a second
+     * submission for the same user action impossible: ExercisePlayer.vue's `answered`
+     * guard and MeaningRecallView.vue's `revealed`/`awaitingFinalRecall` guards both block
+     * re-entry before a second record() could ever fire. This test pins the ledger's own
+     * contract so a future caller doesn't assume the ledger protects against what the
+     * UI layer is actually responsible for.
+     */
+    it('a second record() for the same key counts as a second real attempt (the ledger trusts the caller; only exposure dedupes)', () => {
+        const store = useLearningEvidenceStore()
+
+        store.record({ key: 'lex:f', kind: 'word', mode: 'recall', ok: true, at: NOW })
+        store.record({ key: 'lex:f', kind: 'word', mode: 'recall', ok: true, at: NOW + 1 })
+
+        expect(store.items['lex:f'].counts.recall.attempts).toBe(2)
+        expect(store.items['lex:f'].counts.recall.independentSuccess).toBe(2)
+    })
 })
 
 describe('storage safety and migration', () => {

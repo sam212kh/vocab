@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 
 import { loadListeningManifest, loadListeningActivity } from '../services/listeningContent'
 import { usePerformanceStore } from '../stores/performance'
+import { useContentProgressStore } from '../stores/contentProgress'
 import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
 import { speakAsync, stop as stopSpeech, getSpeechRate } from '../services/speech'
 
@@ -18,6 +19,7 @@ import AppIcon from '../components/ui/AppIcon.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
 
 const performanceStore = usePerformanceStore()
+const contentProgressStore = useContentProgressStore()
 
 const activities = ref<ListeningActivityManifest[]>([])
 const loading = ref(false)
@@ -51,7 +53,11 @@ async function openActivity(manifest: ListeningActivityManifest) {
 
     try {
         activeActivity.value = await loadListeningActivity(manifest)
-        phase.value = activeActivity.value.lines.length ? 'listen' : 'exercises'
+        contentProgressStore.markOpened('listening', activeActivity.value.id)
+        const hasListeningLines = activeActivity.value.lines.length > 0
+        phase.value = hasListeningLines ? 'listen' : 'exercises'
+        /* No lines to listen to first means there's no separate "listen" screen to attempt from — exercises start immediately. */
+        if (!hasListeningLines) contentProgressStore.markAttempted('listening', activeActivity.value.id)
         exerciseIndex.value = 0
         sessionResults.value = []
         playedOnce.value = false
@@ -89,6 +95,7 @@ function stopPlayback() {
 
 function startQuestions() {
     stopPlayback()
+    if (activeActivity.value) contentProgressStore.markAttempted('listening', activeActivity.value.id)
     phase.value = 'exercises'
 }
 
@@ -124,6 +131,7 @@ function nextExercise() {
         return
     }
 
+    contentProgressStore.markCompleted('listening', activeActivity.value.id)
     phase.value = 'summary'
 }
 

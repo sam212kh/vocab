@@ -4,10 +4,16 @@
     {
       "id": "introduce-yourself",
       "title": "Introducing Yourself",
+      "titlePersian": "معرفی خودت",
       "description": "Warm up with model sentences, then answer open questions about yourself.",
+      "descriptionPersian": "با جملات الگو گرم کن، سپس به سؤال‌های باز درباره خودت پاسخ بده.",
       "cefrLevel": "A2-B1",
-      "skillTags": ["speaking"],
-      "domainTags": ["general"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "general"
+      ],
       "difficulty": 1,
       "estimatedDuration": 10,
       "steps": [
@@ -25,23 +31,38 @@
           "kind": "open",
           "prompt": "Tell me about yourself. What do you do, and what do you enjoy?",
           "promptPersian": "درباره خودت بگو. چه کار می‌کنی و از چه چیزی لذت می‌بری؟",
-          "usefulPhrases": ["I work as a...", "In my free time...", "What I enjoy most is..."]
+          "usefulPhrases": [
+            "I work as a...",
+            "In my free time...",
+            "What I enjoy most is..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Why are you learning English, and how do you want to use it?",
           "promptPersian": "چرا انگلیسی یاد می‌گیری و می‌خواهی کجا از آن استفاده کنی؟",
-          "usefulPhrases": ["The main reason is...", "I'd like to be able to...", "In the future..."]
+          "usefulPhrases": [
+            "The main reason is...",
+            "I'd like to be able to...",
+            "In the future..."
+          ]
         }
       ]
     },
     {
       "id": "daily-work",
       "title": "Talking About Your Work Day",
+      "titlePersian": "صحبت درباره روز کاری‌ات",
       "description": "Describe your typical day and current projects.",
+      "descriptionPersian": "روز معمولی‌ات و پروژه‌های فعلی‌ات را توصیف کن.",
       "cefrLevel": "B1",
-      "skillTags": ["speaking"],
-      "domainTags": ["business", "technical"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "business",
+        "technical"
+      ],
       "difficulty": 2,
       "estimatedDuration": 10,
       "steps": [
@@ -59,23 +80,37 @@
           "kind": "open",
           "prompt": "Walk me through a typical working day, from morning to evening.",
           "promptPersian": "یک روز کاری معمولی‌ات را از صبح تا شب توصیف کن.",
-          "usefulPhrases": ["First thing in the morning...", "After that...", "By the end of the day..."]
+          "usefulPhrases": [
+            "First thing in the morning...",
+            "After that...",
+            "By the end of the day..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "What are you working on right now? What's the most challenging part?",
           "promptPersian": "الان روی چه چیزی کار می‌کنی؟ چالش‌برانگیزترین بخش آن چیست؟",
-          "usefulPhrases": ["I'm currently working on...", "The tricky part is...", "To deal with that, I..."]
+          "usefulPhrases": [
+            "I'm currently working on...",
+            "The tricky part is...",
+            "To deal with that, I..."
+          ]
         }
       ]
     },
     {
       "id": "interview-basics",
       "title": "Job Interview Basics",
+      "titlePersian": "اصول مصاحبه شغلی",
       "description": "Practice classic interview questions out loud.",
+      "descriptionPersian": "سؤال‌های کلاسیک مصاحبه را با صدای بلند تمرین کن.",
       "cefrLevel": "B1-B2",
-      "skillTags": ["speaking"],
-      "domainTags": ["business"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "business"
+      ],
       "difficulty": 3,
       "estimatedDuration": 15,
       "steps": [
@@ -93,29 +128,47 @@
           "kind": "open",
           "prompt": "Tell me about your professional background and experience.",
           "promptPersian": "درباره سابقه و تجربه حرفه‌ای‌ات صحبت کن.",
-          "usefulPhrases": ["I started my career...", "Over the past few years...", "My main focus has been..."]
+          "usefulPhrases": [
+            "I started my career...",
+            "Over the past few years...",
+            "My main focus has been..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Describe a difficult problem you solved at work. What did you do?",
           "promptPersian": "یک مشکل سخت که در کار حل کردی را توصیف کن. چه کردی؟",
-          "usefulPhrases": ["The situation was...", "What I did first was...", "In the end..."]
+          "usefulPhrases": [
+            "The situation was...",
+            "What I did first was...",
+            "In the end..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Where do you see yourself in five years?",
           "promptPersian": "خودت را پنج سال دیگر کجا می‌بینی؟",
-          "usefulPhrases": ["My goal is to...", "I'd like to grow into...", "Ideally, I will have..."]
+          "usefulPhrases": [
+            "My goal is to...",
+            "I'd like to grow into...",
+            "Ideally, I will have..."
+          ]
         }
       ]
     },
     {
       "id": "greetings-and-names",
       "title": "Greetings and Names",
+      "titlePersian": "احوال‌پرسی و نام‌ها",
       "description": "Say hello, give your name and country, and say what you do.",
+      "descriptionPersian": "سلام کن، اسم و کشورت را بگو و بگو چه کاری انجام می‌دهی.",
       "cefrLevel": "A1",
-      "skillTags": ["speaking"],
-      "domainTags": ["general"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "general"
+      ],
       "difficulty": 1,
       "estimatedDuration": 8,
       "steps": [
@@ -143,23 +196,37 @@
           "kind": "open",
           "prompt": "What's your name, and where are you from?",
           "promptPersian": "اسمت چیست و اهل کجا هستی؟",
-          "usefulPhrases": ["My name is...", "I'm from...", "I live in..."]
+          "usefulPhrases": [
+            "My name is...",
+            "I'm from...",
+            "I live in..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "What do you do?",
           "promptPersian": "چه کاری می‌کنی؟",
-          "usefulPhrases": ["I'm a ...", "I work in ...", "I'm a student."]
+          "usefulPhrases": [
+            "I'm a ...",
+            "I work in ...",
+            "I'm a student."
+          ]
         }
       ]
     },
     {
       "id": "family-and-home",
       "title": "My Family and My Home",
+      "titlePersian": "خانواده و خانه من",
       "description": "Talk about the people you live with and the place where you live.",
+      "descriptionPersian": "درباره کسانی که با آن‌ها زندگی می‌کنی و محل زندگی‌ات صحبت کن.",
       "cefrLevel": "A1",
-      "skillTags": ["speaking"],
-      "domainTags": ["general"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "general"
+      ],
       "difficulty": 1,
       "estimatedDuration": 8,
       "steps": [
@@ -187,23 +254,37 @@
           "kind": "open",
           "prompt": "Tell me about your family.",
           "promptPersian": "دربارهٔ خانواده‌ات بگو.",
-          "usefulPhrases": ["I have...", "This is my...", "He works as..."]
+          "usefulPhrases": [
+            "I have...",
+            "This is my...",
+            "He works as..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Describe your home.",
           "promptPersian": "خانه‌ات را توصیف کن.",
-          "usefulPhrases": ["There is...", "There are...", "It has..."]
+          "usefulPhrases": [
+            "There is...",
+            "There are...",
+            "It has..."
+          ]
         }
       ]
     },
     {
       "id": "help-and-directions",
       "title": "Asking for Help and Directions",
+      "titlePersian": "درخواست کمک و آدرس",
       "description": "Ask politely for help, ask the way and explain a simple problem.",
+      "descriptionPersian": "مؤدبانه درخواست کمک کن، آدرس بپرس و یک مشکل ساده را توضیح بده.",
       "cefrLevel": "A2",
-      "skillTags": ["speaking"],
-      "domainTags": ["general"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "general"
+      ],
       "difficulty": 2,
       "estimatedDuration": 10,
       "steps": [
@@ -231,23 +312,37 @@
           "kind": "open",
           "prompt": "You are lost in a new city. Ask someone how to get to the station and how long it takes.",
           "promptPersian": "در یک شهر جدید گم شده‌ای. از کسی بپرس چطور به ایستگاه برسی و چقدر طول می‌کشد.",
-          "usefulPhrases": ["Excuse me,...", "How long does it take?", "Turn left..."]
+          "usefulPhrases": [
+            "Excuse me,...",
+            "How long does it take?",
+            "Turn left..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Something is wrong in your hotel room. Explain the problem and ask for help.",
           "promptPersian": "در اتاق هتلت مشکلی هست. مشکل را توضیح بده و کمک بخواه.",
-          "usefulPhrases": ["There's a problem with...", "It doesn't work.", "Could you help me, please?"]
+          "usefulPhrases": [
+            "There's a problem with...",
+            "It doesn't work.",
+            "Could you help me, please?"
+          ]
         }
       ]
     },
     {
       "id": "weekend-and-plans",
       "title": "The Weekend and Making Plans",
+      "titlePersian": "آخر هفته و برنامه‌ریزی",
       "description": "Say what you did, suggest a plan and accept or decline politely.",
+      "descriptionPersian": "بگو چه کار کردی، برنامه‌ای پیشنهاد بده و مؤدبانه بپذیر یا رد کن.",
       "cefrLevel": "A2",
-      "skillTags": ["speaking"],
-      "domainTags": ["general"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "general"
+      ],
       "difficulty": 2,
       "estimatedDuration": 10,
       "steps": [
@@ -275,23 +370,37 @@
           "kind": "open",
           "prompt": "Tell me what you did last weekend.",
           "promptPersian": "بگو آخر هفتهٔ گذشته چه کردی.",
-          "usefulPhrases": ["I went to...", "We had a really good time.", "It was..."]
+          "usefulPhrases": [
+            "I went to...",
+            "We had a really good time.",
+            "It was..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Suggest a plan to a friend for next Saturday and agree on a time.",
           "promptPersian": "برای شنبهٔ بعد به یک دوست برنامه‌ای پیشنهاد بده و دربارهٔ ساعت توافق کن.",
-          "usefulPhrases": ["Why don't we...?", "Shall we meet at...?", "How about...?"]
+          "usefulPhrases": [
+            "Why don't we...?",
+            "Shall we meet at...?",
+            "How about...?"
+          ]
         }
       ]
     },
     {
       "id": "giving-your-opinion",
       "title": "Giving Your Opinion and Reasons",
+      "titlePersian": "بیان نظر و دلیل آوردن",
       "description": "State an opinion, give a reason and show when you are not sure.",
+      "descriptionPersian": "نظرت را بیان کن، دلیل بیاور و نشان بده کِی مطمئن نیستی.",
       "cefrLevel": "B1",
-      "skillTags": ["speaking"],
-      "domainTags": ["general"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "general"
+      ],
       "difficulty": 3,
       "estimatedDuration": 12,
       "steps": [
@@ -319,23 +428,37 @@
           "kind": "open",
           "prompt": "Do you prefer studying alone or with other people? Explain why.",
           "promptPersian": "تنها درس خواندن را ترجیح می‌دهی یا با دیگران؟ دلیلش را توضیح بده.",
-          "usefulPhrases": ["In my opinion,...", "The reason is that...", "For example,..."]
+          "usefulPhrases": [
+            "In my opinion,...",
+            "The reason is that...",
+            "For example,..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Is it better to live in a city or in a village?",
           "promptPersian": "زندگی در شهر بهتر است یا در روستا؟",
-          "usefulPhrases": ["It depends on...", "On the one hand...", "On balance,..."]
+          "usefulPhrases": [
+            "It depends on...",
+            "On the one hand...",
+            "On balance,..."
+          ]
         }
       ]
     },
     {
       "id": "a-story-from-your-life",
       "title": "A Story From Your Life",
+      "titlePersian": "یک داستان از زندگی‌ات",
       "description": "Tell a short story in order and talk about things you used to do.",
+      "descriptionPersian": "یک داستان کوتاه را به ترتیب تعریف کن و درباره کارهایی که قبلاً انجام می‌دادی صحبت کن.",
       "cefrLevel": "B1",
-      "skillTags": ["speaking"],
-      "domainTags": ["general"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "general"
+      ],
       "difficulty": 3,
       "estimatedDuration": 12,
       "steps": [
@@ -358,23 +481,37 @@
           "kind": "open",
           "prompt": "Tell a short story about a day when something unexpected happened.",
           "promptPersian": "یک داستان کوتاه دربارهٔ روزی که اتفاقی غیرمنتظره افتاد تعریف کن.",
-          "usefulPhrases": ["It all started when...", "Suddenly,...", "In the end,..."]
+          "usefulPhrases": [
+            "It all started when...",
+            "Suddenly,...",
+            "In the end,..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "What did you use to do as a child that you do not do now?",
           "promptPersian": "وقتی بچه بودی چه کارهایی می‌کردی که الان نمی‌کنی؟",
-          "usefulPhrases": ["I used to...", "We used to...", "Now I..."]
+          "usefulPhrases": [
+            "I used to...",
+            "We used to...",
+            "Now I..."
+          ]
         }
       ]
     },
     {
       "id": "disagreeing-and-negotiating",
       "title": "Disagreeing Politely and Negotiating",
+      "titlePersian": "مخالفت مؤدبانه و مذاکره",
       "description": "Disagree without being rude, ask for clarification and look for a compromise.",
+      "descriptionPersian": "بدون بی‌ادبی مخالفت کن، توضیح بخواه و به دنبال راه میانه بگرد.",
       "cefrLevel": "B2",
-      "skillTags": ["speaking"],
-      "domainTags": ["business"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "business"
+      ],
       "difficulty": 4,
       "estimatedDuration": 14,
       "steps": [
@@ -402,23 +539,37 @@
           "kind": "open",
           "prompt": "Your manager wants to move a deadline earlier. Disagree politely and propose a compromise.",
           "promptPersian": "مدیرت می‌خواهد موعدی را جلوتر بیاورد. مؤدبانه مخالفت کن و یک مصالحه پیشنهاد بده.",
-          "usefulPhrases": ["I see your point, but...", "What if we...?", "As long as..."]
+          "usefulPhrases": [
+            "I see your point, but...",
+            "What if we...?",
+            "As long as..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Ask a colleague to clarify something you did not understand.",
           "promptPersian": "از یک همکار بخواه چیزی را که نفهمیدی روشن کند.",
-          "usefulPhrases": ["Could you clarify what you mean by...?", "If I understand you correctly,...", "Let me rephrase that."]
+          "usefulPhrases": [
+            "Could you clarify what you mean by...?",
+            "If I understand you correctly,...",
+            "Let me rephrase that."
+          ]
         }
       ]
     },
     {
       "id": "a-one-minute-presentation",
       "title": "A One-Minute Presentation",
+      "titlePersian": "یک ارائه یک‌دقیقه‌ای",
       "description": "Open, signpost and close a short talk and answer a question politely.",
+      "descriptionPersian": "یک صحبت کوتاه را باز کن، نشانه‌گذاری و جمع‌بندی کن و مؤدبانه به یک سؤال پاسخ بده.",
       "cefrLevel": "B2",
-      "skillTags": ["speaking"],
-      "domainTags": ["business"],
+      "skillTags": [
+        "speaking"
+      ],
+      "domainTags": [
+        "business"
+      ],
       "difficulty": 4,
       "estimatedDuration": 14,
       "steps": [
@@ -441,13 +592,21 @@
           "kind": "open",
           "prompt": "Give a one-minute talk about a project you are proud of.",
           "promptPersian": "یک سخنرانی یک‌دقیقه‌ای دربارهٔ پروژه‌ای که به آن افتخار می‌کنی ارائه بده.",
-          "usefulPhrases": ["Let me start by...", "The key point is...", "To sum up,..."]
+          "usefulPhrases": [
+            "Let me start by...",
+            "The key point is...",
+            "To sum up,..."
+          ]
         },
         {
           "kind": "open",
           "prompt": "Answer a difficult question from the audience politely.",
           "promptPersian": "مؤدبانه به یک سؤال سخت از طرف حضار پاسخ بده.",
-          "usefulPhrases": ["That's a good question.", "I'll come back to that later.", "The main reason is..."]
+          "usefulPhrases": [
+            "That's a good question.",
+            "I'll come back to that later.",
+            "The main reason is..."
+          ]
         }
       ]
     }

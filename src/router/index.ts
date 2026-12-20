@@ -334,23 +334,26 @@ router.beforeEach(async to => {
 
     const profile = useLearnerProfileStore()
 
-    if (profile.profile.onboardingCompletedAt !== null) return true
+    if (profile.profile.onboardingCompletedAt === null) {
+        const hasExistingHistory = useWordProgressStore().progress.length > 0 || useJourneyStore().sessions.length > 0
 
-    const hasExistingHistory = useWordProgressStore().progress.length > 0 || useJourneyStore().sessions.length > 0
-
-    if (hasExistingHistory) {
-        /* Treat an existing learner as implicitly onboarded rather than ever interrupting them. */
-        profile.update({ onboardingCompletedAt: Date.now() })
-        return true
+        if (hasExistingHistory) {
+            /* Treat an existing learner as implicitly onboarded rather than ever interrupting them. */
+            profile.update({ onboardingCompletedAt: Date.now() })
+        } else {
+            return { name: 'onboarding' }
+        }
     }
 
     /* Mandatory placement: a learner without a valid placement result may not
-     * enter the normal learning path. Placement itself is always allowed. */
+     * enter the normal learning path. Placement itself is always allowed. This
+     * runs on every navigation, not just while onboarding is pending, so it
+     * can't be bypassed by completing or skipping onboarding first. */
     if (PLACEMENT_GATED.has(to.name as string) && !(await hasValidPlacement())) {
         return { name: 'placement' }
     }
 
-    return { name: 'onboarding' }
+    return true
 })
 
 router.afterEach(to => {

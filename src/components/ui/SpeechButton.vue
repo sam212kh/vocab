@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onUnmounted, ref } from 'vue'
 
 import AppIcon from './AppIcon.vue'
 
@@ -30,6 +30,13 @@ const playing = ref(false)
 const error = ref(false)
 const { t } = useLocale()
 
+/* Scoped to this instance's own in-flight request only — aborting it must never stop a sibling SpeechButton's playback. */
+let activeController: AbortController | null = null
+
+onUnmounted(() => {
+    activeController?.abort()
+})
+
 async function handleClick() {
     if (!props.text.trim()) {
         return
@@ -40,9 +47,12 @@ async function handleClick() {
 
     try {
         if (props.lang === 'fa-IR') {
+            activeController = new AbortController()
             await playPersianPronunciation(
-                props.text
+                props.text,
+                activeController.signal
             )
+            activeController = null
 
             return
         }
@@ -52,11 +62,13 @@ async function handleClick() {
             return
         }
 
+        activeController = new AbortController()
         const success = await speakAsync(
             props.text,
             props.lang,
-            { rate: getSpeechRate() }
+            { rate: getSpeechRate(), signal: activeController.signal }
         )
+        activeController = null
         error.value = !success
         if (!success) {
             console.warn('[TTS]', getSpeechError())

@@ -228,7 +228,7 @@ onMounted(async () => {
                     :class="revealed ? (result === 'correct' ? '!border-green-600 !bg-green-50' : '!border-red-600 !bg-red-50') : ''"
                 />
 
-                <AnswerFeedback v-if="revealed" class="mt-4" :correct="result === 'correct'" :answer="current.blank">
+                <AnswerFeedback v-if="revealed" class="mt-4" :correct="result === 'correct'" :answer="current.blank" :report-content-id="`vocab-word:${current.word.courseId}:${current.word.lessonId}:${current.word.word}`">
                     <AudioPlayer :text="current.before + current.blank + current.after" size="md" slow label="Hear the sentence" tone="practice" />
                 </AnswerFeedback>
 

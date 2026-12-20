@@ -17,7 +17,16 @@ import type { SpeakingStep, SpeakingTopic } from '../types/speaking'
 
 const performanceStore = usePerformanceStore()
 const speakingProgressStore = useSpeakingProgressStore()
-const { t } = useLocale()
+const { t, isPersian } = useLocale()
+
+/** Legacy manifest entries may still lack a Persian pair — falls back to English rather than rendering blank. */
+function topicTitle(topic: SpeakingTopic) {
+    return isPersian.value && topic.titlePersian ? topic.titlePersian : topic.title
+}
+
+function topicDescription(topic: SpeakingTopic) {
+    return isPersian.value && topic.descriptionPersian ? topic.descriptionPersian : topic.description
+}
 
 const topics = ref<SpeakingTopic[]>([])
 const loading = ref(false)
@@ -195,12 +204,12 @@ onMounted(async () => {
                     @click="openTopic(topic)"
                 >
                     <div class="flex items-start justify-between gap-2">
-                        <p class="font-semibold text-gray-900">{{ topic.title }}</p>
+                        <p class="font-semibold text-gray-900">{{ topicTitle(topic) }}</p>
                         <span class="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-500">
                             {{ topic.cefrLevel }}
                         </span>
                     </div>
-                    <p v-if="topic.description" class="mt-1 text-sm text-gray-500">{{ topic.description }}</p>
+                    <p v-if="topic.description" class="mt-1 text-sm text-gray-500">{{ topicDescription(topic) }}</p>
                     <p class="mt-2 text-xs text-gray-400">
                         <span v-if="speakingProgressStore.forTopic(topic.id)?.completedAt" class="font-semibold text-green-600">{{ t('guidedSpeaking.completed') }}</span>
                         <span v-else-if="speakingProgressStore.stepsDone(topic.id)">{{ t('guidedSpeaking.stepsProgress', { done: speakingProgressStore.stepsDone(topic.id), total: topic.steps.length }) }}</span>
@@ -245,7 +254,7 @@ onMounted(async () => {
         <div v-else-if="currentStep">
             <div class="mb-6 flex items-center justify-between text-sm text-gray-500">
                 <button type="button" class="hover:text-black" @click="backToList">
-                    ← {{ activeTopic.title }}
+                    ← {{ topicTitle(activeTopic) }}
                 </button>
                 <span>{{ t('guidedSpeaking.stepOf', { current: stepIndex + 1, total: activeTopic.steps.length }) }}</span>
             </div>

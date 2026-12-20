@@ -21,6 +21,7 @@ import { useSpeakingPractice } from '../composables/useSpeakingPractice'
 import { useLocale } from '../services/locale'
 
 import SpeechButton from '../components/ui/SpeechButton.vue'
+import ReportMistakeButton from '../components/report/ReportMistakeButton.vue'
 
 import type {
     BehavioralScenario,
@@ -89,6 +90,7 @@ const answerConfidence = ref<number | null>(null)
 const evaluating = ref(false)
 const evaluationError = ref('')
 const evaluation = ref<InterviewAnswerEvaluation | null>(null)
+const evaluatedAttemptId = ref<string | null>(null)
 
 /* behavioral: working answer being built */
 const workingAnswer = ref<SavedAnswer | null>(null)
@@ -101,6 +103,7 @@ function closeItem() {
     answerDraft.value = ''
     answerFromVoice.value = false
     evaluation.value = null
+    evaluatedAttemptId.value = null
     evaluationError.value = ''
     workingAnswer.value = null
     resetVoice()
@@ -178,6 +181,7 @@ async function evaluateCurrent() {
         answer,
         answerMode: mode,
         mockSessionId: null,
+        assistance: showModel.value ? 'model' : 'independent',
     })
 
     try {
@@ -193,6 +197,7 @@ async function evaluateCurrent() {
         })
 
         evaluation.value = response.evaluation
+        evaluatedAttemptId.value = attempt.id
         historyStore.setEvaluation(attempt.id, response.evaluation)
 
         for (const event of evidenceForInterviewAnswer({
@@ -200,6 +205,7 @@ async function evaluateCurrent() {
             answerMode: mode,
             voiceConfidence: answerFromVoice.value ? answerConfidence.value : null,
             evaluation: response.evaluation,
+            assistance: attempt.assistance,
         })) {
             performanceStore.record(event)
         }
@@ -324,6 +330,8 @@ async function sendMock() {
         answer: text,
         answerMode: mode,
         mockSessionId: mockSessionId.value,
+        /* The mock interview never offers a model-answer toggle — always independent by construction. */
+        assistance: 'independent',
     })
 
     /* Speaking evidence only for spoken answers. */
@@ -541,7 +549,15 @@ const sectionIcon = (id: string) => SECTION_ICON[id] ?? 'briefcase'
                 <!-- Evaluation result -->
                 <div v-if="evaluation" class="space-y-3">
                     <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                        <p class="text-gray-800">{{ evaluation.overall }}</p>
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-gray-800">{{ evaluation.overall }}</p>
+                            <ReportMistakeButton
+                                :content-id="`career-interview:${currentItemId}:${evaluatedAttemptId}`"
+                                content-label="interview answer evaluation"
+                                content-context="career-interview"
+                                compact
+                            />
+                        </div>
                         <p class="mt-1 text-xs text-gray-300">Practice feedback — not a certified assessment</p>
                     </div>
 
@@ -718,6 +734,13 @@ const sectionIcon = (id: string) => SECTION_ICON[id] ?? 'briefcase'
                             <div class="max-w-[85%] rounded-2xl px-3 py-2 text-sm" :class="message.role === 'learner' ? 'bg-accent text-white' : 'bg-gray-100 text-gray-800'">
                                 {{ message.text }}
                                 <SpeechButton v-if="message.role === 'tutor'" :text="message.text" lang="en-US" />
+                                <ReportMistakeButton
+                                    v-if="message.role === 'tutor'"
+                                    :content-id="`career-mock-interview:${currentItemId}:${index}`"
+                                    :content-label="message.text"
+                                    content-context="career-mock-interview"
+                                    compact
+                                />
                                 <span v-if="message.voice" class="ml-1 text-xs opacity-60"><AppIcon name="mic" :size="22" /></span>
                             </div>
                         </div>
