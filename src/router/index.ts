@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import { titleForRoute } from './titles'
+import { hasValidPlacement, PLACEMENT_GATED } from './placementGuard'
 
 const DashboardView = () => import('../views/DashboardView.vue')
 const NotFoundView = () => import('../views/NotFoundView.vue')
@@ -311,18 +312,6 @@ const router = createRouter({
  * cheap store reads and naturally stops mattering once onboardingCompletedAt
  * is set.
  */
-const PLACEMENT_GATED = new Set(['dashboard', 'learning-path', 'daily-journey', 'practice', 'meaning-recall', 'lesson', 'courses', 'lessons', 'grammar', 'reading', 'listening', 'writing', 'speaking-practice', 'guided-speaking', 'review', 'session', 'hard-words', 'listen-repeat', 'progress', 'skills', 'learning-history'])
-
-async function hasValidPlacement(): Promise<boolean> {
-    const { useSkillProfileStore } = await import('../stores/skillProfile')
-    const profile = useSkillProfileStore().profile
-    return Boolean(
-        profile.assessedOverall &&
-        profile.assessedOverall.level &&
-        profile.assessedOverall.status !== 'not_assessed'
-    )
-}
-
 router.beforeEach(async to => {
     if (to.name === 'onboarding' || to.name === 'not-found' || to.name === 'placement') return true
 

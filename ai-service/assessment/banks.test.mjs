@@ -337,3 +337,55 @@ test('reading/listening placement returns a level on an all-correct run (P0-1 re
     assert.ok(result.level !== null, `${skill}: all-correct run must resolve a level, got null`)
   }
 })
+
+/* ------------------------------------------------------------------ */
+/* Placement completion failure (critical fix): a near-perfect run was */
+/* the only answer pattern that ever resolved a level. Every other     */
+/* realistic learner — a true beginner, anyone near their true level   */
+/* (40-70% accuracy), or a guesser — hit "insufficient evidence" on    */
+/* every skill, which left assessedOverall.status stuck at             */
+/* 'not_assessed' and the router bounced them back to /placement       */
+/* forever, even after they finished the whole assessment UI.          */
+/* ------------------------------------------------------------------ */
+
+const ALL_PLACEMENT_SKILLS = ['vocabulary', 'grammar', 'reading', 'listening']
+const allPlacementBanks = Object.fromEntries(
+  ALL_PLACEMENT_SKILLS.map(skill => [skill, (banks[skill] ?? comprehensionBanks[skill]).items])
+)
+
+function runPattern(bank, answerFn) {
+  let state = createSelectorState(null)
+  let item
+  let step = 0
+  while ((item = selectNextItem(state, bank)) !== null) {
+    state = recordAnswer(state, item, answerFn(step))
+    step++
+  }
+  return estimateLevel(state.records)
+}
+
+test('placement resolves a real level for realistic, non-perfect answer patterns (critical fix)', () => {
+  const patterns = {
+    'true beginner (always wrong)': () => false,
+    'borderline (alternating right/wrong)': step => step % 2 === 0,
+    'random 50/50 guesser': step => (step * 2654435761) % 100 < 50,
+  }
+
+  for (const skill of ALL_PLACEMENT_SKILLS) {
+    const bank = allPlacementBanks[skill]
+
+    for (const [label, answerFn] of Object.entries(patterns)) {
+      const result = runPattern(bank, answerFn)
+      assert.ok(result.level !== null, `${skill}/${label}: must resolve a level, got null (notes: ${result.notes.join(' | ')})`)
+      assert.ok(result.confidence >= 0.2 && result.confidence <= 0.8, `${skill}/${label}: confidence in range`)
+    }
+  }
+})
+
+test('a true beginner is placed at the floor level, not left unassessed', () => {
+  for (const skill of ALL_PLACEMENT_SKILLS) {
+    const result = runPattern(allPlacementBanks[skill], () => false)
+    assert.equal(result.level, 'A1', `${skill}: an always-wrong learner belongs at the floor level`)
+    assert.equal(result.evidenceQuality, 'low', `${skill}: floor placement is explicitly low-quality evidence`)
+  }
+})

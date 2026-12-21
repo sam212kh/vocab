@@ -21,7 +21,11 @@ export function describeEstimate(result: SkillEstimateResult): { strengths: stri
         .slice(0, 2)
         .map(row => `${row.verdict === 'failed' ? 'Struggled at' : 'Inconsistent at'} ${row.level} (${describeAccuracy(row)})`)
 
-    if (!strengths.length && result.level) strengths.push(`Reached ${result.level} with the current item set`)
+    /* A level can be reported without being "held" (borderline accuracy, or
+     * placed at the floor after failing it) — in that case the level itself
+     * is already in weaknesses, so don't also call it a strength. */
+    const weakAtOwnLevel = result.level !== null && failedOrBorderline.some(row => row.level === result.level)
+    if (!strengths.length && result.level && !weakAtOwnLevel) strengths.push(`Reached ${result.level} with the current item set`)
     if (!weaknesses.length && result.evidenceQuality !== 'good') weaknesses.push('Not enough answers yet for a confident read above this level')
 
     return { strengths, weaknesses }

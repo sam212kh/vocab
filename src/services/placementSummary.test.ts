@@ -48,6 +48,19 @@ describe('describeEstimate', () => {
         expect(weaknesses.length).toBeGreaterThan(0)
     })
 
+    it('does not call the placed level a strength when it was itself failed or borderline', () => {
+        const { strengths, weaknesses } = describeEstimate(result({
+            level: 'A1',
+            evidenceQuality: 'low',
+            evidence: [
+                { level: 'A1', asked: 12, correct: 0, accuracy: 0, itemTypes: ['multiple-choice', 'fill-blank'], sufficient: true, verdict: 'failed' },
+            ],
+        }))
+
+        expect(strengths.some(entry => entry.includes('A1'))).toBe(false)
+        expect(weaknesses[0]).toContain('A1')
+    })
+
     it('caps strengths and weaknesses at 2 each', () => {
         const manyHeld: SkillEstimateResult['evidence'] = ['A1', 'A2', 'B1', 'B2'].map(level => ({
             level: level as SkillEstimateResult['evidence'][number]['level'],

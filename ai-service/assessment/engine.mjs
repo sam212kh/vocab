@@ -197,6 +197,49 @@ export function estimateLevel(records) {
   const heldLevels = evidence.filter(entry => entry.verdict === 'held')
 
   if (!heldLevels.length) {
+    /*
+     * No level reached confident mastery (>=70% accuracy held for 6+ items
+     * of 2+ types). This is NOT the rare case: the two-in-a-row level-step
+     * rule means anyone who isn't near-perfect spends most of their budget
+     * at one level with middling accuracy, which lands here by design. A
+     * sufficiently-sampled level that just missed the mastery bar, or a
+     * floor level (A1) that was sufficiently sampled and failed outright,
+     * is still real, honest evidence of where this learner belongs — far
+     * better than reporting no placement at all for most real learners.
+     */
+    const sufficientLevels = evidence.filter(entry => entry.sufficient)
+    const borderline = sufficientLevels.filter(entry => entry.verdict === 'borderline')
+
+    if (borderline.length) {
+      const level = borderline[borderline.length - 1]
+
+      notes.push(`Accuracy at ${level.level} was borderline (40-70%) — not confident mastery, but real, sufficiently-sampled evidence of this level.`)
+      notes.push('Internal estimate from a self-administered assessment — not a certified CEFR examination.')
+
+      return {
+        level: level.level,
+        confidence: Number((MIN_CONFIDENCE + 0.1).toFixed(2)),
+        evidenceQuality: 'low',
+        evidence,
+        notes,
+      }
+    }
+
+    const floor = evidence[0]
+
+    if (floor.level === CEFR_LADDER[0] && floor.sufficient && floor.verdict === 'failed') {
+      notes.push(`${floor.level} is the lowest level this assessment covers and was not passed — placed at the floor rather than left unassessed.`)
+      notes.push('Internal estimate from a self-administered assessment — not a certified CEFR examination.')
+
+      return {
+        level: floor.level,
+        confidence: MIN_CONFIDENCE,
+        evidenceQuality: 'low',
+        evidence,
+        notes,
+      }
+    }
+
     const anyFailed = evidence.some(entry => entry.verdict === 'failed')
 
     if (anyFailed) {
