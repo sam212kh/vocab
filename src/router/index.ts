@@ -40,6 +40,7 @@ const PlacementView = () => import('../views/PlacementView.vue')
 const EngineeringLabView = () => import('../views/EngineeringLabView.vue')
 const EngineeringLabModuleView = () => import('../views/EngineeringLabModuleView.vue')
 const EngineeringLabScenarioView = () => import('../views/EngineeringLabScenarioView.vue')
+const EngineeringLabAttemptsView = () => import('../views/EngineeringLabAttemptsView.vue')
 const PromptWorkshopView = () => import('../views/PromptWorkshopView.vue')
 const EngineeringLabDailyView = () => import('../views/EngineeringLabDailyView.vue')
 const EngineeringLabProfileView = () => import('../views/EngineeringLabProfileView.vue')
@@ -253,6 +254,11 @@ const router = createRouter({
             path: '/engineering-lab/daily',
             name: 'engineering-lab-daily',
             component: EngineeringLabDailyView,
+        },
+        {
+            path: '/engineering-lab/attempts',
+            name: 'engineering-lab-attempts',
+            component: EngineeringLabAttemptsView,
         },
         {
             path: '/engineering-lab/scenario/:scenarioId',

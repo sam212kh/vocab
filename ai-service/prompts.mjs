@@ -532,7 +532,7 @@ Rules:
 /* Engineering Lab: answer evaluation on three independent axes        */
 /* ------------------------------------------------------------------ */
 
-export const LAB_ANSWER_PROMPT_VERSION = 'lab-answer-v1'
+export const LAB_ANSWER_PROMPT_VERSION = 'lab-answer-v2'
 
 export const LAB_TECHNICAL_VERDICTS = ['correct', 'partly', 'incorrect', 'cannot-judge']
 
@@ -575,7 +575,15 @@ const LAB_ANSWER_SCHEMA = `Respond with ONLY a single JSON object, no markdown f
   "naturalVersion": string,      // the learner's OWN content, said the way a fluent engineer would say it
   "naturalVersionPersian": string, // Persian translation of "naturalVersion"
   "alternatives": [ { "instead_of": string, "try": string } ],  // max 4 phrasing options
-  "followUp": string             // ONE question a teammate or interviewer would ask next; "" if none fits
+  "followUp": string,            // ONE question a teammate or interviewer would ask next; "" if none fits
+  "completeAnswer": string,      // ONE complete, technically correct, natural-English answer to the TASK as asked — a full answer with all necessary technical detail, never a fragment
+  "technicalExplanation": string, // clear PERSIAN explanation of the correct answer: the underlying concept, why it works, relevant trade-offs, a practical example where it helps; 2-4 short paragraphs separated by blank lines; may include fenced code blocks
+  "vocabulary": [                // up to 8 technical words/phrases from the task and "completeAnswer" worth learning; [] if none
+    { "term": string,            // the English term
+      "meaningPersian": string,  // accurate Persian meaning in this context
+      "contextPersian": string,  // short Persian note on how the term is used here
+      "example": string }        // one short English example sentence using the term
+  ]
 }
 Allowed "category" values: ${MISTAKE_CATEGORIES.join(', ')}.`
 
@@ -597,6 +605,9 @@ Absolute rules:
 - Every string in "wrong[].claim" and every "issues[].original" MUST be words that genuinely appear in the learner's answer. Never invent a mistake. If the answer has no language mistakes, "issues" is [].
 - A valid alternative way of saying something is NOT a mistake. Only flag real errors.
 - NEVER invent experience, employers, metrics or achievements. "naturalVersion" rephrases the learner's OWN content and adds no new facts.
+- "completeAnswer" answers the TASK, not the learner: one complete, technically correct, natural-English answer with the technical detail the question needs. Ground it in the REFERENCE FACTS when they are given, plus only well-established engineering knowledge. Never invent technical claims, code behaviour or facts the task does not support. When you cannot ground a complete answer, set it to "" rather than guessing.
+- "technicalExplanation" is ALWAYS written in clear Persian (Farsi), whatever the explanation language. It explains the correct answer: the concept, why it works, relevant trade-offs, a short example where that helps. Keep it technically accurate — never simplify into a false claim.
+- Every "vocabulary" term must be a real technical term relevant to this task, with an accurate Persian meaning. Never pad the list.
 - ${answerMode === 'voice'
       ? 'The answer is a speech-recognition transcript: it may contain recognition artefacts. Do not treat transcript noise or missing punctuation as learner mistakes.'
       : 'The answer was typed.'}
@@ -609,7 +620,7 @@ Absolute rules:
       ? `The learner was asked to explain this to: ${audience}. Judge tone and the level of detail against THAT audience, not against an expert default.`
       : '',
     explanationLanguage === 'english'
-      ? 'Write explanations in English; set every Persian field to "".'
+      ? 'Write explanations in English; set "explanationPersian", "whyPersian", and "naturalVersionPersian" to "". Keep "technicalExplanation" and every "meaningPersian"/"contextPersian" in Persian — they are vocabulary and concept explanations for a Persian speaker.'
       : 'Fill "explanationPersian", "whyPersian", and "naturalVersionPersian" with clear Persian (Farsi).',
     learner?.selfReportedLevel
       ? `Learner English level (self-reported, unverified): ${learner.selfReportedLevel}. Keep suggestions reachable; do not lower the TECHNICAL bar because of it.`

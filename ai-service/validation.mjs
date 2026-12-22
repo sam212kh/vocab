@@ -1024,7 +1024,7 @@ export function validateSentenceEvaluationResponse(raw, ctx) {
 
 export const LAB_ANSWER_SCHEMA_VERSION = 'lab-answer-v1'
 
-const LAB_LIMITS = { task: 600, term: 120, fact: 400, facts: 8, audience: 120, list: 4, issues: 8 }
+const LAB_LIMITS = { task: 600, term: 120, fact: 400, facts: 8, audience: 120, list: 4, issues: 8, vocabulary: 8, completeAnswer: 4000, explanation: 8000, vocabField: 400 }
 
 const LAB_STATUSES = ['ok', 'minor', 'problem']
 
@@ -1190,6 +1190,23 @@ export function validateLabAnswerResponse(raw, ctx) {
     .slice(0, LAB_LIMITS.list)
     .map(item => ({ insteadOf: str(item.instead_of, 200), try: str(item.try, 200) }))
 
+  /* ---- answer-review additions: complete answer, Persian explanation, vocabulary ----
+   * All optional-at-the-wire but never fabricated here: an empty string means the
+   * model could not ground one, and the client shows nothing rather than a fragment. */
+
+  const completeAnswer = str(raw.completeAnswer, LAB_LIMITS.completeAnswer)
+  const technicalExplanation = str(raw.technicalExplanation, LAB_LIMITS.explanation)
+
+  const vocabulary = (Array.isArray(raw.vocabulary) ? raw.vocabulary : [])
+    .filter(item => item && typeof item === 'object' && str(item.term) && str(item.meaningPersian))
+    .slice(0, LAB_LIMITS.vocabulary)
+    .map(item => ({
+      term: str(item.term, LAB_LIMITS.term),
+      meaningPersian: str(item.meaningPersian, LAB_LIMITS.vocabField),
+      contextPersian: str(item.contextPersian, LAB_LIMITS.vocabField),
+      example: str(item.example, LAB_LIMITS.vocabField),
+    }))
+
   return {
     ok: true,
     errors: [],
@@ -1202,6 +1219,9 @@ export function validateLabAnswerResponse(raw, ctx) {
       naturalVersionPersian,
       alternatives,
       followUp: str(raw.followUp, 400),
+      completeAnswer,
+      technicalExplanation,
+      vocabulary,
     },
   }
 }

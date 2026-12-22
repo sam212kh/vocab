@@ -399,6 +399,24 @@ export interface LabAnswerEvaluation {
     naturalVersionPersian: string
     alternatives: { insteadOf: string; try: string }[]
     followUp: string
+    /**
+     * Answer-review additions (prompt v2). Optional so evaluations recorded
+     * before they existed — and gateways that never send them — still validate.
+     */
+    /** ONE complete, technically correct, natural-English answer to the task as asked. '' = the model could not ground one. */
+    completeAnswer?: string
+    /** Clear Persian explanation of the correct answer: concept, why it works, trade-offs, example. */
+    technicalExplanation?: string
+    /** Technical vocabulary worth learning from this answer, with Persian meanings. */
+    vocabulary?: LabAnswerTerm[]
+}
+
+/** One technical vocabulary entry in a lab answer evaluation. */
+export interface LabAnswerTerm {
+    term: string
+    meaningPersian: string
+    contextPersian?: string
+    example?: string
 }
 
 export interface LabAnswerRequest {

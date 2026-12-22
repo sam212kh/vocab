@@ -140,6 +140,8 @@ interface TaskState {
     phase: 'writing' | 'evaluating' | 'feedback' | 'unavailable'
     evaluation: LabAnswerEvaluation | null
     info: { provider: string; model: string; fallbackUsed: boolean }
+    /** Epoch ms of the submission currently in feedback; 0 until a submission is kept. */
+    submittedAt: number
     message: string
     seenCorrection: string | null
     /** Which AI help (hint / model answer) the learner has seen for the text now in the box. */
@@ -162,6 +164,7 @@ function stateFor(task: LabTask): TaskState {
         phase: 'writing',
         evaluation: null,
         info: { provider: '', model: '', fallbackUsed: false },
+        submittedAt: 0,
         message: '',
         seenCorrection: null,
         assistance: null,
@@ -280,14 +283,21 @@ async function submit(task: LabTask) {
 
     state.evaluation = result.evaluation
     state.info = { provider: result.provider, model: result.model, fallbackUsed: result.fallbackUsed }
+    state.submittedAt = 0
     state.phase = 'feedback'
 
     /* AI help (hint / model answer) is assistance exactly like the authored frame is. */
     const independent = state.assistance === null && classifyAssistance(state.text, { attempt: state.attempt, hintUsed: state.frameShown, seenCorrection: state.seenCorrection }) === 'none'
 
     /* Every attempt is kept, oldest first within a task — a retry never overwrites a previous submission or its evaluation. */
-    const historySubmission = labAnswerHistory.addSubmission(`${moduleId.value}/${task.id}`, state.text, state.assistance, independent)
+    const historySubmission = labAnswerHistory.addSubmission(`${moduleId.value}/${task.id}`, state.text, state.assistance, independent, {
+        taskTitle: lesson.value?.title,
+        taskTitlePersian: lesson.value?.titlePersian,
+        prompt: task.prompt,
+        promptPersian: task.promptPersian,
+    })
     labAnswerHistory.addEvaluation(historySubmission.id, result.evaluation)
+    state.submittedAt = historySubmission.submittedAt
 
     const { evidence, performance: events } = evidenceForLabAnswer({
         moduleKey: topicKey.value,
@@ -494,6 +504,9 @@ function finish() {
                             :fallback-used="stateFor(task).info.fallbackUsed"
                             :can-retry="stateFor(task).attempt < MAX_ATTEMPTS"
                             :report-content-id="`lab-answer:${moduleId}/${task.id}`"
+                            :original-answer="stateFor(task).text"
+                            :submitted-at="stateFor(task).submittedAt || undefined"
+                            :attempt="labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length"
                             @retry="retry(task)"
                         />
                     </template>

@@ -18,6 +18,9 @@ const evaluation: LabAnswerEvaluation = {
     naturalVersionPersian: '',
     alternatives: [],
     followUp: '',
+    completeAnswer: 'A database index is a separate structure that lets the database find rows without scanning the whole table.',
+    technicalExplanation: 'ایندکس جست‌وجو را بدون پویش کامل جدول سریع می‌کند.',
+    vocabulary: [{ term: 'full table scan', meaningPersian: 'پویش کامل جدول', contextPersian: 'خواندن تک‌تک سطرها', example: 'Without an index the query does a full table scan.' }],
 }
 
 describe('buildLabAnswerRequest', () => {
@@ -71,6 +74,18 @@ describe('requestLabAnswerEvaluation', () => {
     it('guards the schema version', () => {
         expect(isLabAnswerEvaluation({ ...evaluation, schemaVersion: 'other' })).toBe(false)
         expect(isLabAnswerEvaluation(evaluation)).toBe(true)
+    })
+
+    it('still accepts an evaluation recorded before the answer-review redesign', () => {
+        /* Evaluations saved by older builds (and gateways that never send the new
+         * sections) keep validating — the new sections are additive and optional. */
+        const legacy: Record<string, unknown> = { ...evaluation }
+
+        delete legacy.completeAnswer
+        delete legacy.technicalExplanation
+        delete legacy.vocabulary
+
+        expect(isLabAnswerEvaluation(legacy)).toBe(true)
     })
 })
 

@@ -329,6 +329,9 @@ function count(value: number) {
         <section v-if="labAnswerSubmissions.length" class="surface p-5">
             <h2 class="text-lg font-semibold text-gray-900">{{ t('history.labAnswers.title') }}</h2>
             <p class="mt-1 text-sm text-gray-500">{{ t('history.labAnswers.description') }}</p>
+            <RouterLink to="/engineering-lab/attempts" class="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-accent-ink hover:underline">
+                {{ t('history.labAnswers.openFull') }}
+            </RouterLink>
 
             <ul class="mt-4 divide-y divide-gray-100">
                 <li v-for="submission in pagedLabAnswerSubmissions" :key="submission.id" class="py-3.5">

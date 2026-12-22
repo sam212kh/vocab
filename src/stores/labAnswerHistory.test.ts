@@ -102,6 +102,79 @@ describe('labAnswerHistory store', () => {
         expect(second.submissions[0].assistance).toBe('hint')
     })
 
+    it('snapshots the question with the submission and numbers attempts per task', () => {
+        const store = useLabAnswerHistoryStore()
+
+        const first = store.addSubmission('db-index/explain', 'First try.', null, true, {
+            taskTitle: 'Databases',
+            taskTitlePersian: 'پایگاه داده',
+            prompt: 'Explain a database index.',
+            promptPersian: 'ایندکس پایگاه داده را توضیح بده.',
+        })
+        const second = store.addSubmission('db-index/explain', 'Second try.', null, true)
+        const other = store.addSubmission('other-task/x', 'Unrelated.', null, true)
+
+        expect(first.attemptNumber).toBe(1)
+        expect(second.attemptNumber).toBe(2)
+        /* The count is per task — a busy other task does not shift it. */
+        expect(other.attemptNumber).toBe(1)
+        expect(first.taskTitle).toBe('Databases')
+        expect(first.taskTitlePersian).toBe('پایگاه داده')
+        expect(first.prompt).toBe('Explain a database index.')
+        expect(first.promptPersian).toBe('ایندکس پایگاه داده را توضیح بده.')
+    })
+
+    it('keeps snapshot fields, attempt numbers and original text after a reload — migration is lossless', () => {
+        const first = useLabAnswerHistoryStore()
+
+        const kept = first.addSubmission('reload/explain', 'Original learner text.', 'model', false, {
+            taskTitle: 'Reload',
+            prompt: 'Explain reloading.',
+            promptPersian: 'بارگذاری دوباره را توضیح بده.',
+        })
+        /* Distinct timestamps, or the newest-first order of same-millisecond attempts is ambiguous. */
+        kept.submittedAt -= 5000
+        first.addSubmission('reload/explain', 'A later attempt.', null, true)
+
+        setActivePinia(createPinia())
+        const second = useLabAnswerHistoryStore()
+        const history = second.getSubmissionsForTask('reload/explain')
+
+        expect(history.map(item => item.text)).toEqual(['A later attempt.', 'Original learner text.'])
+        expect(history.map(item => item.attemptNumber)).toEqual([2, 1])
+        expect(history[1].taskTitle).toBe('Reload')
+        expect(history[1].prompt).toBe('Explain reloading.')
+        expect(history[1].promptPersian).toBe('بارگذاری دوباره را توضیح بده.')
+        expect(history[1].assistance).toBe('model')
+    })
+
+    it('drops malformed snapshot fields instead of crashing on reload', () => {
+        localStorage.setItem(
+            'english-upgrade-lab-answer-history',
+            JSON.stringify({
+                __version: 1,
+                data: [
+                    { id: 'ok', taskKey: 'db-index/explain', text: 'fine', attemptNumber: 3, prompt: 'Explain.' },
+                    { id: 'bad', taskKey: 'other/x', text: 'kept text', attemptNumber: 'third', taskTitle: 42, prompt: null, promptPersian: [] },
+                ],
+            }),
+        )
+
+        const store = useLabAnswerHistoryStore()
+
+        expect(store.submissions).toHaveLength(2)
+        expect(store.getSubmissionsForTask('db-index/explain')[0].attemptNumber).toBe(3)
+        expect(store.getSubmissionsForTask('db-index/explain')[0].prompt).toBe('Explain.')
+
+        const malformed = store.getSubmissionsForTask('other/x')[0]
+
+        expect(malformed.text).toBe('kept text')
+        expect(malformed.attemptNumber).toBeUndefined()
+        expect(malformed.taskTitle).toBeUndefined()
+        expect(malformed.prompt).toBeUndefined()
+        expect(malformed.promptPersian).toBeUndefined()
+    })
+
     it('ignores a corrupt or hand-edited record rather than crashing', () => {
         localStorage.setItem(
             'english-upgrade-lab-answer-history',

@@ -1,18 +1,29 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import AppIcon from '../ui/AppIcon.vue'
 import SpeechButton from '../ui/SpeechButton.vue'
 import ReportMistakeButton from '../report/ReportMistakeButton.vue'
+import { labNumber } from '../../services/labLocale'
 import { useLocale } from '../../services/locale'
 
 import type { LabAnswerEvaluation, LabStatus } from '../../services/aiClient'
 
 /**
- * Feedback on three axes that are shown — and read — separately: technical accuracy,
- * English quality, and how the point was communicated. A strong axis never hides a weak
- * one, and the technical verdict is always labelled as a model judgement that can be wrong.
- * Each axis is a <details> so a long answer's feedback does not become one unscrollable wall.
+ * Answer review in five clearly separated sections, so submitted content and AI-generated
+ * content are never mixed into one block:
+ *
+ *   A. پاسخ شما — the learner's exact original answer, never modified.
+ *   B. پاسخ کامل و صحیح — one complete, technically correct answer, AI-generated.
+ *   C. بررسی و اصلاح پاسخ — verdict + corrections: what to change and why, per item.
+ *   D. توضیح فنی و آموزشی — Persian technical explanation of the correct answer.
+ *   E. واژگان و اصطلاحات — technical terms with Persian meanings.
+ *
+ * Technical accuracy, English quality and communication are still read on their own —
+ * a strong axis never hides a weak one — and the technical verdict is always labelled as
+ * a model judgement that can be wrong. Sections the evaluation does not carry (older
+ * records, a gateway without them) are simply not shown rather than filled with guesses.
+ * English text stays plain selectable text so the universal click-to-lookup works on it.
  */
 const props = defineProps<{
     evaluation: LabAnswerEvaluation
@@ -22,11 +33,17 @@ const props = defineProps<{
     canRetry: boolean
     /** Unique id for this submission, so a mistake report can reference exactly this feedback. */
     reportContentId: string
+    /** Section A — the learner's exact submitted text. Omitted by pre-redesign callers. */
+    originalAnswer?: string
+    /** Epoch milliseconds of the submission, shown with the original answer. */
+    submittedAt?: number
+    /** 1-based attempt number on this task, snapshotted with the submission. */
+    attempt?: number
 }>()
 
 defineEmits<{ retry: [] }>()
 
-const { t } = useLocale()
+const { t, isPersian } = useLocale()
 
 const verdict = computed(() => props.evaluation.technical.verdict)
 
@@ -56,16 +73,98 @@ const communicationDimensions = computed(() => ([
     { key: 'completeness', status: props.evaluation.communication.completeness },
     { key: 'tradeoffs', status: props.evaluation.communication.tradeoffs },
 ] as const))
+
+const languageIssues = computed(() => props.evaluation.language.issues)
+
+const submittedLabel = computed(() =>
+    props.submittedAt
+        ? new Intl.DateTimeFormat(isPersian.value ? 'fa-IR-u-ca-gregory' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(props.submittedAt))
+        : '')
+
+const attemptLabel = computed(() => (props.attempt ? t('lab.attempts.attemptN', { n: labNumber(props.attempt, isPersian.value) }) : ''))
+
+const completeAnswer = computed(() => props.evaluation.completeAnswer?.trim() ?? '')
+const technicalExplanation = computed(() => props.evaluation.technicalExplanation?.trim() ?? '')
+const vocabulary = computed(() => props.evaluation.vocabulary?.filter(term => !!term?.term?.trim() && !!term?.meaningPersian?.trim()) ?? [])
+
+/* Section B copy control. Clipboard API with a textarea fallback so copy works even where
+ * clipboard permissions are missing — and never throws away the rest of the card. */
+const copied = ref(false)
+
+async function copyCompleteAnswer() {
+    if (!completeAnswer.value) return
+
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(completeAnswer.value)
+        } else {
+            const area = document.createElement('textarea')
+
+            area.value = completeAnswer.value
+            area.setAttribute('readonly', '')
+            area.style.position = 'fixed'
+            area.style.opacity = '0'
+            document.body.appendChild(area)
+            area.select()
+            document.execCommand('copy')
+            document.body.removeChild(area)
+        }
+
+        copied.value = true
+        setTimeout(() => { copied.value = false }, 2000)
+    } catch {
+        copied.value = false
+    }
+}
 </script>
 
 <template>
     <div class="mt-4 space-y-4" role="status" aria-live="polite">
-        <!-- axis 1: technical accuracy -->
-        <details class="rounded-2xl border p-4" :class="verdictTone" open>
-            <summary class="flex flex-wrap items-center gap-2 cursor-pointer select-none">
-                <h3 class="text-sm font-semibold uppercase tracking-wide">{{ t('lab.fb.technical') }}</h3>
+        <!-- A. پاسخ شما — the learner's own answer, untouched -->
+        <section v-if="originalAnswer" class="rounded-2xl border border-gray-200 bg-white p-4" :aria-label="t('lab.fb.original')">
+            <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.original') }}</h3>
+                <span v-if="attemptLabel" class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600">{{ attemptLabel }}</span>
+                <span v-if="submittedLabel" class="text-xs text-gray-400">{{ submittedLabel }}</span>
+            </div>
+
+            <div class="mt-2 flex items-start gap-2">
+                <p class="flex-1 text-gray-900" dir="ltr" lang="en">{{ originalAnswer }}</p>
+                <SpeechButton :text="originalAnswer" lang="en-US" />
+            </div>
+
+            <p class="mt-2 text-xs text-gray-400">{{ t('lab.fb.originalNote') }}</p>
+        </section>
+
+        <!-- B. پاسخ کامل و صحیح — one complete, technically correct answer -->
+        <section v-if="completeAnswer" class="rounded-2xl border-2 border-accent/40 bg-accent-soft/50 p-4 sm:p-5" :aria-label="t('lab.fb.complete')">
+            <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base font-bold text-accent-ink">{{ t('lab.fb.complete') }}</h3>
+                <span class="rounded-full bg-white/70 px-2.5 py-0.5 text-xs font-medium text-gray-600">{{ t('lab.fb.completeNote') }}</span>
+            </div>
+
+            <div class="mt-3 flex items-start gap-2">
+                <p class="flex-1 whitespace-pre-line text-gray-900" dir="ltr" lang="en">{{ completeAnswer }}</p>
+                <div class="flex shrink-0 flex-col items-center gap-2">
+                    <SpeechButton :text="completeAnswer" :label="completeAnswer" />
+                    <button
+                        type="button"
+                        class="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-3 text-xs font-medium text-gray-700 shadow-sm transition hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
+                        @click="copyCompleteAnswer"
+                    >
+                        <AppIcon name="check" v-if="copied" :size="14" />
+                        <span>{{ copied ? t('lab.fb.copied') : t('lab.fb.copy') }}</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. بررسی و اصلاح پاسخ — verdict + corrections, each with why -->
+        <section class="rounded-2xl border p-4" :class="verdictTone" :aria-label="t('lab.fb.corrections')">
+            <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-semibold uppercase tracking-wide">{{ t('lab.fb.corrections') }}</h3>
                 <span class="rounded-full bg-white/70 px-2.5 py-0.5 text-sm font-medium">{{ t(`lab.fb.verdict.${verdict}`) }}</span>
-            </summary>
+            </div>
 
             <p v-if="verdict === 'cannot-judge'" class="mt-2 text-sm">{{ t('lab.fb.cannotJudgeWhy') }}</p>
 
@@ -99,52 +198,81 @@ const communicationDimensions = computed(() => ([
             </div>
 
             <p v-if="evaluation.technical.needsHumanCheck && verdict !== 'cannot-judge'" class="mt-3 text-xs">{{ t('lab.fb.lowConfidence') }}</p>
+
+            <!-- English corrections: original → improved, with the reason in English and Persian -->
+            <div class="mt-4 border-t border-black/5 pt-3">
+                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    <li v-for="dimension in languageDimensions" :key="dimension.key" :class="statusTone(dimension.status)">
+                        {{ t(`lab.fb.dim.${dimension.key}`) }}: {{ t(`lab.fb.status.${dimension.status}`) }}
+                    </li>
+                </ul>
+
+                <p v-if="!languageIssues.length" class="mt-2 text-sm text-emerald-700">{{ t('lab.fb.noLanguageIssues') }}</p>
+
+                <ul v-else class="mt-3 space-y-2">
+                    <li v-for="issue in languageIssues" :key="issue.original" class="rounded-xl bg-white/70 p-3 text-sm">
+                        <div class="flex flex-wrap items-baseline gap-x-2">
+                            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.youWrote') }}</span>
+                            <s class="text-rose-700" dir="ltr" lang="en">{{ issue.original }}</s>
+                            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500" dir="ltr">→</span>
+                            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.better') }}</span>
+                            <b class="text-emerald-800" dir="ltr" lang="en">{{ issue.corrected }}</b>
+                            <SpeechButton :text="issue.corrected" lang="en-US" />
+                        </div>
+                        <p class="mt-1 flex items-start gap-1.5 text-gray-700" dir="ltr" lang="en">
+                            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.why') }}:</span>
+                            <span class="flex-1">{{ issue.explanation }}</span>
+                        </p>
+                        <p v-if="issue.explanationPersian" class="fa-text mt-1 text-gray-600" lang="fa">{{ issue.explanationPersian }}</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- how the point was communicated -->
+            <div class="mt-4 border-t border-black/5 pt-3">
+                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    <li v-for="dimension in communicationDimensions" :key="dimension.key" :class="statusTone(dimension.status)">
+                        {{ t(`lab.fb.dim.${dimension.key}`) }}: {{ t(`lab.fb.status.${dimension.status}`) }}
+                    </li>
+                </ul>
+
+                <ul v-if="evaluation.communication.notes.length" class="mt-2 list-disc space-y-1 ps-5 text-sm text-gray-700" dir="ltr" lang="en">
+                    <li v-for="note in evaluation.communication.notes" :key="note">{{ note }}</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- D. توضیح فنی و آموزشی — Persian explanation of the correct answer, expandable -->
+        <details v-if="technicalExplanation" class="surface p-4" :aria-label="t('lab.fb.explanation')">
+            <summary class="cursor-pointer select-none">
+                <h3 class="inline text-sm font-semibold uppercase tracking-wide text-gray-700">{{ t('lab.fb.explanation') }}</h3>
+                <span class="mt-0.5 block text-xs text-gray-400">{{ t('lab.fb.explanationNote') }}</span>
+            </summary>
+            <p class="fa-text mt-3 whitespace-pre-line text-sm leading-7 text-gray-800" dir="rtl" lang="fa">{{ technicalExplanation }}</p>
         </details>
 
-        <!-- axis 2: English (independent of whether the content was right) -->
-        <details class="surface p-4" open>
-            <summary class="cursor-pointer select-none text-sm font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.language') }}</summary>
-
-            <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <li v-for="dimension in languageDimensions" :key="dimension.key" :class="statusTone(dimension.status)">
-                    {{ t(`lab.fb.dim.${dimension.key}`) }}: {{ t(`lab.fb.status.${dimension.status}`) }}
-                </li>
-            </ul>
-
-            <p v-if="evaluation.language.correct" class="mt-2 text-sm text-emerald-700">{{ t('lab.fb.noLanguageIssues') }}</p>
-
-            <ul v-else class="mt-3 space-y-2">
-                <li v-for="issue in evaluation.language.issues" :key="issue.original" class="rounded-xl bg-gray-50 p-3 text-sm">
-                    <p class="flex items-start gap-1.5" dir="ltr" lang="en">
-                        <span class="flex-1"><s class="text-rose-700">{{ issue.original }}</s> → <b class="text-emerald-800">{{ issue.corrected }}</b></span>
-                        <SpeechButton :text="issue.corrected" lang="en-US" />
+        <!-- E. واژگان و اصطلاحات — technical terms with Persian meanings -->
+        <section v-if="vocabulary.length" class="surface p-4" :aria-label="t('lab.fb.vocabulary')">
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.vocabulary') }}</h3>
+            <ul class="mt-3 space-y-3">
+                <li v-for="term in vocabulary" :key="term.term" class="rounded-xl border border-gray-100 bg-gray-50/60 p-3">
+                    <div class="flex items-start gap-2">
+                        <p class="flex-1 font-semibold text-gray-900" dir="ltr" lang="en">{{ term.term }}</p>
+                        <SpeechButton :text="term.term" lang="en-US" />
+                    </div>
+                    <p class="fa-text mt-1 text-sm text-gray-700" lang="fa"><span class="text-xs text-gray-400">{{ t('lab.fb.term.meaning') }}: </span>{{ term.meaningPersian }}</p>
+                    <p v-if="term.contextPersian" class="fa-text mt-1 text-sm text-gray-600" lang="fa"><span class="text-xs text-gray-400">{{ t('lab.fb.term.context') }}: </span>{{ term.contextPersian }}</p>
+                    <p v-if="term.example" class="mt-1 flex items-start gap-1.5 text-sm text-gray-600" dir="ltr" lang="en">
+                        <span class="text-xs text-gray-400">{{ t('lab.fb.term.example') }}: </span>
+                        <span class="flex-1">{{ term.example }}</span>
+                        <SpeechButton :text="term.example" lang="en-US" />
                     </p>
-                    <p class="mt-1 flex items-start gap-1.5 text-gray-700" dir="ltr" lang="en">
-                        <span class="flex-1">{{ issue.explanation }}</span>
-                        <SpeechButton :text="issue.explanation" lang="en-US" />
-                    </p>
-                    <p v-if="issue.explanationPersian" class="fa-text mt-1 text-gray-600" lang="fa">{{ issue.explanationPersian }}</p>
                 </li>
             </ul>
-        </details>
+        </section>
 
-        <!-- axis 3: how it was communicated -->
-        <details class="surface p-4" open>
-            <summary class="cursor-pointer select-none text-sm font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.communication') }}</summary>
-
-            <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <li v-for="dimension in communicationDimensions" :key="dimension.key" :class="statusTone(dimension.status)">
-                    {{ t(`lab.fb.dim.${dimension.key}`) }}: {{ t(`lab.fb.status.${dimension.status}`) }}
-                </li>
-            </ul>
-
-            <ul v-if="evaluation.communication.notes.length" class="mt-2 list-disc space-y-1 ps-5 text-sm text-gray-700" dir="ltr" lang="en">
-                <li v-for="note in evaluation.communication.notes" :key="note">{{ note }}</li>
-            </ul>
-        </details>
-
-        <!-- the learner's own content, said more naturally -->
-        <details class="surface p-4" open>
+        <!-- the learner's own content, said more naturally — secondary to the complete answer -->
+        <details class="surface p-4">
             <summary class="cursor-pointer select-none text-sm font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.natural') }}</summary>
             <div class="mt-2 flex items-start gap-2">
                 <p class="flex-1 text-gray-900" dir="ltr" lang="en">{{ evaluation.naturalVersion }}</p>
@@ -174,7 +302,7 @@ const communicationDimensions = computed(() => ([
         </p>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs text-gray-400">{{ model ? t('lab.fb.by', { provider, model }) : t('lab.fb.byProvider', { provider }) }}<span v-if="fallbackUsed"> · {{ t('lab.fb.fallback') }}</span></p>
+            <p v-if="provider" class="text-xs text-gray-400">{{ model ? t('lab.fb.by', { provider, model }) : t('lab.fb.byProvider', { provider }) }}<span v-if="fallbackUsed"> · {{ t('lab.fb.fallback') }}</span></p>
             <button v-if="canRetry" type="button" class="btn-secondary" @click="$emit('retry')">{{ t('lab.produce.again') }}</button>
         </div>
     </div>

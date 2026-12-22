@@ -9,6 +9,7 @@ import { lexKey } from '../services/evidenceBridge'
 import { labNumber } from '../services/labLocale'
 import { useLocale } from '../services/locale'
 import { useEngineeringLabStore, LAB_STEPS } from '../stores/engineeringLab'
+import { useLabAnswerHistoryStore } from '../stores/labAnswerHistory'
 import { useLearningEvidenceStore } from '../stores/learningEvidence'
 
 import { LAB_TRACK_IDS } from '../types/engineeringLab'
@@ -18,6 +19,7 @@ import type { LabLesson, LabModuleManifest, LabScenarioManifestEntry, LabTrackId
 const { t, isPersian } = useLocale()
 const n = (value: number) => labNumber(value, isPersian.value)
 const lab = useEngineeringLabStore()
+const labAnswerHistory = useLabAnswerHistoryStore()
 const ledger = useLearningEvidenceStore()
 
 const preview = isLabPreviewEnabled()
@@ -161,6 +163,16 @@ const title = (module: LabModuleManifest) => (isPersian.value ? module.titlePers
                 <p class="mt-1 text-sm text-gray-600">{{ t('lab.daily.intro') }}</p>
                 <RouterLink to="/engineering-lab/daily" class="mt-3 flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-3 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30">
                     <span class="font-medium text-gray-900">{{ t('lab.daily.today') }}</span>
+                    <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
+                </RouterLink>
+            </section>
+
+            <section aria-labelledby="lab-attempts">
+                <h2 id="lab-attempts" class="text-lg font-semibold text-gray-900">{{ t('lab.attempts.heading') }}</h2>
+                <p class="mt-1 text-sm text-gray-600">{{ t('lab.attempts.intro') }}</p>
+                <RouterLink to="/engineering-lab/attempts" class="mt-3 flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-3 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30">
+                    <span class="font-medium text-gray-900">{{ t('lab.attempts.heading') }}</span>
+                    <span v-if="labAnswerHistory.allSubmissions().length" class="text-xs text-gray-500">{{ t('lab.attempts.count', { n: n(labAnswerHistory.allSubmissions().length) }) }}</span>
                     <span class="text-gray-400" aria-hidden="true">{{ isPersian ? '‹' : '›' }}</span>
                 </RouterLink>
             </section>

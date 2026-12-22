@@ -22,12 +22,21 @@ export const useLabAnswerHistoryStore = defineStore('labAnswerHistory', () => {
 
     const submissions = ref<LabAnswerSubmission[]>(initial)
 
+    /**
+     * Appends a new attempt. `text` is stored verbatim — the learner's original answer is
+     * never modified or replaced afterwards, only ever appended to with new attempts.
+     * `task` snapshots the question's own words so history stays readable even if the
+     * content files change later.
+     */
     function addSubmission(
         taskKey: string,
         text: string,
         assistance: EvidenceAssistance | null,
-        independent: boolean
+        independent: boolean,
+        task?: Pick<LabAnswerSubmission, 'taskTitle' | 'taskTitlePersian' | 'prompt' | 'promptPersian'>,
     ): LabAnswerSubmission {
+        const attemptNumber = submissions.value.filter(item => item.taskKey === taskKey).length + 1
+
         const submission: LabAnswerSubmission = {
             id: `${taskKey}-${Date.now()}`,
             taskKey,
@@ -36,6 +45,11 @@ export const useLabAnswerHistoryStore = defineStore('labAnswerHistory', () => {
             assistance,
             independent,
             evaluations: [],
+            attemptNumber,
+            ...(task?.taskTitle ? { taskTitle: task.taskTitle } : {}),
+            ...(task?.taskTitlePersian ? { taskTitlePersian: task.taskTitlePersian } : {}),
+            ...(task?.prompt ? { prompt: task.prompt } : {}),
+            ...(task?.promptPersian ? { promptPersian: task.promptPersian } : {}),
         }
 
         submissions.value.push(submission)
@@ -111,5 +125,15 @@ function migrateStored(raw: unknown, _storedVersion: number | null): LabAnswerSu
             evaluations: Array.isArray(item.evaluations)
                 ? (item.evaluations as LabAnswerEvaluation[])
                 : [],
+            /* Snapshot fields (added with the answer-review redesign): kept when present
+             * and well-formed, defaulted away when not — an old record must neither crash
+             * nor silently change what it says about the attempt. */
+            ...(typeof item.attemptNumber === 'number' && Number.isFinite(item.attemptNumber)
+                ? { attemptNumber: item.attemptNumber }
+                : {}),
+            ...(typeof item.taskTitle === 'string' && item.taskTitle ? { taskTitle: item.taskTitle } : {}),
+            ...(typeof item.taskTitlePersian === 'string' && item.taskTitlePersian ? { taskTitlePersian: item.taskTitlePersian } : {}),
+            ...(typeof item.prompt === 'string' && item.prompt ? { prompt: item.prompt } : {}),
+            ...(typeof item.promptPersian === 'string' && item.promptPersian ? { promptPersian: item.promptPersian } : {}),
         }))
 }

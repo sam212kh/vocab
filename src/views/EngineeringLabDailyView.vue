@@ -21,6 +21,7 @@ import { dimensionsFor, evidenceForPromptAttempt } from '../services/promptWorks
 import { requestPromptEvaluation } from '../services/promptWorkshopService'
 import { useAISettingsStore } from '../stores/aiSettings'
 import { useEngineeringLabStore } from '../stores/engineeringLab'
+import { useLabAnswerHistoryStore } from '../stores/labAnswerHistory'
 import { useLearnerProfileStore } from '../stores/learnerProfile'
 import { useLearningEvidenceStore } from '../stores/learningEvidence'
 import { usePerformanceStore } from '../stores/performance'
@@ -34,6 +35,7 @@ const { t, isPersian } = useLocale()
 const n = (value: number) => labNumber(value, isPersian.value)
 const lab = useEngineeringLabStore()
 const ledger = useLearningEvidenceStore()
+const labAnswerHistory = useLabAnswerHistoryStore()
 const performance = usePerformanceStore()
 const aiSettings = useAISettingsStore()
 const learnerProfile = useLearnerProfileStore()
@@ -88,6 +90,9 @@ const assistance = ref<EvidenceAssistance | null>(null)
 const helpDisabled = computed(() => sending.value || alreadyDone.value)
 const answerResult = ref<{ evaluation: LabAnswerEvaluation; provider: string; model: string; fallbackUsed: boolean } | null>(null)
 const promptResult = ref<PromptEvaluationResult | null>(null)
+/** The exact text of the answer currently in feedback — kept for the review, never altered. */
+const submittedAnswer = ref('')
+const submittedAt = ref(0)
 /** Dimensions to judge an `improve-prompt` item against, borrowed from its workshop challenge. */
 const promptDimensions = ref<string[]>([])
 
@@ -189,6 +194,19 @@ async function submitAnswer(active: LabDailyItem, text: string) {
     if (result.source !== 'ai') { message.value = result.message; return }
 
     answerResult.value = result
+    submittedAnswer.value = text
+    submittedAt.value = Date.now()
+
+    /* Every Daily Lab answer is kept like a module answer: one attempt per submission,
+     * appended — never overwriting an earlier one. A failed review records nothing. */
+    const submission = labAnswerHistory.addSubmission(`daily/${active.id}`, text, assistance.value, assistance.value === null, {
+        taskTitle: active.title,
+        taskTitlePersian: active.titlePersian,
+        prompt: active.prompt,
+        promptPersian: active.promptPersian,
+    })
+    labAnswerHistory.addEvaluation(submission.id, result.evaluation)
+    submittedAt.value = submission.submittedAt
 
     const { evidence, performance: events } = evidenceForLabAnswer({
         moduleKey: `engineering-lab/daily/${active.id}`,
@@ -367,6 +385,9 @@ const verdictLabel = (verdict: string) =>
                 :fallback-used="answerResult.fallbackUsed"
                 :can-retry="true"
                 :report-content-id="`lab-answer:daily/${item?.id ?? 'unknown'}`"
+                :original-answer="submittedAnswer"
+                :submitted-at="submittedAt || undefined"
+                :attempt="labAnswerHistory.getSubmissionsForTask(`daily/${item?.id ?? ''}`).length"
                 @retry="retry"
             />
 

@@ -946,6 +946,12 @@ function labResponse(over = {}) {
     naturalVersion: 'An index makes the lookup faster because the database does not scan every row.',
     alternatives: [{ instead_of: 'make the lookup faster', try: 'speeds up the lookup' }],
     followUp: 'What does that index cost you on writes?',
+    completeAnswer: 'A database index is a separate lookup structure that lets the database find matching rows without scanning the whole table. The read gets faster, but every write must also update the index, so inserts and updates get slower and the index uses extra storage.',
+    technicalExplanation: 'ایندکس ساختاری جداست که مسیر یافتن سطرها را کوتاه می‌کند.\n\nپارادوکس ایندکس: خواندن سریع‌تر می‌شود، اما هر نوشتن باید خودِ ایندکس را هم به‌روز کند.',
+    vocabulary: [
+      { term: 'index', meaningPersian: 'ایندکس', contextPersian: 'ساختار کمکی برای یافتن سریع سطرها', example: 'The query used the index instead of scanning the table.' },
+      { term: 'full table scan', meaningPersian: 'پویش کامل جدول', contextPersian: 'خواندن تک‌تک سطرها بدون ایندکس', example: 'Without an index the database falls back to a full table scan.' },
+    ],
     ...(over.root ?? {}),
   })
 }
@@ -961,7 +967,7 @@ test('lab-answer: the three axes are judged independently', async () => {
   const body = await response.json()
 
   assert.equal(response.status, 200)
-  assert.equal(body.meta.promptVersion, 'lab-answer-v1')
+  assert.equal(body.meta.promptVersion, 'lab-answer-v2')
 
   /* Broken English, correct technical point: the language problems must not touch the verdict. */
   assert.equal(body.evaluation.technical.verdict, 'correct')
@@ -973,6 +979,50 @@ test('lab-answer: the three axes are judged independently', async () => {
   /* Communication is its own axis too. */
   assert.equal(body.evaluation.communication.tradeoffs, 'problem')
   assert.equal(body.evaluation.communication.met, true)
+
+  /* The answer-review additions ride along untouched. */
+  assert.ok(body.evaluation.completeAnswer.length > 0)
+  assert.ok(body.evaluation.completeAnswer.includes('index'))
+  assert.ok(body.evaluation.technicalExplanation.length > 0)
+  assert.equal(body.evaluation.vocabulary.length, 2)
+  assert.equal(body.evaluation.vocabulary[0].term, 'index')
+})
+
+test('lab-answer: the review additions stay optional so an older shape still validates', async () => {
+  /* A model (or an older gateway in front of one) that never heard of the new
+   * fields must not fail the whole evaluation — the verdict and corrections
+   * still work, and the client simply hides the absent sections. */
+  const response = JSON.parse(labResponse())
+  delete response.completeAnswer
+  delete response.technicalExplanation
+  delete response.vocabulary
+  process.env.AI_TEST_RESPONSE = JSON.stringify(response)
+
+  const body = await (await postLab()).json()
+
+  assert.equal(body.evaluation.completeAnswer, '')
+  assert.equal(body.evaluation.technicalExplanation, '')
+  assert.deepEqual(body.evaluation.vocabulary, [])
+  assert.equal(body.evaluation.technical.verdict, 'correct')
+})
+
+test('lab-answer: vocabulary entries without a term or a Persian meaning are dropped', async () => {
+  process.env.AI_TEST_RESPONSE = labResponse({
+    root: {
+      vocabulary: [
+        { term: '', meaningPersian: 'بدون واژه' },
+        { term: 'index', meaningPersian: '' },
+        { meaningPersian: 'بدون واژه' },
+        { term: 'index', meaningPersian: 'ایندکس', contextPersian: '', example: '' },
+      ],
+    },
+  })
+
+  const body = await (await postLab()).json()
+
+  assert.equal(body.evaluation.vocabulary.length, 1)
+  assert.equal(body.evaluation.vocabulary[0].term, 'index')
+  assert.equal(body.evaluation.vocabulary[0].meaningPersian, 'ایندکس')
 })
 
 test('lab-answer: fluent English stating something false stays technically incorrect', async () => {

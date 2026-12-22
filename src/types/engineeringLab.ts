@@ -336,4 +336,17 @@ export interface LabAnswerSubmission {
     /** Whether this specific attempt counted as independent production (see services/productionAssistance.ts). */
     independent: boolean
     evaluations: LabAnswerEvaluation[]
+    /**
+     * 1-based position among this task's submissions, snapshotted when the attempt was
+     * made, so history stays truthful even if earlier attempts are ever removed.
+     */
+    attemptNumber?: number
+    /**
+     * Snapshot of the question this attempt answered, taken at submission time, so the
+     * history stays readable even if the content files change or disappear.
+     */
+    taskTitle?: string
+    taskTitlePersian?: string
+    prompt?: string
+    promptPersian?: string
 }
