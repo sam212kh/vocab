@@ -98,7 +98,7 @@ async function beginSkill(skill: AssessmentSkill) {
         phase.value = response.item ? 'running' : 'error'
         if (!response.item) error.value = 'No questions were available for this skill.'
     } catch (e) {
-        error.value = e instanceof Error ? e.message : 'Could not start the assessment.'
+        error.value = e instanceof Error ? e.message : t('placement.error.start')
         phase.value = 'error'
     } finally {
         loading.value = false
@@ -121,7 +121,7 @@ async function resumeInProgress() {
         resetItemState()
         phase.value = response.item ? 'running' : 'error'
     } catch (e) {
-        error.value = e instanceof Error ? e.message : 'Could not resume the assessment.'
+        error.value = e instanceof Error ? e.message : t('placement.error.resume')
         phase.value = 'error'
     } finally {
         loading.value = false
@@ -204,7 +204,7 @@ async function submit() {
         /* Hold the next item until the learner taps Continue, so the feedback is seen. */
         pendingNextItem.value = response.item
     } catch (e) {
-        error.value = e instanceof Error ? e.message : 'Could not submit that answer.'
+        error.value = e instanceof Error ? e.message : t('placement.error.submit')
         phase.value = 'error'
     } finally {
         loading.value = false
@@ -289,7 +289,7 @@ async function finishCurrentSkill() {
             phase.value = 'result'
         }
     } catch (e) {
-        error.value = e instanceof Error ? e.message : 'Could not finish this skill.'
+        error.value = e instanceof Error ? e.message : t('placement.error.finish')
         phase.value = 'error'
     } finally {
         loading.value = false
@@ -318,53 +318,51 @@ function finishAndGoToDashboard() {
 <template>
     <div class="mx-auto max-w-2xl">
         <PageHeader
-            eyebrow="Placement"
-            title="Placement test"
-            description="An adaptive check of your vocabulary and grammar level — about 10-15 minutes, pause any time."
+            :eyebrow="t('placement.eyebrow')"
+            :title="t('placement.title')"
+            :description="t('placement.description')"
         />
 
         <div class="mt-6">
             <div v-if="phase === 'intro'" class="surface space-y-4 p-6">
                 <p class="text-sm text-gray-600">
-                    This test adapts as you go: it gets harder when you're doing well and easier
-                    when you're not, and stops once it has enough evidence for a level. It covers
-                    <strong>vocabulary, grammar, reading and listening</strong> today. Writing and speaking remain explicitly not assessed when speech or open-response evidence is unavailable.
+                    {{ t('placement.introBody') }}
                 </p>
-                <p class="text-sm text-gray-500">It's an estimate to help you start in the right place, not a certified score.</p>
+                <p class="text-sm text-gray-500">{{ t('placement.notCertified') }}</p>
 
                 <div v-if="canResume" class="rounded-xl border border-accent/30 bg-accent-soft p-3 text-sm text-accent-ink">
-                    You have a paused placement test in progress.
+                    {{ t('placement.pausedNotice') }}
                 </div>
 
                 <div class="flex flex-wrap gap-3">
                     <button v-if="canResume" type="button" class="btn-primary btn-lg" :disabled="loading" @click="resumeInProgress">
-                        Resume test
+                        {{ t('placement.resumeTest') }}
                     </button>
                     <button type="button" class="btn-primary btn-lg" :disabled="loading" @click="beginSkill(PLACEMENT_SKILLS[0])">
-                        Start placement test
+                        {{ t('placement.startTest') }}
                     </button>
-                    <button type="button" class="btn-ghost" @click="router.push('/')">Skip for now</button>
+                    <button type="button" class="btn-ghost" @click="router.push('/')">{{ t('placement.skipForNow') }}</button>
                 </div>
             </div>
 
-            <StateBlock v-else-if="phase === 'error'" kind="error" title="Something went wrong" :text="error" action-label="Back to intro" @action="phase = 'intro'" />
+            <StateBlock v-else-if="phase === 'error'" kind="error" :title="t('placement.errorTitle')" :text="error" :action-label="t('placement.backToIntro')" @action="phase = 'intro'" />
 
             <div v-else-if="phase === 'running' && currentItem" class="surface space-y-5 p-6">
                 <div class="flex items-center justify-between gap-3">
                     <ActivityBar v-if="progress" :current="progress.answered" :total="progress.budget" />
-                    <button type="button" class="btn-ghost shrink-0 text-sm" @click="pauseAndLeave">Pause</button>
+                    <button type="button" class="btn-ghost shrink-0 text-sm" @click="pauseAndLeave">{{ t('placement.pauseButton') }}</button>
                 </div>
                 <p class="eyebrow">{{ t(`roadmap.skill.${currentSkill}`) }} · {{ currentItem.cefrLevel }}</p>
 
                 <div v-if="['multiple-choice', 'reading-comprehension', 'listening-comprehension'].includes(currentItem.type)" class="space-y-2">
-                    <AudioPlayer v-if="currentItem.type === 'listening-comprehension'" :text="currentItem.audioText ?? ''" size="md" label="Play listening item" tone="practice" />
+                    <AudioPlayer v-if="currentItem.type === 'listening-comprehension'" :text="currentItem.audioText ?? ''" size="md" :label="t('placement.audio.listeningItem')" tone="practice" />
                     <div v-if="currentItem.type === 'reading-comprehension'" class="flex items-start gap-1.5 rounded-xl bg-gray-50 p-4">
                         <p class="flex-1 text-base leading-7 text-gray-800" dir="ltr">{{ currentItem.source }}</p>
-                        <AudioPlayer :text="currentItem.source ?? ''" size="sm" tone="practice" label="Play passage" />
+                        <AudioPlayer :text="currentItem.source ?? ''" size="sm" tone="practice" :label="t('placement.audio.passage')" />
                     </div>
                     <p class="flex items-start gap-1.5 text-lg font-medium text-gray-900">
                         <span class="flex-1">{{ currentItem.prompt }}</span>
-                        <AudioPlayer :text="currentItem.prompt ?? ''" size="sm" tone="practice" label="Play prompt" />
+                        <AudioPlayer :text="currentItem.prompt ?? ''" size="sm" tone="practice" :label="t('placement.audio.prompt')" />
                     </p>
                     <button
                         v-for="(option, index) in currentItem.options"
@@ -385,36 +383,36 @@ function finishAndGoToDashboard() {
                         <p class="flex-1 wrap-anywhere text-lg leading-relaxed text-gray-900" dir="ltr">
                             {{ currentItem.before }}<span class="mx-1 inline-block min-w-20 border-b-2 border-accent" />{{ currentItem.after }}
                         </p>
-                        <AudioPlayer :text="`${currentItem.before ?? ''} ... ${currentItem.after ?? ''}`" size="sm" tone="practice" label="Play sentence" />
+                        <AudioPlayer :text="`${currentItem.before ?? ''} ... ${currentItem.after ?? ''}`" size="sm" tone="practice" :label="t('placement.audio.sentence')" />
                     </div>
-                    <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" placeholder="Type the missing word…" dir="ltr" />
+                    <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" :placeholder="t('placement.typeMissingWord')" dir="ltr" />
                 </div>
 
                 <div v-else-if="currentItem.type === 'short-answer'" class="space-y-3">
                     <p class="flex items-start gap-1.5 text-lg font-medium text-gray-900" dir="ltr">
                         <span class="flex-1">{{ currentItem.prompt }}</span>
-                        <AudioPlayer :text="currentItem.prompt ?? ''" size="sm" tone="practice" label="Play prompt" />
+                        <AudioPlayer :text="currentItem.prompt ?? ''" size="sm" tone="practice" :label="t('placement.audio.prompt')" />
                     </p>
                     <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" dir="ltr" />
                 </div>
 
                 <div v-else-if="currentItem.type === 'dictation'" class="space-y-3">
-                    <p class="text-sm text-gray-500">Listen and type exactly what you hear:</p>
-                    <AudioPlayer :text="currentItem.audioText ?? ''" size="md" label="Play dictation" tone="practice" />
-                    <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" placeholder="Type what you hear…" dir="ltr" />
+                    <p class="text-sm text-gray-500">{{ t('placement.listenAndType') }}</p>
+                    <AudioPlayer :text="currentItem.audioText ?? ''" size="md" :label="t('placement.audio.dictation')" tone="practice" />
+                    <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" :placeholder="t('placement.typeWhatYouHear')" dir="ltr" />
                 </div>
 
                 <div v-else-if="currentItem.type === 'grammar-correction'" class="space-y-3">
-                    <p class="text-sm text-gray-500">Correct this sentence:</p>
+                    <p class="text-sm text-gray-500">{{ t('placement.correctSentence') }}</p>
                     <p class="flex items-start gap-1.5 wrap-anywhere text-lg text-gray-900" dir="ltr">
                         <span class="flex-1">{{ currentItem.incorrectSentence }}</span>
-                        <AudioPlayer :text="currentItem.incorrectSentence ?? ''" size="sm" tone="practice" label="Play sentence" />
+                        <AudioPlayer :text="currentItem.incorrectSentence ?? ''" size="sm" tone="practice" :label="t('placement.audio.sentence')" />
                     </p>
                     <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" dir="ltr" />
                 </div>
 
                 <div v-else-if="currentItem.type === 'sentence-ordering'" class="space-y-2">
-                    <p class="text-sm text-gray-500">Tap the words in the correct order:</p>
+                    <p class="text-sm text-gray-500">{{ t('placement.tapWordsOrder') }}</p>
                     <div class="flex flex-wrap gap-2">
                         <button
                             v-for="(position, slot) in orderIndices"
@@ -433,7 +431,7 @@ function finishAndGoToDashboard() {
                     <div v-for="(left, leftIndex) in currentItem.pairsLeft" :key="leftIndex" class="flex items-center gap-3">
                         <span class="w-32 shrink-0 text-sm text-gray-700">{{ left }}</span>
                         <select v-model.number="matchSelections[leftIndex]" class="field" :disabled="!!revealed">
-                            <option :value="null">Choose…</option>
+                            <option :value="null">{{ t('placement.chooseOption') }}</option>
                             <option v-for="(right, rightIndex) in currentItem.pairsRight" :key="rightIndex" :value="rightIndex">{{ right }}</option>
                         </select>
                     </div>
@@ -448,10 +446,10 @@ function finishAndGoToDashboard() {
                     :disabled="!canSubmit || loading"
                     @click="submit"
                 >
-                    Check
+                    {{ t('placement.check') }}
                 </button>
                 <button v-else type="button" class="btn-primary btn-lg w-full" :disabled="loading" @click="continueAfterFeedback">
-                    Continue
+                    {{ t('placement.continueButton') }}
                 </button>
             </div>
 
