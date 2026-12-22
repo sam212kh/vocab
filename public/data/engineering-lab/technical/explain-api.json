@@ -48,7 +48,7 @@
       "meanings": [
         "یک نقطهٔ پایانی برای ... در اختیار می‌گذارد"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "It exposes an endpoint for creating an order.",
@@ -68,7 +68,7 @@
       "meanings": [
         "قرارداد میان ..."
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "The contract between the client and the server has to stay stable.",
@@ -89,7 +89,7 @@
         "آن یک تغییر شکننده خواهد بود",
         "این تغییر سازگاری را می‌شکند"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "If we rename that field, that would be a breaking change.",
@@ -109,7 +109,7 @@
       "meanings": [
         "باید سازگاری با نسخه‌های پیشین را حفظ کنیم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "We need to keep it backward-compatible for the mobile app.",
@@ -130,7 +130,7 @@
         "اینجا یک موازنه وجود دارد",
         "اینجا یک بده‌بستان هست"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "There is a trade-off here between simplicity and performance.",
@@ -150,7 +150,7 @@
       "meanings": [
         "برای ... خوب مقیاس نمی‌پذیرد"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "Offset pagination does not scale well for deep pages.",
@@ -170,7 +170,7 @@
       "meanings": [
         "از منظر معماری"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "From an architectural perspective, I would version the endpoint.",
@@ -187,7 +187,7 @@
       "meanings": [
         "من این را جور دیگری پیش می‌بردم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I would approach this differently: let's add a new field instead.",

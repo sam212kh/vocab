@@ -1,0 +1,125 @@
+{
+  "id": "github-issue-dropdown",
+  "title": "Reading a GitHub Issue",
+  "paragraphs": [
+    { "english": "Title: Dropdown menu doesn't close on mobile Safari (#214)", "persian": "عنوان: منوی کشویی در موبایل سافاری بسته نمی‌شود (#۲۱۴)" },
+    { "english": "Labels: bug, mobile, needs-repro", "persian": "برچسب‌ها: bug، mobile، needs-repro" },
+    { "english": "Description: The settings dropdown in the top navbar stays open after tapping anywhere else on the screen. It only reproduces on iOS Safari; works fine on Chrome and Firefox desktop.", "persian": "توضیح: منوی کشویی تنظیمات در نوار بالایی باز می‌ماند حتی بعد از ضربه زدن در هر نقطهٔ دیگر صفحه. فقط در سافاری iOS رخ می‌دهد؛ در کروم و فایرفاکس دسکتاپ مشکلی نیست." },
+    { "english": "Steps to reproduce: 1) Open the app on an iPhone. 2) Tap the settings icon to open the dropdown. 3) Tap anywhere outside the dropdown, e.g. the page background.", "persian": "مراحل بازتولید: ۱) اپ را روی آیفون باز کنید. ۲) روی آیکون تنظیمات بزنید تا منو باز شود. ۳) جایی خارج از منو، مثلاً پس‌زمینهٔ صفحه، ضربه بزنید." },
+    { "english": "Expected: the dropdown closes. Actual: the dropdown stays open until you tap the settings icon again.", "persian": "انتظار: منو بسته شود. واقعیت: منو باز می‌ماند تا دوباره روی آیکون تنظیمات بزنید." },
+    { "english": "Comment from a maintainer: \"I can reproduce this. The close-on-outside-click listener is attached with a 'click' event, but iOS Safari doesn't fire synthetic 'click' events on plain divs the same way — we should use 'touchstart' as well, or switch to a pointerdown listener.\"", "persian": "نظر از یک نگه‌دارنده: «می‌تونم بازتولیدش کنم. شنوندهٔ بستن-با-کلیک-بیرون با رویداد click وصل شده، اما سافاری iOS رویدادهای click مصنوعی را روی divهای ساده به همین شکل شلیک نمی‌کند — باید touchstart را هم اضافه کنیم یا به شنوندهٔ pointerdown تغییر دهیم.»" },
+    { "english": "Reply: \"Makes sense — I'll switch the outside-click handler to pointerdown and add a regression test with a simulated touch event. Will open a PR today.\"", "persian": "پاسخ: «منطقی است — هندلر کلیک-بیرون را به pointerdown تغییر می‌دهم و یک تست رگرسیون با رویداد لمسی شبیه‌سازی‌شده اضافه می‌کنم. امروز یک PR باز می‌کنم.»" }
+  ],
+  "vocabulary": [
+    { "word": "reproduce (a bug)", "meaning": "to make the same bug happen again on purpose, following the same steps", "persian": "بازتولید کردن (باگ)" },
+    { "word": "steps to reproduce", "meaning": "the exact sequence of actions needed to trigger a bug", "persian": "مراحل بازتولید" },
+    { "word": "expected vs. actual", "meaning": "what should happen vs. what really happens — the core of a bug report", "persian": "انتظار در برابر واقعیت" },
+    { "word": "event listener", "meaning": "code that waits for a specific user action (click, tap, etc.) and reacts to it", "persian": "شنونده رویداد" },
+    { "word": "maintainer", "meaning": "a person responsible for reviewing and merging changes to a project", "persian": "نگه‌دارنده پروژه" },
+    { "word": "needs-repro", "meaning": "a label meaning the bug hasn't been confirmed/reproduced yet", "persian": "برچسب «نیاز به بازتولید»" }
+  ],
+  "exercises": [
+    {
+      "id": "gh-1",
+      "objectiveId": "tr-issue",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 2,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is this issue about?",
+      "options": [
+        "A dropdown menu that doesn't open at all",
+        "A dropdown menu that doesn't close after tapping elsewhere, only on iOS Safari",
+        "A crash when opening settings",
+        "A missing settings icon on mobile"
+      ],
+      "correctIndex": 1,
+      "explanation": "The title and description both describe the dropdown staying open, and only on iOS Safari.",
+      "explanationPersian": "هم عنوان و هم توضیح می‌گویند منو باز می‌ماند، و فقط در سافاری iOS."
+    },
+    {
+      "id": "gh-2",
+      "objectiveId": "tr-issue",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the steps to reproduce, what is the THIRD step?",
+      "options": [
+        "Open the app on an iPhone",
+        "Tap the settings icon to open the dropdown",
+        "Tap anywhere outside the dropdown",
+        "Close the app and reopen it"
+      ],
+      "correctIndex": 2,
+      "explanation": "Step 3 is: 'Tap anywhere outside the dropdown, e.g. the page background.'",
+      "explanationPersian": "مرحلهٔ سوم: «جایی خارج از منو، مثلاً پس‌زمینهٔ صفحه، ضربه بزنید.»"
+    },
+    {
+      "id": "gh-3",
+      "objectiveId": "tr-cause",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does the maintainer think this only happens on iOS Safari?",
+      "options": [
+        "iOS Safari is simply an older browser with fewer features",
+        "iOS Safari doesn't fire synthetic 'click' events on plain divs the same way other browsers do",
+        "The app wasn't tested on iOS at all before release",
+        "iPhones don't support touch events"
+      ],
+      "correctIndex": 1,
+      "explanation": "The maintainer's comment gives the technical reason directly: iOS Safari's handling of synthetic click events on divs differs from other browsers.",
+      "explanationPersian": "نظر نگه‌دارنده دلیل فنی را مستقیم بیان می‌کند: رفتار سافاری iOS با رویدادهای click مصنوعی روی divها متفاوت است."
+    },
+    {
+      "id": "gh-4",
+      "objectiveId": "tr-cause",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What fix does the reply commit to?",
+      "options": [
+        "Removing the dropdown feature entirely",
+        "Switching the outside-click handler to pointerdown and adding a regression test with a simulated touch event",
+        "Asking users to use a different browser",
+        "Adding a close button inside the dropdown only"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"I'll switch the outside-click handler to pointerdown and add a regression test with a simulated touch event.\"",
+      "explanationPersian": "«هندلر کلیک-بیرون را به pointerdown تغییر می‌دهم و یک تست رگرسیون با رویداد لمسی شبیه‌سازی‌شده اضافه می‌کنم.»"
+    },
+    {
+      "id": "gh-5",
+      "objectiveId": "tr-issue",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 2,
+      "comprehensionKind": "specific-information",
+      "prompt": "On which TWO desktop browsers does the maintainer say the dropdown works fine? Name one.",
+      "acceptedAnswers": ["chrome", "firefox", "chrome and firefox", "firefox and chrome"],
+      "explanation": "\"works fine on Chrome and Firefox desktop.\"",
+      "explanationPersian": "«در کروم و فایرفاکس دسکتاپ مشکلی نیست.»"
+    },
+    {
+      "id": "gh-6",
+      "objectiveId": "tr-cause",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What event type does the maintainer suggest adding alongside 'click'?",
+      "acceptedAnswers": ["touchstart", "touch start"],
+      "explanation": "\"we should use 'touchstart' as well, or switch to a pointerdown listener.\"",
+      "explanationPersian": "«باید touchstart را هم اضافه کنیم یا به شنوندهٔ pointerdown تغییر دهیم.»"
+    }
+  ]
+}

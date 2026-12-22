@@ -1,0 +1,92 @@
+{
+  "id": "interview-remote",
+  "title": "Interview: Remote Engineering Team",
+  "titlePersian": "مصاحبه: تیم مهندسی دورکار",
+  "role": "interviewer",
+  "learnerRole": "Candidate for a fully remote, distributed-timezone engineering role",
+  "situation": "An interview about working on a remote, distributed team. The interviewer asks how you would handle timezone gaps, then follows your answer wherever it leads: a follow-up, a request to clarify something you said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبه دربارهٔ کار در تیمی دورکار و پخش‌شده در منطقه‌های زمانی مختلف. مصاحبه‌کننده می‌پرسد چگونه با فاصلهٔ زمانی کنار می‌آیید و سپس پاسخ شما را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "B2",
+  "domainTags": ["business", "technical"],
+  "estimatedDuration": 18,
+  "concepts": [
+    {
+      "id": "async-communication",
+      "term": "asynchronous communication",
+      "termPersian": "ارتباط ناهمزمان",
+      "facts": [
+        "Asynchronous communication means writing enough context that the reader can act without needing a live conversation to fill in gaps.",
+        "A written decision log (what was decided, why, and what was considered) lets someone in a different timezone pick up work without waiting for a meeting.",
+        "Relying on a quick Slack question to someone offline can block work for many hours; writing the question with enough context for anyone to answer reduces that dependency on one person.",
+        "Over-relying on synchronous meetings to make decisions silently excludes teammates who are asleep during that meeting, even if no one intends to exclude them."
+      ]
+    },
+    {
+      "id": "timezone-handoff",
+      "term": "timezone handoff",
+      "termPersian": "تحویل کار بین منطقه‌های زمانی",
+      "facts": [
+        "A handoff note (what was done, what's blocked, what's next) at the end of a working day lets a teammate in another timezone continue without a live sync.",
+        "Scheduling a recurring meeting at a 'reasonable' time for one region often means an unreasonable time (very early or very late) for teammates in another region.",
+        "A narrow overlap window (even one or two hours) can be enough for the highest-priority synchronous questions if the team is deliberate about what goes in it.",
+        "Treating every blocker as urgent enough to wait on a live answer defeats the purpose of having async-friendly habits in the first place."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening question with a clear, structured explanation.",
+      "objectivePersian": "به پرسش آغازین با توضیحی روشن و ساختارمند پاسخ دهید.",
+      "aiOpening": "Our team spans three timezones with almost no overlap some days. How would you keep work moving without everyone being online at once?",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["async-communication"],
+      "audience": "a hiring manager interviewing you, who will notice vagueness but will not help you",
+      "hint": "Name specific habits (what you write, when), not just 'good communication'.",
+      "hintPersian": "عادت‌های مشخص (چه چیزی می‌نویسید، چه زمانی) را نام ببرید، نه فقط «ارتباط خوب»."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Give a concrete example of a handoff note or decision log, not a restatement of the idea.",
+      "objectivePersian": "نمونه‌ای مشخص از یادداشت تحویل کار یا گزارش تصمیم ارائه دهید، نه تکرار ایده.",
+      "aiOpening": "Concretely — you're about to log off and a task is half-done. What do you actually write down before you leave?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["timezone-handoff"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You said you'd write 'enough context' in the handoff. Be precise — what three things does that note actually contain?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["timezone-handoff"],
+      "hint": "Being asked to clarify is not being told you are wrong. Restate the point more precisely.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. نکته را دقیق‌تر بازگو کنید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "Honestly, this all sounds slower than just getting everyone on a call. Why not just ask people to shift their hours sometimes?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["async-communication"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare a narrow synchronous overlap window and a fully async approach, and name the cost of the one you prefer.",
+      "objectivePersian": "یک بازهٔ کوچک هم‌پوشانی همزمان و یک رویکرد کاملاً ناهمزمان را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one. Would you keep a one-hour daily overlap meeting for this team, or drop it entirely and go fully async — and what do you give up either way?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["timezone-handoff"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate named specific async habits, gave a concrete handoff-note example, clarified its contents under pressure, responded to disagreement about meeting cadence with a reason, and compared a narrow overlap window to fully async including the cost of their own choice."
+}

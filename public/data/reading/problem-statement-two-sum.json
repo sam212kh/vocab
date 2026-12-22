@@ -1,0 +1,116 @@
+{
+  "id": "problem-statement-two-sum",
+  "title": "Reading a Programming Problem",
+  "paragraphs": [
+    { "english": "Problem: Pair With Target Sum", "persian": "مسئله: جفت با مجموع هدف" },
+    { "english": "Given an array of integers nums and an integer target, return the indices of the two numbers such that they add up to target.", "persian": "یک آرایه از اعداد صحیح nums و یک عدد صحیح target داده شده است. اندیس‌های دو عددی را برگردانید که مجموعشان برابر target باشد." },
+    { "english": "You may assume that each input has exactly one solution, and you may not use the same element twice.", "persian": "فرض کنید هر ورودی دقیقاً یک جواب دارد، و نمی‌توانید از یک عنصر دو بار استفاده کنید." },
+    { "english": "You can return the answer in any order.", "persian": "می‌توانید پاسخ را به هر ترتیبی برگردانید." },
+    { "english": "Example 1: Input: nums = [2,7,11,15], target = 9. Output: [0,1]. Explanation: nums[0] + nums[1] == 9, so we return [0, 1].", "persian": "مثال ۱: ورودی: nums = [2,7,11,15]‏، target = 9. خروجی: [0,1]. توضیح: nums[0] + nums[1] برابر ۹ است، پس [0, 1] را برمی‌گردانیم." },
+    { "english": "Example 2: Input: nums = [3,2,4], target = 6. Output: [1,2].", "persian": "مثال ۲: ورودی: nums = [3,2,4]‏، target = 6. خروجی: [1,2]." },
+    { "english": "Constraints: 2 ≤ nums.length ≤ 10^4. The array may contain negative numbers. Exactly one valid answer always exists for the given input.", "persian": "محدودیت‌ها: ۲ ≤ طول nums ≤ ۱۰^۴. آرایه ممکن است شامل اعداد منفی باشد. همیشه دقیقاً یک پاسخ معتبر برای ورودی وجود دارد." },
+    { "english": "Follow-up: Can you come up with an algorithm that is better than O(n²) time complexity?", "persian": "ادامه: آیا می‌توانید الگوریتمی ارائه دهید که پیچیدگی زمانی بهتر از O(n²) داشته باشد؟" }
+  ],
+  "vocabulary": [
+    { "word": "indices", "meaning": "plural of 'index' — the positions of elements in an array, usually starting at 0", "persian": "اندیس‌ها" },
+    { "word": "add up to", "meaning": "to sum to a particular total", "persian": "جمع شدن به / برابر بودن مجموع با" },
+    { "word": "constraint", "meaning": "a rule or limit the input is guaranteed to follow", "persian": "محدودیت" },
+    { "word": "in any order", "meaning": "the order of the output doesn't matter, as long as the values are correct", "persian": "به هر ترتیب" },
+    { "word": "time complexity", "meaning": "a measure of how an algorithm's running time grows as input size grows", "persian": "پیچیدگی زمانی" },
+    { "word": "follow-up (question)", "meaning": "an extra, usually harder, question asked after the main problem is solved", "persian": "سؤال تکمیلی" }
+  ],
+  "exercises": [
+    {
+      "id": "ts-1",
+      "objectiveId": "tr-problem",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What exactly should your function return?",
+      "options": [
+        "The target sum itself",
+        "The two numbers that add up to target",
+        "The indices (positions) of the two numbers that add up to target",
+        "The total number of pairs that add up to target"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"return the indices of the two numbers such that they add up to target\" — it wants positions, not the values themselves.",
+      "explanationPersian": "«اندیس‌های دو عددی را برگردانید که مجموعشان برابر target باشد» — یعنی موقعیت‌ها را می‌خواهد، نه خود مقادیر را."
+    },
+    {
+      "id": "ts-2",
+      "objectiveId": "tr-constraint2",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "nums = [3, 3], target = 6. Based on the constraints ('may not use the same element twice'), is [0, 1] a valid answer?",
+      "options": [
+        "No, because the two numbers are equal",
+        "Yes — it uses two different elements (index 0 and index 1), even though their values happen to be equal",
+        "No, because the array has duplicate values",
+        "It's impossible to tell from the text"
+      ],
+      "correctIndex": 1,
+      "explanation": "The rule is about using the same ELEMENT (index) twice, not the same VALUE twice. Index 0 and index 1 are different elements even if both equal 3.",
+      "explanationPersian": "قانون دربارهٔ استفادهٔ دوباره از همان عنصر (اندیس) است، نه همان مقدار. اندیس ۰ و اندیس ۱ دو عنصر متفاوت‌اند حتی اگر هر دو برابر ۳ باشند."
+    },
+    {
+      "id": "ts-3",
+      "objectiveId": "tr-constraint2",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the constraints, can the array contain negative numbers?",
+      "options": ["No, only positive integers", "Yes, the text explicitly says it may", "Only if target is also negative", "The text doesn't say"],
+      "correctIndex": 1,
+      "explanation": "\"The array may contain negative numbers.\"",
+      "explanationPersian": "«آرایه ممکن است شامل اعداد منفی باشد.»"
+    },
+    {
+      "id": "ts-4",
+      "objectiveId": "tr-problem",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 2,
+      "comprehensionKind": "specific-information",
+      "prompt": "Does the order of the two indices in your returned answer matter?",
+      "options": ["Yes, smaller index must come first", "No — \"you can return the answer in any order\"", "Yes, larger index must come first", "Only for negative numbers"],
+      "correctIndex": 1,
+      "explanation": "\"You can return the answer in any order.\"",
+      "explanationPersian": "«می‌توانید پاسخ را به هر ترتیبی برگردانید.»"
+    },
+    {
+      "id": "ts-5",
+      "objectiveId": "tr-complexity",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "The follow-up asks for something better than which time complexity? (answer in the exact notation used)",
+      "acceptedAnswers": ["o(n²)", "o(n^2)", "o(n2)"],
+      "explanation": "\"Can you come up with an algorithm that is better than O(n²) time complexity?\"",
+      "explanationPersian": "«آیا می‌توانید الگوریتمی ارائه دهید که پیچیدگی زمانی بهتر از O(n²) داشته باشد؟»"
+    },
+    {
+      "id": "ts-6",
+      "objectiveId": "tr-constraint2",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 2,
+      "comprehensionKind": "specific-information",
+      "prompt": "How many valid solutions does the problem guarantee exist for any given input? (write the number as a word or digit)",
+      "acceptedAnswers": ["one", "1", "exactly one"],
+      "explanation": "\"you may assume that each input has exactly one solution.\"",
+      "explanationPersian": "«فرض کنید هر ورودی دقیقاً یک جواب دارد.»"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "interview-architect",
+  "title": "Interview: Software Architect",
+  "titlePersian": "مصاحبه: معمار نرم‌افزار",
+  "role": "interviewer",
+  "learnerRole": "Candidate for a software architect role",
+  "situation": "A technical interview for a software architect position. The interviewer asks one question, then follows it wherever the candidate's answer leads: a follow-up, a request to clarify something the candidate said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ فنی برای جایگاه معمار نرم‌افزار. مصاحبه‌کننده یک پرسش می‌پرسد و سپس آن را هر جا که پاسخ شما ببرد دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "C1",
+  "domainTags": ["technical", "business"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "modular-monolith",
+      "term": "modular monolith vs microservices",
+      "termPersian": "مونولیت ماژولار در برابر میکروسرویس",
+      "facts": [
+        "A modular monolith enforces module boundaries in code (separate packages/namespaces, restricted imports) while still deploying as one process.",
+        "Microservices enforce boundaries at the network level: each service has its own process, deployment and database, communicating over the network.",
+        "A network call can fail or time out in ways an in-process function call cannot, so microservices must handle partial failure that a monolith does not need to.",
+        "Splitting into microservices only isolates a team's deployments if the module boundary was already clean; a tangled monolith becomes a tangled distributed system.",
+        "A modular monolith can usually be extracted into services later, module by module, if boundaries were kept clean from the start — but a tangled monolith cannot be split this way without first doing that boundary work.",
+        "Microservices let different parts scale independently; a monolith scales as one unit, which can mean over-provisioning the whole thing for one hot path."
+      ]
+    },
+    {
+      "id": "bounded-context",
+      "term": "bounded context (DDD)",
+      "termPersian": "بافت محدود (bounded context)",
+      "facts": [
+        "A bounded context is a boundary within which a specific domain model and its terms have one consistent meaning.",
+        "The same word (e.g. 'Order') can mean something different in the Billing context than in the Fulfillment context; a bounded context keeps those meanings from colliding.",
+        "Bounded contexts are a reasonable unit to split a system along, because the model boundary (not just the code boundary) is already natural there.",
+        "Splitting a system along a boundary that is not a real bounded context usually produces services that must call each other constantly, which defeats the purpose of splitting."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening question with a clear, structured explanation.",
+      "objectivePersian": "به پرسش آغازین با توضیحی روشن و ساختارمند پاسخ دهید.",
+      "aiOpening": "Let's start with a classic one: when would you choose a modular monolith over microservices for a new product, and why?",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["modular-monolith"],
+      "audience": "a senior architect interviewing you, who will notice vagueness but will not help you",
+      "hint": "Anchor your answer in team size and uncertainty about the domain, not just technology preference.",
+      "hintPersian": "پاسخ خود را بر اساس اندازهٔ تیم و میزان عدم‌قطعیت دربارهٔ دامنه بنا کنید، نه فقط ترجیح فناوری."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Give a concrete mechanism for how you would keep the monolith's modules from becoming tangled.",
+      "objectivePersian": "سازوکاری مشخص برای جلوگیری از درهم‌تنیدگی ماژول‌های مونولیت ارائه دهید.",
+      "aiOpening": "Okay, concretely — how do you stop two 'modules' in that monolith from quietly depending on each other's internals within six months?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["modular-monolith"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You mentioned 'bounded context' a moment ago. Be precise — what exactly makes a boundary a good place to split a system, versus just a folder of code?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["bounded-context"],
+      "hint": "Being asked to clarify is not being told you are wrong. Restate the point more precisely.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. نکته را دقیق‌تر بازگو کنید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd disagree — microservices are just obviously more scalable, full stop. Why would a growing company ever hold off on them?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["modular-monolith"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare the monolith and microservice approaches and name the cost of the one you prefer for this product.",
+      "objectivePersian": "دو رویکرد مونولیت و میکروسرویس را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را برای این محصول نام ببرید.",
+      "aiOpening": "Last one. The team is four engineers and the domain is still changing weekly. Monolith or microservices for the next year — and what does your choice cost you?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["modular-monolith"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate explained when to choose a modular monolith, gave a concrete mechanism for keeping modules clean, clarified what makes a bounded context under pressure, responded to disagreement with a reason, and compared the two approaches including the cost of their own choice for a specific team size."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "interview-behavioral",
+  "title": "Interview: Behavioral",
+  "titlePersian": "مصاحبه: رفتاری",
+  "role": "interviewer",
+  "learnerRole": "Candidate answering behavioral interview questions",
+  "situation": "A behavioral interview about working with a team. The interviewer asks about a past disagreement, then follows your answer wherever it leads: a follow-up, a request to clarify something you said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ رفتاری دربارهٔ کار با تیم. مصاحبه‌کننده دربارهٔ یک اختلاف‌نظر گذشته می‌پرسد و سپس پاسخ شما را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "B1-B2",
+  "domainTags": ["business"],
+  "estimatedDuration": 18,
+  "concepts": [
+    {
+      "id": "star-method",
+      "term": "STAR method",
+      "termPersian": "روش STAR",
+      "facts": [
+        "STAR stands for Situation, Task, Action, Result: a structure for answering behavioral questions with a concrete story instead of a general statement.",
+        "'Situation' and 'Task' set context briefly; most of the answer's value is in 'Action' (what you specifically did) and 'Result' (what happened because of it).",
+        "An answer that stays in generalities ('I always try to communicate well') without a specific situation does not demonstrate the skill being asked about.",
+        "A strong Result names a concrete, checkable outcome (a decision made, a deadline met, a relationship repaired) rather than a vague feeling."
+      ]
+    },
+    {
+      "id": "conflict-resolution",
+      "term": "resolving disagreement at work",
+      "termPersian": "حل اختلاف‌نظر در محیط کار",
+      "facts": [
+        "Disagreeing and then committing to a team's decision is different from either staying silent or continuing to resist after the decision is made.",
+        "Raising a disagreement with evidence (data, a specific risk, a prior incident) is more persuasive and more professional than raising it as a personal preference.",
+        "Escalating a disagreement to a manager is reasonable when the risk is significant and peer discussion did not resolve it — but doing so without first raising it directly can damage trust.",
+        "A good account of a disagreement acknowledges the other person's reasoning, even when the narrator still disagreed with it."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening question with a specific, structured story, not a general statement.",
+      "objectivePersian": "به پرسش آغازین با داستانی مشخص و ساختارمند پاسخ دهید، نه یک گفتهٔ کلی.",
+      "aiOpening": "Tell me about a time you disagreed with a teammate about a technical decision. What happened?",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["star-method"],
+      "audience": "a hiring manager interviewing you, who will notice a vague or generic answer",
+      "hint": "Name the specific decision and who was involved before describing what you did.",
+      "hintPersian": "پیش از توضیح اقدام خود، تصمیم مشخص و افراد درگیر را نام ببرید."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Describe the concrete action you took, not just the outcome.",
+      "objectivePersian": "اقدام مشخص خود را توضیح دهید، نه فقط نتیجه را.",
+      "aiOpening": "Okay — but what did you actually do in that conversation? Not the outcome yet, the action.",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["conflict-resolution"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You said you 'brought data' to the discussion. Be precise — what data, exactly, and how did it change the conversation?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["conflict-resolution"],
+      "hint": "Being asked to clarify is not being told you are wrong. Restate the point more precisely.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. نکته را دقیق‌تر بازگو کنید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "Honestly, it sounds like you just escalated to your manager instead of working it out with your teammate directly. Why was that the right call?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["conflict-resolution"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare disagreeing openly versus deferring to the team, and name the cost of the one you lean toward.",
+      "objectivePersian": "مخالفت آشکار و احترام به تصمیم تیم را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one. In general, when you still disagree after a team decision is made, do you keep pushing or commit to it anyway — and what does each cost you?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["conflict-resolution"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate told a specific story rather than a general statement, described the concrete action taken, clarified the evidence used under pressure, responded to disagreement about escalation with a reason, and compared disagreeing vs deferring including the cost of their own tendency."
+}

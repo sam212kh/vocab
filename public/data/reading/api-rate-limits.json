@@ -1,0 +1,119 @@
+{
+  "id": "api-rate-limits",
+  "title": "Reading API Documentation",
+  "paragraphs": [
+    { "english": "Rate Limits — from the API reference docs", "persian": "محدودیت نرخ — از مستندات مرجع API" },
+    { "english": "All endpoints are rate-limited per API key. The default limit is 100 requests per minute. If you exceed this, the API returns a 429 Too Many Requests response.", "persian": "همهٔ endpointها به‌ازای هر کلید API محدودیت نرخ دارند. حد پیش‌فرض ۱۰۰ درخواست در دقیقه است. اگر از آن تجاوز کنید، API پاسخ 429 Too Many Requests برمی‌گرداند." },
+    { "english": "Every response includes these headers so you can track your usage: X-RateLimit-Limit (your total limit), X-RateLimit-Remaining (requests left in the current window), and X-RateLimit-Reset (a Unix timestamp for when the window resets).", "persian": "هر پاسخ این هدرها را دارد تا بتوانید مصرف خود را دنبال کنید: X-RateLimit-Limit (محدودیت کل)، X-RateLimit-Remaining (درخواست‌های باقی‌مانده در پنجرهٔ فعلی)، و X-RateLimit-Reset (برچسب زمانی یونیکس برای زمان بازنشانی پنجره)." },
+    { "english": "On a 429 response, the body also includes a retry_after field, in seconds. Clients should wait at least that long before retrying — do not retry immediately in a loop, since this will extend your temporary block.", "persian": "در پاسخ 429، بدنهٔ پاسخ فیلد retry_after را هم به‌صورت ثانیه دارد. کلاینت‌ها باید حداقل همان مدت صبر کنند قبل از تلاش مجدد — فوراً و در یک حلقه دوباره درخواست ندهید، چون این کار مسدودیت موقت شما را طولانی‌تر می‌کند." },
+    { "english": "Note: write operations (POST, PUT, DELETE) share a separate, stricter pool of 20 requests per minute, independent of the read-operation limit above.", "persian": "نکته: عملیات نوشتن (POST، PUT، DELETE) یک استخر جداگانه و سخت‌گیرانه‌تر با ۲۰ درخواست در دقیقه دارند، مستقل از محدودیت عملیات خواندن که در بالا گفته شد." },
+    { "english": "Enterprise plans can request a higher limit by contacting support; the limit cannot be raised from the dashboard.", "persian": "طرح‌های سازمانی می‌توانند با تماس با پشتیبانی درخواست افزایش محدودیت کنند؛ این محدودیت از داشبورد قابل افزایش نیست." }
+  ],
+  "vocabulary": [
+    { "word": "rate limit", "meaning": "a cap on how many requests a client can make in a given time window", "persian": "محدودیت نرخ" },
+    { "word": "endpoint", "meaning": "a specific URL/route an API exposes for a particular operation", "persian": "endpoint" },
+    { "word": "429 Too Many Requests", "meaning": "an HTTP status code meaning the client sent too many requests too fast", "persian": "کد ۴۲۹ — درخواست‌های بیش از حد" },
+    { "word": "retry_after", "meaning": "a field telling the client how long to wait before trying again", "persian": "فیلد مدت انتظار برای تلاش مجدد" },
+    { "word": "write operation", "meaning": "a request that changes data (POST/PUT/DELETE), as opposed to just reading it", "persian": "عملیات نوشتن" },
+    { "word": "pool (of requests)", "meaning": "a shared quota/budget that a set of operations draws from", "persian": "استخر سهمیه" }
+  ],
+  "exercises": [
+    {
+      "id": "api-1",
+      "objectiveId": "tr-api",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What is the default rate limit for most endpoints?",
+      "options": ["20 requests per minute", "100 requests per minute", "429 requests per minute", "100 requests per hour"],
+      "correctIndex": 1,
+      "explanation": "\"The default limit is 100 requests per minute.\"",
+      "explanationPersian": "«حد پیش‌فرض ۱۰۰ درخواست در دقیقه است.»"
+    },
+    {
+      "id": "api-2",
+      "objectiveId": "tr-api",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "What does X-RateLimit-Remaining tell you?",
+      "options": [
+        "Your total allowed limit",
+        "How many requests you have left in the current window",
+        "The exact second your key was created",
+        "How many requests failed"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"X-RateLimit-Remaining (requests left in the current window)\"",
+      "explanationPersian": "«X-RateLimit-Remaining (درخواست‌های باقی‌مانده در پنجرهٔ فعلی)»"
+    },
+    {
+      "id": "api-3",
+      "objectiveId": "tr-constraint",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "If a client retries a failed request immediately in a tight loop without waiting, what will most likely happen, according to the text?",
+      "options": [
+        "It will eventually succeed faster",
+        "The temporary block will be extended",
+        "The rate limit will automatically increase",
+        "Nothing — retries don't count against the limit"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"do not retry immediately in a loop, since this will extend your temporary block.\"",
+      "explanationPersian": "«فوراً و در یک حلقه دوباره درخواست ندهید، چون این کار مسدودیت موقت شما را طولانی‌تر می‌کند.»"
+    },
+    {
+      "id": "api-4",
+      "objectiveId": "tr-constraint",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "A client is making 90 GET requests and 15 POST requests in one minute. Based on the text, what happens?",
+      "options": [
+        "Both will be blocked, because the total is 105 which is over 100",
+        "The GET requests are fine (under the 100 read limit); the POST requests are fine too (under the separate 20 write limit)",
+        "Only the POST requests will be blocked",
+        "The API will merge both counts into one pool of 100"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reads and writes use two separate pools (100/min reads, 20/min writes), so 90 reads and 15 writes both stay under their own limits.",
+      "explanationPersian": "خواندن و نوشتن دو استخر جداگانه دارند (۱۰۰ در دقیقه برای خواندن، ۲۰ در دقیقه برای نوشتن)، پس ۹۰ خواندن و ۱۵ نوشتن هر دو زیر محدودیت خودشان می‌مانند."
+    },
+    {
+      "id": "api-5",
+      "objectiveId": "tr-api",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 2,
+      "comprehensionKind": "specific-information",
+      "prompt": "What HTTP status code does the API return when you exceed the rate limit?",
+      "acceptedAnswers": ["429", "429 too many requests", "http 429"],
+      "explanation": "\"the API returns a 429 Too Many Requests response.\"",
+      "explanationPersian": "«API پاسخ 429 Too Many Requests برمی‌گرداند.»"
+    },
+    {
+      "id": "api-6",
+      "objectiveId": "tr-constraint",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What is the write-operation limit, in requests per minute?",
+      "acceptedAnswers": ["20", "20 per minute", "20 requests per minute"],
+      "explanation": "\"write operations ... share a separate, stricter pool of 20 requests per minute.\"",
+      "explanationPersian": "«عملیات نوشتن ... استخر جداگانه و سخت‌گیرانه‌تری با ۲۰ درخواست در دقیقه دارند.»"
+    }
+  ]
+}

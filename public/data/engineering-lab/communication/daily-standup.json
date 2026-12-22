@@ -20,7 +20,7 @@
       "meanings": [
         "دیروز روی ... کار کردم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "Yesterday I worked on the login bug.",
@@ -38,7 +38,7 @@
         "امروز می‌خواهم ...",
         "امروز قصد دارم ..."
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "Today I'm going to write tests for the payment module.",
@@ -56,7 +56,7 @@
         "... مانع کار من شده است",
         "به‌خاطر ... گیر کرده‌ام"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I'm blocked by a missing API key.",
@@ -73,7 +73,7 @@
       "meanings": [
         "در مورد ... به کمک نیاز دارم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I need help with the database migration.",
@@ -90,7 +90,7 @@
       "meanings": [
         "طبق برنامه پیش می‌روم تا ... را تمام کنم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I'm on track to finish the feature by Friday.",
@@ -107,7 +107,7 @@
       "meanings": [
         "باید تا ... آماده باشد"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "It should be ready by Wednesday.",

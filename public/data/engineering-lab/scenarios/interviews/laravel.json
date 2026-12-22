@@ -1,0 +1,95 @@
+{
+  "id": "interview-laravel",
+  "title": "Interview: PHP/Laravel Developer",
+  "titlePersian": "مصاحبه: توسعه‌دهندهٔ PHP/لاراول",
+  "role": "interviewer",
+  "learnerRole": "Candidate for a mid-to-senior Laravel developer role",
+  "situation": "A technical interview for a Laravel developer position. The interviewer asks one question, then follows it wherever the candidate's answer leads: a follow-up, a request to clarify something the candidate said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ فنی برای جایگاه توسعه‌دهندهٔ لاراول. مصاحبه‌کننده یک پرسش می‌پرسد و سپس آن را هر جا که پاسخ شما ببرد دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "B2-C1",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "service-container",
+      "term": "service container",
+      "termPersian": "کانتینر سرویس (service container)",
+      "facts": [
+        "Laravel's service container resolves class dependencies automatically by reading a constructor's type hints, instead of the developer writing 'new' everywhere.",
+        "`bind()` registers a fresh instance every time the abstraction is resolved; `singleton()` registers one instance that is reused for the rest of the request.",
+        "Binding an interface to a concrete class lets code depend on the interface, so the concrete implementation can be swapped (for example, in tests) without changing the dependent class.",
+        "Facades (like `Cache::` or `DB::`) are a static-looking shorthand that resolves the same underlying container binding at call time; they are not a separate mechanism from the container.",
+        "Over-using facades inside a class makes that class harder to unit test in isolation, because the dependency is hidden instead of declared in the constructor.",
+        "A binding that depends on runtime configuration (like which cache driver to use) is usually registered in a service provider's `register()` method, not resolved ad hoc."
+      ]
+    },
+    {
+      "id": "eager-loading",
+      "term": "eager loading vs the N+1 query problem",
+      "termPersian": "eager loading در برابر مشکل N+1 کوئری",
+      "facts": [
+        "The N+1 problem happens when a loop over N parent models each triggers its own query for a related model, producing N+1 total queries instead of 2.",
+        "`with()` eager-loads a relation in a second, separate query (e.g. `WHERE id IN (...)`), replacing N queries with 1.",
+        "Eager loading pulls data the request may not end up using, which costs memory and transfer time it would not otherwise spend.",
+        "Lazy loading (the default, no `with()`) only pays the query cost for a relation actually accessed, but pays it once per row accessed.",
+        "Laravel can be configured to throw on lazy-loaded relations in non-production environments specifically to surface N+1 bugs before they reach production."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening question with a clear, structured explanation.",
+      "objectivePersian": "به پرسش آغازین با توضیحی روشن و ساختارمند پاسخ دهید.",
+      "aiOpening": "Let's start simple: what does Laravel's service container actually do, and why not just write 'new SomeClass()' everywhere?",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["service-container"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Say what problem it solves (manual wiring, testability) before naming the mechanism.",
+      "hintPersian": "پیش از نام بردن سازوکار، بگویید چه مشکلی را حل می‌کند (سیم‌کشی دستی، تست‌پذیری)."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Give the concrete difference between two binding types, not a restatement of the definition.",
+      "objectivePersian": "تفاوت مشخص میان دو نوع binding را بگویید، نه تکرار تعریف.",
+      "aiOpening": "Concretely then — what's the actual difference between `bind()` and `singleton()`, and when would picking the wrong one bite you?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["service-container"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "Wait, go back — you mentioned binding an interface instead of a concrete class. Be precise: what does that actually buy you day to day, beyond tests?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["service-container"],
+      "hint": "Being asked to clarify is not being told you are wrong. Restate the point more precisely.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. نکته را دقیق‌تر بازگو کنید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — facades are shorter to write and everyone on the team already knows them. Why would I ask you to inject things instead?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["service-container"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare eager and lazy loading and name the cost of the one you prefer.",
+      "objectivePersian": "eager loading و lazy loading را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one. A dashboard lists 500 orders, each showing its customer's name. Do you eager-load the customer relation or not — and what do you give up either way?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["eager-loading"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate explained the service container, gave the concrete bind-vs-singleton difference, clarified under pressure without abandoning a correct point, responded to disagreement with a reason, and compared eager vs lazy loading including the cost of their own choice."
+}

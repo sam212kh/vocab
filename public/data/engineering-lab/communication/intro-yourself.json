@@ -20,7 +20,7 @@
       "meanings": [
         "به‌عنوان مهندس بک‌اند کار می‌کنم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I work as a backend engineer at a fintech company.",
@@ -38,7 +38,7 @@
         "در ... تخصص دارم",
         "تخصص من ... است"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I specialize in API design and database performance.",
@@ -55,7 +55,7 @@
       "meanings": [
         "تمرکز اصلی من ... است"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "My main focus is building reliable backend services.",
@@ -72,7 +72,7 @@
       "meanings": [
         "... سال سابقهٔ کار در ... دارم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I have five years of experience in PHP and Laravel.",
@@ -89,7 +89,7 @@
       "meanings": [
         "در حال حاضر روی ... کار می‌کنم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I'm currently working on a payment integration.",
@@ -107,7 +107,7 @@
         "مسئول ... هستم",
         "عهده‌دار ... هستم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I'm responsible for the reliability of our order service.",

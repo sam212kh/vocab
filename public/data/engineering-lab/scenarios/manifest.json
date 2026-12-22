@@ -86,49 +86,96 @@
       "title": "Interview: PHP/Laravel Developer",
       "titlePersian": "مصاحبه: توسعه‌دهندهٔ PHP/لاراول",
       "kind": "interview",
-      "status": "planned"
+      "status": "live",
+      "file": "interviews/laravel.json",
+      "cefrLevel": "B2-C1",
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 20
     },
     {
       "id": "interview-architect",
       "title": "Interview: Software Architect",
       "titlePersian": "مصاحبه: معمار نرم‌افزار",
       "kind": "interview",
-      "status": "planned"
+      "status": "live",
+      "file": "interviews/architect.json",
+      "cefrLevel": "C1",
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 20
     },
     {
       "id": "interview-system-design",
       "title": "Interview: System Design",
       "titlePersian": "مصاحبه: طراحی سامانه",
       "kind": "interview",
-      "status": "planned"
+      "status": "live",
+      "file": "interviews/system-design.json",
+      "cefrLevel": "C1",
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 20
     },
     {
       "id": "interview-database",
       "title": "Interview: Database and Performance",
       "titlePersian": "مصاحبه: پایگاه داده و کارایی",
       "kind": "interview",
-      "status": "planned"
+      "status": "live",
+      "file": "interviews/database.json",
+      "cefrLevel": "B2-C1",
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 20
     },
     {
       "id": "interview-problem-solving",
       "title": "Interview: Problem Solving",
       "titlePersian": "مصاحبه: حل مسئله",
       "kind": "interview",
-      "status": "planned"
+      "status": "live",
+      "file": "interviews/problem-solving.json",
+      "cefrLevel": "B2-C1",
+      "domainTags": [
+        "technical",
+        "business"
+      ],
+      "estimatedDuration": 20
     },
     {
       "id": "interview-behavioral",
       "title": "Interview: Behavioral",
       "titlePersian": "مصاحبه: رفتاری",
       "kind": "interview",
-      "status": "planned"
+      "status": "live",
+      "file": "interviews/behavioral.json",
+      "cefrLevel": "B1-B2",
+      "domainTags": [
+        "business"
+      ],
+      "estimatedDuration": 18
     },
     {
       "id": "interview-remote",
       "title": "Interview: Remote Engineering Team",
       "titlePersian": "مصاحبه: تیم مهندسی دورکار",
       "kind": "interview",
-      "status": "planned"
+      "status": "live",
+      "file": "interviews/remote.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "business"
+      ],
+      "estimatedDuration": 18
     }
   ]
 }

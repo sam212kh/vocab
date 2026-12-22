@@ -1,0 +1,94 @@
+{
+  "id": "interview-database",
+  "title": "Interview: Database and Performance",
+  "titlePersian": "مصاحبه: پایگاه داده و کارایی",
+  "role": "interviewer",
+  "learnerRole": "Candidate asked to diagnose and fix a slow query",
+  "situation": "A technical interview about a slow production query. The interviewer asks you to diagnose it, then follows your answer wherever it leads: a follow-up, a request to clarify something you said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ فنی دربارهٔ یک کوئری کند در محیط عملیاتی. مصاحبه‌کننده از شما می‌خواهد آن را تشخیص دهید و سپس پاسخ شما را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "B2-C1",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "indexing",
+      "term": "database indexing",
+      "termPersian": "ایندکس‌گذاری پایگاه داده",
+      "facts": [
+        "An index lets the database find matching rows by searching a sorted structure (typically a B-tree) instead of scanning every row in the table.",
+        "An index speeds up reads that filter or sort on the indexed column, but it slows down writes, because every insert/update/delete must also update the index.",
+        "A composite index on (a, b) can be used efficiently for queries filtering on 'a' alone or on 'a and b', but generally not for queries filtering on 'b' alone — column order matters.",
+        "An index on a low-cardinality column (e.g. a boolean) often helps little, because the database may still need to scan a large fraction of matching rows.",
+        "Adding an index does not help a query that does not use the indexed column in its WHERE/ORDER BY/JOIN clauses at all."
+      ]
+    },
+    {
+      "id": "isolation-levels",
+      "term": "transaction isolation levels",
+      "termPersian": "سطوح ایزولاسیون تراکنش",
+      "facts": [
+        "Read Committed lets a transaction see only data committed before each statement starts, so two reads in the same transaction can see different values if another transaction commits in between (a non-repeatable read).",
+        "Repeatable Read guarantees the same row, read twice in one transaction, returns the same value — but can still allow new rows matching a range query to appear (a phantom read), depending on the database.",
+        "Serializable is the strictest level: transactions behave as if run one at a time, which prevents the most anomalies but increases contention and the chance of a transaction being rolled back and retried.",
+        "Higher isolation levels generally reduce throughput and increase lock contention, because more work is done to prevent transactions from interfering with each other.",
+        "Choosing an isolation level is a trade-off between correctness guarantees needed by the use case and the throughput cost of enforcing them."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening diagnostic question with a clear, structured explanation.",
+      "objectivePersian": "به پرسش آغازین تشخیصی با توضیحی روشن و ساختارمند پاسخ دهید.",
+      "aiOpening": "Here's the situation: a query that filters orders by customer_id and sorts by created_at takes eight seconds on a two-million-row table. Where do you start?",
+      "expects": ["explain", "investigate"],
+      "maxTurns": 3,
+      "conceptIds": ["indexing"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Say what you would check before proposing a fix — don't jump straight to 'add an index'.",
+      "hintPersian": "پیش از پیشنهاد راه‌حل بگویید چه چیزی را بررسی می‌کنید — مستقیم به «یک ایندکس اضافه کن» نپرید."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Give a concrete indexing proposal, not a restatement of 'add an index'.",
+      "objectivePersian": "پیشنهاد مشخص ایندکس‌گذاری ارائه دهید، نه تکرار «یک ایندکس اضافه کن».",
+      "aiOpening": "Okay, say the query is `WHERE customer_id = ? ORDER BY created_at DESC`. What index, exactly, and in what column order?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["indexing"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You said writes will get a bit slower because of the index. Be precise — slower how, and is that actually a problem for this table?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["indexing"],
+      "hint": "Being asked to clarify is not being told you are wrong. Restate the point more precisely.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. نکته را دقیق‌تر بازگو کنید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — why not just index every column we ever filter on? Storage is cheap, isn't it?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["indexing"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare two transaction isolation levels and name the cost of the one you prefer for this use case.",
+      "objectivePersian": "دو سطح ایزولاسیون تراکنش را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را برای این مورد نام ببرید.",
+      "aiOpening": "Last one, different topic. This same service also processes payments. Read Committed or Serializable for the payment transaction — and what does your choice cost you?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["isolation-levels"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate diagnosed before proposing a fix, gave a concrete composite-index proposal with correct column order, clarified the write-cost trade-off under pressure, responded to disagreement with a reason, and compared isolation levels including the cost of their own choice for a payment transaction."
+}

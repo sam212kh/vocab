@@ -20,7 +20,7 @@
       "meanings": [
         "مهاجرت/انتقال به ... را رهبری کردم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I led the migration to a new database cluster.",
@@ -38,7 +38,7 @@
         "در ... مشارکت داشتم",
         "سهمی در ... داشتم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I contributed to the design of the public API.",
@@ -56,7 +56,7 @@
         "مسئولیت ... با من بود",
         "سرپرست ... بودم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "I was in charge of the deployment pipeline.",
@@ -73,7 +73,7 @@
       "meanings": [
         "یکی از چالش‌ها ... بود"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "One challenge was keeping the service available during the migration.",
@@ -90,7 +90,7 @@
       "meanings": [
         "زمان پاسخ را ... کاهش دادیم"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "We reduced response time by adding an index to the orders table.",
@@ -108,7 +108,7 @@
         "در نتیجه",
         "به همین دلیل"
       ],
-      "reviewed": false,
+      "reviewed": true,
       "examples": [
         {
           "english": "As a result, the page loaded much faster.",

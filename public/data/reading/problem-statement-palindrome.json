@@ -1,0 +1,166 @@
+{
+  "id": "problem-statement-palindrome",
+  "paragraphs": [
+    {
+      "english": "Valid Palindrome",
+      "persian": "پالیندروم معتبر"
+    },
+    {
+      "english": "Given a string s, return true if s is a palindrome after converting all uppercase letters to lowercase and removing all non-alphanumeric characters. Otherwise, return false.",
+      "persian": "یک رشتهٔ s داده شده است. اگر s پس از تبدیل همهٔ حروف بزرگ به کوچک و حذف همهٔ کاراکترهای غیر الفبایی-عددی، پالیندروم باشد، true برگردان. در غیر این صورت، false برگردان."
+    },
+    {
+      "english": "A string is a palindrome if and only if it reads the same forward and backward.",
+      "persian": "یک رشته پالیندروم است اگر و تنها اگر از جلو و از عقب یکسان خوانده شود."
+    },
+    {
+      "english": "Constraints:\n1 <= s.length <= 2 * 10^5\ns consists only of printable ASCII characters.",
+      "persian": "محدودیت‌ها:\n1 <= s.length <= 2 * 10^5\ns فقط شامل کاراکترهای ASCII قابل چاپ است."
+    },
+    {
+      "english": "Example 1:\nInput: s = \"A man, a plan, a canal: Panama\"\nOutput: true\nExplanation: After cleaning, the string becomes \"amanaplanacanalpanama\", which is a palindrome.",
+      "persian": "مثال ۱:\nورودی: s = \"A man, a plan, a canal: Panama\"\nخروجی: true\nتوضیح: پس از پاک‌سازی، رشته به \"amanaplanacanalpanama\" تبدیل می‌شود که پالیندروم است."
+    },
+    {
+      "english": "Example 2:\nInput: s = \"race a car\"\nOutput: false\nExplanation: \"raceacar\" is not a palindrome.",
+      "persian": "مثال ۲:\nورودی: s = \"race a car\"\nخروجی: false\nتوضیح: \"raceacar\" پالیندروم نیست."
+    },
+    {
+      "english": "Follow-up: Could you solve it using O(1) extra space, without allocating a second string — that is, checking in-place with two pointers — unless you have a strong reason to copy the string first?",
+      "persian": "سؤال تکمیلی: آیا می‌توانی آن را با O(1) فضای اضافی حل کنی، بدون تخصیص یک رشتهٔ دوم — یعنی بررسی درجا با دو اشاره‌گر — مگر آنکه دلیل قوی‌ای برای کپی کردن رشته داشته باشی؟"
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "palindrome",
+      "meaning": "a word or sequence that reads the same forward and backward",
+      "persian": "پالیندروم"
+    },
+    {
+      "word": "alphanumeric",
+      "meaning": "consisting of letters and/or digits",
+      "persian": "الفبایی-عددی"
+    },
+    {
+      "word": "if and only if",
+      "meaning": "a condition that is both necessary and sufficient",
+      "persian": "اگر و تنها اگر"
+    },
+    {
+      "word": "in-place",
+      "meaning": "modifying or checking data without using significant extra memory",
+      "persian": "درجا، بدون حافظهٔ اضافی"
+    },
+    {
+      "word": "unless",
+      "meaning": "except if; on condition that something does not happen",
+      "persian": "مگر آنکه"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "pal-1",
+      "objectiveId": "tr-io",
+      "type": "reading-comprehension",
+      "cefrLevel": "B1",
+      "comprehensionKind": "main-idea",
+      "prompt": "What exactly must the function return?",
+      "options": [
+        "The cleaned-up version of the string",
+        "A boolean: whether the cleaned string is a palindrome",
+        "The number of alphanumeric characters",
+        "The reversed string"
+      ],
+      "correctIndex": 1,
+      "explanation": "The statement asks to \"return true if s is a palindrome... Otherwise, return false\" — a boolean result.",
+      "explanationPersian": "صورت مسئله می‌خواهد «اگر s پالیندروم است true و در غیر این صورت false» برگردانی — یعنی یک مقدار بولی.",
+      "skill": "reading"
+    },
+    {
+      "id": "pal-2",
+      "objectiveId": "tr-io",
+      "type": "reading-comprehension",
+      "cefrLevel": "B1",
+      "comprehensionKind": "specific-information",
+      "prompt": "Before checking if the string is a palindrome, what two things must be done to it?",
+      "options": [
+        "Reverse it and count its length",
+        "Convert uppercase to lowercase and remove non-alphanumeric characters",
+        "Split it into words and sort them",
+        "Translate it and trim whitespace only"
+      ],
+      "correctIndex": 1,
+      "explanation": "The problem says to convert uppercase letters to lowercase and remove all non-alphanumeric characters first.",
+      "explanationPersian": "مسئله می‌گوید ابتدا حروف بزرگ را به کوچک تبدیل کن و همهٔ کاراکترهای غیر الفبایی-عددی را حذف کن.",
+      "skill": "reading"
+    },
+    {
+      "id": "pal-3",
+      "objectiveId": "tr-condition",
+      "type": "reading-comprehension",
+      "cefrLevel": "B2",
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "The definition says a string is a palindrome \"if and only if\" it reads the same forward and backward. What does this phrase guarantee?",
+      "options": [
+        "It is just one example among several valid definitions",
+        "The condition is both required and sufficient — no other case counts",
+        "It only applies to strings longer than 10 characters",
+        "It is a suggestion, not a strict rule"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"If and only if\" marks a necessary-and-sufficient condition: a string is a palindrome exactly when it reads the same both ways, with no exceptions.",
+      "explanationPersian": "«if and only if» یک شرط لازم و کافی است: رشته دقیقاً وقتی پالیندروم است که از هر دو طرف یکسان خوانده شود، بدون استثنا.",
+      "skill": "reading"
+    },
+    {
+      "id": "pal-4",
+      "objectiveId": "tr-io",
+      "type": "short-answer",
+      "cefrLevel": "B1",
+      "comprehensionKind": "specific-information",
+      "prompt": "In Example 1, what is the cleaned version of \"A man, a plan, a canal: Panama\"?",
+      "acceptedAnswers": [
+        "amanaplanacanalpanama"
+      ],
+      "explanation": "The explanation for Example 1 states the cleaned string is \"amanaplanacanalpanama\".",
+      "explanationPersian": "توضیح مثال ۱ می‌گوید رشتهٔ پاک‌سازی‌شده \"amanaplanacanalpanama\" است.",
+      "skill": "reading"
+    },
+    {
+      "id": "pal-5",
+      "objectiveId": "tr-condition",
+      "type": "reading-comprehension",
+      "cefrLevel": "B2",
+      "comprehensionKind": "inference",
+      "prompt": "The follow-up asks for an \"in-place\" solution with \"O(1) extra space.\" What does this rule out?",
+      "options": [
+        "Using two pointers",
+        "Allocating a second string or array to hold the cleaned text",
+        "Comparing characters one at a time",
+        "Returning a boolean"
+      ],
+      "correctIndex": 1,
+      "explanation": "In-place with O(1) extra space means not allocating a new string or array proportional to the input size; a two-pointer scan over the original string is the intended approach.",
+      "explanationPersian": "درجا با O(1) فضای اضافی یعنی رشته یا آرایهٔ جدیدی متناسب با اندازهٔ ورودی تخصیص ندهی؛ راهکار مدنظر پیمایش با دو اشاره‌گر روی رشتهٔ اصلی است.",
+      "skill": "reading"
+    },
+    {
+      "id": "pal-6",
+      "objectiveId": "tr-condition",
+      "type": "reading-comprehension",
+      "cefrLevel": "B1",
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "\"...unless you have a strong reason to copy the string first.\" What does \"unless\" introduce here?",
+      "options": [
+        "A command that must always be followed",
+        "An exception to the preferred in-place approach",
+        "A second, unrelated problem",
+        "A synonym for \"and\""
+      ],
+      "correctIndex": 1,
+      "explanation": "\"Unless\" introduces the one exception under which copying the string would be acceptable, otherwise the in-place approach is preferred.",
+      "explanationPersian": "«unless» استثنایی را معرفی می‌کند که تحت آن کپی کردن رشته پذیرفتنی است؛ در غیر این صورت رویکرد درجا ترجیح داده می‌شود.",
+      "skill": "reading"
+    }
+  ]
+}

@@ -9,18 +9,16 @@ const read = (path: string) => JSON.parse(readFileSync(`${root}/${path}`, 'utf8'
 describe('shipped Engineering Lab content', () => {
     const manifest = read('manifest.json')
 
-    it('is not learner-visible until its Persian meanings are reviewed', () => {
-        for (const module of manifest.modules) expect(module.status).toBe('planned')
+    it('is learner-visible: every module shipped live once its Persian meanings were reviewed', () => {
+        for (const module of manifest.modules) expect(module.status, module.id).toBe('live')
     })
 
-    it('is structurally valid: the only problem is the pending review', () => {
-        const json: Record<string, unknown> = { 'engineering-lab/manifest.json': { ...manifest, modules: manifest.modules.map((m: object) => ({ ...m, status: 'live' })) } }
+    it('is structurally valid: no pending review left', () => {
+        const json: Record<string, unknown> = { 'engineering-lab/manifest.json': manifest }
 
         for (const module of manifest.modules) json[`engineering-lab/${module.file}`] = read(module.file)
 
-        const codes = new Set(validateLabContent({ json }).map(issue => issue.code))
-
-        expect([...codes]).toEqual(['lab-meaning-unreviewed'])
+        expect(validateLabContent({ json })).toEqual([])
     })
 
     it('keeps every authored meaning on every expression and teaches before testing', () => {
@@ -137,12 +135,15 @@ describe('shipped Track C interviews', () => {
     const manifest = JSON.parse(readFileSync(`${root}/scenarios/manifest.json`, 'utf8'))
     const interviews = manifest.scenarios.filter((entry: { kind?: string }) => entry.kind === 'interview')
 
-    it('registers all eight interview types, with the written one live', () => {
+    it('registers all eight interview types, every one now written and live', () => {
         expect(interviews.length).toBe(8)
 
         const liveOnes = interviews.filter((entry: { status: string }) => entry.status === 'live')
 
-        expect(liveOnes.map((entry: { id: string }) => entry.id)).toEqual(['interview-senior-backend'])
+        expect(liveOnes.map((entry: { id: string }) => entry.id).sort()).toEqual([
+            'interview-architect', 'interview-behavioral', 'interview-database', 'interview-laravel',
+            'interview-problem-solving', 'interview-remote', 'interview-senior-backend', 'interview-system-design',
+        ])
     })
 
     it('never points a planned interview at a file, so none is reachable', () => {

@@ -1,0 +1,125 @@
+{
+  "id": "ci-build-failure",
+  "title": "Reading a Stack Trace",
+  "paragraphs": [
+    { "english": "Slack message from a teammate:", "persian": "پیام اسلک از یک همکار:" },
+    { "english": "\"Hey — the build just failed on main. Can you take a look before you push anything else?\"", "persian": "«سلام — بیلد روی main شکست خورد. می‌تونی قبل از اینکه چیز دیگه‌ای push کنی یه نگاه بندازی؟»" },
+    { "english": "Build log:", "persian": "لاگ بیلد:" },
+    { "english": "TypeError: Cannot read properties of undefined (reading 'email')\n    at formatInvoice (src/services/billing.js:42:18)\n    at processOrder (src/services/orders.js:103:5)\n    at async handleCheckout (src/routes/checkout.js:27:3)", "persian": "TypeError: نمی‌توان خصوصیات undefined را خواند (در حال خواندن «email»)\n    در formatInvoice (src/services/billing.js:42:18)\n    در processOrder (src/services/orders.js:103:5)\n    در handleCheckout غیرهمگام (src/routes/checkout.js:27:3)" },
+    { "english": "Test run: 1 failed, 47 passed. The failing test is billing.test.js › formatInvoice › throws on a guest checkout with no account.", "persian": "اجرای تست: ۱ شکست، ۴۷ موفق. تست ناموفق billing.test.js › formatInvoice › throws on a guest checkout with no account است." },
+    { "english": "Your reply:", "persian": "پاسخ شما:" },
+    { "english": "\"Found it. formatInvoice assumes order.customer.email always exists, but guest checkouts don't attach a customer object. I'll add a null check and a fallback to the guest email field, then push a fix with a regression test.\"", "persian": "«پیدا کردم. formatInvoice فرض می‌کند order.customer.email همیشه وجود دارد، اما سفارش‌های مهمان یک شیء customer وصل نمی‌کنند. یک بررسی null و بازگشت به فیلد ایمیل مهمان اضافه می‌کنم، سپس یک اصلاح همراه با تست رگرسیون push می‌کنم.»" }
+  ],
+  "vocabulary": [
+    { "word": "stack trace", "meaning": "the list of function calls showing where in the code an error happened", "persian": "ردیابی پشته" },
+    { "word": "build", "meaning": "the process of compiling and checking code before it can run or deploy", "persian": "بیلد / ساخت" },
+    { "word": "to throw (an error)", "meaning": "for code to raise an exception when something goes wrong", "persian": "پرتاب کردن خطا" },
+    { "word": "null check", "meaning": "code that checks a value isn't empty/missing before using it", "persian": "بررسی مقدار null" },
+    { "word": "regression test", "meaning": "a test added so a fixed bug never silently comes back", "persian": "تست رگرسیون" },
+    { "word": "guest checkout", "meaning": "completing a purchase without creating an account", "persian": "خرید به‌عنوان مهمان" }
+  ],
+  "exercises": [
+    {
+      "id": "ci-1",
+      "objectiveId": "tr-trace",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What does the stack trace tell you about where the error happened?",
+      "options": [
+        "It happened in a test file, not in production code",
+        "It happened inside formatInvoice, which was called from processOrder, which was called from handleCheckout",
+        "It happened in the database layer",
+        "It happened before the build even started"
+      ],
+      "correctIndex": 1,
+      "explanation": "A stack trace reads top to bottom as 'where it failed' then 'who called that, and who called that'. Here: handleCheckout called processOrder, which called formatInvoice, where the TypeError was thrown.",
+      "explanationPersian": "ردیابی پشته از بالا به پایین خوانده می‌شود: «کجا شکست خورد» سپس «چه کسی آن را صدا زد». اینجا handleCheckout، processOrder را و آن هم formatInvoice را صدا زده، جایی که TypeError رخ داده است."
+    },
+    {
+      "id": "ci-2",
+      "objectiveId": "tr-trace",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "\"Cannot read properties of undefined (reading 'email')\" most likely means:",
+      "options": [
+        "The email field was spelled wrong somewhere else in the file",
+        "Some value the code expected to be an object was actually undefined, so accessing .email on it crashed",
+        "The email service is down",
+        "There are too many emails to read"
+      ],
+      "correctIndex": 1,
+      "explanation": "This is a classic JavaScript error: code tried to read a property (.email) on something that turned out to be undefined instead of an object.",
+      "explanationPersian": "این یک خطای کلاسیک جاوااسکریپت است: کد سعی کرده یک خصوصیت (.email) را از چیزی بخواند که به‌جای شیء، undefined بوده است."
+    },
+    {
+      "id": "ci-3",
+      "objectiveId": "tr-fix",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why did the test fail specifically for a guest checkout?",
+      "options": [
+        "Guest checkouts are not allowed by policy",
+        "Guest checkouts don't attach a customer object, so order.customer.email doesn't exist",
+        "Guests don't have an email address at all",
+        "The test file itself has a typo"
+      ],
+      "correctIndex": 1,
+      "explanation": "The reply explains the root cause directly: no customer object is attached for guest checkouts.",
+      "explanationPersian": "پاسخ علت اصلی را مستقیم توضیح می‌دهد: برای خریدهای مهمان هیچ شیء customer وصل نمی‌شود."
+    },
+    {
+      "id": "ci-4",
+      "objectiveId": "tr-fix",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 2,
+      "comprehensionKind": "specific-information",
+      "prompt": "What two things does the developer say they will do to fix this?",
+      "options": [
+        "Delete the guest checkout feature and rewrite the tests",
+        "Add a null check and a fallback to the guest email field, plus a regression test",
+        "Revert the last deploy and restart the server",
+        "Ask QA to retest manually"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"I'll add a null check and a fallback to the guest email field, then push a fix with a regression test.\"",
+      "explanationPersian": "«یک بررسی null و بازگشت به فیلد ایمیل مهمان اضافه می‌کنم، سپس یک اصلاح همراه با تست رگرسیون push می‌کنم.»"
+    },
+    {
+      "id": "ci-5",
+      "objectiveId": "tr-trace",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Which file and line number did the error get thrown on? (format: filename:line)",
+      "acceptedAnswers": ["billing.js:42", "src/services/billing.js:42"],
+      "explanation": "The top line of the trace is where it was thrown: 'at formatInvoice (src/services/billing.js:42:18)'.",
+      "explanationPersian": "خط بالای ردیابی همان جایی است که خطا پرتاب شده: formatInvoice در src/services/billing.js:42:18."
+    },
+    {
+      "id": "ci-6",
+      "objectiveId": "tr-fix",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B1",
+      "difficulty": 2,
+      "comprehensionKind": "specific-information",
+      "prompt": "How many tests passed and how many failed? (format: passed/failed, e.g. 10/1)",
+      "acceptedAnswers": ["47/1", "47 passed 1 failed", "47/1 failed"],
+      "explanation": "\"Test run: 1 failed, 47 passed.\"",
+      "explanationPersian": "«اجرای تست: ۱ شکست، ۴۷ موفق.»"
+    }
+  ]
+}

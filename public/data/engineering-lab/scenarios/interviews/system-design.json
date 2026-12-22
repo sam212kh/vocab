@@ -1,0 +1,93 @@
+{
+  "id": "interview-system-design",
+  "title": "Interview: System Design",
+  "titlePersian": "مصاحبه: طراحی سامانه",
+  "role": "interviewer",
+  "learnerRole": "Candidate asked to design a rate limiter",
+  "situation": "A system design interview. The interviewer asks you to design a rate limiter, then follows your answer wherever it leads: a follow-up, a request to clarify something you said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ طراحی سامانه. مصاحبه‌کننده از شما می‌خواهد یک rate limiter طراحی کنید و سپس پاسخ شما را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "C1",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "token-bucket",
+      "term": "token bucket rate limiting",
+      "termPersian": "محدودسازی نرخ با الگوی token bucket",
+      "facts": [
+        "A token bucket holds up to a fixed number of tokens; each request consumes one token, and tokens refill at a steady rate over time.",
+        "A request is allowed only if a token is available; if the bucket is empty, the request is rejected or delayed.",
+        "Token bucket allows short bursts up to the bucket size even if the average rate is low, unlike a strict fixed-window counter.",
+        "A fixed-window counter (e.g. 'max 100 requests per minute') can let through up to 2x the intended rate right at the window boundary, because two windows' worth of requests can land back to back.",
+        "A sliding-window approach avoids the boundary problem but costs more to compute, since it must track request timestamps rather than a single counter."
+      ]
+    },
+    {
+      "id": "distributed-state",
+      "term": "sharing rate-limit state across servers",
+      "termPersian": "اشتراک وضعیت محدودیت نرخ میان سرورها",
+      "facts": [
+        "If each server tracks its own rate-limit counters in memory, a client can get more total throughput than intended simply by spreading requests across servers.",
+        "A shared store (e.g. Redis) lets all servers see the same counter, enforcing a true global limit, at the cost of a network round trip per check.",
+        "An in-memory-per-server limit with no shared store is cheaper and has no single point of failure, but only enforces an approximate, per-server limit.",
+        "A shared store becomes a new dependency: if it is slow or down, the rate limiter must have a defined fallback (fail open and allow, or fail closed and reject)."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening design question with a clear, structured explanation.",
+      "objectivePersian": "به پرسش آغازین طراحی با توضیحی روشن و ساختارمند پاسخ دهید.",
+      "aiOpening": "Let's design something concrete: how would you rate-limit an API to 100 requests per minute per user? Walk me through your approach.",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["token-bucket"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Name a specific algorithm, not just 'count the requests'.",
+      "hintPersian": "یک الگوریتم مشخص نام ببرید، نه فقط «شمارش درخواست‌ها»."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Give a concrete mechanism for bursty traffic, not a restatement of the algorithm.",
+      "objectivePersian": "سازوکاری مشخص برای ترافیک پرتپش ارائه دهید، نه تکرار الگوریتم.",
+      "aiOpening": "Concretely — a user sends 20 requests in one second, then nothing for a minute. Does your design allow that, reject it, or something in between? Why?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["token-bucket"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You said the limit should be enforced 'per user, globally'. Be precise — across how many servers, and where does that shared count actually live?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["distributed-state"],
+      "hint": "Being asked to clarify is not being told you are wrong. Restate the point more precisely.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. نکته را دقیق‌تر بازگو کنید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — a shared Redis store is just one more thing to keep alive. Why not let every server track its own count and call it good enough?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["distributed-state"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare per-server and shared-store rate limiting and name the cost of the one you prefer.",
+      "objectivePersian": "محدودسازی نرخ per-server و با فروشگاه مشترک را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one. The shared store you depend on just went down for thirty seconds. Does your API fail open or fail closed during that window — and what does each choice cost you?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["distributed-state"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate named a concrete rate-limiting algorithm, explained how it handles bursty traffic, clarified where shared state lives under pressure, responded to disagreement with a reason, and compared fail-open vs fail-closed including the cost of their own choice."
+}

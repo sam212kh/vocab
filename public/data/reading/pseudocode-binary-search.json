@@ -1,0 +1,171 @@
+{
+  "id": "pseudocode-binary-search",
+  "paragraphs": [
+    {
+      "english": "Senior: Before you write the real code, let's trace through the pseudocode together so you understand exactly what each line does.",
+      "persian": "ارشد: قبل از نوشتن کد واقعی، بیا با هم شبه‌کد را دنبال کنیم تا دقیقاً بفهمی هر خط چه کاری انجام می‌دهد."
+    },
+    {
+      "english": "function binarySearch(array, target):\n    low = 0\n    high = length(array) - 1\n    while low <= high:\n        mid = floor((low + high) / 2)\n        if array[mid] == target:\n            return mid\n        else if array[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+      "persian": "function binarySearch(array, target):\n    low = 0\n    high = length(array) - 1\n    while low <= high:\n        mid = floor((low + high) / 2)\n        if array[mid] == target:\n            return mid\n        else if array[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1"
+    },
+    {
+      "english": "Junior: So `low` and `high` mark the edges of the part of the array we still haven't ruled out, and `mid` is the index right in the middle of them.",
+      "persian": "جونیور: پس `low` و `high` مرز بخشی از آرایه هستند که هنوز رد نکرده‌ایم، و `mid` اندیس درست وسط آن‌ها است."
+    },
+    {
+      "english": "Senior: Exactly. Unless the array is empty, the loop runs at least once. On each pass, we compare the middle element to the target. If it matches, we return its index immediately.",
+      "persian": "ارشد: دقیقاً. مگر اینکه آرایه خالی باشد، حلقه حداقل یک بار اجرا می‌شود. در هر مرحله، عنصر وسط را با هدف مقایسه می‌کنیم. اگر برابر بود، بلافاصله اندیسش را برمی‌گردانیم."
+    },
+    {
+      "english": "Junior: And if the middle element is smaller than the target, we move `low` past it, because everything to the left must also be smaller — provided that the array is sorted, of course.",
+      "persian": "جونیور: و اگر عنصر وسط کوچک‌تر از هدف باشد، `low` را بعد از آن می‌بریم، چون هر چیز سمت چپ هم کوچک‌تر است — البته به شرط آنکه آرایه مرتب باشد."
+    },
+    {
+      "english": "Senior: Right. That assumption is critical: binary search only works on a sorted array. If `low` ever becomes greater than `high`, the loop ends and we return -1, meaning the target simply isn't in the array.",
+      "persian": "ارشد: درست است. این فرض بسیار مهم است: جستجوی دودویی فقط روی آرایهٔ مرتب‌شده کار می‌کند. اگر `low` در نهایت از `high` بزرگ‌تر شود، حلقه پایان می‌یابد و -1 برمی‌گردانیم، یعنی هدف اصلاً در آرایه نیست."
+    },
+    {
+      "english": "Junior: What's the benefit over just checking every element one by one, in case of a large array?",
+      "persian": "جونیور: در صورت بزرگ بودن آرایه، چه فایده‌ای نسبت به بررسی تک‌تک عناصر دارد؟"
+    },
+    {
+      "english": "Senior: Huge difference. Checking every element — linear search — is worst-case O(n): for an array of a million items, up to a million comparisons. Binary search is O(log n), because each step throws away half of what's left. The same million-item array takes at most about 20 comparisons.",
+      "persian": "ارشد: تفاوت بسیار زیاد است. بررسی تک‌تک عناصر — جستجوی خطی — در بدترین حالت O(n) است: برای آرایهٔ یک‌میلیونی، تا یک میلیون مقایسه. جستجوی دودویی O(log n) است، چون هر مرحله نیمی از باقیمانده را کنار می‌گذارد. همان آرایهٔ یک‌میلیونی حداکثر حدود ۲۰ مقایسه می‌خواهد."
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "trace through",
+      "meaning": "to follow the steps of code or pseudocode one by one",
+      "persian": "مرحله‌به‌مرحله دنبال کردن"
+    },
+    {
+      "word": "rule out",
+      "meaning": "to decide something is not possible or not relevant anymore",
+      "persian": "کنار گذاشتن، حذف کردن یک احتمال"
+    },
+    {
+      "word": "provided that",
+      "meaning": "on the condition that; only if",
+      "persian": "به شرط آنکه"
+    },
+    {
+      "word": "in case of",
+      "meaning": "if a particular situation happens",
+      "persian": "در صورت وقوع"
+    },
+    {
+      "word": "worst-case",
+      "meaning": "describing the slowest or least favorable outcome an algorithm can have",
+      "persian": "بدترین حالت"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "bs-1",
+      "objectiveId": "tr-pseudocode",
+      "type": "reading-comprehension",
+      "cefrLevel": "B1",
+      "comprehensionKind": "specific-information",
+      "prompt": "At the start of the function, what do `low` and `high` represent?",
+      "options": [
+        "Two unrelated counters",
+        "The edges of the part of the array not yet ruled out",
+        "The first and last values in the array, sorted by size",
+        "The number of comparisons made so far"
+      ],
+      "correctIndex": 1,
+      "explanation": "The dialogue states `low` and `high` mark the edges of the part of the array we still haven't ruled out.",
+      "explanationPersian": "در گفتگو گفته شده `low` و `high` مرز بخشی از آرایه هستند که هنوز رد نکرده‌ایم.",
+      "skill": "reading"
+    },
+    {
+      "id": "bs-2",
+      "objectiveId": "tr-pseudocode",
+      "type": "reading-comprehension",
+      "cefrLevel": "B2",
+      "comprehensionKind": "inference",
+      "prompt": "In the pseudocode, what happens immediately after `array[mid] == target` is true?",
+      "options": [
+        "`low` is set to `mid + 1`",
+        "`high` is set to `mid - 1`",
+        "The function returns `mid`",
+        "The loop runs one more time to confirm"
+      ],
+      "correctIndex": 2,
+      "explanation": "The pseudocode's `if` branch returns `mid` directly when the middle element matches the target.",
+      "explanationPersian": "در شبه‌کد، شاخهٔ `if` وقتی عنصر وسط برابر هدف باشد، مستقیماً `mid` را برمی‌گرداند.",
+      "skill": "reading"
+    },
+    {
+      "id": "bs-3",
+      "objectiveId": "tr-pseudocode",
+      "type": "reading-comprehension",
+      "cefrLevel": "B2",
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "The junior says binary search works \"provided that the array is sorted.\" What does this phrase mean here?",
+      "options": [
+        "The array is sorted, and this is just extra information",
+        "Binary search works only on the condition that the array is sorted",
+        "Binary search sorts the array as a side effect",
+        "Sorting is optional but recommended"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"Provided that\" introduces a required condition: binary search's correctness depends on the array being sorted.",
+      "explanationPersian": "«provided that» یک شرط لازم را معرفی می‌کند: درستی جستجوی دودویی وابسته به مرتب بودن آرایه است.",
+      "skill": "reading"
+    },
+    {
+      "id": "bs-4",
+      "objectiveId": "tr-pseudocode",
+      "type": "short-answer",
+      "cefrLevel": "B2",
+      "comprehensionKind": "inference",
+      "prompt": "According to the pseudocode, what value does the function return if the target is never found?",
+      "acceptedAnswers": [
+        "-1",
+        "minus one",
+        "negative one"
+      ],
+      "explanation": "The pseudocode's final line, reached only when `low` exceeds `high`, is `return -1`.",
+      "explanationPersian": "آخرین خط شبه‌کد، که فقط وقتی `low` از `high` بیشتر شود اجرا می‌شود، `return -1` است.",
+      "skill": "reading"
+    },
+    {
+      "id": "bs-5",
+      "objectiveId": "tr-algoterm",
+      "type": "reading-comprehension",
+      "cefrLevel": "B2",
+      "comprehensionKind": "main-idea",
+      "prompt": "What is the main point the senior engineer makes about time complexity?",
+      "options": [
+        "Linear search is always faster for small arrays",
+        "Binary search is O(log n) and far faster than O(n) linear search on large arrays",
+        "O(n) and O(log n) describe the same growth rate",
+        "Time complexity does not matter if the array fits in memory"
+      ],
+      "correctIndex": 1,
+      "explanation": "The senior contrasts worst-case O(n) linear search with O(log n) binary search, giving the million-item example (≈20 vs up to 1,000,000 comparisons).",
+      "explanationPersian": "ارشد جستجوی خطی O(n) در بدترین حالت را با جستجوی دودویی O(log n) مقایسه می‌کند و مثال یک میلیون آیتمی می‌زند (حدود ۲۰ در مقابل حداکثر یک میلیون مقایسه).",
+      "skill": "reading"
+    },
+    {
+      "id": "bs-6",
+      "objectiveId": "tr-algoterm",
+      "type": "short-answer",
+      "cefrLevel": "B1",
+      "comprehensionKind": "specific-information",
+      "prompt": "Roughly how many comparisons does binary search need, at most, for an array of one million items?",
+      "acceptedAnswers": [
+        "20",
+        "about 20",
+        "around 20",
+        "~20"
+      ],
+      "explanation": "The senior states the million-item array takes at most about 20 comparisons with binary search.",
+      "explanationPersian": "ارشد می‌گوید آرایهٔ یک‌میلیونی حداکثر حدود ۲۰ مقایسه با جستجوی دودویی نیاز دارد.",
+      "skill": "reading"
+    }
+  ]
+}

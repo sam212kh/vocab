@@ -1,0 +1,94 @@
+{
+  "id": "interview-problem-solving",
+  "title": "Interview: Problem Solving",
+  "titlePersian": "مصاحبه: حل مسئله",
+  "role": "interviewer",
+  "learnerRole": "Candidate asked to solve an algorithm problem verbally",
+  "situation": "A problem-solving interview. The interviewer gives you a small algorithm problem and asks you to think out loud, then follows your answer wherever it leads: a follow-up, a request to clarify something you said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ حل مسئله. مصاحبه‌کننده یک مسئلهٔ الگوریتمی کوچک می‌دهد و از شما می‌خواهد بلند فکر کنید، سپس پاسخ شما را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "B2-C1",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "time-complexity",
+      "term": "time complexity",
+      "termPersian": "پیچیدگی زمانی",
+      "facts": [
+        "An approach that checks every pair of elements in a list of size n does roughly n*n work, described as O(n^2).",
+        "Using a hash set to remember elements already seen lets many 'check every pair' problems be solved in one pass, roughly O(n), at the cost of O(n) extra memory.",
+        "O(n) is faster than O(n^2) for large n, but for very small n the constant overhead of building a hash set can make the simpler O(n^2) approach just as fast in practice.",
+        "Sorting the input first costs O(n log n), which is often an acceptable trade if it then allows a simpler or more memory-efficient single pass afterward.",
+        "Stating only 'it's fast' is not a complexity answer; the expected answer names the actual bound (e.g. O(n), O(n log n), O(n^2)) and explains why."
+      ]
+    },
+    {
+      "id": "edge-cases",
+      "term": "edge cases",
+      "termPersian": "موارد مرزی (edge cases)",
+      "facts": [
+        "An empty input (zero elements) is a common edge case that a solution must not crash on, even if the 'normal' case never hits it in testing.",
+        "Duplicate values in the input can break an approach that silently assumes all elements are distinct.",
+        "A single-element input often breaks logic written assuming at least two elements exist to compare.",
+        "Negative numbers or zero can break logic that implicitly assumes all values are positive (e.g. using 0 as a sentinel for 'not found').",
+        "Naming edge cases before coding is itself evidence of careful thinking; an interviewer explicitly listens for whether a candidate raises them unprompted."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening problem with a clear, structured approach.",
+      "objectivePersian": "به مسئلهٔ آغازین با رویکردی روشن و ساختارمند پاسخ دهید.",
+      "aiOpening": "Here's the problem: given a list of integers, find the first integer that does not repeat. How would you approach it?",
+      "expects": ["explain", "hypothesis"],
+      "maxTurns": 3,
+      "conceptIds": ["time-complexity"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "State your approach in plain terms before worrying about exact syntax.",
+      "hintPersian": "پیش از نگرانی دربارهٔ نحو دقیق، رویکرد خود را به زبان ساده بیان کنید."
+    },
+    {
+      "id": "follow-up",
+      "objective": "State the actual time complexity of your approach and why, not just that it is 'fast'.",
+      "objectivePersian": "پیچیدگی زمانی واقعی رویکرد خود و دلیل آن را بگویید، نه فقط اینکه «سریع» است.",
+      "aiOpening": "Okay, walk me through it more precisely — what's the time complexity of what you just described, and why exactly that?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["time-complexity"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You said you'd track counts in a hash map. Be precise — what exactly do you store as the value, and how do you decide the 'first' non-repeating one at the end?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["time-complexity"],
+      "hint": "Being asked to clarify is not being told you are wrong. Restate the point more precisely.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. نکته را دقیق‌تر بازگو کنید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer raises an edge case you missed.",
+      "objectivePersian": "وقتی مصاحبه‌کننده موردی مرزی را مطرح می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "What happens if the list is empty, or every number repeats? Does your solution handle that, or did you just assume a 'nice' input?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["edge-cases"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare a hash-map approach and a sorting approach and name the cost of the one you prefer.",
+      "objectivePersian": "رویکرد مبتنی بر hash map و رویکرد مبتنی بر مرتب‌سازی را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one. Suppose memory is tight and you can't afford an extra hash map the size of the input. Would you sort instead — and what does that cost you?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["time-complexity"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate proposed a clear approach, stated its actual time complexity and why, clarified the exact data structure under pressure, named edge cases when challenged, and compared a hash-map approach to a sorting approach including the cost of their own choice."
+}
