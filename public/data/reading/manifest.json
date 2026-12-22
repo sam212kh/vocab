@@ -136,6 +136,173 @@
         }
       ],
       "file": "./a-year-abroad.json"
+    },
+    {
+      "id": "ci-build-failure",
+      "title": "Reading a Stack Trace",
+      "kind": "technical",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 4,
+      "estimatedReadingTime": 4,
+      "learningObjectives": [
+        {
+          "id": "tr-trace",
+          "text": "Read a stack trace and locate where an error was thrown",
+          "textPersian": "یک ردیابی پشته را بخوان و محل پرتاب خطا را پیدا کن"
+        },
+        {
+          "id": "tr-fix",
+          "text": "Understand a teammate's explanation of a bug's root cause and fix",
+          "textPersian": "توضیح یک همکار دربارهٔ علت اصلی و اصلاح یک باگ را بفهم"
+        }
+      ],
+      "file": "./ci-build-failure.json"
+    },
+    {
+      "id": "github-issue-dropdown",
+      "title": "Reading a GitHub Issue",
+      "kind": "technical",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 3,
+      "estimatedReadingTime": 4,
+      "learningObjectives": [
+        {
+          "id": "tr-issue",
+          "text": "Read a bug report and identify steps to reproduce",
+          "textPersian": "یک گزارش باگ را بخوان و مراحل بازتولید را پیدا کن"
+        },
+        {
+          "id": "tr-cause",
+          "text": "Understand a maintainer's technical diagnosis and proposed fix",
+          "textPersian": "تشخیص فنی و راه‌حل پیشنهادی یک نگه‌دارنده پروژه را بفهم"
+        }
+      ],
+      "file": "./github-issue-dropdown.json"
+    },
+    {
+      "id": "api-rate-limits",
+      "title": "Reading API Documentation",
+      "kind": "technical",
+      "cefrLevel": "B1-C1",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 4,
+      "estimatedReadingTime": 4,
+      "learningObjectives": [
+        {
+          "id": "tr-api",
+          "text": "Read API documentation and identify facts about behavior",
+          "textPersian": "مستندات API را بخوان و واقعیت‌های مربوط به رفتار آن را پیدا کن"
+        },
+        {
+          "id": "tr-constraint",
+          "text": "Interpret constraints and apply them to a concrete scenario",
+          "textPersian": "محدودیت‌ها را تفسیر کن و در یک سناریوی مشخص به‌کار ببر"
+        }
+      ],
+      "file": "./api-rate-limits.json"
+    },
+    {
+      "id": "problem-statement-two-sum",
+      "title": "Reading a Programming Problem",
+      "kind": "technical",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 3,
+      "estimatedReadingTime": 3,
+      "learningObjectives": [
+        {
+          "id": "tr-problem",
+          "text": "Understand exactly what a programming problem is asking for",
+          "textPersian": "دقیقاً بفهم یک مسئلهٔ برنامه‌نویسی چه می‌خواهد"
+        },
+        {
+          "id": "tr-constraint2",
+          "text": "Identify constraints and edge cases in a problem statement",
+          "textPersian": "محدودیت‌ها و حالت‌های خاص را در صورت مسئله پیدا کن"
+        },
+        {
+          "id": "tr-complexity",
+          "text": "Recognise time-complexity notation and follow-up questions",
+          "textPersian": "نماد پیچیدگی زمانی و سؤال‌های تکمیلی را تشخیص بده"
+        }
+      ],
+      "file": "./problem-statement-two-sum.json"
+    },
+    {
+      "id": "pseudocode-binary-search",
+      "title": "Reading Algorithm Pseudocode",
+      "kind": "technical",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 4,
+      "estimatedReadingTime": 4,
+      "learningObjectives": [
+        {
+          "id": "tr-pseudocode",
+          "text": "Trace through algorithm pseudocode: loops, conditions, and return statements",
+          "textPersian": "روند اجرای شبه‌کد الگوریتم را دنبال کن: حلقه‌ها، شرط‌ها و دستور بازگشت"
+        },
+        {
+          "id": "tr-algoterm",
+          "text": "Understand algorithm terminology such as complexity and worst case",
+          "textPersian": "اصطلاحات الگوریتمی مانند پیچیدگی و بدترین حالت را بفهم"
+        }
+      ],
+      "file": "./pseudocode-binary-search.json"
+    },
+    {
+      "id": "problem-statement-palindrome",
+      "title": "Reading Constraints and Conditions",
+      "kind": "technical",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 3,
+      "estimatedReadingTime": 3,
+      "learningObjectives": [
+        {
+          "id": "tr-io",
+          "text": "Understand input and output descriptions phrased in different ways",
+          "textPersian": "توصیف‌های ورودی و خروجی را در قالب‌های مختلف بفهم"
+        },
+        {
+          "id": "tr-condition",
+          "text": "Interpret conditional and constraint language: unless, provided that, in-place",
+          "textPersian": "زبان شرطی و محدودیت‌ها را تفسیر کن: unless، provided that، in-place"
+        }
+      ],
+      "file": "./problem-statement-palindrome.json"
     }
   ]
 }
