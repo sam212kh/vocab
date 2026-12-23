@@ -286,6 +286,13 @@ async function finishCurrentSkill() {
             skillIndex.value += 1
             await beginSkill(currentSkill.value)
         } else {
+            /* First placement ever: hand the learner a real starting point instead of
+             * leaving learningStart unset (which would silently default to A1 in
+             * LearningPathView). A learner who already chose their own start keeps it —
+             * this never overwrites an existing choice. */
+            if (!skillProfileStore.profile.learningStart && overall.level) {
+                skillProfileStore.setLearningStart({ level: overall.level, mode: 'recommended', chosenAt: Date.now() })
+            }
             phase.value = 'result'
         }
     } catch (e) {
@@ -312,6 +319,10 @@ function confidenceLabel(confidence: number): string {
 
 function finishAndGoToDashboard() {
     router.push('/')
+}
+
+function startLearningPath() {
+    router.push('/learning-path')
 }
 </script>
 
@@ -393,6 +404,7 @@ function finishAndGoToDashboard() {
                         <span class="flex-1">{{ currentItem.prompt }}</span>
                         <AudioPlayer :text="currentItem.prompt ?? ''" size="sm" tone="practice" :label="t('placement.audio.prompt')" />
                     </p>
+                    <p v-if="currentItem.hintPersian" class="fa-text text-sm text-gray-500" dir="rtl" lang="fa">{{ currentItem.hintPersian }}</p>
                     <input v-model="textAnswer" type="text" class="field" :disabled="!!revealed" dir="ltr" />
                 </div>
 
@@ -488,7 +500,10 @@ function finishAndGoToDashboard() {
                     <p class="label">{{ t('placement.recommendedNextStep') }}</p>
                     <p class="mt-1 text-base text-gray-900">{{ roadmapStage ? t(`roadmap.stage.${roadmapStage.id}.title`) : t('roadmap.stage.everyday-foundations.title') }}</p>
                     <p class="mt-1 text-sm text-gray-500">{{ roadmapStage ? t(`roadmap.stage.${roadmapStage.id}.description`) : t('roadmap.stage.everyday-foundations.description') }}</p>
-                    <button type="button" class="btn-primary btn-lg mt-4" @click="finishAndGoToDashboard">{{ t('placement.goToDashboard') }}</button>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <button type="button" class="btn-primary btn-lg" @click="startLearningPath">{{ t('placement.startLearningPath') }}</button>
+                        <button type="button" class="btn-secondary btn-lg" @click="finishAndGoToDashboard">{{ t('placement.goToDashboard') }}</button>
+                    </div>
                 </div>
             </div>
 

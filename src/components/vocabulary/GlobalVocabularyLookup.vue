@@ -8,6 +8,7 @@ import { loadManifest } from '../../services/vocabulary'
 import { resolveFullHardWords } from '../../services/hardWordsLookup'
 import { resolveVocabularyWord } from '../../services/vocabularyResolver'
 import { recordMissingVocabulary } from '../../services/missingVocabulary'
+import { requestAssist } from '../../services/conversationService'
 import { useLocale } from '../../services/locale'
 
 import type { Word } from '../../types/vocabulary'
@@ -24,7 +25,36 @@ const context = ref('')
 const position = ref({ top: 0, left: 0 })
 let lookupSequence = 0
 
+const aiExplanation = ref('')
+const aiExplainLoading = ref(false)
+const aiExplainError = ref(false)
+
 const cachedLookups = new Map<string, Word | null>()
+const aiExplanationCache = new Map<string, string>()
+
+async function explainWithAi() {
+    const text = selected.value
+    const key = text.toLowerCase()
+    const sequence = lookupSequence
+
+    if (aiExplanationCache.has(key)) {
+        aiExplanation.value = aiExplanationCache.get(key) ?? ''
+        return
+    }
+
+    aiExplainError.value = false
+    aiExplainLoading.value = true
+    try {
+        const reply = await requestAssist('explain', text)
+        if (sequence !== lookupSequence) return
+        aiExplanationCache.set(key, reply)
+        aiExplanation.value = reply
+    } catch {
+        if (sequence === lookupSequence) aiExplainError.value = true
+    } finally {
+        if (sequence === lookupSequence) aiExplainLoading.value = false
+    }
+}
 
 function cleanSelection(value: string): string {
     return value
@@ -80,6 +110,8 @@ async function inspectSelection(target?: EventTarget | null) {
     word.value = null
     baseForm.value = ''
     contextualMeaning.value = ''
+    aiExplanation.value = ''
+    aiExplainError.value = false
     open.value = true
     loading.value = true
 
@@ -138,6 +170,8 @@ function close() {
     word.value = null
     baseForm.value = ''
     contextualMeaning.value = ''
+    aiExplanation.value = ''
+    aiExplainError.value = false
     selected.value = ''
 }
 
@@ -219,7 +253,22 @@ onUnmounted(() => {
             </div>
         </template>
         <template v-else>
-            <p class="mt-3 text-sm text-gray-600">{{ t('vocabulary.lookupNotFound') }}</p>
+            <div class="mt-3 flex items-center gap-2">
+                <span class="wrap-anywhere text-sm font-medium text-gray-900" dir="ltr" lang="en">{{ selected }}</span>
+                <SpeechButton :text="selected" lang="en-US" />
+            </div>
+            <p class="mt-2 text-sm text-gray-600">{{ t('vocabulary.lookupNotFound') }}</p>
+
+            <p v-if="aiExplainLoading" class="mt-3 text-sm text-gray-500">{{ t('vocabulary.aiExplainLoading') }}</p>
+            <template v-else-if="aiExplanation">
+                <p class="mt-1 text-[11px] font-medium uppercase tracking-wide text-amber-600">{{ t('vocabulary.aiExplainLabel') }}</p>
+                <p class="fa-text mt-1 whitespace-pre-line text-sm text-gray-800">{{ aiExplanation }}</p>
+            </template>
+            <template v-else>
+                <p v-if="aiExplainError" class="mt-2 text-sm text-red-600">{{ t('vocabulary.aiExplainError') }}</p>
+                <button type="button" class="btn-secondary mt-2 px-3 py-1.5 text-sm" @click="explainWithAi">{{ t('vocabulary.explainWithAi') }}</button>
+            </template>
+
             <div class="mt-2">
                 <HardWordButton
                     :word-id="selected"

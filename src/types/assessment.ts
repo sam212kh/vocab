@@ -47,6 +47,8 @@ export interface SanitizedAssessmentItem {
     source?: string
     incorrectSentence?: string
     hint?: string
+    /** Farsi meaning of the word being asked about (never the answer itself). */
+    hintPersian?: string
 }
 
 /** What the learner submits for one item. */

@@ -192,6 +192,7 @@ export function sanitizeItem(item, sessionId) {
 
     case 'short-answer':
       base.prompt = item.prompt
+      if (item.hintPersian) base.hintPersian = item.hintPersian
       break
 
     case 'dictation':

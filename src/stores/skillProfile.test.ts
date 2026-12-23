@@ -64,6 +64,51 @@ describe('skillProfile store', () => {
         expect(second.profile.skills.reading.current?.level).toBe('B2')
     })
 
+    describe('learningStart', () => {
+        it('starts unset — no path is forced to A1 by default', () => {
+            const store = useSkillProfileStore()
+
+            expect(store.profile.learningStart).toBeNull()
+        })
+
+        it('setLearningStart persists the chosen level, mode and timestamp', () => {
+            const store = useSkillProfileStore()
+
+            store.setLearningStart({ level: 'B2', mode: 'recommended', chosenAt: 1000 })
+
+            expect(store.profile.learningStart).toEqual({ level: 'B2', mode: 'recommended', chosenAt: 1000 })
+        })
+
+        it('persists across store instances', () => {
+            const first = useSkillProfileStore()
+            first.setLearningStart({ level: 'B1', mode: 'manual', chosenAt: 2000 })
+
+            setActivePinia(createPinia())
+            const second = useSkillProfileStore()
+
+            expect(second.profile.learningStart).toEqual({ level: 'B1', mode: 'manual', chosenAt: 2000 })
+        })
+
+        it('a later call overwrites the previous choice (last write wins — the view decides when to call it)', () => {
+            const store = useSkillProfileStore()
+
+            store.setLearningStart({ level: 'A2', mode: 'recommended', chosenAt: 1000 })
+            store.setLearningStart({ level: 'B1', mode: 'manual', chosenAt: 2000 })
+
+            expect(store.profile.learningStart).toEqual({ level: 'B1', mode: 'manual', chosenAt: 2000 })
+        })
+
+        it('setLearningStartForSkill tracks a per-skill override independent of the overall start', () => {
+            const store = useSkillProfileStore()
+
+            store.setLearningStart({ level: 'A2', mode: 'recommended', chosenAt: 1000 })
+            store.setLearningStartForSkill('grammar', { level: 'B2', mode: 'manual', chosenAt: 3000 })
+
+            expect(store.profile.learningStart?.level).toBe('A2')
+            expect(store.profile.learningStartBySkill.grammar).toEqual({ level: 'B2', mode: 'manual', chosenAt: 3000 })
+        })
+    })
+
     describe('contextual (everyday/professional) proficiency', () => {
         it('starts with both tracks explicitly unassessed — never invented from the general estimate', () => {
             const store = useSkillProfileStore()

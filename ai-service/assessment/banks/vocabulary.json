@@ -443,6 +443,7 @@
       "difficulty": 3,
       "topic": "word-formation",
       "prompt": "What is the noun form of the verb 'decide'? (one word)",
+      "hintPersian": "decide یعنی «تصمیم گرفتن».",
       "acceptedAnswers": ["decision", "a decision"],
       "explanation": "decide (verb) → decision (noun).",
       "explanationPersian": "اسمِ فعل decide می‌شود decision (تصمیم)."
@@ -602,6 +603,7 @@
       "difficulty": 4,
       "topic": "word-formation",
       "prompt": "What is the adjective form of the noun 'benefit'? (one word)",
+      "hintPersian": "benefit یعنی «فایده، سود».",
       "acceptedAnswers": ["beneficial"],
       "explanation": "benefit (noun) → beneficial (adjective).",
       "explanationPersian": "صفتِ benefit می‌شود beneficial (سودمند)."

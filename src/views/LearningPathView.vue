@@ -292,15 +292,15 @@ function bandsOf(label: string | undefined): string[] {
 
         <section class="surface space-y-4 p-5 sm:p-6" aria-labelledby="learning-start-title">
             <div>
-                <p class="label">Learning start</p>
-                <h2 id="learning-start-title" class="mt-1 text-lg font-semibold text-gray-900">Choose where your path begins</h2>
-                <p class="mt-1 text-sm text-gray-500">This choice never changes your assessment history or current skill evidence.</p>
+                <p class="label">{{ t('roadmap.learningStartLabel') }}</p>
+                <h2 id="learning-start-title" class="mt-1 text-lg font-semibold text-gray-900">{{ t('roadmap.learningStartHeading') }}</h2>
+                <p class="mt-1 text-sm text-gray-500">{{ t('roadmap.learningStartNote') }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <button type="button" class="btn-secondary" @click="chooseStart('recommended', recommendedStart)">{{ t('roadmap.recommendedStart', { level: recommendedStart }) }}</button>
-                <button type="button" class="btn-secondary" @click="chooseStart('beginner', 'A1')">Start from beginner (A1)</button>
+                <button type="button" class="btn-secondary" @click="chooseStart('beginner', 'A1')">{{ t('roadmap.beginnerStart') }}</button>
                 <label class="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm">
-                    <span>Choose level</span>
+                    <span>{{ t('roadmap.chooseLevel') }}</span>
                     <select class="field min-h-10 py-1" :value="skillProfileStore.profile.learningStart?.level ?? pathStart" @change="chooseStart('manual', ($event.target as HTMLSelectElement).value as CefrLevel)">
                         <option v-for="level in SELECTABLE_START_LEVELS" :key="level" :value="level">{{ level }}</option>
                     </select>
@@ -308,14 +308,14 @@ function bandsOf(label: string | undefined): string[] {
             </div>
         </section>
 
-        <section class="space-y-3" aria-label="Personalized skill paths">
+        <section class="space-y-3" :aria-label="t('roadmap.personalizedSkillPaths')">
             <div v-for="skill in SKILL_NAMES" :key="skill" class="surface p-5">
                 <div class="flex items-center justify-between gap-3">
                     <div>
                         <p class="label">{{ t(`roadmap.skill.${skill}`) }}</p>
                         <p class="text-sm text-gray-500">{{ t('roadmap.assessedCurrent', { assessed: skillProfileStore.profile.skills[skill].assessed?.level ?? t('roadmap.notAssessed'), current: skillProfileStore.profile.skills[skill].current?.level ?? t('roadmap.evidencePending') }) }}</p>
                     </div>
-                    <RouterLink v-if="personalizedPath.next.find(item => item.skill === skill)" :to="personalizedPath.next.find(item => item.skill === skill)!.route" class="btn-primary">Continue</RouterLink>
+                    <RouterLink v-if="personalizedPath.next.find(item => item.skill === skill)" :to="personalizedPath.next.find(item => item.skill === skill)!.route" class="btn-primary">{{ t('roadmap.continue') }}</RouterLink>
                 </div>
                 <p v-if="!personalizedPath.bySkill[skill].length" class="mt-3 text-sm text-gray-500">{{ t('learningPath.noMappedContent') }}</p>
                 <ul v-else class="mt-3 space-y-2">
