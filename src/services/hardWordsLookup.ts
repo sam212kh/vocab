@@ -1,6 +1,6 @@
 import { loadLesson } from './vocabulary'
-import type { Manifest, Word } from '../types/vocabulary'
-import { coreVocabulary, resolveVocabularyWord } from './vocabularyResolver'
+import type { LessonManifest, Manifest, Word } from '../types/vocabulary'
+import { coreVocabulary, lemmaCandidates, resolveVocabularyWord } from './vocabularyResolver'
 
 /**
  * The one authoritative way to turn saved Hard Words (plain
@@ -29,6 +29,50 @@ export interface HardWordsLookupResult {
 
 const LESSON_FETCH_CONCURRENCY = 16
 
+interface VocabularyIndexFile {
+    version: number
+    index: Record<string, { courseId: string; lessonId: string }[]>
+}
+
+let indexPromise: Promise<VocabularyIndexFile | null> | null = null
+
+/** Clears the in-memory vocabulary-index cache. Exposed for tests that need each case to hit a fresh fetch mock. */
+export function clearVocabularyIndexCache(): void {
+    indexPromise = null
+}
+
+/** `public/data/vocabulary-index.json`, built by `npm run build:vocabulary-index` — maps a
+ *  normalized word/lemma/expression straight to the lesson(s) that contain it, so a lookup
+ *  can fetch just those lessons instead of scanning the whole 372-lesson library. */
+function isVocabularyIndexFile(value: unknown): value is VocabularyIndexFile {
+    return !!value && typeof value === 'object' && typeof (value as VocabularyIndexFile).index === 'object'
+}
+
+function loadVocabularyIndex(): Promise<VocabularyIndexFile | null> {
+    indexPromise ??= fetch('/data/vocabulary-index.json')
+        .then(response => (response.ok ? response.json() : null))
+        .then(body => (isVocabularyIndexFile(body) ? body : null))
+        .catch(() => null)
+
+    return indexPromise
+}
+
+function matchLessonWords(words: Word[], targets: ReadonlySet<string>, foundByKey: Map<string, Word>): void {
+    for (const word of words) {
+        const expressions = [
+            ...(word.collocations ?? []),
+            ...(word.relatedExpressions ?? []),
+        ].map(value => value.trim().toLowerCase())
+
+        for (const target of targets) {
+            if (foundByKey.has(target)) continue
+            const resolved = resolveVocabularyWord(target, [word])
+            if (resolved) foundByKey.set(target, resolved.word)
+            else if (expressions.includes(target)) foundByKey.set(target, word)
+        }
+    }
+}
+
 export async function resolveFullHardWords(
     savedWords: readonly string[],
     manifest: Manifest
@@ -47,6 +91,51 @@ export async function resolveFullHardWords(
         if (resolved) foundByKey.set(target, resolved.word)
     }
 
+    // Indexed fast path: resolve the exact lesson(s) a remaining target lives in and fetch
+    // only those, instead of scanning every lesson in every course. The index is built from
+    // this same content (`npm run check:content` keeps it honest), so when it loads
+    // successfully it is treated as exhaustive — a target it doesn't know about is reported
+    // unmatched rather than triggering a full scan anyway, which would defeat the point.
+    const indexFile = targets.size > foundByKey.size ? await loadVocabularyIndex() : null
+
+    if (indexFile) {
+        const locations = new Map<string, LessonManifest>()
+        const lessonsById = new Map<string, LessonManifest>(
+            manifest.courses.flatMap(course => course.lessons.map(lesson => [`${course.id}:${lesson.id}`, lesson]))
+        )
+
+        for (const target of targets) {
+            if (foundByKey.has(target)) continue
+            for (const candidate of lemmaCandidates(target)) {
+                for (const location of indexFile.index[candidate] ?? []) {
+                    const key = `${location.courseId}:${location.lessonId}`
+                    const lesson = lessonsById.get(key)
+                    if (lesson) locations.set(key, lesson)
+                }
+            }
+        }
+
+        if (locations.size) {
+            const results = await Promise.all(
+                [...locations.values()].map(async lesson => {
+                    try {
+                        return await loadLesson(lesson)
+                    } catch (err) {
+                        console.error(`Failed to load ${lesson.id}:`, err)
+                        return []
+                    }
+                })
+            )
+
+            for (const words of results) matchLessonWords(words, targets, foundByKey)
+        }
+
+        const unmatched = [...targets].filter(key => !foundByKey.has(key))
+        return { found: [...foundByKey.values()], unmatched }
+    }
+
+    // Fallback: the index failed to load (offline, bad deploy, etc.) — fall back to the
+    // original full-library scan rather than reporting everything unmatched.
     const allLessons = foundByKey.size >= targets.size ? [] : manifest.courses.flatMap(course => course.lessons)
 
     for (let start = 0; start < allLessons.length; start += LESSON_FETCH_CONCURRENCY) {
@@ -63,23 +152,7 @@ export async function resolveFullHardWords(
             })
         )
 
-        for (const words of results) {
-            for (const word of words) {
-                const key = word.word.trim().toLowerCase()
-                const expressions = [
-                    ...(word.collocations ?? []),
-                    ...(word.relatedExpressions ?? []),
-                ].map(value => value.trim().toLowerCase())
-
-                for (const target of targets) {
-                    const resolved = resolveVocabularyWord(target, [word])
-                    if (resolved && !foundByKey.has(target)) foundByKey.set(target, resolved.word)
-                }
-                for (const target of targets) {
-                    if (expressions.includes(target) && !foundByKey.has(target)) foundByKey.set(target, word)
-                }
-            }
-        }
+        for (const words of results) matchLessonWords(words, targets, foundByKey)
 
         if (foundByKey.size >= targets.size) break
     }
