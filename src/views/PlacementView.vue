@@ -8,6 +8,7 @@ import ActivityBar from '../components/practice/ActivityBar.vue'
 import AnswerFeedback from '../components/practice/AnswerFeedback.vue'
 import AudioPlayer from '../components/learn/AudioPlayer.vue'
 import { useLocale } from '../services/locale'
+import { useClickGuard } from '../composables/useClickGuard'
 
 import {
     completeAssessment,
@@ -52,6 +53,13 @@ const startedAt = ref(0)
 
 /* Local answer-in-progress state, one slot per item type. */
 const choiceIndex = ref<number | null>(null)
+
+/* A double-click to inspect a word inside an option must not commit that option as the
+ * selected answer — see useClickGuard. */
+const choiceClickGuard = useClickGuard((index: number) => {
+    if (revealed.value) return
+    choiceIndex.value = index
+})
 const textAnswer = ref('')
 const orderIndices = ref<number[]>([])
 const matchSelections = ref<Record<number, number | null>>({})
@@ -375,18 +383,22 @@ function startLearningPath() {
                         <span class="flex-1">{{ currentItem.prompt }}</span>
                         <AudioPlayer :text="currentItem.prompt ?? ''" size="sm" tone="practice" :label="t('placement.audio.prompt')" />
                     </p>
-                    <button
+                    <div
                         v-for="(option, index) in currentItem.options"
                         :key="index"
-                        type="button"
+                        role="button"
+                        :tabindex="revealed ? -1 : 0"
                         class="choice w-full"
                         :class="choiceIndex === index ? 'choice-selected' : ''"
                         :aria-pressed="choiceIndex === index"
-                        :disabled="!!revealed"
-                        @click="choiceIndex = index"
+                        :aria-disabled="!!revealed"
+                        @click="choiceClickGuard.click(index)"
+                        @dblclick="choiceClickGuard.cancelPending()"
+                        @keydown.enter.prevent="choiceClickGuard.click(index)"
+                        @keydown.space.prevent="choiceClickGuard.click(index)"
                     >
                         {{ option }}
-                    </button>
+                    </div>
                 </div>
 
                 <div v-else-if="currentItem.type === 'fill-blank'" class="space-y-3">

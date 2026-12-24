@@ -13,6 +13,7 @@ import LessonPicker from '../components/practice/LessonPicker.vue'
 import AudioPlayer from '../components/learn/AudioPlayer.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
+import { useClickGuard } from '../composables/useClickGuard'
 
 interface Question {
     word: Word
@@ -80,6 +81,10 @@ async function startQuiz() {
         loading.value = false
     }
 }
+
+/* A double-click to inspect a word inside an option must not commit that option as the
+ * answer — see useClickGuard. */
+const optionClickGuard = useClickGuard((option: string) => choose(option))
 
 function choose(option: string) {
     if (!current.value || selected.value !== null) return
@@ -180,21 +185,25 @@ onMounted(async () => {
             </div>
 
             <div class="mt-7 grid gap-3">
-                <button
+                <div
                     v-for="option in current.options"
                     :key="option"
-                    type="button"
+                    role="button"
+                    :tabindex="selected !== null ? -1 : 0"
+                    :aria-disabled="selected !== null"
                     class="choice"
                     :class="{
                         'choice-correct': selected !== null && option === current.answer,
                         'choice-wrong': selected === option && option !== current.answer,
                     }"
-                    :disabled="selected !== null"
                     dir="auto"
-                    @click="choose(option)"
+                    @click="optionClickGuard.click(option)"
+                    @dblclick="optionClickGuard.cancelPending()"
+                    @keydown.enter.prevent="optionClickGuard.click(option)"
+                    @keydown.space.prevent="optionClickGuard.click(option)"
                 >
                     {{ option }}
-                </button>
+                </div>
             </div>
 
             <button v-if="selected !== null" type="button" class="btn-primary btn-lg mt-6 w-full" @click="next">

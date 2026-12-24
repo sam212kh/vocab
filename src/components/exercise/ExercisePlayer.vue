@@ -12,6 +12,7 @@ import { useAISettingsStore } from '../../stores/aiSettings'
 import { useLearnerProfileStore } from '../../stores/learnerProfile'
 import { resolveExplanationLanguage } from '../../services/conversationService'
 import { useLocale } from '../../services/locale'
+import { useClickGuard } from '../../composables/useClickGuard'
 
 import type { AnswerAnalysis } from '../../services/answerDiff'
 
@@ -208,6 +209,10 @@ function chooseOption(index: number) {
     submit({ kind: 'choice', index })
 }
 
+/* A double-click to inspect a word inside an option must not commit that option as the
+ * answer — see useClickGuard. */
+const optionClickGuard = useClickGuard((index: number) => chooseOption(index))
+
 function submitText() {
     submit({ kind: 'text', text: textAnswer.value })
 }
@@ -345,22 +350,30 @@ function submitMatching() {
             </p>
         </div>
 
-        <!-- Choice options -->
+        <!-- Choice options. A real <button> can never contain a selectable word (Chromium and
+             every other engine refuse double-click selection inside form controls), which is
+             why a div acting as a button is used instead — selecting a word to look it up still
+             needs the text to be selectable. -->
         <div v-if="isChoiceType" class="mt-6 grid gap-3">
-            <button
+            <div
                 v-for="(option, index) in choiceOptions"
                 :key="index"
-                type="button"
-                class="min-h-14 rounded-2xl border border-work-line bg-white p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-practice-500/30"
+                role="button"
+                :tabindex="answered ? -1 : 0"
+                :aria-disabled="answered"
+                class="min-h-14 cursor-pointer rounded-2xl border border-work-line bg-white p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-practice-500/30"
                 :class="{
                     'border-good-600 bg-good-50': answered && index === correctChoiceIndex,
                     'border-bad-600 bg-bad-50': answered && chosenIndex === index && index !== correctChoiceIndex,
                     'hover:border-practice-500 hover:bg-practice-50': !answered,
                 }"
-                @click="chooseOption(index)"
+                @click="optionClickGuard.click(index)"
+                @dblclick="optionClickGuard.cancelPending()"
+                @keydown.enter.prevent="optionClickGuard.click(index)"
+                @keydown.space.prevent="optionClickGuard.click(index)"
             >
                 {{ option }}
-            </button>
+            </div>
         </div>
 
         <!-- Text input -->

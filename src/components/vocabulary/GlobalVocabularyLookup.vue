@@ -67,7 +67,15 @@ function cleanSelection(value: string): string {
 function selectionFromEditable(target: Node | null): boolean {
     const element = target instanceof Element ? target : target?.parentElement
 
-    return !!element?.closest('button, a, input, textarea, select, summary, [role="button"], [contenteditable="true"]')
+    return !!element?.closest('input, textarea, select, [contenteditable="true"]')
+}
+
+/** Closest ancestor whose own click does something (choose an answer, follow a link, toggle a control).
+ *  A word-lookup selection inside one of these must not let that click go through afterward. */
+function clickSuppressingAncestor(target: Node | null): Element | null {
+    const element = target instanceof Element ? target : target?.parentElement ?? null
+
+    return element?.closest('button, a, summary, [role="button"], label') ?? null
 }
 
 function textBeforeRange(root: Node, range: Range): string {
@@ -93,16 +101,26 @@ function sourceContext(range: Range): string {
     return fullText.slice(sentenceStart, sentenceEnd).trim().slice(0, 500)
 }
 
-async function inspectSelection(target?: EventTarget | null) {
+/** The one place that decides "is this a real word selection worth acting on" —
+ *  shared by the synchronous click-suppression check and the async lookup itself,
+ *  so the two can never disagree about what counts as a valid selection. */
+function extractValidSelection(target: EventTarget | null): { text: string; range: Range } | null {
     const browserSelection = window.getSelection()
-
-    if (!browserSelection || browserSelection.rangeCount === 0 || browserSelection.isCollapsed) return
+    if (!browserSelection || browserSelection.rangeCount === 0 || browserSelection.isCollapsed) return null
 
     const range = browserSelection.getRangeAt(0)
-    if (selectionFromEditable(range.commonAncestorContainer) || selectionFromEditable(target as Node | null)) return
+    if (selectionFromEditable(range.commonAncestorContainer) || selectionFromEditable(target as Node | null)) return null
 
     const text = cleanSelection(browserSelection.toString())
-    if (!text || text.length > 80 || !/[A-Za-z]/u.test(text)) return
+    if (!text || text.length > 80 || !/[A-Za-z]/u.test(text)) return null
+
+    return { text, range }
+}
+
+async function inspectSelection(target?: EventTarget | null) {
+    const extracted = extractValidSelection(target ?? null)
+    if (!extracted) return
+    const { text, range } = extracted
 
     const sequence = ++lookupSequence
     selected.value = text
@@ -187,13 +205,43 @@ function handlePointerDown(event: PointerEvent) {
     if (open.value && !(event.target instanceof Element && event.target.closest('[data-global-lookup]'))) close()
 }
 
-const handleMouseup = (event: MouseEvent) => void nextTick(() => inspectSelection(event.target))
-const handleTouchend = (event: TouchEvent) => void nextTick(() => inspectSelection(event.target))
+/* A click always follows the mouseup/touchend that created a text selection, in the
+ * same task — before any nextTick/microtask runs. So the decision to swallow that
+ * click has to be made here, synchronously, not inside the async inspectSelection. */
+let suppressNextClick = false
+
+function armClickSuppression(target: EventTarget | null) {
+    const extracted = extractValidSelection(target)
+    if (!extracted) return
+
+    const node = target instanceof Node ? target : null
+    if (clickSuppressingAncestor(node) || clickSuppressingAncestor(extracted.range.commonAncestorContainer)) {
+        suppressNextClick = true
+    }
+}
+
+function handleCaptureClick(event: MouseEvent) {
+    if (!suppressNextClick) return
+    suppressNextClick = false
+    event.preventDefault()
+    event.stopPropagation()
+    event.stopImmediatePropagation()
+}
+
+const handleMouseup = (event: MouseEvent) => {
+    armClickSuppression(event.target)
+    void nextTick(() => inspectSelection(event.target))
+}
+const handleTouchend = (event: TouchEvent) => {
+    armClickSuppression(event.target)
+    void nextTick(() => inspectSelection(event.target))
+}
 
 onMounted(() => {
     document.addEventListener('mouseup', handleMouseup)
     document.addEventListener('touchend', handleTouchend, { passive: true })
     document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('click', handleCaptureClick, true)
     window.addEventListener('keydown', handleKeydown)
     window.addEventListener('resize', handleViewportChange)
     window.addEventListener('scroll', handleViewportChange, { passive: true })
@@ -203,6 +251,7 @@ onUnmounted(() => {
     document.removeEventListener('mouseup', handleMouseup)
     document.removeEventListener('touchend', handleTouchend)
     document.removeEventListener('pointerdown', handlePointerDown)
+    document.removeEventListener('click', handleCaptureClick, true)
     window.removeEventListener('keydown', handleKeydown)
     window.removeEventListener('resize', handleViewportChange)
     window.removeEventListener('scroll', handleViewportChange)
