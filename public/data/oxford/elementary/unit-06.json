@@ -81,8 +81,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "I have five books.",
-        "persian": "من پنج کتاب دارم."
+        "english": "Five birds are sitting on the tree.",
+        "persian": "پنج پرنده روی درخت نشسته‌اند."
       }
     ],
     "miniContext": "I have five books.",
@@ -132,8 +132,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is fourteen years old.",
-        "persian": "او چهارده ساله است."
+        "english": "Fourteen students came to the party.",
+        "persian": "چهارده دانش‌آموز به مهمانی آمدند."
       }
     ],
     "miniContext": "She is fourteen years old.",
@@ -183,8 +183,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "I have nine books.",
-        "persian": "من نه کتاب دارم."
+        "english": "There are nine players on the team.",
+        "persian": "نه بازیکن در تیم هستند."
       }
     ],
     "miniContext": "I have nine books.",
@@ -200,8 +200,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is nineteen years old.",
-        "persian": "او نوزده ساله است."
+        "english": "The train arrives at platform nineteen.",
+        "persian": "قطار به سکوی نوزده می‌رسد."
       }
     ],
     "miniContext": "She is nineteen years old.",
@@ -268,8 +268,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "I have seven books.",
-        "persian": "من هفت کتاب دارم."
+        "english": "We waited for seven minutes.",
+        "persian": "ما هفت دقیقه منتظر ماندیم."
       }
     ],
     "miniContext": "I have seven books.",
@@ -285,8 +285,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is seventeen years old.",
-        "persian": "او هفده ساله است."
+        "english": "There are seventeen chairs in the room.",
+        "persian": "هفده صندلی در اتاق هست."
       }
     ],
     "miniContext": "She is seventeen years old.",
@@ -387,8 +387,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is thirteen years old.",
-        "persian": "او سیزده ساله است."
+        "english": "Thirteen people were waiting outside.",
+        "persian": "سیزده نفر بیرون منتظر بودند."
       }
     ],
     "miniContext": "She is thirteen years old.",
@@ -455,8 +455,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "I have twelve books.",
-        "persian": "من دوازده کتاب دارم."
+        "english": "A year has twelve months.",
+        "persian": "یک سال دوازده ماه دارد."
       }
     ],
     "miniContext": "I have twelve books.",
@@ -506,8 +506,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is twenty-three years old.",
-        "persian": "او بیست و سه ساله است."
+        "english": "Room twenty-three is on the second floor.",
+        "persian": "اتاق بیست و سه در طبقه دوم است."
       }
     ],
     "miniContext": "She is twenty-three years old.",

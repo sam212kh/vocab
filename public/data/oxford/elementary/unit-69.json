@@ -111,8 +111,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "My uncle is a lorry driver.",
-        "persian": "عمویم راننده کامیون است."
+        "english": "The lorry driver stopped for fuel.",
+        "persian": "راننده کامیون برای سوخت‌گیری توقف کرد."
       }
     ],
     "miniContext": "My uncle is a lorry driver.",
@@ -162,8 +162,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "My uncle is a pilot.",
-        "persian": "عمویم خلبان است."
+        "english": "The pilot landed the plane safely.",
+        "persian": "خلبان هواپیما را با امنیت فرود آورد."
       }
     ],
     "miniContext": "My uncle is a pilot.",
@@ -281,8 +281,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "My uncle is a taxi driver.",
-        "persian": "عمویم راننده تاکسی است."
+        "english": "A taxi driver picked us up from the airport.",
+        "persian": "یک راننده تاکسی ما را از فرودگاه سوار کرد."
       }
     ],
     "miniContext": "My uncle is a taxi driver.",

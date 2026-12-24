@@ -298,8 +298,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Today is the nineteenth of May.",
-        "persian": "امروز نوزدهم می است."
+        "english": "We celebrate her birthday on the nineteenth.",
+        "persian": "ما تولدش را در نوزدهم جشن می‌گیریم."
       }
     ],
     "miniContext": "Today is the nineteenth of May.",
@@ -417,8 +417,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Today is the seventeenth of May.",
-        "persian": "امروز هفدهم مِی است."
+        "english": "The meeting is set for the seventeenth.",
+        "persian": "جلسه برای هفدهم تنظیم شده است."
       }
     ],
     "miniContext": "Today is the seventeenth of May.",
@@ -674,8 +674,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Today is the twelfth of May.",
-        "persian": "امروز دوازدهم می است."
+        "english": "He was born on the twelfth of June.",
+        "persian": "او در دوازدهم ژوئن به دنیا آمد."
       }
     ],
     "miniContext": "Today is the twelfth of May.",

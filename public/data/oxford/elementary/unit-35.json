@@ -298,8 +298,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is learning French.",
-        "persian": "او فرانسوی یاد می‌گیرد."
+        "english": "He speaks French very well.",
+        "persian": "او فرانسوی را خیلی خوب صحبت می‌کند."
       }
     ],
     "miniContext": "She is learning French.",
@@ -332,8 +332,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She was born in Germany.",
-        "persian": "او در آلمان متولد شد."
+        "english": "My father works in Germany.",
+        "persian": "پدرم در آلمان کار می‌کند."
       }
     ],
     "miniContext": "She was born in Germany.",
@@ -383,8 +383,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is learning Greek.",
-        "persian": "او یونانی یاد می‌گیرد."
+        "english": "This word comes from Greek.",
+        "persian": "این کلمه از یونانی می‌آید."
       }
     ],
     "miniContext": "She is learning Greek.",
@@ -706,8 +706,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She was born in Northern Ireland.",
-        "persian": "او در ایرلند شمالی متولد شد."
+        "english": "We visited Northern Ireland last summer.",
+        "persian": "ما تابستان گذشته به ایرلند شمالی سفر کردیم."
       }
     ],
     "miniContext": "She was born in Northern Ireland.",
@@ -723,8 +723,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She was born in Poland.",
-        "persian": "او در لهستان به دنیا آمد."
+        "english": "Her grandparents came from Poland.",
+        "persian": "پدربزرگ و مادربزرگش از لهستان آمدند."
       }
     ],
     "miniContext": "She was born in Poland.",
@@ -808,8 +808,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is learning Russian.",
-        "persian": "او در حال یادگیری روسی است."
+        "english": "The book was translated into Russian.",
+        "persian": "کتاب به روسی ترجمه شد."
       }
     ],
     "miniContext": "She is learning Russian.",

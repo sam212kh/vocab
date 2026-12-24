@@ -132,8 +132,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is wearing a green dress.",
-        "persian": "او یک لباس سبز پوشیده است."
+        "english": "I bought a green jacket.",
+        "persian": "من یک ژاکت سبز خریدم."
       }
     ],
     "miniContext": "She is wearing a green dress.",
@@ -238,8 +238,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is wearing a pink dress.",
-        "persian": "او یک لباس صورتی پوشیده است."
+        "english": "The walls in her room are pink.",
+        "persian": "دیوارهای اتاقش صورتی هستند."
       }
     ],
     "miniContext": "She is wearing a pink dress.",
@@ -427,8 +427,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She is wearing a white dress.",
-        "persian": "او لباس سفید پوشیده است."
+        "english": "He painted the fence white.",
+        "persian": "او حصار را سفید رنگ کرد."
       }
     ],
     "miniContext": "She is wearing a white dress.",

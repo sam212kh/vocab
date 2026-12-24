@@ -26,8 +26,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "We had beef for dinner.",
-        "persian": "ما برای شام گوشت گاو خوردیم."
+        "english": "The soup had small pieces of beef.",
+        "persian": "سوپ تکه‌های کوچک گوشت گاو داشت."
       }
     ],
     "miniContext": "We had beef for dinner.",
@@ -94,8 +94,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "We had lamb for dinner.",
-        "persian": "ما شام گوشت بره خوردیم."
+        "english": "He grilled some lamb for the guests.",
+        "persian": "او مقداری گوشت بره برای مهمان‌ها کباب کرد."
       }
     ],
     "miniContext": "We had lamb for dinner.",
@@ -162,8 +162,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "We had salmon for dinner.",
-        "persian": "برای شام ماهی سالمون خوردیم."
+        "english": "The restaurant serves fresh salmon.",
+        "persian": "رستوران ماهی سالمون تازه سرو می‌کند."
       }
     ],
     "miniContext": "We had salmon for dinner.",
