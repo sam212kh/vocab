@@ -375,7 +375,10 @@
       }
     ],
     "miniContext": "Both of my parents are teachers.",
-    "icon": "👪"
+    "icon": "👪",
+    "clozeVariants": [
+      "parents"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -392,7 +395,10 @@
       }
     ],
     "miniContext": "We visited our relatives last weekend.",
-    "icon": "👨‍👩‍👧"
+    "icon": "👨‍👩‍👧",
+    "clozeVariants": [
+      "relatives"
+    ]
   },
   {
     "courseId": "oxford-elementary",

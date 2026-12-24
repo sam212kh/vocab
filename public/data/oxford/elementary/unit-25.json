@@ -269,7 +269,10 @@
       }
     ],
     "miniContext": "I bought new shoes yesterday.",
-    "icon": "👜"
+    "icon": "👜",
+    "clozeVariants": [
+      "shoes"
+    ]
   },
   {
     "courseId": "oxford-elementary",

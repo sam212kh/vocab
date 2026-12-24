@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "The high quality of our products is one of our main strengths.",
-    "icon": "📈"
+    "icon": "📈",
+    "clozeVariants": [
+      "strengths"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -225,7 +225,10 @@
       }
     ],
     "miniContext": "Psychologists say that suppressing your emotions over a long period of time is often ineffective.",
-    "icon": "💓"
+    "icon": "💓",
+    "clozeVariants": [
+      "suppressing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "I raised it at the last meeting.",
-    "icon": "🧩"
+    "icon": "🧩",
+    "clozeVariants": [
+      "raised"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -137,7 +140,10 @@
       }
     ],
     "miniContext": "Have they resolved the problem?",
-    "icon": "🧩"
+    "icon": "🧩",
+    "clozeVariants": [
+      "resolved"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -190,7 +196,10 @@
       }
     ],
     "miniContext": "Our problems have multiplied since last year.",
-    "icon": "🧩"
+    "icon": "🧩",
+    "clozeVariants": [
+      "multiplied"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -309,7 +318,10 @@
       }
     ],
     "miniContext": "Everyone has setbacks in life.",
-    "icon": "🧩"
+    "icon": "🧩",
+    "clozeVariants": [
+      "setbacks"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

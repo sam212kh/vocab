@@ -273,7 +273,10 @@
       }
     ],
     "miniContext": "He realized they had nothing in common.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "realized"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "The news frightened many older people.",
-    "icon": "🧑‍🤝‍🧑"
+    "icon": "🧑‍🤝‍🧑",
+    "clozeVariants": [
+      "frightened"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -152,7 +155,10 @@
       }
     ],
     "miniContext": "It's probably a combination of factors.",
-    "icon": "🧑‍🤝‍🧑"
+    "icon": "🧑‍🤝‍🧑",
+    "clozeVariants": [
+      "factors"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -169,7 +175,10 @@
       }
     ],
     "miniContext": "There are more than 600 registered cancer charities.",
-    "icon": "🧑‍🤝‍🧑"
+    "icon": "🧑‍🤝‍🧑",
+    "clozeVariants": [
+      "charities"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -203,7 +212,10 @@
       }
     ],
     "miniContext": "Charities depend on donations to raise money.",
-    "icon": "🧑‍🤝‍🧑"
+    "icon": "🧑‍🤝‍🧑",
+    "clozeVariants": [
+      "donations"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -220,7 +232,10 @@
       }
     ],
     "miniContext": "Many volunteers are retired people.",
-    "icon": "🧑‍🤝‍🧑"
+    "icon": "🧑‍🤝‍🧑",
+    "clozeVariants": [
+      "volunteers"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -254,6 +269,9 @@
       }
     ],
     "miniContext": "Charities are competing with each other for money.",
-    "icon": "🧑‍🤝‍🧑"
+    "icon": "🧑‍🤝‍🧑",
+    "clozeVariants": [
+      "competing"
+    ]
   }
 ]

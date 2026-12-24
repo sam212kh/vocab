@@ -84,7 +84,10 @@
       }
     ],
     "miniContext": "My son loves watching cartoons.",
-    "icon": "🎬"
+    "icon": "🎬",
+    "clozeVariants": [
+      "cartoons"
+    ]
   },
   {
     "courseId": "oxford-elementary",

@@ -322,7 +322,10 @@
       }
     ],
     "miniContext": "Will you be entitled to a state and company pension?",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "entitled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -339,6 +342,9 @@
       }
     ],
     "miniContext": "The union set a date for strikes.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "strikes"
+    ]
   }
 ]

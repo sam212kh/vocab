@@ -201,7 +201,10 @@
       }
     ],
     "miniContext": "I thought Ben couldn't do this job but I was wrong; I misjudged him.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "misjudged"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -252,7 +255,10 @@
       }
     ],
     "miniContext": "I'm going back to that shop: I think they overcharged me for those earrings.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "overcharged"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

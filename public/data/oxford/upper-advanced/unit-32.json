@@ -101,7 +101,10 @@
       }
     ],
     "miniContext": "Pay your credit card bills promptly, or do you allow debts to mount up?",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "debts"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -138,7 +141,10 @@
       }
     ],
     "miniContext": "Check all the transactions in your bank statements, or do you just ignore them?",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "transactions"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -172,7 +178,10 @@
       }
     ],
     "miniContext": "Check all the transactions in your bank statements, or do you just ignore them?",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "ignores"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -206,7 +215,10 @@
       }
     ],
     "miniContext": "Think you're cautious with money, or do you waste large sums of money?",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "sums"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

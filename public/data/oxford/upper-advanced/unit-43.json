@@ -257,7 +257,10 @@
       }
     ],
     "miniContext": "I had quite high expectations because the critics seem to like it.",
-    "icon": "🎭"
+    "icon": "🎭",
+    "clozeVariants": [
+      "expectations"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

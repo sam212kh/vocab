@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "It's pouring with rain outside!",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "pouring"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -170,7 +173,10 @@
       }
     ],
     "miniContext": "It is one of the worst natural disasters in living memory.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "disasters"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -240,7 +246,10 @@
       }
     ],
     "miniContext": "The storm destroyed many buildings.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "destroyed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -257,7 +266,10 @@
       }
     ],
     "miniContext": "The flood damaged roads and bridges.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "damaged"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

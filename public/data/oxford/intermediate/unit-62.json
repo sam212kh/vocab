@@ -118,7 +118,10 @@
       }
     ],
     "miniContext": "Why is David Bowie so widely admired?",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "admired"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -152,7 +155,10 @@
       }
     ],
     "miniContext": "He toured the world for over 30 years.",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "toured"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -169,7 +175,10 @@
       }
     ],
     "miniContext": "Fans loved his live performances.",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "fans"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -220,7 +229,10 @@
       }
     ],
     "miniContext": "His final album was released just two days earlier.",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "released"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -101,7 +101,10 @@
       }
     ],
     "miniContext": "A large lorry pulled out from the inside lane and collided with a BMW that was overtaking.",
-    "icon": "🚨"
+    "icon": "🚨",
+    "clozeVariants": [
+      "collided"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -118,7 +121,10 @@
       }
     ],
     "miniContext": "The lorry then spilled part of its load of wood, causing a massive pile-up.",
-    "icon": "🚨"
+    "icon": "🚨",
+    "clozeVariants": [
+      "spilled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -188,7 +194,10 @@
       }
     ],
     "miniContext": "Causing a massive pile-up as vehicles crashed into falling logs.",
-    "icon": "🚨"
+    "icon": "🚨",
+    "clozeVariants": [
+      "logs"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -222,7 +231,10 @@
       }
     ],
     "miniContext": "Ambulances have taken a further six or seven casualties to a nearby Gloucester hospital.",
-    "icon": "🚨"
+    "icon": "🚨",
+    "clozeVariants": [
+      "casualties"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -256,7 +268,10 @@
       }
     ],
     "miniContext": "Two lanes of the motorway are now completely blocked and will be for some time.",
-    "icon": "🚨"
+    "icon": "🚨",
+    "clozeVariants": [
+      "blocked"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -273,7 +288,10 @@
       }
     ],
     "miniContext": "Vehicles are scattered all over the motorway and the damage is extensive.",
-    "icon": "🚨"
+    "icon": "🚨",
+    "clozeVariants": [
+      "scattered"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

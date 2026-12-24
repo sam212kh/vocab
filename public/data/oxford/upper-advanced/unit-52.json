@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "How many participants are taking part in the clinical trial for the new cancer drug?",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "participants"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -218,7 +221,10 @@
       }
     ],
     "miniContext": "In hospital, patients are always kept informed about their treatment.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "informed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

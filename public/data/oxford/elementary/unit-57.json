@@ -273,7 +273,10 @@
       }
     ],
     "miniContext": "This farm produces fresh vegetables.",
-    "icon": "🌳"
+    "icon": "🌳",
+    "clozeVariants": [
+      "produces"
+    ]
   },
   {
     "courseId": "oxford-elementary",

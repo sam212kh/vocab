@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "He spotted a hat and fragments of clothing floating on the lake.",
-    "icon": "🔍"
+    "icon": "🔍",
+    "clozeVariants": [
+      "fragments"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "He spotted a hat and fragments of clothing floating on the lake.",
-    "icon": "🔍"
+    "icon": "🔍",
+    "clozeVariants": [
+      "floating"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -133,7 +139,10 @@
       }
     ],
     "miniContext": "They had discovered the body of a young man who had drowned.",
-    "icon": "🔍"
+    "icon": "🔍",
+    "clozeVariants": [
+      "drowned"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -220,7 +229,10 @@
       }
     ],
     "miniContext": "The regulator investigated Australia's biggest news television networks.",
-    "icon": "🔍"
+    "icon": "🔍",
+    "clozeVariants": [
+      "networks"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -288,7 +300,10 @@
       }
     ],
     "miniContext": "Commentators have argued that none of the content should have been broadcast.",
-    "icon": "🔍"
+    "icon": "🔍",
+    "clozeVariants": [
+      "commentators"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -356,6 +371,9 @@
       }
     ],
     "miniContext": "Another station had shown brief clips of the shooting.",
-    "icon": "🔍"
+    "icon": "🔍",
+    "clozeVariants": [
+      "clips"
+    ]
   }
 ]

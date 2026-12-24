@@ -203,7 +203,10 @@
       }
     ],
     "miniContext": "I received your email yesterday.",
-    "icon": "📧"
+    "icon": "📧",
+    "clozeVariants": [
+      "received"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -239,7 +242,10 @@
       }
     ],
     "miniContext": "I searched for the answer on a computer.",
-    "icon": "📧"
+    "icon": "📧",
+    "clozeVariants": [
+      "searched"
+    ]
   },
   {
     "courseId": "oxford-elementary",

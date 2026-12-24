@@ -150,7 +150,10 @@
       }
     ],
     "miniContext": "She is preparing dinner for us.",
-    "icon": "🍳"
+    "icon": "🍳",
+    "clozeVariants": [
+      "preparing"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -220,7 +223,10 @@
       }
     ],
     "miniContext": "I have a lot of tasks today.",
-    "icon": "🍳"
+    "icon": "🍳",
+    "clozeVariants": [
+      "tasks"
+    ]
   },
   {
     "courseId": "oxford-elementary",

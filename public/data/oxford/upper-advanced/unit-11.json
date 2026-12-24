@@ -85,7 +85,10 @@
       }
     ],
     "miniContext": "Most people also blink less frequently when they are concentrating.",
-    "icon": "👁️"
+    "icon": "👁️",
+    "clozeVariants": [
+      "concentrating"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -102,7 +105,10 @@
       }
     ],
     "miniContext": "There were tears in her eyes when she told me the sad news.",
-    "icon": "👁️"
+    "icon": "👁️",
+    "clozeVariants": [
+      "tears"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -359,7 +365,10 @@
       }
     ],
     "miniContext": "They ran off and vanished into thin air.",
-    "icon": "👁️"
+    "icon": "👁️",
+    "clozeVariants": [
+      "vanished"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

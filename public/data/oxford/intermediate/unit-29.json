@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "The chemist asked me about my symptoms.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "symptoms"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "I felt extremely tired and lacked energy.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "lacked"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -188,7 +194,10 @@
       }
     ],
     "miniContext": "She injured a muscle by doing too much exercise.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "injured"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

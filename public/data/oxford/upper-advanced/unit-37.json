@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "No vacancies anywhere, ending up in a miserable B and B.",
-    "icon": "🏨"
+    "icon": "🏨",
+    "clozeVariants": [
+      "vacancies"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -154,7 +157,10 @@
       }
     ],
     "miniContext": "In order to justify the high prices these places charge.",
-    "icon": "🏨"
+    "icon": "🏨",
+    "clozeVariants": [
+      "justified"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

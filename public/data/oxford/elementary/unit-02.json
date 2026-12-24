@@ -186,7 +186,10 @@
       }
     ],
     "miniContext": "\"On\" and \"in\" are prepositions.",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "prepositions"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -203,7 +206,10 @@
       }
     ],
     "miniContext": "\"She\" and \"they\" are pronouns.",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "pronouns"
+    ]
   },
   {
     "courseId": "oxford-elementary",

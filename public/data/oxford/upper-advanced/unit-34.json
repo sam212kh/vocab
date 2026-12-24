@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "There was a gang of youths hanging around on one of the street corners.",
-    "icon": "🏙️"
+    "icon": "🏙️",
+    "clozeVariants": [
+      "youths"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -218,7 +221,10 @@
       }
     ],
     "miniContext": "I live in a block of flats that is surrounded by trees, which is rather nice.",
-    "icon": "🏙️"
+    "icon": "🏙️",
+    "clozeVariants": [
+      "surrounded"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

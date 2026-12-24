@@ -133,7 +133,10 @@
       }
     ],
     "miniContext": "The ice at the poles is gradually melting.",
-    "icon": "🌡️"
+    "icon": "🌡️",
+    "clozeVariants": [
+      "melting"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -201,7 +204,10 @@
       }
     ],
     "miniContext": "The rainforest is gradually disappearing.",
-    "icon": "🌡️"
+    "icon": "🌡️",
+    "clozeVariants": [
+      "disappearing"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

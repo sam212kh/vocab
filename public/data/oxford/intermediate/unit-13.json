@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "The falls are one of the most important geographical features.",
-    "icon": "🗺️"
+    "icon": "🗺️",
+    "clozeVariants": [
+      "features"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "The river flows mostly through Brazil.",
-    "icon": "🗺️"
+    "icon": "🗺️",
+    "clozeVariants": [
+      "flows"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -222,7 +228,10 @@
       }
     ],
     "miniContext": "The harbour protects the boats from the waves.",
-    "icon": "🗺️"
+    "icon": "🗺️",
+    "clozeVariants": [
+      "protects"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

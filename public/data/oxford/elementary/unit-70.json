@@ -118,7 +118,10 @@
       }
     ],
     "miniContext": "This job involves a lot of travel.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "involves"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -152,7 +155,10 @@
       }
     ],
     "miniContext": "She manages a small team.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "manages"
+    ]
   },
   {
     "courseId": "oxford-elementary",

@@ -150,7 +150,10 @@
       }
     ],
     "miniContext": "What are you having for lunch?",
-    "icon": "☕"
+    "icon": "☕",
+    "clozeVariants": [
+      "having"
+    ]
   },
   {
     "courseId": "oxford-elementary",

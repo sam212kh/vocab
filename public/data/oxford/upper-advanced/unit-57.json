@@ -235,7 +235,10 @@
       }
     ],
     "miniContext": "Quotes are good - they add colour and personal experience.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "quotes"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -252,7 +255,10 @@
       }
     ],
     "miniContext": "If you are citing from specific sources, keep it short.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "citing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

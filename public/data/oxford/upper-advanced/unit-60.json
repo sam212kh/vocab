@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "Hundreds lost their lives as buildings collapsed while they slept.",
-    "icon": "🌪️"
+    "icon": "🌪️",
+    "clozeVariants": [
+      "collapsed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -169,7 +172,10 @@
       }
     ],
     "miniContext": "Reports are coming in of numerous tremors in the surrounding area.",
-    "icon": "🌪️"
+    "icon": "🌪️",
+    "clozeVariants": [
+      "tremors"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -237,7 +243,10 @@
       }
     ],
     "miniContext": "More than 120 firefighters tackled the blaze.",
-    "icon": "🌪️"
+    "icon": "🌪️",
+    "clozeVariants": [
+      "firefighters"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -288,7 +297,10 @@
       }
     ],
     "miniContext": "There were no reported casualties.",
-    "icon": "🌪️"
+    "icon": "🌪️",
+    "clozeVariants": [
+      "casualties"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

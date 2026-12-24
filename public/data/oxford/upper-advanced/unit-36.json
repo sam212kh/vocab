@@ -171,7 +171,10 @@
       }
     ],
     "miniContext": "The resorts on the Algarve, with their golden sandy beaches, are a great place to relax.",
-    "icon": "🏖️"
+    "icon": "🏖️",
+    "clozeVariants": [
+      "resorts"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -222,7 +225,10 @@
       }
     ],
     "miniContext": "Albufeira's old town, which still retains its wonderful charm.",
-    "icon": "🏖️"
+    "icon": "🏖️",
+    "clozeVariants": [
+      "retains"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

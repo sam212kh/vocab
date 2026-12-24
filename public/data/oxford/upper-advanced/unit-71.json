@@ -16,7 +16,10 @@
       }
     ],
     "miniContext": "Your restaurant chain has been thriving for over 20 years.",
-    "icon": "🏆"
+    "icon": "🏆",
+    "clozeVariants": [
+      "thriving"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -33,7 +36,10 @@
       }
     ],
     "miniContext": "We've had various obstacles to overcome.",
-    "icon": "🏆"
+    "icon": "🏆",
+    "clozeVariants": [
+      "obstacles"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -324,7 +330,10 @@
       }
     ],
     "miniContext": "Callum and Natalie are always having rows.",
-    "icon": "🏆"
+    "icon": "🏆",
+    "clozeVariants": [
+      "rows"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

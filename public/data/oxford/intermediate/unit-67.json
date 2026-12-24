@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Referees blow a whistle.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "referees"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "Goalkeepers try to stop the ball going into the net.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "goalkeepers"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -118,7 +124,10 @@
       }
     ],
     "miniContext": "Supporters shout a lot during the match.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "supporters"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -152,7 +161,10 @@
       }
     ],
     "miniContext": "The stadium holds 98,800 spectators.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "spectators"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

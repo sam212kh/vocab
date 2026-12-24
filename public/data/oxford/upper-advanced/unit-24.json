@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "Apricots",
-    "icon": "🍽️"
+    "icon": "🍽️",
+    "clozeVariants": [
+      "apricots"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "Raspberries",
-    "icon": "🍽️"
+    "icon": "🍽️",
+    "clozeVariants": [
+      "raspberries"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -184,7 +190,10 @@
       }
     ],
     "miniContext": "Courgettes",
-    "icon": "🍽️"
+    "icon": "🍽️",
+    "clozeVariants": [
+      "courgettes"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

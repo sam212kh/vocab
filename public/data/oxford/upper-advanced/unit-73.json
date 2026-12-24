@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Friends of mine converted an old barn.",
-    "icon": "🆕"
+    "icon": "🆕",
+    "clozeVariants": [
+      "converted"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "Parts of it were still quite well-preserved.",
-    "icon": "🆕"
+    "icon": "🆕",
+    "clozeVariants": [
+      "preserved"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -116,7 +122,10 @@
       }
     ],
     "miniContext": "They estimated they could convert the barn for about £200,000.",
-    "icon": "🆕"
+    "icon": "🆕",
+    "clozeVariants": [
+      "estimated"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

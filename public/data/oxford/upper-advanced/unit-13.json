@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "She squeezed the bottle.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "squeezed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -65,7 +68,10 @@
       }
     ],
     "miniContext": "She pinched my arm.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "pinched"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -82,7 +88,10 @@
       }
     ],
     "miniContext": "The man punched Joe in the stomach, and he dropped to the floor.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "punched"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +108,10 @@
       }
     ],
     "miniContext": "The cat scratched me.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "scratched"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -184,7 +196,10 @@
       }
     ],
     "miniContext": "Start by gently stroking the whole face.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "stroking"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -252,7 +267,10 @@
       }
     ],
     "miniContext": "Stimulate the skin by gently patting the cheeks and neck.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "patting"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

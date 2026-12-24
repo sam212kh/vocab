@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "She makes cakes.",
-    "icon": "🛠️"
+    "icon": "🛠️",
+    "clozeVariants": [
+      "makes"
+    ]
   },
   {
     "courseId": "oxford-elementary",

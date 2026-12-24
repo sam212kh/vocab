@@ -171,7 +171,10 @@
       }
     ],
     "miniContext": "Equally possible are torrential rain, thick fog, flashes of lightning, scattered showers.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "flashes"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -290,7 +293,10 @@
       }
     ],
     "miniContext": "A heatwave can eventually lead to water shortages and drought.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "shortages"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -324,7 +330,10 @@
       }
     ],
     "miniContext": "When there is heavy snow and blizzards, traffic comes to a standstill.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "blizzards"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -392,6 +401,9 @@
       }
     ],
     "miniContext": "Gales cause damage to people's property, and this may be widespread.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "gales"
+    ]
   }
 ]

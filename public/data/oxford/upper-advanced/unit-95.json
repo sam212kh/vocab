@@ -67,7 +67,10 @@
       }
     ],
     "miniContext": "Differ from sth/sb means to be different from sth/sb.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "differs"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -169,7 +172,10 @@
       }
     ],
     "miniContext": "Insist on sth means to demand that sth happens or that sb does something.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "insisted"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -288,7 +294,10 @@
       }
     ],
     "miniContext": "Surrender means to admit you have been defeated and want to stop fighting.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "surrendered"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -322,7 +331,10 @@
       }
     ],
     "miniContext": "Coincide with sth means (of two or more events) to take place at the same time.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "coincides"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

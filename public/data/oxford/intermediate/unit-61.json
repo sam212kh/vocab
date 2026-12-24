@@ -67,7 +67,10 @@
       }
     ],
     "miniContext": "I once played a servant in a comedy.",
-    "icon": "🎭"
+    "icon": "🎭",
+    "clozeVariants": [
+      "played"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

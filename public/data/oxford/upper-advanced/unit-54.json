@@ -254,7 +254,10 @@
       }
     ],
     "miniContext": "The inmates are all serving long sentences.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "inmates"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

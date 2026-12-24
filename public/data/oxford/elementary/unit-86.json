@@ -209,7 +209,10 @@
       }
     ],
     "miniContext": "She published her first book last year.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "published"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -226,7 +229,10 @@
       }
     ],
     "miniContext": "I realized my mistake too late.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "realized"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -243,7 +249,10 @@
       }
     ],
     "miniContext": "We must follow the school rules.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "rules"
+    ]
   },
   {
     "courseId": "oxford-elementary",

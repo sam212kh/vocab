@@ -133,7 +133,10 @@
       }
     ],
     "miniContext": "I invited my friends to dinner.",
-    "icon": "📩"
+    "icon": "📩",
+    "clozeVariants": [
+      "invited"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -239,7 +242,10 @@
       }
     ],
     "miniContext": "That sounds lovely, let's go!",
-    "icon": "📩"
+    "icon": "📩",
+    "clozeVariants": [
+      "sounds"
+    ]
   },
   {
     "courseId": "oxford-elementary",

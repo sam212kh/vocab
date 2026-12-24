@@ -205,6 +205,9 @@
       }
     ],
     "miniContext": "He will be in prison for life for murdering his wife.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "murdering"
+    ]
   }
 ]

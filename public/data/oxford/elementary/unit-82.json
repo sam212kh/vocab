@@ -222,7 +222,10 @@
       }
     ],
     "miniContext": "Our team is leading the game.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "leading"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -326,7 +329,10 @@
       }
     ],
     "miniContext": "Our team scored two points.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "points"
+    ]
   },
   {
     "courseId": "oxford-elementary",

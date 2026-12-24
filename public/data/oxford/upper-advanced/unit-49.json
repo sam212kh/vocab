@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "Many refugees have crossed the border to escape the war.",
-    "icon": "🌍"
+    "icon": "🌍",
+    "clozeVariants": [
+      "refugees"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -103,7 +106,10 @@
       }
     ],
     "miniContext": "Ethnic minorities make up 10% of the town's population.",
-    "icon": "🌍"
+    "icon": "🌍",
+    "clozeVariants": [
+      "minorities"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

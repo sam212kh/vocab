@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "A revolutionary era in medical advances.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "advances"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "Diagnostic tools were restricted to basic X-ray machines.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "restricted"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -169,7 +175,10 @@
       }
     ],
     "miniContext": "Now vaccines have eradicated some of these illnesses and diseases.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "eradicated"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -254,7 +263,10 @@
       }
     ],
     "miniContext": "Today, transplants enable many patients to resume a normal life.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "transplants"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -305,7 +317,10 @@
       }
     ],
     "miniContext": "Vitamins and minerals are necessary for good health.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "vitamins"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -322,7 +337,10 @@
       }
     ],
     "miniContext": "Vitamins and minerals are necessary for good health.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "minerals"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -339,6 +357,9 @@
       }
     ],
     "miniContext": "There are more supplements on the market now for people who do not get enough of certain vitamins or minerals.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "supplements"
+    ]
   }
 ]

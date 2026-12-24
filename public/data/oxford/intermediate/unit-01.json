@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "I recognized her voice immediately.",
-    "icon": "📚"
+    "icon": "📚",
+    "clozeVariants": [
+      "recognized"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "I guessed the answer correctly.",
-    "icon": "📚"
+    "icon": "📚",
+    "clozeVariants": [
+      "guessed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -167,7 +167,10 @@
       }
     ],
     "miniContext": "We stayed at a nice hotel.",
-    "icon": "🏨"
+    "icon": "🏨",
+    "clozeVariants": [
+      "stayed"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -218,7 +221,10 @@
       }
     ],
     "miniContext": "There are many tourists here in summer.",
-    "icon": "🏨"
+    "icon": "🏨",
+    "clozeVariants": [
+      "tourists"
+    ]
   },
   {
     "courseId": "oxford-elementary",

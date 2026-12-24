@@ -99,7 +99,10 @@
       }
     ],
     "miniContext": "There have been more female chat show hosts recently.",
-    "icon": "📺"
+    "icon": "📺",
+    "clozeVariants": [
+      "hosts"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -237,6 +240,9 @@
       }
     ],
     "miniContext": "They complained about the number of repeats.",
-    "icon": "📺"
+    "icon": "📺",
+    "clozeVariants": [
+      "repeats"
+    ]
   }
 ]

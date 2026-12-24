@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "I just spent the day wandering around town.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "wandering"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "We were hiking in the countryside, and I stumbled on a rocky bit of path.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "hiking"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -67,7 +73,10 @@
       }
     ],
     "miniContext": "We were hiking in the countryside, and I stumbled on a rocky bit of path.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "stumbled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -84,7 +93,10 @@
       }
     ],
     "miniContext": "The soldiers marched along the street.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "marched"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -101,7 +113,10 @@
       }
     ],
     "miniContext": "The police charged across the square towards the protesters.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "charged"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -118,7 +133,10 @@
       }
     ],
     "miniContext": "I rushed to catch my train.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "rushed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -137,7 +155,10 @@
       }
     ],
     "miniContext": "Two policemen chased the robber across the park.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "chased"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

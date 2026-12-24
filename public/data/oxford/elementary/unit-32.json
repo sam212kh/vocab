@@ -99,7 +99,10 @@
       }
     ],
     "miniContext": "Someone knocked on the door.",
-    "icon": "🤕"
+    "icon": "🤕",
+    "clozeVariants": [
+      "knocked"
+    ]
   },
   {
     "courseId": "oxford-elementary",

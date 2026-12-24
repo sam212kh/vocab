@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Marta took me to the station.",
-    "icon": "🤲"
+    "icon": "🤲",
+    "clozeVariants": [
+      "took"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -31,7 +34,10 @@
       }
     ],
     "miniContext": "Someone has taken my phone.",
-    "icon": "🤲"
+    "icon": "🤲",
+    "clozeVariants": [
+      "taken"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +105,10 @@
       }
     ],
     "miniContext": "It takes me an hour to get to work.",
-    "icon": "🤲"
+    "icon": "🤲",
+    "clozeVariants": [
+      "takes"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

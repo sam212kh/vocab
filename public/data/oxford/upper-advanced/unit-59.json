@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "The group staged another demonstration yesterday.",
-    "icon": "📢"
+    "icon": "📢",
+    "clozeVariants": [
+      "staged"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "They effectively blocked the area by erecting barriers.",
-    "icon": "📢"
+    "icon": "📢",
+    "clozeVariants": [
+      "erecting"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -116,7 +122,10 @@
       }
     ],
     "miniContext": "The protesters pulled down the barriers that the police had put across the road.",
-    "icon": "📢"
+    "icon": "📢",
+    "clozeVariants": [
+      "barriers"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -220,7 +229,10 @@
       }
     ],
     "miniContext": "The group has called on activists to participate in creative acts of civil disobedience.",
-    "icon": "📢"
+    "icon": "📢",
+    "clozeVariants": [
+      "activists"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

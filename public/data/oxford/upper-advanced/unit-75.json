@@ -260,7 +260,10 @@
       }
     ],
     "miniContext": "He was obliged to move out while the damage was repaired.",
-    "icon": "🔗"
+    "icon": "🔗",
+    "clozeVariants": [
+      "obliged"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

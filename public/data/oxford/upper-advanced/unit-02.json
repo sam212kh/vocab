@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "As I crawled along the motorway, I was having second thoughts about staying with Marcus.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "crawled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

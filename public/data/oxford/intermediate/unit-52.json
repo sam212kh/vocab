@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "The bomb exploded, killing ten people.",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "clozeVariants": [
+      "exploded"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -50,7 +53,10 @@
       }
     ],
     "miniContext": "The explosion injured many more.",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "clozeVariants": [
+      "injured"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -101,7 +107,10 @@
       }
     ],
     "miniContext": "They were firing for two hours at enemy fighters.",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "clozeVariants": [
+      "firing"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -154,7 +163,10 @@
       }
     ],
     "miniContext": "Soldiers handed in their weapons.",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "clozeVariants": [
+      "weapons"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -239,7 +251,10 @@
       }
     ],
     "miniContext": "The first attempt at peace was rejected within days.",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "clozeVariants": [
+      "rejected"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

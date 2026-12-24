@@ -137,7 +137,10 @@
       }
     ],
     "miniContext": "My family always supports me.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "supports"
+    ]
   },
   {
     "courseId": "oxford-elementary",

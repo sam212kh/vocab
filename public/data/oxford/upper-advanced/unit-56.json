@@ -86,7 +86,10 @@
       }
     ],
     "miniContext": "Government pledges more aid.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "pledges"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -190,7 +193,10 @@
       }
     ],
     "miniContext": "Minister vows to quit.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "vows"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

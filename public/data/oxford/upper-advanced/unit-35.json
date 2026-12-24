@@ -305,7 +305,10 @@
       }
     ],
     "miniContext": "A range of crops, including both cereals and fruit.",
-    "icon": "🌾"
+    "icon": "🌾",
+    "clozeVariants": [
+      "cereals"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

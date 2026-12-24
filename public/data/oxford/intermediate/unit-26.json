@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "They reduced the price of the shoes.",
-    "icon": "🛍️"
+    "icon": "🛍️",
+    "clozeVariants": [
+      "reduced"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +68,10 @@
       }
     ],
     "miniContext": "They charged me for the petrol.",
-    "icon": "🛍️"
+    "icon": "🛍️",
+    "clozeVariants": [
+      "charged"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -254,7 +260,10 @@
       }
     ],
     "miniContext": "The postman delivered the parcel this morning.",
-    "icon": "🛍️"
+    "icon": "🛍️",
+    "clozeVariants": [
+      "delivered"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "Most people stood up and cheered when Liam won, but a couple booed.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "cheered"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "Someone whispering behind me - I imagine they are talking about me!",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "whispering"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -169,7 +175,10 @@
       }
     ],
     "miniContext": "When my mother sighs like that, I can tell she's disappointed.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "sighs"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -186,7 +195,10 @@
       }
     ],
     "miniContext": "People booing at sports events or other occasions - it's very rude.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "booed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -203,7 +215,10 @@
       }
     ],
     "miniContext": "My partner snores! One or two people have told me I snore in my sleep.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "snores"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -237,7 +252,10 @@
       }
     ],
     "miniContext": "Several dogs were barking.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "barking"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -271,7 +289,10 @@
       }
     ],
     "miniContext": "I opened the door and someone started shouting really loudly.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "yelled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -305,7 +326,10 @@
       }
     ],
     "miniContext": "Something hit my window - it cracked.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "cracked"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -356,7 +380,10 @@
       }
     ],
     "miniContext": "I screamed and woke up.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "screamed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

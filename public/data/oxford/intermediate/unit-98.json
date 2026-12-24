@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Thank you for confirming our holiday booking.",
-    "icon": "✉️"
+    "icon": "✉️",
+    "clozeVariants": [
+      "confirming"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

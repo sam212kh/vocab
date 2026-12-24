@@ -220,7 +220,10 @@
       }
     ],
     "miniContext": "My parents separated when I was a child.",
-    "icon": "💍"
+    "icon": "💍",
+    "clozeVariants": [
+      "separated"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

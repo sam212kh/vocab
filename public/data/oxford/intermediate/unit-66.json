@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "The latest figures show over 60% exercise.",
-    "icon": "🏟️"
+    "icon": "🏟️",
+    "clozeVariants": [
+      "figures"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -101,7 +104,10 @@
       }
     ],
     "miniContext": "She later coached the national team.",
-    "icon": "🏟️"
+    "icon": "🏟️",
+    "clozeVariants": [
+      "coached"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -120,7 +126,10 @@
       }
     ],
     "miniContext": "Professionals are not allowed to compete in Olympic boxing.",
-    "icon": "🏟️"
+    "icon": "🏟️",
+    "clozeVariants": [
+      "professionals"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -137,7 +146,10 @@
       }
     ],
     "miniContext": "There are about 3,000 competitors in the modern Olympics.",
-    "icon": "🏟️"
+    "icon": "🏟️",
+    "clozeVariants": [
+      "competitors"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -154,7 +166,10 @@
       }
     ],
     "miniContext": "He won a medal at the European Championships.",
-    "icon": "🏟️"
+    "icon": "🏟️",
+    "clozeVariants": [
+      "championships"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

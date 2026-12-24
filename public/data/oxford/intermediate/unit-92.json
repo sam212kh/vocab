@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Passports are required at the border.",
-    "icon": "⚠️"
+    "icon": "⚠️",
+    "clozeVariants": [
+      "required"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +68,10 @@
       }
     ],
     "miniContext": "There are dangerous chemicals in that bottle.",
-    "icon": "⚠️"
+    "icon": "⚠️",
+    "clozeVariants": [
+      "chemicals"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +105,10 @@
       }
     ],
     "miniContext": "There are security guards at the building at night.",
-    "icon": "⚠️"
+    "icon": "⚠️",
+    "clozeVariants": [
+      "guards"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -150,6 +159,9 @@
       }
     ],
     "miniContext": "Officials look after the mines.",
-    "icon": "⚠️"
+    "icon": "⚠️",
+    "clozeVariants": [
+      "officials"
+    ]
   }
 ]

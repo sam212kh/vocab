@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "You are required to attend school.",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "required"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -101,7 +104,10 @@
       }
     ],
     "miniContext": "There are shorter breaks in the morning and afternoon.",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "breaks"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -135,7 +141,10 @@
       }
     ],
     "miniContext": "Don't communicate with other candidates.",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "candidates"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -152,7 +161,10 @@
       }
     ],
     "miniContext": "You could be asked to leave for cheating.",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "cheating"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

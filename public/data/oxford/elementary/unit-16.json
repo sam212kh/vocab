@@ -322,7 +322,10 @@
       }
     ],
     "miniContext": "I saw my grandmother last weekend.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "saw"
+    ]
   },
   {
     "courseId": "oxford-elementary",

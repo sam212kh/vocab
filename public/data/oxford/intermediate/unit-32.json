@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "I was given some tips on motorway driving.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "tips"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "I failed my driving test the first time.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "failed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

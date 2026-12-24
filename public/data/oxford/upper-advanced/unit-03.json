@@ -135,7 +135,10 @@
       }
     ],
     "miniContext": "Most households have at least one car.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "households"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

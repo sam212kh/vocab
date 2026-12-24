@@ -277,7 +277,10 @@
       }
     ],
     "miniContext": "Are great songs ones that you recognize as great the first time you encounter them?",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "encountered"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

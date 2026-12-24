@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "She's got allergies to shellfish and nuts.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "allergies"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -235,7 +238,10 @@
       }
     ],
     "miniContext": "Working people may have to pay higher taxes.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "taxes"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

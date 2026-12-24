@@ -186,7 +186,10 @@
       }
     ],
     "miniContext": "The lesson lasts one hour.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "lasts"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -339,7 +342,10 @@
       }
     ],
     "miniContext": "The course takes two years.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "takes"
+    ]
   },
   {
     "courseId": "oxford-elementary",

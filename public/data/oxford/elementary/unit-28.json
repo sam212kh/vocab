@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "You have two choices.",
-    "icon": "🛍️"
+    "icon": "🛍️",
+    "clozeVariants": [
+      "choices"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -286,7 +289,10 @@
       }
     ],
     "miniContext": "The shop reduced all its prices.",
-    "icon": "🛍️"
+    "icon": "🛍️",
+    "clozeVariants": [
+      "reduced"
+    ]
   },
   {
     "courseId": "oxford-elementary",

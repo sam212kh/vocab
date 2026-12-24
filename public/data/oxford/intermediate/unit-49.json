@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "A crime is usually reported by the victim.",
-    "icon": "⚖️"
+    "icon": "⚖️",
+    "clozeVariants": [
+      "reported"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +68,10 @@
       }
     ],
     "miniContext": "Witnesses told the police what they saw.",
-    "icon": "⚖️"
+    "icon": "⚖️",
+    "clozeVariants": [
+      "witnesses"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -118,7 +124,10 @@
       }
     ],
     "miniContext": "The police arrested him immediately.",
-    "icon": "⚖️"
+    "icon": "⚖️",
+    "clozeVariants": [
+      "arrested"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -135,7 +144,10 @@
       }
     ],
     "miniContext": "Two men were charged with robbery.",
-    "icon": "⚖️"
+    "icon": "⚖️",
+    "clozeVariants": [
+      "charged"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

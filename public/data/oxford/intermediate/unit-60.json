@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "She was often influenced by Alfred Hitchcock.",
-    "icon": "🎬"
+    "icon": "🎬",
+    "clozeVariants": [
+      "influenced"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "The film combines elements of western and horror.",
-    "icon": "🎬"
+    "icon": "🎬",
+    "clozeVariants": [
+      "combines"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -150,7 +156,10 @@
       }
     ],
     "miniContext": "She has divided critics; some love her films.",
-    "icon": "🎬"
+    "icon": "🎬",
+    "clozeVariants": [
+      "critics"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "What are the main elements of a capsule wardrobe?",
-    "icon": "👗"
+    "icon": "👗",
+    "clozeVariants": [
+      "elements"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "That colour really suits you.",
-    "icon": "👗"
+    "icon": "👗",
+    "clozeVariants": [
+      "suits"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +105,10 @@
       }
     ],
     "miniContext": "Buy good quality brands whenever you can.",
-    "icon": "👗"
+    "icon": "👗",
+    "clozeVariants": [
+      "brands"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -133,7 +142,10 @@
       }
     ],
     "miniContext": "Her bag matches her shoes.",
-    "icon": "👗"
+    "icon": "👗",
+    "clozeVariants": [
+      "matches"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -273,7 +285,10 @@
       }
     ],
     "miniContext": "Consumers are spending less on clothes now.",
-    "icon": "👗"
+    "icon": "👗",
+    "clozeVariants": [
+      "consumers"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

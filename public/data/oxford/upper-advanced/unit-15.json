@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "My cousin fractured his skull when he came off his motorbike. He was unconscious for several minutes.",
-    "icon": "🤕"
+    "icon": "🤕",
+    "clozeVariants": [
+      "fractured"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "I dislocated my shoulder playing rugby.",
-    "icon": "🤕"
+    "icon": "🤕",
+    "clozeVariants": [
+      "dislocated"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -67,7 +73,10 @@
       }
     ],
     "miniContext": "I sprained my wrist when I fell off my bike.",
-    "icon": "🤕"
+    "icon": "🤕",
+    "clozeVariants": [
+      "sprained"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -86,7 +95,10 @@
       }
     ],
     "miniContext": "I twisted my ankle running for a bus.",
-    "icon": "🤕"
+    "icon": "🤕",
+    "clozeVariants": [
+      "twisted"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -103,7 +115,10 @@
       }
     ],
     "miniContext": "I used to get lots of blisters on my feet from running.",
-    "icon": "🤕"
+    "icon": "🤕",
+    "clozeVariants": [
+      "blisters"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -120,7 +135,10 @@
       }
     ],
     "miniContext": "I've bruised myself hundreds of times.",
-    "icon": "🤕"
+    "icon": "🤕",
+    "clozeVariants": [
+      "bruised"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -224,7 +242,10 @@
       }
     ],
     "miniContext": "For a more serious wound, especially if it is bleeding quite a lot, cover it with a clean dressing.",
-    "icon": "🤕"
+    "icon": "🤕",
+    "clozeVariants": [
+      "bleeding"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

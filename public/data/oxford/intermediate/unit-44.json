@@ -99,7 +99,10 @@
       }
     ],
     "miniContext": "Put a few seeds in each pot.",
-    "icon": "🌱"
+    "icon": "🌱",
+    "clozeVariants": [
+      "seeds"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -116,6 +119,9 @@
       }
     ],
     "miniContext": "Wait until some leaves start to grow.",
-    "icon": "🌱"
+    "icon": "🌱",
+    "clozeVariants": [
+      "leaves"
+    ]
   }
 ]

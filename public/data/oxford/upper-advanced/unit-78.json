@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "The amount has varied depending on the sponsor.",
-    "icon": "🎨"
+    "icon": "🎨",
+    "clozeVariants": [
+      "varied"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -169,7 +172,10 @@
       }
     ],
     "miniContext": "The venue alternates between Tate Britain and other galleries.",
-    "icon": "🎨"
+    "icon": "🎨",
+    "clozeVariants": [
+      "alternates"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -220,7 +226,10 @@
       }
     ],
     "miniContext": "It splits opinion in the art world.",
-    "icon": "🎨"
+    "icon": "🎨",
+    "clozeVariants": [
+      "splits"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -239,7 +248,10 @@
       }
     ],
     "miniContext": "Some critics believe it demonstrates pretentious aspects of art.",
-    "icon": "🎨"
+    "icon": "🎨",
+    "clozeVariants": [
+      "demonstrates"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -273,7 +285,10 @@
       }
     ],
     "miniContext": "Others think the Turner deserves respect.",
-    "icon": "🎨"
+    "icon": "🎨",
+    "clozeVariants": [
+      "deserves"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

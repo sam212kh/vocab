@@ -16,7 +16,10 @@
       }
     ],
     "miniContext": "We arranged to meet at six o'clock.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "arranged"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -52,7 +55,10 @@
       }
     ],
     "miniContext": "We celebrated her birthday at home.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "celebrated"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -307,7 +313,10 @@
       }
     ],
     "miniContext": "She worked hard and succeeded.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "succeeded"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -341,6 +350,9 @@
       }
     ],
     "miniContext": "What are your thoughts about this plan?",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "thoughts"
+    ]
   }
 ]

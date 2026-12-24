@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "He refused to help us.",
-    "icon": "🙇"
+    "icon": "🙇",
+    "clozeVariants": [
+      "refused"
+    ]
   },
   {
     "courseId": "oxford-elementary",

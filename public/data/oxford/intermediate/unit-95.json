@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "Nobody obeyed that rule.",
-    "icon": "✅"
+    "icon": "✅",
+    "clozeVariants": [
+      "obeyed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -103,7 +106,10 @@
       }
     ],
     "miniContext": "The punishments were terrible.",
-    "icon": "✅"
+    "icon": "✅",
+    "clozeVariants": [
+      "punishments"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -120,7 +126,10 @@
       }
     ],
     "miniContext": "I was behaving badly in class.",
-    "icon": "✅"
+    "icon": "✅",
+    "clozeVariants": [
+      "behaving"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

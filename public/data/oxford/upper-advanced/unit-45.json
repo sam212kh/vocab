@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "We've altered our plans: we're now arriving at 6.00, not 7.00.",
-    "icon": "🔄"
+    "icon": "🔄",
+    "clozeVariants": [
+      "altered"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -50,7 +53,10 @@
       }
     ],
     "miniContext": "Civil servants are now amending the document.",
-    "icon": "🔄"
+    "icon": "🔄",
+    "clozeVariants": [
+      "amending"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -67,7 +73,10 @@
       }
     ],
     "miniContext": "Democracy has evolved over hundreds of years.",
-    "icon": "🔄"
+    "icon": "🔄",
+    "clozeVariants": [
+      "evolved"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -118,7 +127,10 @@
       }
     ],
     "miniContext": "They were going to let him go, but they reversed their decision.",
-    "icon": "🔄"
+    "icon": "🔄",
+    "clozeVariants": [
+      "reversed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -135,7 +147,10 @@
       }
     ],
     "miniContext": "Computers have transformed our lives.",
-    "icon": "🔄"
+    "icon": "🔄",
+    "clozeVariants": [
+      "transformed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -220,7 +235,10 @@
       }
     ],
     "miniContext": "If a company wants to pursue a policy that aims to bring about sweeping, or even subtle changes.",
-    "icon": "🔄"
+    "icon": "🔄",
+    "clozeVariants": [
+      "pursuing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -324,6 +342,9 @@
       }
     ],
     "miniContext": "So that any changes have their support before they are implemented.",
-    "icon": "🔄"
+    "icon": "🔄",
+    "clozeVariants": [
+      "implementing"
+    ]
   }
 ]

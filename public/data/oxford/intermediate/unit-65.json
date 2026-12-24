@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "I've got novels from different categories.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "categories"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

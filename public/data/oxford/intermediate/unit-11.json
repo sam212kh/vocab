@@ -286,7 +286,10 @@
       }
     ],
     "miniContext": "My brother-in-law has two siblings, both sisters.",
-    "icon": "👪"
+    "icon": "👪",
+    "clozeVariants": [
+      "siblings"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -320,7 +323,10 @@
       }
     ],
     "miniContext": "Three generations of my family have lived in the same house.",
-    "icon": "👪"
+    "icon": "👪",
+    "clozeVariants": [
+      "generations"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "Never leave electrical appliances on standby.",
-    "icon": "⚡"
+    "icon": "⚡",
+    "clozeVariants": [
+      "appliances"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -252,6 +255,9 @@
       }
     ],
     "miniContext": "As well as receiving money for the electricity you generate and sell back to National Grid.",
-    "icon": "⚡"
+    "icon": "⚡",
+    "clozeVariants": [
+      "generated"
+    ]
   }
 ]

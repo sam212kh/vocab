@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "D.H. Electronics are seeking a new Chief Executive.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "seeking"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "The government wants to create thousands of new apprentices.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "apprentices"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -150,7 +156,10 @@
       }
     ],
     "miniContext": "There are new tax incentives for the self-employed.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "incentives"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -184,7 +193,10 @@
       }
     ],
     "miniContext": "We need more entrepreneurs, says the Industry Minister.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "entrepreneurs"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -99,7 +99,10 @@
       }
     ],
     "miniContext": "Strap",
-    "icon": "👕"
+    "icon": "👕",
+    "clozeVariants": [
+      "straps"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -320,7 +323,10 @@
       }
     ],
     "miniContext": "You can be standing around in a glamorous outfit, shivering at the same time.",
-    "icon": "👕"
+    "icon": "👕",
+    "clozeVariants": [
+      "outfits"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -371,6 +377,9 @@
       }
     ],
     "miniContext": "In my house, barbecues are very casual affairs: T-shirt, shorts and flip-flops.",
-    "icon": "👕"
+    "icon": "👕",
+    "clozeVariants": [
+      "affairs"
+    ]
   }
 ]

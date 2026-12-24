@@ -273,7 +273,10 @@
       }
     ],
     "miniContext": "The news reported a big storm.",
-    "icon": "📺"
+    "icon": "📺",
+    "clozeVariants": [
+      "reported"
+    ]
   },
   {
     "courseId": "oxford-elementary",

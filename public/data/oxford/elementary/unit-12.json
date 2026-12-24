@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "The cat jumped onto the table.",
-    "icon": "🤸"
+    "icon": "🤸",
+    "clozeVariants": [
+      "jumped"
+    ]
   },
   {
     "courseId": "oxford-elementary",

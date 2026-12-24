@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "After inheriting her uncle's farm, she becomes independent.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "inheriting"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "Incidents such as Fanny's pregnancy convey Hardy's taste for tragedy.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "incidents"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -167,7 +173,10 @@
       }
     ],
     "miniContext": "Gabriel embodies the best qualities of the rural community.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "embodies"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -201,7 +210,10 @@
       }
     ],
     "miniContext": "Hardy exposes the dangers inherent in romantic love.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "exposes"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -269,7 +281,10 @@
       }
     ],
     "miniContext": "He implies that the true basis of marriage is companionship.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "implies"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -322,7 +337,10 @@
       }
     ],
     "miniContext": "Bathsheba is portrayed as an independent woman.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "portrayed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

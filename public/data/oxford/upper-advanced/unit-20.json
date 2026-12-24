@@ -84,7 +84,10 @@
       }
     ],
     "miniContext": "More than anyone, she has inspired me to dedicate my life to looking after people.",
-    "icon": "🦸"
+    "icon": "🦸",
+    "clozeVariants": [
+      "inspired"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -169,7 +172,10 @@
       }
     ],
     "miniContext": "Pop stars often start off as rebels with strong moral principles.",
-    "icon": "🦸"
+    "icon": "🦸",
+    "clozeVariants": [
+      "rebels"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -256,7 +262,10 @@
       }
     ],
     "miniContext": "A few boys bullied me at school, and since then I've always despised bullies.",
-    "icon": "🦸"
+    "icon": "🦸",
+    "clozeVariants": [
+      "bullied"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -273,7 +282,10 @@
       }
     ],
     "miniContext": "A few boys bullied me at school, and since then I've always despised bullies.",
-    "icon": "🦸"
+    "icon": "🦸",
+    "clozeVariants": [
+      "despised"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

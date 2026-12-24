@@ -239,7 +239,10 @@
       }
     ],
     "miniContext": "I landed on a four-inch nail.",
-    "icon": "⏳"
+    "icon": "⏳",
+    "clozeVariants": [
+      "landed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

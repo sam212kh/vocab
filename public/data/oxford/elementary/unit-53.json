@@ -16,7 +16,10 @@
       }
     ],
     "miniContext": "I booked a table for two.",
-    "icon": "📘"
+    "icon": "📘",
+    "clozeVariants": [
+      "booked"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -67,7 +70,10 @@
       }
     ],
     "miniContext": "The train leaves at nine.",
-    "icon": "🚆"
+    "icon": "🚆",
+    "clozeVariants": [
+      "leaves"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -84,7 +90,10 @@
       }
     ],
     "miniContext": "I missed the train this morning.",
-    "icon": "🚆"
+    "icon": "🚆",
+    "clozeVariants": [
+      "missed"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -135,7 +144,10 @@
       }
     ],
     "miniContext": "There were many passengers on the train.",
-    "icon": "🚆"
+    "icon": "🚆",
+    "clozeVariants": [
+      "passengers"
+    ]
   },
   {
     "courseId": "oxford-elementary",

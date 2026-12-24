@@ -137,7 +137,10 @@
       }
     ],
     "miniContext": "One of my main duties is to greet customers.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "duties"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -173,7 +176,10 @@
       }
     ],
     "miniContext": "I deal with customer bookings on the phone.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "bookings"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

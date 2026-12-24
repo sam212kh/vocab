@@ -320,7 +320,10 @@
       }
     ],
     "miniContext": "He keeps his tools in the garage.",
-    "icon": "📦"
+    "icon": "📦",
+    "clozeVariants": [
+      "tools"
+    ]
   },
   {
     "courseId": "oxford-elementary",

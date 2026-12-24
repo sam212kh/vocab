@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "A bee, a butterfly and a mosquito are all insects.",
-    "icon": "🐾"
+    "icon": "🐾",
+    "clozeVariants": [
+      "insects"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "Leopards have spots.",
-    "icon": "🐾"
+    "icon": "🐾",
+    "clozeVariants": [
+      "leopards"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +71,10 @@
       }
     ],
     "miniContext": "Wolves have thick fur.",
-    "icon": "🐾"
+    "icon": "🐾",
+    "clozeVariants": [
+      "wolves"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -82,7 +91,10 @@
       }
     ],
     "miniContext": "Crocodiles live near rivers.",
-    "icon": "🐾"
+    "icon": "🐾",
+    "clozeVariants": [
+      "crocodiles"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

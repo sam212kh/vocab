@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "We have invited 50 people, not counting the children.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "counting"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -86,7 +89,10 @@
       }
     ],
     "miniContext": "She proposed changing the name of the company.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "proposed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -103,6 +109,9 @@
       }
     ],
     "miniContext": "Under normal circumstances, your white blood cells are able to fight infections.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "circumstances"
+    ]
   }
 ]

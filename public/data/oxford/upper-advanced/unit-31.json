@@ -69,7 +69,10 @@
       }
     ],
     "miniContext": "When you're asleep, you have dreams and possibly nightmares.",
-    "icon": "😴"
+    "icon": "😴",
+    "clozeVariants": [
+      "nightmares"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -190,7 +193,10 @@
       }
     ],
     "miniContext": "If I eat late, it disturbs my sleep and I often have a restless night.",
-    "icon": "😴"
+    "icon": "😴",
+    "clozeVariants": [
+      "disturbs"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -224,7 +230,10 @@
       }
     ],
     "miniContext": "I work late and get up early so that restricts my sleep to about five hours.",
-    "icon": "😴"
+    "icon": "😴",
+    "clozeVariants": [
+      "restricts"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

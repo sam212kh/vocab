@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "You don't have a guaranteed income.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "guaranteed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -189,7 +192,10 @@
       }
     ],
     "miniContext": "A common goal fosters team spirit.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "fosters"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

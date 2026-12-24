@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "The gallery has a huge collection of sculptures.",
-    "icon": "🎨"
+    "icon": "🎨",
+    "clozeVariants": [
+      "sculptures"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "He also painted landscapes in that period.",
-    "icon": "🎨"
+    "icon": "🎨",
+    "clozeVariants": [
+      "landscapes"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -133,7 +139,10 @@
       }
     ],
     "miniContext": "Artists use a range of techniques.",
-    "icon": "🎨"
+    "icon": "🎨",
+    "clozeVariants": [
+      "techniques"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

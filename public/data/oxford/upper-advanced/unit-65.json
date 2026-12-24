@@ -252,7 +252,10 @@
       }
     ],
     "miniContext": "I worked hard and was promoted.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "promoted"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -375,7 +378,10 @@
       }
     ],
     "miniContext": "I was appointed assistant director.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "appointed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

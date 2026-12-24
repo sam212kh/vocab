@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "Are there any shortcuts you often take? If so, where to?",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "shortcuts"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

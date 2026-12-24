@@ -118,7 +118,10 @@
       }
     ],
     "miniContext": "We trade in foreign currencies.",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "currencies"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -207,6 +210,9 @@
       }
     ],
     "miniContext": "Mobile phone sales have fluctuated all year.",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "fluctuated"
+    ]
   }
 ]

@@ -102,7 +102,10 @@
       }
     ],
     "miniContext": "The pencil was three inches long.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "inches"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -291,7 +294,10 @@
       }
     ],
     "miniContext": "His horse stumbled and he fell off.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "stumbled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -325,7 +331,10 @@
       }
     ],
     "miniContext": "The horse galloped off, leaving him stranded.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "galloped"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -393,7 +402,10 @@
       }
     ],
     "miniContext": "After a week, and nearly starving, he was rescued.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "starving"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

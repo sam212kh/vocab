@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "Undergraduates usually do a three-year course.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "undergraduates"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

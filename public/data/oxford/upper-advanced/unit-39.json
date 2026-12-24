@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "How did you acquire the land?",
-    "icon": "🌳"
+    "icon": "🌳",
+    "clozeVariants": [
+      "acquired"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -152,7 +155,10 @@
       }
     ],
     "miniContext": "I'm hoping to attract birds to build their nests in an old hollow tree.",
-    "icon": "🌳"
+    "icon": "🌳",
+    "clozeVariants": [
+      "nests"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -305,7 +311,10 @@
       }
     ],
     "miniContext": "AUTUMN: Tidy hedges and fallen leaves.",
-    "icon": "🌳"
+    "icon": "🌳",
+    "clozeVariants": [
+      "hedges"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

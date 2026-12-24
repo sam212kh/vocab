@@ -272,6 +272,9 @@
       }
     ],
     "miniContext": "My shoes need mending.",
-    "icon": "🧹"
+    "icon": "🧹",
+    "clozeVariants": [
+      "mending"
+    ]
   }
 ]

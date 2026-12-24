@@ -101,7 +101,10 @@
       }
     ],
     "miniContext": "This contrasts strongly with the huge success of celebrity magazines.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "contrasts"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "It also emerged from the findings that people did not want politicians' private lives exposed.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "emerged"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -186,7 +192,10 @@
       }
     ],
     "miniContext": "Certain tabloids were thought to be particularly guilty of prying into the lives of famous people.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "tabloids"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -203,7 +212,10 @@
       }
     ],
     "miniContext": "Certain tabloids were particularly guilty of prying into the lives of famous people.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "prying"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -288,7 +300,10 @@
       }
     ],
     "miniContext": "Rumours of custody battle over baby Sahara.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "rumours"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

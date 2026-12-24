@@ -167,7 +167,10 @@
       }
     ],
     "miniContext": "These tablets must be dissolved in water.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "dissolved"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

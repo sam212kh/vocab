@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "Public information campaigns can help a lot.",
-    "icon": "♻️"
+    "icon": "♻️",
+    "clozeVariants": [
+      "campaigns"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -167,7 +170,10 @@
       }
     ],
     "miniContext": "Individuals can also have an impact.",
-    "icon": "♻️"
+    "icon": "♻️",
+    "clozeVariants": [
+      "individuals"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

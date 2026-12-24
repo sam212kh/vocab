@@ -103,7 +103,10 @@
       }
     ],
     "miniContext": "The lake is five kilometres away.",
-    "icon": "🏳️"
+    "icon": "🏳️",
+    "clozeVariants": [
+      "kilometres"
+    ]
   },
   {
     "courseId": "oxford-elementary",

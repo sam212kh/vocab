@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "Jason sounded angry this morning.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "sounded"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "This cake really smells of chocolate.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "smells"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +71,10 @@
       }
     ],
     "miniContext": "This soup tastes of garlic.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "tastes"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -82,7 +91,10 @@
       }
     ],
     "miniContext": "I touched the wall and it felt wet.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "touched"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

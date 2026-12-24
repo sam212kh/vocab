@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "With the ongoing clearing of forests (also called deforestation).",
-    "icon": "🐾"
+    "icon": "🐾",
+    "clozeVariants": [
+      "cleared"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -65,7 +68,10 @@
       }
     ],
     "miniContext": "In some regions, conservation groups point out that some animals are already dying out.",
-    "icon": "🐾"
+    "icon": "🐾",
+    "clozeVariants": [
+      "regions"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -203,7 +209,10 @@
       }
     ],
     "miniContext": "Poaching poses the greatest threat to this species.",
-    "icon": "🐾"
+    "icon": "🐾",
+    "clozeVariants": [
+      "poses"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

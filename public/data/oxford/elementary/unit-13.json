@@ -152,7 +152,10 @@
       }
     ],
     "miniContext": "Your English has improved a lot.",
-    "icon": "🪪"
+    "icon": "🪪",
+    "clozeVariants": [
+      "improved"
+    ]
   },
   {
     "courseId": "oxford-elementary",

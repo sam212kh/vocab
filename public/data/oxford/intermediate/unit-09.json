@@ -154,7 +154,10 @@
       }
     ],
     "miniContext": "Kindness is one of her best qualities.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "qualities"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -205,7 +208,10 @@
       }
     ],
     "miniContext": "He always pretends to be busy.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "pretends"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -381,6 +387,9 @@
       }
     ],
     "miniContext": "She expects too much of other people.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "expects"
+    ]
   }
 ]

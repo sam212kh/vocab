@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Scroll down to browse the available apps.",
-    "icon": "📱"
+    "icon": "📱",
+    "clozeVariants": [
+      "browsing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -116,7 +119,10 @@
       }
     ],
     "miniContext": "Select install if it is free, or 'buy' when the icon switches.",
-    "icon": "📱"
+    "icon": "📱",
+    "clozeVariants": [
+      "switches"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -252,7 +258,10 @@
       }
     ],
     "miniContext": "Use an antivirus program, and keep it updated.",
-    "icon": "📱"
+    "icon": "📱",
+    "clozeVariants": [
+      "updated"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -269,7 +278,10 @@
       }
     ],
     "miniContext": "Remember to do regular backups of your data.",
-    "icon": "📱"
+    "icon": "📱",
+    "clozeVariants": [
+      "backups"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -320,7 +332,10 @@
       }
     ],
     "miniContext": "Clean your computer screen by wiping downwards with a damp cloth.",
-    "icon": "📱"
+    "icon": "📱",
+    "clozeVariants": [
+      "wiping"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -354,6 +369,9 @@
       }
     ],
     "miniContext": "Water drops could ruin the internal components.",
-    "icon": "📱"
+    "icon": "📱",
+    "clozeVariants": [
+      "components"
+    ]
   }
 ]

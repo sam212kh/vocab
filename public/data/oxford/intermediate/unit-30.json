@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "The doctor examined me carefully.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "examined"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -67,7 +70,10 @@
       }
     ],
     "miniContext": "She arranged for me to see a consultant.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "arranged"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -101,7 +107,10 @@
       }
     ],
     "miniContext": "The nurses may take blood samples for tests.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "tests"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -186,7 +195,10 @@
       }
     ],
     "miniContext": "The consultant explains the benefits and risks.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "benefits"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -203,7 +215,10 @@
       }
     ],
     "miniContext": "Are there any risks with the treatment?",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "risks"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

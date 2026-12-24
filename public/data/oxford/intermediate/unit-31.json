@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "The road bends at the petrol station.",
-    "icon": "🛣️"
+    "icon": "🛣️",
+    "clozeVariants": [
+      "bends"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -235,7 +238,10 @@
       }
     ],
     "miniContext": "A fallen tree blocked the road.",
-    "icon": "🛣️"
+    "icon": "🛣️",
+    "clozeVariants": [
+      "blocked"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

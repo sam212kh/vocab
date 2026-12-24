@@ -257,7 +257,10 @@
       }
     ],
     "miniContext": "The right clothes can show off your best features, e.g. long legs or a slim waist.",
-    "icon": "👓"
+    "icon": "👓",
+    "clozeVariants": [
+      "features"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

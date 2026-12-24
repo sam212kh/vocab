@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "The US military comprises five branches.",
-    "icon": "🎖️"
+    "icon": "🎖️",
+    "clozeVariants": [
+      "branches"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -53,7 +56,10 @@
       }
     ],
     "miniContext": "The US military comprises five branches: the army, the navy, the air force, the marine corps and the coast guard.",
-    "icon": "🎖️"
+    "icon": "🎖️",
+    "clozeVariants": [
+      "comprises"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -70,7 +76,10 @@
       }
     ],
     "miniContext": "The military comprises five branches in its field of operations.",
-    "icon": "🎖️"
+    "icon": "🎖️",
+    "clozeVariants": [
+      "operations"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -276,7 +285,10 @@
       }
     ],
     "miniContext": "The range of jobs encompasses such diverse activities as running a hospital and commanding a tank.",
-    "icon": "🎖️"
+    "icon": "🎖️",
+    "clozeVariants": [
+      "encompasses"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -310,7 +322,10 @@
       }
     ],
     "miniContext": "Some jobs involve commanding a tank.",
-    "icon": "🎖️"
+    "icon": "🎖️",
+    "clozeVariants": [
+      "commanding"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "She's only ten months, so she's still crawling along the floor most of the time.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "crawling"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -31,7 +34,10 @@
       }
     ],
     "miniContext": "We all knelt down on the floor to try and find my wife's lost contact lens.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "kneeling"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -65,7 +71,10 @@
       }
     ],
     "miniContext": "He's diving into the water.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "diving"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -82,7 +91,10 @@
       }
     ],
     "miniContext": "He's sweeping the floor.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "sweeping"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +111,10 @@
       }
     ],
     "miniContext": "She's shrugging her shoulders.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "shrugging"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -133,7 +148,10 @@
       }
     ],
     "miniContext": "He's leaning against a wall.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "leaning"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -150,7 +168,10 @@
       }
     ],
     "miniContext": "He's dragging the cabinet along the floor.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "dragging"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -201,7 +222,10 @@
       }
     ],
     "miniContext": "How often do you comb your hair?",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "combing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -235,7 +259,10 @@
       }
     ],
     "miniContext": "There are more and more homeless people begging for money in the streets.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "begging"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -269,7 +296,10 @@
       }
     ],
     "miniContext": "In some countries, including Britain, you can nod your head to say 'yes'.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "nodding"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -286,7 +316,10 @@
       }
     ],
     "miniContext": "She's screwing it into the wall.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "screwing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

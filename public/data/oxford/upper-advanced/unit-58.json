@@ -339,7 +339,10 @@
       }
     ],
     "miniContext": "Advocates say that coalition government leads to consensus-based politics.",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "advocates"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

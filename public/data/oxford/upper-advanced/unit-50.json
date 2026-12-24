@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Capitalism and communism are ideologies with very different beliefs.",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "ideologies"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -116,7 +119,10 @@
       }
     ],
     "miniContext": "The party has generally favoured a moderate form of socialism.",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "favoured"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -220,7 +226,10 @@
       }
     ],
     "miniContext": "There is a belief that wealth should be distributed equally.",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "distributed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

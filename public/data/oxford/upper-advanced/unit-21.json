@@ -150,7 +150,10 @@
       }
     ],
     "miniContext": "People respond positively to incentives, but not the threat of punishments.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "incentives"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

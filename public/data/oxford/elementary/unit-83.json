@@ -309,7 +309,10 @@
       }
     ],
     "miniContext": "My father collects old records.",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "records"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -326,7 +329,10 @@
       }
     ],
     "miniContext": "They recorded a new song.",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "recorded"
+    ]
   },
   {
     "courseId": "oxford-elementary",

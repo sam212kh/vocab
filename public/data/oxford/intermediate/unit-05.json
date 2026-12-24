@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "She put her hands on her hips.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "hips"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -150,7 +153,10 @@
       }
     ],
     "miniContext": "She painted her fingernails red.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "fingernails"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -201,7 +207,10 @@
       }
     ],
     "miniContext": "These shoes hurt my heels.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "heels"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -235,7 +244,10 @@
       }
     ],
     "miniContext": "He raised his eyebrows in surprise.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "eyebrows"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -286,7 +298,10 @@
       }
     ],
     "miniContext": "Your mouth has two lips.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "lips"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -354,7 +369,10 @@
       }
     ],
     "miniContext": "He rolled the ball to his son.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "rolled"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -422,7 +440,10 @@
       }
     ],
     "miniContext": "She kissed her boyfriend goodbye.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "kissed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -456,7 +477,10 @@
       }
     ],
     "miniContext": "She waved to them from the balcony.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "waved"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -473,7 +497,10 @@
       }
     ],
     "miniContext": "She poured boiling water into the teapot.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "poured"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

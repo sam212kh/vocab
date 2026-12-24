@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "The sitting room has high ceilings.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "ceilings"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -150,7 +153,10 @@
       }
     ],
     "miniContext": "Two of the bedrooms have balconies.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "balconies"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -235,7 +241,10 @@
       }
     ],
     "miniContext": "Residents will welcome the new leisure centre.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "residents"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

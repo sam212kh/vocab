@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "The moon circles around the earth.",
-    "icon": "🔭"
+    "icon": "🔭",
+    "clozeVariants": [
+      "circles"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -173,7 +176,10 @@
       }
     ],
     "miniContext": "A group of scientists published a new report.",
-    "icon": "🔭"
+    "icon": "🔭",
+    "clozeVariants": [
+      "scientists"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -292,7 +298,10 @@
       }
     ],
     "miniContext": "Who discovered the planet Venus?",
-    "icon": "🔭"
+    "icon": "🔭",
+    "clozeVariants": [
+      "discovered"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -309,7 +318,10 @@
       }
     ],
     "miniContext": "Who invented the telescope?",
-    "icon": "🔭"
+    "icon": "🔭",
+    "clozeVariants": [
+      "invented"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -326,7 +338,10 @@
       }
     ],
     "miniContext": "Scientists have confirmed that climate change is happening.",
-    "icon": "🔭"
+    "icon": "🔭",
+    "clozeVariants": [
+      "confirmed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -343,7 +358,10 @@
       }
     ],
     "miniContext": "There is no evidence that life exists on Mars.",
-    "icon": "🔭"
+    "icon": "🔭",
+    "clozeVariants": [
+      "exists"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

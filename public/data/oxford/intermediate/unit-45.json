@@ -84,7 +84,10 @@
       }
     ],
     "miniContext": "A knife has a sharp point at the end of it.",
-    "icon": "🔺"
+    "icon": "🔺",
+    "clozeVariants": [
+      "point"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "A triangle has three internal angles.",
-    "icon": "🔺"
+    "icon": "🔺",
+    "clozeVariants": [
+      "angles"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "They are building a new school.",
-    "icon": "🌍"
+    "icon": "🌍",
+    "clozeVariants": [
+      "building"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -31,7 +34,10 @@
       }
     ],
     "miniContext": "Heavy rain caused the flood.",
-    "icon": "🌍"
+    "icon": "🌍",
+    "clozeVariants": [
+      "caused"
+    ]
   },
   {
     "courseId": "oxford-elementary",

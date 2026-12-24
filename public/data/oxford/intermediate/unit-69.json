@@ -133,7 +133,10 @@
       }
     ],
     "miniContext": "My computer screen often freezes.",
-    "icon": "🌐"
+    "icon": "🌐",
+    "clozeVariants": [
+      "freezes"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -150,7 +153,10 @@
       }
     ],
     "miniContext": "It wasn't connected to the power supply.",
-    "icon": "🌐"
+    "icon": "🌐",
+    "clozeVariants": [
+      "connected"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -205,7 +211,10 @@
       }
     ],
     "miniContext": "I made a mistake and deleted a file.",
-    "icon": "🌐"
+    "icon": "🌐",
+    "clozeVariants": [
+      "deleted"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

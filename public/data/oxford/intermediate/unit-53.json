@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Robert Peary claimed he was the first to reach the North Pole.",
-    "icon": "📜"
+    "icon": "📜",
+    "clozeVariants": [
+      "claimed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -31,7 +34,10 @@
       }
     ],
     "miniContext": "Later, that claim was challenged.",
-    "icon": "📜"
+    "icon": "📜",
+    "clozeVariants": [
+      "challenged"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -82,7 +88,10 @@
       }
     ],
     "miniContext": "Einstein developed his theory over a decade.",
-    "icon": "📜"
+    "icon": "📜",
+    "clozeVariants": [
+      "developed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -135,7 +144,10 @@
       }
     ],
     "miniContext": "Alexander Fleming discovered penicillin.",
-    "icon": "📜"
+    "icon": "📜",
+    "clozeVariants": [
+      "discovered"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -152,7 +164,10 @@
       }
     ],
     "miniContext": "Charles Babbage invented the first mechanical computer.",
-    "icon": "📜"
+    "icon": "📜",
+    "clozeVariants": [
+      "invented"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -186,7 +201,10 @@
       }
     ],
     "miniContext": "Nelson Mandela was released from prison in 1990.",
-    "icon": "📜"
+    "icon": "📜",
+    "clozeVariants": [
+      "released"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

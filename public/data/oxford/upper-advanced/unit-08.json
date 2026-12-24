@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "I use hand gestures a lot. Sometimes it annoys people.",
-    "icon": "🙆"
+    "icon": "🙆",
+    "clozeVariants": [
+      "gestures"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -305,6 +308,9 @@
       }
     ],
     "miniContext": "Women lift their heads to show more of their neck when they're flirting.",
-    "icon": "🙆"
+    "icon": "🙆",
+    "clozeVariants": [
+      "flirting"
+    ]
   }
 ]

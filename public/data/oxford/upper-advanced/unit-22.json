@@ -237,7 +237,10 @@
       }
     ],
     "miniContext": "It seems I have got one or two of her characteristics.",
-    "icon": "👪"
+    "icon": "👪",
+    "clozeVariants": [
+      "characteristics"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -307,7 +310,10 @@
       }
     ],
     "miniContext": "It seems to be the opposite with my two siblings, both sisters.",
-    "icon": "👪"
+    "icon": "👪",
+    "clozeVariants": [
+      "siblings"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

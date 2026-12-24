@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "A reminder of sth is sth that makes you think about or remember sb/sth that you have forgotten.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "reminders"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "A limitation on sth is a rule, fact or condition that limits sth.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "limitations"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

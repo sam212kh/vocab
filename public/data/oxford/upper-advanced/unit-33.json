@@ -84,7 +84,10 @@
       }
     ],
     "miniContext": "Rape: forcing sb to have sex, especially using violence.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "raping"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "Blackmail: demanding money from a person by threatening to tell sb else a secret about them.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "blackmailed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -152,7 +158,10 @@
       }
     ],
     "miniContext": "Kidnapping: taking sb away illegally and keeping them prisoner, especially in order to get money.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "kidnapped"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -186,7 +195,10 @@
       }
     ],
     "miniContext": "Mugging: attacking sb, or threatening to attack sb in order to steal their money, especially in a public place.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "mugged"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -356,7 +368,10 @@
       }
     ],
     "miniContext": "Some believe that if penalties for offenders were harsher, crime would go down.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "penalties"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -373,7 +388,10 @@
       }
     ],
     "miniContext": "Some believe that if penalties for offenders were harsher, crime would go down.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "offenders"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -390,6 +408,9 @@
       }
     ],
     "miniContext": "Some believe that if penalties for offenders were harsher, crime would go down.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "harsher"
+    ]
   }
 ]

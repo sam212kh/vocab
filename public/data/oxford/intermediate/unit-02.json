@@ -360,7 +360,10 @@
       }
     ],
     "miniContext": "She achieved all her learning goals.",
-    "icon": "🎯"
+    "icon": "🎯",
+    "clozeVariants": [
+      "achieved"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -396,6 +399,9 @@
       }
     ],
     "miniContext": "The box contains a lot of useful information.",
-    "icon": "🎯"
+    "icon": "🎯",
+    "clozeVariants": [
+      "contains"
+    ]
   }
 ]

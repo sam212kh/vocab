@@ -86,7 +86,10 @@
       }
     ],
     "miniContext": "He struggled to answer the most basic questions.",
-    "icon": "🧐"
+    "icon": "🧐",
+    "clozeVariants": [
+      "struggled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

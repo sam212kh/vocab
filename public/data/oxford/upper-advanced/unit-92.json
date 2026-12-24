@@ -167,7 +167,10 @@
       }
     ],
     "miniContext": "Measurement is the size, length or amount of sth.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "measurements"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -218,7 +221,10 @@
       }
     ],
     "miniContext": "Dismissal is the act of dismissing sb from their job.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "dismissals"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -252,6 +258,9 @@
       }
     ],
     "miniContext": "A refusal is an act of saying or showing that you will not do, give or accept sth.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "refusals"
+    ]
   }
 ]

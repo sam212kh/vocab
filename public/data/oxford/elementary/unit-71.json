@@ -105,7 +105,10 @@
       }
     ],
     "miniContext": "He offered me some coffee.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "offered"
+    ]
   },
   {
     "courseId": "oxford-elementary",

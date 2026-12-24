@@ -85,7 +85,10 @@
       }
     ],
     "miniContext": "University students pay tuition fees.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "fees"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -102,7 +105,10 @@
       }
     ],
     "miniContext": "Many students have to take out loans.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "loans"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -138,7 +144,10 @@
       }
     ],
     "miniContext": "You need to do your assignments on time.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "assignments"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

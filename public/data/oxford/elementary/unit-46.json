@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "Monkeys like to eat bananas.",
-    "icon": "🍌"
+    "icon": "🍌",
+    "clozeVariants": [
+      "bananas"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "Rabbits love eating carrots.",
-    "icon": "🥕"
+    "icon": "🥕",
+    "clozeVariants": [
+      "carrots"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -235,7 +241,10 @@
       }
     ],
     "miniContext": "I added mushrooms to the soup.",
-    "icon": "🍎"
+    "icon": "🍎",
+    "clozeVariants": [
+      "mushrooms"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -388,7 +397,10 @@
       }
     ],
     "miniContext": "I'll have the chicken with potatoes.",
-    "icon": "🥔"
+    "icon": "🥔",
+    "clozeVariants": [
+      "potatoes"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -490,7 +502,10 @@
       }
     ],
     "miniContext": "I need two tomatoes for the salad.",
-    "icon": "🍅"
+    "icon": "🍅",
+    "clozeVariants": [
+      "tomatoes"
+    ]
   },
   {
     "courseId": "oxford-elementary",

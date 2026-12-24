@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "The paper is published in Birmingham.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "published"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -116,7 +119,10 @@
       }
     ],
     "miniContext": "The paper covers current affairs, sport and crime.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "covers"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -167,7 +173,10 @@
       }
     ],
     "miniContext": "He claims that his story is true.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "claims"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

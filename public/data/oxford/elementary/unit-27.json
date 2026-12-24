@@ -186,7 +186,10 @@
       }
     ],
     "miniContext": "It costs ten pounds.",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "pounds"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -305,7 +308,10 @@
       }
     ],
     "miniContext": "The shop sells fresh bread every day.",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "sells"
+    ]
   },
   {
     "courseId": "oxford-elementary",

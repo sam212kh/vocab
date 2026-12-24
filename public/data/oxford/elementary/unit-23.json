@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "We arrived at the station at noon.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "arrived"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -666,6 +669,9 @@
       }
     ],
     "miniContext": "I get up early on weekdays.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "weekdays"
+    ]
   }
 ]

@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "To see at night, turn on the headlights.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "headlights"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -116,7 +119,10 @@
       }
     ],
     "miniContext": "It's on the outside of the wheel.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "tyres"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -288,7 +294,10 @@
       }
     ],
     "miniContext": "If you change direction suddenly, e.g. to avoid hitting something, you swerve.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "swerved"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

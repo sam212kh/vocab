@@ -84,7 +84,10 @@
       }
     ],
     "miniContext": "A new group is mounting a fresh takeover bid.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "mounting"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "This is on the agenda for the next meeting of shareholders.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "shareholders"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -237,7 +243,10 @@
       }
     ],
     "miniContext": "Shares have climbed in recent weeks.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "climbed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -256,7 +265,10 @@
       }
     ],
     "miniContext": "Prices have soared this year.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "soared"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -307,7 +319,10 @@
       }
     ],
     "miniContext": "JPS is still pursuing a hostile takeover.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "pursuing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

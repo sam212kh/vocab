@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "The dog attacked the cat.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "attacked"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -101,7 +104,10 @@
       }
     ],
     "miniContext": "What happened at the meeting?",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "happened"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -169,7 +175,10 @@
       }
     ],
     "miniContext": "They named the baby Sara.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "named"
+    ]
   },
   {
     "courseId": "oxford-elementary",

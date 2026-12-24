@@ -254,7 +254,10 @@
       }
     ],
     "miniContext": "There are pigs on the farm.",
-    "icon": "🐷"
+    "icon": "🐷",
+    "clozeVariants": [
+      "pigs"
+    ]
   },
   {
     "courseId": "oxford-elementary",

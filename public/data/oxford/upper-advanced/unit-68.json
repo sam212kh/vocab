@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "Do you put up reminders in the office about these aims?",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "reminders"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -86,7 +89,10 @@
       }
     ],
     "miniContext": "We've accomplished a great deal this month.",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "accomplished"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -154,7 +160,10 @@
       }
     ],
     "miniContext": "Do you set deadlines for tasks and stick to them?",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "deadlines"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -171,7 +180,10 @@
       }
     ],
     "miniContext": "If you are constantly interrupted by the need to read emails...",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "interrupted"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Police have to follow very strict procedures when they arrest someone.",
-    "icon": "👮"
+    "icon": "👮",
+    "clozeVariants": [
+      "procedures"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -31,7 +34,10 @@
       }
     ],
     "miniContext": "An arrest is when a police constable detains someone suspected of an offence.",
-    "icon": "👮"
+    "icon": "👮",
+    "clozeVariants": [
+      "detains"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -65,7 +71,10 @@
       }
     ],
     "miniContext": "The police charged him with several offences, including the illegal possession of a weapon.",
-    "icon": "👮"
+    "icon": "👮",
+    "clozeVariants": [
+      "offences"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -116,7 +125,10 @@
       }
     ],
     "miniContext": "Who issues an arrest warrant?",
-    "icon": "👮"
+    "icon": "👮",
+    "clozeVariants": [
+      "issues"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

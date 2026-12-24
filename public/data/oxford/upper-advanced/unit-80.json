@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "Skyscrapers have more physical constraints than average buildings.",
-    "icon": "⚙️"
+    "icon": "⚙️",
+    "clozeVariants": [
+      "constraints"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -84,7 +87,10 @@
       }
     ],
     "miniContext": "The structure has to comply with building regulations.",
-    "icon": "⚙️"
+    "icon": "⚙️",
+    "clozeVariants": [
+      "regulations"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -205,7 +211,10 @@
       }
     ],
     "miniContext": "The construction begins with laying the foundations.",
-    "icon": "⚙️"
+    "icon": "⚙️",
+    "clozeVariants": [
+      "foundations"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -256,7 +265,10 @@
       }
     ],
     "miniContext": "Girders are attached horizontally between the columns.",
-    "icon": "⚙️"
+    "icon": "⚙️",
+    "clozeVariants": [
+      "girders"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -290,6 +302,9 @@
       }
     ],
     "miniContext": "Panels made of glass or metal complete the exterior.",
-    "icon": "⚙️"
+    "icon": "⚙️",
+    "clozeVariants": [
+      "panels"
+    ]
   }
 ]

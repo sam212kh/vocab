@@ -222,7 +222,10 @@
       }
     ],
     "miniContext": "It works by inserting a normal gene into the genome.",
-    "icon": "🔬"
+    "icon": "🔬",
+    "clozeVariants": [
+      "inserting"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -239,7 +242,10 @@
       }
     ],
     "miniContext": "A vector delivers the gene to the patient's target cells.",
-    "icon": "🔬"
+    "icon": "🔬",
+    "clozeVariants": [
+      "cells"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -273,7 +279,10 @@
       }
     ],
     "miniContext": "But there are many limitations.",
-    "icon": "🔬"
+    "icon": "🔬",
+    "clozeVariants": [
+      "limitations"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

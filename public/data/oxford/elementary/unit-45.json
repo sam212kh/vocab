@@ -167,7 +167,10 @@
       }
     ],
     "miniContext": "I need two hundred grams of cheese.",
-    "icon": "🛒"
+    "icon": "🛒",
+    "clozeVariants": [
+      "grams"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -322,7 +325,10 @@
       }
     ],
     "miniContext": "I don't like olives.",
-    "icon": "🛒"
+    "icon": "🛒",
+    "clozeVariants": [
+      "olives"
+    ]
   },
   {
     "courseId": "oxford-elementary",

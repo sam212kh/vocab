@@ -133,7 +133,10 @@
       }
     ],
     "miniContext": "I enjoy expressing my opinion online.",
-    "icon": "💭"
+    "icon": "💭",
+    "clozeVariants": [
+      "expressing"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

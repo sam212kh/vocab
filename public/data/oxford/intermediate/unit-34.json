@@ -152,7 +152,10 @@
       }
     ],
     "miniContext": "We've just boarded the plane.",
-    "icon": "✈️"
+    "icon": "✈️",
+    "clozeVariants": [
+      "boarded"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

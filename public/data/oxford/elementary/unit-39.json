@@ -16,7 +16,10 @@
       }
     ],
     "miniContext": "The lesson begins at nine.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "begins"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -173,7 +176,10 @@
       }
     ],
     "miniContext": "She sings very well.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "sings"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -243,7 +249,10 @@
       }
     ],
     "miniContext": "She teaches English at a school.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "teaches"
+    ]
   },
   {
     "courseId": "oxford-elementary",

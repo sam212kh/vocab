@@ -322,7 +322,10 @@
       }
     ],
     "miniContext": "I measured the material; it was 2 metres.",
-    "icon": "🧺"
+    "icon": "🧺",
+    "clozeVariants": [
+      "measured"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -339,6 +342,9 @@
       }
     ],
     "miniContext": "I weighed the rice; it weighed 404 grams.",
-    "icon": "🧺"
+    "icon": "🧺",
+    "clozeVariants": [
+      "weighed"
+    ]
   }
 ]

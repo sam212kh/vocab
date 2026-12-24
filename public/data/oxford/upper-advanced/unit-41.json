@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Manchester City and Liverpool are still challenging for the title.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "titles"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -65,7 +68,10 @@
       }
     ],
     "miniContext": "Man City's next opponents are Fulham, at home.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "opponents"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -116,7 +122,10 @@
       }
     ],
     "miniContext": "Liverpool, however, face much tougher opposition, away at Arsenal.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "tougher"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -150,7 +159,10 @@
       }
     ],
     "miniContext": "The manager is not underestimating the difficulty of the task.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "underestimating"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -167,7 +179,10 @@
       }
     ],
     "miniContext": "Arsenal are a quality side and still contenders for a place in the top four.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "contenders"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -252,7 +267,10 @@
       }
     ],
     "miniContext": "The new manager has transformed our season.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "transformed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -286,7 +304,10 @@
       }
     ],
     "miniContext": "We have a habit of dominating the opposition, then we throw it away at the end.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "dominating"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

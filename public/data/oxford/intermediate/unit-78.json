@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "You will be serving your country.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "serving"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -116,7 +119,10 @@
       }
     ],
     "miniContext": "You'll have better qualifications than before.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "qualifications"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -167,7 +173,10 @@
       }
     ],
     "miniContext": "Within two years I was promoted.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "promoted"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -218,7 +227,10 @@
       }
     ],
     "miniContext": "I was appointed assistant manager.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "appointed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -235,7 +247,10 @@
       }
     ],
     "miniContext": "I remained there for the rest of my working life.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "remained"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -252,7 +267,10 @@
       }
     ],
     "miniContext": "I retired last year.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "retired"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

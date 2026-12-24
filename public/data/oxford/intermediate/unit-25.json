@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "Good ingredients make all the difference.",
-    "icon": "🍳"
+    "icon": "🍳",
+    "clozeVariants": [
+      "ingredients"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "You need great cooking skills for that job.",
-    "icon": "🍳"
+    "icon": "🍳",
+    "clozeVariants": [
+      "skills"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

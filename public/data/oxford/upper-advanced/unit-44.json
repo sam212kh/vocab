@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "The host is expected to do most of the preparation, such as providing food and drink.",
-    "icon": "🥂"
+    "icon": "🥂",
+    "clozeVariants": [
+      "hosts"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -150,7 +153,10 @@
       }
     ],
     "miniContext": "You don't want gatecrashers.",
-    "icon": "🥂"
+    "icon": "🥂",
+    "clozeVariants": [
+      "gatecrashers"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -272,7 +278,10 @@
       }
     ],
     "miniContext": "Mm. I don't think he enjoys socializing.",
-    "icon": "🥂"
+    "icon": "🥂",
+    "clozeVariants": [
+      "socializing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

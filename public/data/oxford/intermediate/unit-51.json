@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Elections must be held every five years.",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "elections"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -241,7 +244,10 @@
       }
     ],
     "miniContext": "One of its objectives is to protect immigrant workers.",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "objectives"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -275,6 +281,9 @@
       }
     ],
     "miniContext": "The number of immigrants coming to this country has fallen.",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "immigrants"
+    ]
   }
 ]

@@ -184,7 +184,10 @@
       }
     ],
     "miniContext": "We had eggs and sausages for breakfast.",
-    "icon": "🍖"
+    "icon": "🍖",
+    "clozeVariants": [
+      "sausages"
+    ]
   },
   {
     "courseId": "oxford-elementary",

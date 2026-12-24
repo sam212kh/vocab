@@ -118,7 +118,10 @@
       }
     ],
     "miniContext": "Everyone is ignoring each other in the painting.",
-    "icon": "🖼️"
+    "icon": "🖼️",
+    "clozeVariants": [
+      "ignoring"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

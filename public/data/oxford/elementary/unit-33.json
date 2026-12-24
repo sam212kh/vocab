@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Humans need water to live.",
-    "icon": "🗺️"
+    "icon": "🗺️",
+    "clozeVariants": [
+      "humans"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -118,7 +121,10 @@
       }
     ],
     "miniContext": "There were big rocks near the sea.",
-    "icon": "🗺️"
+    "icon": "🗺️",
+    "clozeVariants": [
+      "rocks"
+    ]
   },
   {
     "courseId": "oxford-elementary",

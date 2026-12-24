@@ -167,7 +167,10 @@
       }
     ],
     "miniContext": "She plays the guitar very well.",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "plays"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -186,7 +189,10 @@
       }
     ],
     "miniContext": "He repaired my bike yesterday.",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "repaired"
+    ]
   },
   {
     "courseId": "oxford-elementary",

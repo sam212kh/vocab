@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "They don't have a good knowledge of their competitors.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "competitors"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -133,7 +136,10 @@
       }
     ],
     "miniContext": "The wrong people are running the business.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "running"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -150,7 +156,10 @@
       }
     ],
     "miniContext": "Most of their clients are in finance.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "clients"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -201,6 +210,9 @@
       }
     ],
     "miniContext": "Growth may result in takeovers of competitors.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "takeovers"
+    ]
   }
 ]

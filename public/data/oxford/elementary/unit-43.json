@@ -35,7 +35,10 @@
       }
     ],
     "miniContext": "We saw a great film last night.",
-    "icon": "👁️"
+    "icon": "👁️",
+    "clozeVariants": [
+      "saw"
+    ]
   },
   {
     "courseId": "oxford-elementary",

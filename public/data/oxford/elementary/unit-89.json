@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "We boarded the plane at nine.",
-    "icon": "🧑‍🏫"
+    "icon": "🧑‍🏫",
+    "clozeVariants": [
+      "boarded"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -222,7 +225,10 @@
       }
     ],
     "miniContext": "The hotel provides free breakfast.",
-    "icon": "✈️"
+    "icon": "✈️",
+    "clozeVariants": [
+      "provides"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -239,7 +245,10 @@
       }
     ],
     "miniContext": "We reached the hotel at midnight.",
-    "icon": "✈️"
+    "icon": "✈️",
+    "clozeVariants": [
+      "reached"
+    ]
   },
   {
     "courseId": "oxford-elementary",

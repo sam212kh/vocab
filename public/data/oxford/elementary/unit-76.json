@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "He instructed us to wait here.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "instructed"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -220,7 +223,10 @@
       }
     ],
     "miniContext": "The museum has many visitors every day.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "visitors"
+    ]
   },
   {
     "courseId": "oxford-elementary",

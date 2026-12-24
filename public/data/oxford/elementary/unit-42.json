@@ -54,7 +54,10 @@
       }
     ],
     "miniContext": "It's getting hot in here.",
-    "icon": "🤲"
+    "icon": "🤲",
+    "clozeVariants": [
+      "getting"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -73,7 +76,10 @@
       }
     ],
     "miniContext": "I got this watch last week.",
-    "icon": "🤲"
+    "icon": "🤲",
+    "clozeVariants": [
+      "got"
+    ]
   },
   {
     "courseId": "oxford-elementary",

@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "Plug",
-    "icon": "🏠"
+    "icon": "🏠",
+    "clozeVariants": [
+      "plugs"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

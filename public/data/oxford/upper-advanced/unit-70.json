@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "The company was founded in 1993.",
-    "icon": "📈"
+    "icon": "📈",
+    "clozeVariants": [
+      "founded"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -118,7 +121,10 @@
       }
     ],
     "miniContext": "The helmet gave protection and retained heat.",
-    "icon": "📈"
+    "icon": "📈",
+    "clozeVariants": [
+      "retained"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -186,7 +192,10 @@
       }
     ],
     "miniContext": "The new safety helmets were launched in the late 90s.",
-    "icon": "📈"
+    "icon": "📈",
+    "clozeVariants": [
+      "launched"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -290,6 +299,9 @@
       }
     ],
     "miniContext": "This has helped us to keep ahead of our rivals.",
-    "icon": "📈"
+    "icon": "📈",
+    "clozeVariants": [
+      "rivals"
+    ]
   }
 ]

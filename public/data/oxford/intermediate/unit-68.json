@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "They buried a large tomato as if it were a dead body.",
-    "icon": "🎉"
+    "icon": "🎉",
+    "clozeVariants": [
+      "buried"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "As spring approaches, people visit the cherry trees.",
-    "icon": "🎉"
+    "icon": "🎉",
+    "clozeVariants": [
+      "approaches"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +105,10 @@
       }
     ],
     "miniContext": "People make trips to various sites.",
-    "icon": "🎉"
+    "icon": "🎉",
+    "clozeVariants": [
+      "sites"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -116,7 +125,10 @@
       }
     ],
     "miniContext": "The festival includes religious ceremonies.",
-    "icon": "🎉"
+    "icon": "🎉",
+    "clozeVariants": [
+      "ceremonies"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -167,7 +179,10 @@
       }
     ],
     "miniContext": "It means a lot to people from the poorest neighbourhoods.",
-    "icon": "🎉"
+    "icon": "🎉",
+    "clozeVariants": [
+      "neighbourhoods"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

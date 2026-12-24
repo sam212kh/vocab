@@ -169,7 +169,10 @@
       }
     ],
     "miniContext": "Who invented the telephone?",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "invented"
+    ]
   },
   {
     "courseId": "oxford-elementary",

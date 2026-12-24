@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "I replied immediately to say how pleased I was.",
-    "icon": "📧"
+    "icon": "📧",
+    "clozeVariants": [
+      "replied"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

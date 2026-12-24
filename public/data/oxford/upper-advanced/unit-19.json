@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "They either stared at me without saying a thing, or were openly aggressive.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "stared"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

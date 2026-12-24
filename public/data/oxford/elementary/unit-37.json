@@ -71,7 +71,10 @@
       }
     ],
     "miniContext": "The wind is blowing hard today.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "blowing"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -105,7 +108,10 @@
       }
     ],
     "miniContext": "The weather changes quickly here.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "changes"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -224,7 +230,10 @@
       }
     ],
     "miniContext": "The sun is shining today.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "shining"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -241,7 +250,10 @@
       }
     ],
     "miniContext": "There will be showers this afternoon.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "showers"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -275,7 +287,10 @@
       }
     ],
     "miniContext": "It often snows in winter here.",
-    "icon": "❄️"
+    "icon": "❄️",
+    "clozeVariants": [
+      "snows"
+    ]
   },
   {
     "courseId": "oxford-elementary",

@@ -137,7 +137,10 @@
       }
     ],
     "miniContext": "His loud music really annoys me.",
-    "icon": "😠"
+    "icon": "😠",
+    "clozeVariants": [
+      "annoys"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
