@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "I soon regretted that decision.",
-    "icon": "🏙️"
+    "icon": "🏙️",
+    "clozeVariants": [
+      "regretted"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -34,7 +34,10 @@
       }
     ],
     "miniContext": "I tapped him on the shoulder to get his attention.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "tapped"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -51,7 +54,10 @@
       }
     ],
     "miniContext": "The youth grabbed the woman's purse and ran off down the road.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "grabbed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -128,7 +134,10 @@
       }
     ],
     "miniContext": "They hugged each other.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "hugged"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -145,7 +154,10 @@
       }
     ],
     "miniContext": "She slapped his face.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "slapped"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -162,7 +174,10 @@
       }
     ],
     "miniContext": "She rubbed the suntan lotion on.",
-    "icon": "✋"
+    "icon": "✋",
+    "clozeVariants": [
+      "rubbed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

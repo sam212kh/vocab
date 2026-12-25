@@ -85,7 +85,10 @@
       }
     ],
     "miniContext": "I have transferred £320 into your account.",
-    "icon": "✉️"
+    "icon": "✉️",
+    "clozeVariants": [
+      "transferred"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

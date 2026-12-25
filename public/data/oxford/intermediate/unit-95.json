@@ -70,7 +70,10 @@
       }
     ],
     "miniContext": "Smoking was banned everywhere.",
-    "icon": "✅"
+    "icon": "✅",
+    "clozeVariants": [
+      "banned"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

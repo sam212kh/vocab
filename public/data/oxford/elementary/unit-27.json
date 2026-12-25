@@ -362,6 +362,9 @@
       }
     ],
     "miniContext": "Our team won the match.",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "won"
+    ]
   }
 ]

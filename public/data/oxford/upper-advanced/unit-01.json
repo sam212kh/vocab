@@ -315,6 +315,9 @@
       }
     ],
     "miniContext": "Swearing is the use of swear words. If you swear at somebody, you might make them angry.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "swore"
+    ]
   }
 ]

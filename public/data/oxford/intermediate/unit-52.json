@@ -73,7 +73,10 @@
       }
     ],
     "miniContext": "Soldiers fought a terrible gun battle.",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "clozeVariants": [
+      "fought"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

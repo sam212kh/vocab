@@ -156,7 +156,10 @@
       }
     ],
     "miniContext": "The football club banned all alcohol.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "banned"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

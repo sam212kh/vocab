@@ -118,7 +118,10 @@
       }
     ],
     "miniContext": "Charles Bridge and the Astronomical Clock have both undergone restoration.",
-    "icon": "🏖️"
+    "icon": "🏖️",
+    "clozeVariants": [
+      "undergone"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -70,7 +70,10 @@
       }
     ],
     "miniContext": "The robbery occurred in the early hours.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "occurred"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

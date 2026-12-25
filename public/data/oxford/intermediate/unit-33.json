@@ -207,7 +207,10 @@
       }
     ],
     "miniContext": "My train is often cancelled without warning.",
-    "icon": "🚆"
+    "icon": "🚆",
+    "clozeVariants": [
+      "cancelled"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

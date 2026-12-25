@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "I set my alarm clock, but I still overslept.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "overslept"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "Our pipes froze in the bathroom.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "froze"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -133,7 +139,10 @@
       }
     ],
     "miniContext": "Our little boat sank in the lake.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "sank"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -184,7 +193,10 @@
       }
     ],
     "miniContext": "She hid behind the sofa.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "hid"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -201,7 +213,10 @@
       }
     ],
     "miniContext": "She shook the bottle before opening it.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "shook"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -218,7 +233,10 @@
       }
     ],
     "miniContext": "She spilt her drink on the floor.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "spilt"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -235,7 +253,10 @@
       }
     ],
     "miniContext": "He read the letter and then tore it into pieces.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "tore"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

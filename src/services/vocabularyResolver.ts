@@ -48,6 +48,13 @@ const IRREGULAR: Record<string, string> = {
     found: 'find', thought: 'think', brought: 'bring', bought: 'buy',
     said: 'say', told: 'tell', wrote: 'write', written: 'write', read: 'read',
     proved: 'prove',
+    became: 'become', won: 'win', bit: 'bite', bitten: 'bite',
+    stole: 'steal', stolen: 'steal', fought: 'fight',
+    overslept: 'oversleep', froze: 'freeze', frozen: 'freeze',
+    sank: 'sink', sunk: 'sink', hid: 'hide', hidden: 'hide',
+    shook: 'shake', shaken: 'shake', spilt: 'spill', tore: 'tear', torn: 'tear',
+    swore: 'swear', sworn: 'swear', overheard: 'overhear',
+    undergone: 'undergo', underwent: 'undergo', misled: 'mislead',
 }
 
 export function normalizeLookupForm(value: string): string {
@@ -71,6 +78,8 @@ export function lemmaCandidates(surface: string): string[] {
         candidates.add(word.slice(0, -2))
         candidates.add(word.slice(0, -1))
         candidates.add(`${word.slice(0, -2)}e`)
+        candidates.add(word.slice(0, -2).replace(/(.)\1$/u, '$1'))
+        if (word.endsWith('cked')) candidates.add(word.slice(0, -3))
     }
     if (word.endsWith('ing') && word.length > 5) {
         candidates.add(word.slice(0, -3))
@@ -79,6 +88,7 @@ export function lemmaCandidates(surface: string): string[] {
     }
     if (word.endsWith('er') && word.length > 4) candidates.add(word.slice(0, -2))
     if (word.endsWith('est') && word.length > 5) candidates.add(word.slice(0, -3))
+    if (word.endsWith('ses') && word.length > 5) candidates.add(`${word.slice(0, -3)}sis`)
     return [...candidates]
 }
 

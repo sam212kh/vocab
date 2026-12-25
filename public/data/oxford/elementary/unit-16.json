@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "She became a doctor last year.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "became"
+    ]
   },
   {
     "courseId": "oxford-elementary",

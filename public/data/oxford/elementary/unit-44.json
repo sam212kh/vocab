@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "We chatted for an hour on the phone.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "chatted"
+    ]
   },
   {
     "courseId": "oxford-elementary",

@@ -136,7 +136,10 @@
       }
     ],
     "miniContext": "The car skidded on the wet road surface.",
-    "icon": "🛣️"
+    "icon": "🛣️",
+    "clozeVariants": [
+      "skidded"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

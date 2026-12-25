@@ -16,7 +16,10 @@
       }
     ],
     "miniContext": "Scientific research proposes hypotheses as explanations of phenomena.",
-    "icon": "🔬"
+    "icon": "🔬",
+    "clozeVariants": [
+      "hypotheses"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

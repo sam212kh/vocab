@@ -267,7 +267,10 @@
       }
     ],
     "miniContext": "I was bitten by a cat when I was young.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "bitten"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

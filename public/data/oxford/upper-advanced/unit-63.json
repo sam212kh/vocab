@@ -314,7 +314,10 @@
       }
     ],
     "miniContext": "The horse panicked and galloped off.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "panicked"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -424,6 +427,9 @@
       }
     ],
     "miniContext": "He was spotted by helicopters and rescued.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "spotted"
+    ]
   }
 ]

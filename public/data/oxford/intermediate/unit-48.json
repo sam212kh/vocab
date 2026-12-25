@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "Someone stole my bike.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "stole"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

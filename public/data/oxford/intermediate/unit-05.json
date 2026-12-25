@@ -389,7 +389,10 @@
       }
     ],
     "miniContext": "Everyone clapped at the end of the talk.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "clapped"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -517,7 +520,10 @@
       }
     ],
     "miniContext": "The dog bit me when I tried to take its food.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "bit"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

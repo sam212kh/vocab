@@ -221,7 +221,10 @@
       }
     ],
     "miniContext": "They misled me when they said they would help; they've done nothing really.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "misled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -275,6 +278,9 @@
       }
     ],
     "miniContext": "I overslept this morning.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "overslept"
+    ]
   }
 ]

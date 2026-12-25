@@ -390,7 +390,10 @@
       }
     ],
     "miniContext": "She starred in a new film.",
-    "icon": "🎬"
+    "icon": "🎬",
+    "clozeVariants": [
+      "starred"
+    ]
   },
   {
     "courseId": "oxford-elementary",

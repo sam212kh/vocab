@@ -222,7 +222,10 @@
       }
     ],
     "miniContext": "I slipped and fell off a wall.",
-    "icon": "⏳"
+    "icon": "⏳",
+    "clozeVariants": [
+      "slipped"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

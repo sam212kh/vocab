@@ -54,7 +54,10 @@
       }
     ],
     "miniContext": "She spilt the coffee.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "spilt"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
