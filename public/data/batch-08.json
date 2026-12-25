@@ -5,8 +5,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "adjoining",
-      "neighboring"
+      [
+        "adjoining",
+        "مجاور، هم‌جوار"
+      ],
+      [
+        "neighboring",
+        "مجاور، همسایه"
+      ]
     ],
     "examples": [
       [
@@ -30,8 +36,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "unclear",
-      "equivocal"
+      [
+        "unclear",
+        "نامشخص، مبهم"
+      ],
+      [
+        "equivocal",
+        "دوپهلو، مبهم"
+      ]
     ],
     "examples": [
       [
@@ -55,8 +67,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "expect",
-      "foresee"
+      [
+        "expect",
+        "انتظار داشتن، پیش‌بینی کردن"
+      ],
+      [
+        "foresee",
+        "پیش‌بینی کردن"
+      ]
     ],
     "examples": [
       [
@@ -80,8 +98,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "evident",
-      "obvious"
+      [
+        "evident",
+        "آشکار، واضح"
+      ],
+      [
+        "obvious",
+        "واضح، آشکار"
+      ]
     ],
     "examples": [
       [
@@ -105,8 +129,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "consistent",
-      "interoperable"
+      [
+        "consistent",
+        "سازگار، منسجم"
+      ],
+      [
+        "interoperable",
+        "سازگار"
+      ]
     ],
     "examples": [
       [
@@ -130,8 +160,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "simultaneous",
-      "parallel"
+      [
+        "simultaneous",
+        "همزمان"
+      ],
+      [
+        "parallel",
+        "موازی، همزمان"
+      ]
     ],
     "examples": [
       [
@@ -155,8 +191,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "successive",
-      "continuous"
+      [
+        "successive",
+        "متوالی، پیاپی"
+      ],
+      [
+        "continuous",
+        "پیوسته، متوالی"
+      ]
     ],
     "examples": [
       [
@@ -180,8 +222,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "restrict",
-      "limit"
+      [
+        "restrict",
+        "محدود کردن"
+      ],
+      [
+        "limit",
+        "محدود کردن"
+      ]
     ],
     "examples": [
       [
@@ -205,8 +253,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "traditional",
-      "customary"
+      [
+        "traditional",
+        "سنتی، محافظه‌کارانه"
+      ],
+      [
+        "customary",
+        "متداول، مرسوم"
+      ]
     ],
     "examples": [
       [
@@ -230,8 +284,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "critical",
-      "essential"
+      [
+        "critical",
+        "حیاتی، بسیار مهم"
+      ],
+      [
+        "essential",
+        "ضروری، اساسی"
+      ]
     ],
     "examples": [
       [
@@ -255,8 +315,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "accumulated",
-      "aggregate"
+      [
+        "accumulated",
+        "انباشته، تجمعی"
+      ],
+      [
+        "aggregate",
+        "تجمعی، کلی"
+      ]
     ],
     "examples": [
       [
@@ -280,8 +346,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "infer",
-      "derive"
+      [
+        "infer",
+        "استنباط کردن، نتیجه گرفتن"
+      ],
+      [
+        "derive",
+        "استنتاج کردن، به دست آوردن از"
+      ]
     ],
     "examples": [
       [
@@ -305,8 +377,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "portray",
-      "represent"
+      [
+        "portray",
+        "به تصویر کشیدن، توصیف کردن"
+      ],
+      [
+        "represent",
+        "نمایندگی کردن، به تصویر کشیدن"
+      ]
     ],
     "examples": [
       [
@@ -330,8 +408,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "design",
-      "formulate"
+      [
+        "design",
+        "طراحی کردن، ابداع کردن"
+      ],
+      [
+        "formulate",
+        "تدوین کردن، ابداع کردن"
+      ]
     ],
     "examples": [
       [
@@ -355,8 +439,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "distinguish",
-      "separate"
+      [
+        "distinguish",
+        "تشخیص دادن، تمایز قائل شدن"
+      ],
+      [
+        "separate",
+        "جدا، متمایز"
+      ]
     ],
     "examples": [
       [
@@ -380,8 +470,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "conscientious",
-      "meticulous"
+      [
+        "conscientious",
+        "وظیفه‌شناس، پرتلاش"
+      ],
+      [
+        "meticulous",
+        "دقیق، موشکاف"
+      ]
     ],
     "examples": [
       [
@@ -405,8 +501,14 @@
     "level": "504",
     "pos": "noun",
     "synonyms": [
-      "inconsistency",
-      "difference"
+      [
+        "inconsistency",
+        "ناهمخوانی، تناقض"
+      ],
+      [
+        "difference",
+        "تفاوت، اختلاف"
+      ]
     ],
     "examples": [
       [
@@ -430,8 +532,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "misrepresent",
-      "warp"
+      [
+        "misrepresent",
+        "تحریف کردن"
+      ],
+      [
+        "warp",
+        "تحریف کردن، کج کردن"
+      ]
     ],
     "examples": [
       [
@@ -455,8 +563,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "changing",
-      "fluid"
+      [
+        "changing",
+        "در حال تغییر، پویا"
+      ],
+      [
+        "fluid",
+        "سیال، پویا"
+      ]
     ],
     "examples": [
       [
@@ -480,8 +594,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "detailed",
-      "expound"
+      [
+        "detailed",
+        "مفصل، جزئی"
+      ],
+      [
+        "expound",
+        "به‌تفصیل شرح دادن"
+      ]
     ],
     "examples": [
       [
@@ -505,8 +625,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "comparable",
-      "equal"
+      [
+        "comparable",
+        "قابل‌مقایسه، معادل"
+      ],
+      [
+        "equal",
+        "برابر، معادل"
+      ]
     ],
     "examples": [
       [
@@ -530,8 +656,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "reveal",
-      "subject"
+      [
+        "reveal",
+        "آشکار کردن، فاش کردن"
+      ],
+      [
+        "subject",
+        "در معرض قرار دادن"
+      ]
     ],
     "examples": [
       [
@@ -555,8 +687,14 @@
     "level": "504",
     "pos": "noun",
     "synonyms": [
-      "motivation",
-      "inducement"
+      [
+        "motivation",
+        "انگیزه، محرک"
+      ],
+      [
+        "inducement",
+        "انگیزه، محرک"
+      ]
     ],
     "examples": [
       [
@@ -580,8 +718,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "intrinsic",
-      "built-in"
+      [
+        "intrinsic",
+        "ذاتی، درونی"
+      ],
+      [
+        "built-in",
+        "ذاتی، درونی"
+      ]
     ],
     "examples": [
       [
@@ -605,8 +749,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "essential",
-      "fundamental"
+      [
+        "essential",
+        "ضروری، اساسی"
+      ],
+      [
+        "fundamental",
+        "اساسی، بنیادین"
+      ]
     ],
     "examples": [
       [
@@ -630,8 +780,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "complex",
-      "complicated"
+      [
+        "complex",
+        "پیچیده"
+      ],
+      [
+        "complicated",
+        "پیچیده"
+      ]
     ],
     "examples": [
       [
@@ -655,8 +811,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "call",
-      "trigger"
+      [
+        "call",
+        "فراخواندن، استناد کردن"
+      ],
+      [
+        "trigger",
+        "برانگیختن، موجب شدن"
+      ]
     ],
     "examples": [
       [
@@ -680,8 +842,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "defend",
-      "substantiate"
+      [
+        "defend",
+        "دفاع کردن، توجیه کردن"
+      ],
+      [
+        "substantiate",
+        "اثبات کردن، مستند کردن"
+      ]
     ],
     "examples": [
       [
@@ -705,8 +873,14 @@
     "level": "504",
     "pos": "noun",
     "synonyms": [
-      "concept",
-      "idea"
+      [
+        "concept",
+        "مفهوم، تصور"
+      ],
+      [
+        "idea",
+        "ایده، تصور"
+      ]
     ],
     "examples": [
       [
@@ -730,8 +904,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "continue",
-      "endure"
+      [
+        "continue",
+        "ادامه دادن"
+      ],
+      [
+        "endure",
+        "تحمل کردن، دوام آوردن"
+      ]
     ],
     "examples": [
       [
@@ -755,8 +935,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "exact",
-      "accurate"
+      [
+        "exact",
+        "دقیق"
+      ],
+      [
+        "accurate",
+        "دقیق"
+      ]
     ],
     "examples": [
       [
@@ -780,8 +966,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "initial",
-      "provisional"
+      [
+        "initial",
+        "اولیه، مقدماتی"
+      ],
+      [
+        "provisional",
+        "موقت، آزمایشی"
+      ]
     ],
     "examples": [
       [
@@ -805,8 +997,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "unnecessary",
-      "superfluous"
+      [
+        "unnecessary",
+        "غیرضروری، زائد"
+      ],
+      [
+        "superfluous",
+        "زائد، اضافی"
+      ]
     ],
     "examples": [
       [
@@ -830,8 +1028,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "resilient",
-      "reliable"
+      [
+        "resilient",
+        "تاب‌آور، مقاوم"
+      ],
+      [
+        "reliable",
+        "قابل‌اعتماد، معتبر"
+      ]
     ],
     "examples": [
       [
@@ -855,8 +1059,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "following",
-      "ensuing"
+      [
+        "following",
+        "بعدی، پس از آن"
+      ],
+      [
+        "ensuing",
+        "متعاقب، بعدی"
+      ]
     ],
     "examples": [
       [
@@ -880,8 +1090,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "provisional",
-      "uncertain"
+      [
+        "provisional",
+        "موقت، آزمایشی"
+      ],
+      [
+        "uncertain",
+        "نامطمئن، مردد"
+      ]
     ],
     "examples": [
       [
@@ -905,8 +1121,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "clear",
-      "open"
+      [
+        "clear",
+        "واضح، شفاف"
+      ],
+      [
+        "open",
+        "پذیرا، شفاف"
+      ]
     ],
     "examples": [
       [
@@ -930,8 +1152,14 @@
     "level": "504",
     "pos": "verb",
     "synonyms": [
-      "activate",
-      "prompt"
+      [
+        "activate",
+        "فعال کردن، برانگیختن"
+      ],
+      [
+        "prompt",
+        "برانگیختن، موجب شدن"
+      ]
     ],
     "examples": [
       [
@@ -955,8 +1183,14 @@
     "level": "504",
     "pos": "adjective",
     "synonyms": [
-      "fundamental",
-      "root"
+      [
+        "fundamental",
+        "اساسی، بنیادین"
+      ],
+      [
+        "root",
+        "ریشه‌ای، زیربنایی"
+      ]
     ],
     "examples": [
       [

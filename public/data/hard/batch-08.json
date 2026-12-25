@@ -7,8 +7,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "anxious",
-      "uneasy"
+      [
+        "anxious",
+        "نگران، مضطرب"
+      ],
+      [
+        "uneasy",
+        "ناراحت، نگران"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "eloquent",
-      "expressive"
+      [
+        "eloquent",
+        "شیوا، فصیح"
+      ],
+      [
+        "expressive",
+        "بیانگر، رسا"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "caring",
-      "sympathetic"
+      [
+        "caring",
+        "دلسوز، مهربان"
+      ],
+      [
+        "sympathetic",
+        "دلسوز، همدرد"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "severe",
-      "plain"
+      [
+        "severe",
+        "شدید، سخت‌گیرانه"
+      ],
+      [
+        "plain",
+        "ساده، بی‌پیرایه"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "tactful",
-      "discreet"
+      [
+        "tactful",
+        "باتدبیر، دیپلماتیک"
+      ],
+      [
+        "discreet",
+        "محتاط، باتدبیر"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "understanding",
-      "compassionate"
+      [
+        "understanding",
+        "درک‌کننده، همدل"
+      ],
+      [
+        "compassionate",
+        "دلسوز، همدل"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "expressive",
-      "articulate"
+      [
+        "expressive",
+        "بیانگر، رسا"
+      ],
+      [
+        "articulate",
+        "شیوا، فصیح"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "frank",
-      "candid"
+      [
+        "frank",
+        "رک، صریح"
+      ],
+      [
+        "candid",
+        "رک، صادقانه"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "kind",
-      "charitable"
+      [
+        "kind",
+        "مهربان، دلسوز"
+      ],
+      [
+        "charitable",
+        "خیرخواه، نیکوکار"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "courteous",
-      "kind"
+      [
+        "courteous",
+        "مؤدب، با ادب"
+      ],
+      [
+        "kind",
+        "مهربان، دلسوز"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "modest",
-      "unassuming"
+      [
+        "modest",
+        "متواضع، فروتن"
+      ],
+      [
+        "unassuming",
+        "فروتن، بی‌ادعا"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "unbiased",
-      "neutral"
+      [
+        "unbiased",
+        "بی‌طرف، عینی"
+      ],
+      [
+        "neutral",
+        "بی‌طرف، خنثی"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "autonomous",
-      "self-reliant"
+      [
+        "autonomous",
+        "خودمختار، مستقل"
+      ],
+      [
+        "self-reliant",
+        "خودکفا، مستقل"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "perceptive",
-      "wise"
+      [
+        "perceptive",
+        "تیزبین، باهوش"
+      ],
+      [
+        "wise",
+        "خردمند، عاقل"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "careful",
-      "thorough"
+      [
+        "careful",
+        "دقیق، با احتیاط"
+      ],
+      [
+        "thorough",
+        "کامل، دقیق"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "frank",
-      "honest"
+      [
+        "frank",
+        "رک، صریح"
+      ],
+      [
+        "honest",
+        "صادق، رک"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "observant",
-      "insightful"
+      [
+        "observant",
+        "تیزبین، دقیق"
+      ],
+      [
+        "insightful",
+        "تیزبین، ژرف‌نگر"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "initiative-taking",
-      "enterprising"
+      [
+        "initiative-taking",
+        "ابتکارعمل‌دار، پیش‌دستانه"
+      ],
+      [
+        "enterprising",
+        "ابتکارعمل‌دار، پیش‌قدم"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "open",
-      "responsive"
+      [
+        "open",
+        "پذیرا، شفاف"
+      ],
+      [
+        "responsive",
+        "پاسخگو، پذیرا"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "courteous",
-      "polite"
+      [
+        "courteous",
+        "مؤدب، با ادب"
+      ],
+      [
+        "polite",
+        "مؤدب، محترمانه"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "inventive",
-      "capable"
+      [
+        "inventive",
+        "مبتکر، خلاق"
+      ],
+      [
+        "capable",
+        "توانا، کاردان"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "reasonable",
-      "practical"
+      [
+        "reasonable",
+        "منطقی، معقول"
+      ],
+      [
+        "practical",
+        "عملی، شدنی"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "genuine",
-      "honest"
+      [
+        "genuine",
+        "اصیل، واقعی"
+      ],
+      [
+        "honest",
+        "صادق، رک"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "refined",
-      "advanced"
+      [
+        "refined",
+        "ظریف، پالایش‌یافته"
+      ],
+      [
+        "advanced",
+        "پیشرفته"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "diplomatic",
-      "discreet"
+      [
+        "diplomatic",
+        "دیپلماتیک، باتدبیر"
+      ],
+      [
+        "discreet",
+        "محتاط، باتدبیر"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "considerate",
-      "reflective"
+      [
+        "considerate",
+        "ملاحظه‌کار، باملاحظه"
+      ],
+      [
+        "reflective",
+        "متفکرانه، اندیشمندانه"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "patient",
-      "accepting"
+      [
+        "patient",
+        "صبور، بردبار"
+      ],
+      [
+        "accepting",
+        "پذیرا"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "adaptable",
-      "flexible"
+      [
+        "adaptable",
+        "انعطاف‌پذیر"
+      ],
+      [
+        "flexible",
+        "انعطاف‌پذیر، چندمنظوره"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "cautious",
-      "watchful"
+      [
+        "cautious",
+        "محتاط، با احتیاط"
+      ],
+      [
+        "watchful",
+        "مراقب، هوشیار"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "prepared",
-      "eager"
+      [
+        "prepared",
+        "آماده، مایل"
+      ],
+      [
+        "eager",
+        "مشتاق"
+      ]
     ],
     "examples": [
       {

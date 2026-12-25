@@ -5,8 +5,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "precise",
-      "correct"
+      [
+        "precise",
+        "دقیق"
+      ],
+      [
+        "correct",
+        "درست، دقیق"
+      ]
     ],
     "examples": [
       [
@@ -30,8 +36,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "obtain",
-      "gain"
+      [
+        "obtain",
+        "به دست آوردن، کسب کردن"
+      ],
+      [
+        "gain",
+        "به دست آوردن، کسب کردن"
+      ]
     ],
     "examples": [
       [
@@ -55,8 +67,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "sufficient",
-      "enough"
+      [
+        "sufficient",
+        "کافی"
+      ],
+      [
+        "enough",
+        "کافی"
+      ]
     ],
     "examples": [
       [
@@ -80,8 +98,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "modify",
-      "adapt"
+      [
+        "modify",
+        "تغییر دادن، اصلاح کردن"
+      ],
+      [
+        "adapt",
+        "سازگار کردن، منطبق کردن"
+      ]
     ],
     "examples": [
       [
@@ -105,8 +129,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "forceful",
-      "intense"
+      [
+        "forceful",
+        "قدرتمند، پرخاشگرانه"
+      ],
+      [
+        "intense",
+        "شدید"
+      ]
     ],
     "examples": [
       [
@@ -130,8 +160,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "unclear",
-      "vague"
+      [
+        "unclear",
+        "نامشخص، مبهم"
+      ],
+      [
+        "vague",
+        "مبهم، نامشخص"
+      ]
     ],
     "examples": [
       [
@@ -155,8 +191,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "expect",
-      "foresee"
+      [
+        "expect",
+        "انتظار داشتن، پیش‌بینی کردن"
+      ],
+      [
+        "foresee",
+        "پیش‌بینی کردن"
+      ]
     ],
     "examples": [
       [
@@ -180,8 +222,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "consistent",
-      "suitable"
+      [
+        "consistent",
+        "سازگار، منسجم"
+      ],
+      [
+        "suitable",
+        "مناسب، سازگار"
+      ]
     ],
     "examples": [
       [
@@ -205,8 +253,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "complete",
-      "thorough"
+      [
+        "complete",
+        "کامل کردن، انجام دادن"
+      ],
+      [
+        "thorough",
+        "کامل، دقیق"
+      ]
     ],
     "examples": [
       [
@@ -230,8 +284,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "simultaneous",
-      "parallel"
+      [
+        "simultaneous",
+        "همزمان"
+      ],
+      [
+        "parallel",
+        "موازی، همزمان"
+      ]
     ],
     "examples": [
       [
@@ -255,8 +315,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "restrict",
-      "limit"
+      [
+        "restrict",
+        "محدود کردن"
+      ],
+      [
+        "limit",
+        "محدود کردن"
+      ]
     ],
     "examples": [
       [
@@ -280,8 +346,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "disputed",
-      "debatable"
+      [
+        "disputed",
+        "مورد مناقشه، بحث‌برانگیز"
+      ],
+      [
+        "debatable",
+        "بحث‌برانگیز"
+      ]
     ],
     "examples": [
       [
@@ -305,8 +377,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "traditional",
-      "standard"
+      [
+        "traditional",
+        "سنتی، محافظه‌کارانه"
+      ],
+      [
+        "standard",
+        "استاندارد، مرسوم"
+      ]
     ],
     "examples": [
       [
@@ -330,8 +408,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "match",
-      "agree"
+      [
+        "match",
+        "مطابقت داشتن، همخوانی داشتن"
+      ],
+      [
+        "agree",
+        "مطابقت داشتن، همخوانی داشتن"
+      ]
     ],
     "examples": [
       [
@@ -355,8 +439,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "obtain",
-      "originate"
+      [
+        "obtain",
+        "به دست آوردن، کسب کردن"
+      ],
+      [
+        "originate",
+        "سرچشمه گرفتن، ناشی شدن از"
+      ]
     ],
     "examples": [
       [
@@ -380,8 +470,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "different",
-      "separate"
+      [
+        "different",
+        "متفاوت، گوناگون"
+      ],
+      [
+        "separate",
+        "جدا، متمایز"
+      ]
     ],
     "examples": [
       [
@@ -405,8 +501,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "control",
-      "prevail"
+      [
+        "control",
+        "کنترل کردن، مسلط بودن بر"
+      ],
+      [
+        "prevail",
+        "غالب شدن، مسلط شدن"
+      ]
     ],
     "examples": [
       [
@@ -430,8 +532,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "improve",
-      "strengthen"
+      [
+        "improve",
+        "بهبود بخشیدن"
+      ],
+      [
+        "strengthen",
+        "تقویت کردن"
+      ]
     ],
     "examples": [
       [
@@ -455,8 +563,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "clear",
-      "direct"
+      [
+        "clear",
+        "واضح، شفاف"
+      ],
+      [
+        "direct",
+        "صریح، مستقیم"
+      ]
     ],
     "examples": [
       [
@@ -480,8 +594,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "enable",
-      "ease"
+      [
+        "enable",
+        "امکان‌پذیر کردن، تسهیل کردن"
+      ],
+      [
+        "ease",
+        "تسکین دادن، تسهیل کردن"
+      ]
     ],
     "examples": [
       [
@@ -505,8 +625,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "vary",
-      "change"
+      [
+        "vary",
+        "متفاوت بودن، نوسان داشتن"
+      ],
+      [
+        "change",
+        "تغییر کردن، نوسان داشتن"
+      ]
     ],
     "examples": [
       [
@@ -530,8 +656,14 @@
     "level": "Batch 06",
     "pos": "noun",
     "synonyms": [
-      "structure",
-      "system"
+      [
+        "structure",
+        "ساختار، چارچوب"
+      ],
+      [
+        "system",
+        "سیستم، چارچوب"
+      ]
     ],
     "examples": [
       [
@@ -555,8 +687,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "indirect",
-      "unstated"
+      [
+        "indirect",
+        "غیرمستقیم، ضمنی"
+      ],
+      [
+        "unstated",
+        "بیان‌نشده، ضمنی"
+      ]
     ],
     "examples": [
       [
@@ -580,8 +718,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "prevent",
-      "restrain"
+      [
+        "prevent",
+        "مانع شدن، جلوگیری کردن"
+      ],
+      [
+        "restrain",
+        "مهار کردن، بازداشتن"
+      ]
     ],
     "examples": [
       [
@@ -605,8 +749,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "essential",
-      "fundamental"
+      [
+        "essential",
+        "ضروری، اساسی"
+      ],
+      [
+        "fundamental",
+        "اساسی، بنیادین"
+      ]
     ],
     "examples": [
       [
@@ -630,8 +780,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "valid",
-      "lawful"
+      [
+        "valid",
+        "معتبر، مشروع"
+      ],
+      [
+        "lawful",
+        "قانونی، مشروع"
+      ]
     ],
     "examples": [
       [
@@ -655,8 +811,14 @@
     "level": "Batch 06",
     "pos": "adverb",
     "synonyms": [
-      "however",
-      "nonetheless"
+      [
+        "however",
+        "بااین‌حال، بااین‌وجود"
+      ],
+      [
+        "nonetheless",
+        "بااین‌حال، بااین‌وجود"
+      ]
     ],
     "examples": [
       [
@@ -680,8 +842,14 @@
     "level": "Batch 06",
     "pos": "preposition",
     "synonyms": [
-      "despite",
-      "regardless of"
+      [
+        "despite",
+        "با وجود، علی‌رغم"
+      ],
+      [
+        "regardless of",
+        "صرف‌نظر از، با وجود"
+      ]
     ],
     "examples": [
       [
@@ -705,8 +873,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "continuous",
-      "tenacious"
+      [
+        "continuous",
+        "پیوسته، متوالی"
+      ],
+      [
+        "tenacious",
+        "پیگیر، مصمم"
+      ]
     ],
     "examples": [
       [
@@ -730,8 +904,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "exact",
-      "accurate"
+      [
+        "exact",
+        "دقیق"
+      ],
+      [
+        "accurate",
+        "دقیق"
+      ]
     ],
     "examples": [
       [
@@ -755,8 +935,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "initial",
-      "introductory"
+      [
+        "initial",
+        "اولیه، مقدماتی"
+      ],
+      [
+        "introductory",
+        "مقدماتی"
+      ]
     ],
     "examples": [
       [
@@ -780,8 +966,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "deep",
-      "far-reaching"
+      [
+        "deep",
+        "عمیق"
+      ],
+      [
+        "far-reaching",
+        "گسترده، عمیق"
+      ]
     ],
     "examples": [
       [
@@ -805,8 +997,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "keep",
-      "preserve"
+      [
+        "keep",
+        "نگه داشتن، حفظ کردن"
+      ],
+      [
+        "preserve",
+        "حفظ کردن"
+      ]
     ],
     "examples": [
       [
@@ -830,8 +1028,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "resilient",
-      "strong"
+      [
+        "resilient",
+        "تاب‌آور، مقاوم"
+      ],
+      [
+        "strong",
+        "قوی، نیرومند"
+      ]
     ],
     "examples": [
       [
@@ -855,8 +1059,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "following",
-      "later"
+      [
+        "following",
+        "بعدی، پس از آن"
+      ],
+      [
+        "later",
+        "بعدی، پس از آن"
+      ]
     ],
     "examples": [
       [
@@ -880,8 +1090,14 @@
     "level": "Batch 06",
     "pos": "verb",
     "synonyms": [
-      "undervalue",
-      "minimize"
+      [
+        "undervalue",
+        "دست‌کم گرفتن، بی‌ارزش جلوه دادن"
+      ],
+      [
+        "minimize",
+        "کم‌اهمیت جلوه دادن، دست‌کم گرفتن"
+      ]
     ],
     "examples": [
       [
@@ -905,8 +1121,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "adaptable",
-      "flexible"
+      [
+        "adaptable",
+        "انعطاف‌پذیر"
+      ],
+      [
+        "flexible",
+        "انعطاف‌پذیر، چندمنظوره"
+      ]
     ],
     "examples": [
       [
@@ -930,8 +1152,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "short-term",
-      "provisional"
+      [
+        "short-term",
+        "کوتاه‌مدت، موقت"
+      ],
+      [
+        "provisional",
+        "موقت، آزمایشی"
+      ]
     ],
     "examples": [
       [
@@ -955,8 +1183,14 @@
     "level": "Batch 06",
     "pos": "adjective",
     "synonyms": [
-      "important",
-      "substantial"
+      [
+        "important",
+        "مهم، حیاتی"
+      ],
+      [
+        "substantial",
+        "قابل‌توجه، چشمگیر"
+      ]
     ],
     "examples": [
       [

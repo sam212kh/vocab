@@ -7,8 +7,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "unclear",
-      "equivocal"
+      [
+        "unclear",
+        "نامشخص، مبهم"
+      ],
+      [
+        "equivocal",
+        "دوپهلو، مبهم"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "persuasive",
-      "powerful"
+      [
+        "persuasive",
+        "متقاعدکننده"
+      ],
+      [
+        "powerful",
+        "قدرتمند، تأثیرگذار"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "complete",
-      "thorough"
+      [
+        "complete",
+        "کامل کردن، انجام دادن"
+      ],
+      [
+        "thorough",
+        "کامل، دقیق"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "substantial",
-      "significant"
+      [
+        "substantial",
+        "قابل‌توجه، چشمگیر"
+      ],
+      [
+        "significant",
+        "قابل‌توجه، مهم"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "disputed",
-      "contentious"
+      [
+        "disputed",
+        "مورد مناقشه، بحث‌برانگیز"
+      ],
+      [
+        "contentious",
+        "بحث‌برانگیز، جنجالی"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "traditional",
-      "customary"
+      [
+        "traditional",
+        "سنتی، محافظه‌کارانه"
+      ],
+      [
+        "customary",
+        "متداول، مرسوم"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "vital",
-      "critical"
+      [
+        "vital",
+        "حیاتی، ضروری"
+      ],
+      [
+        "critical",
+        "حیاتی، بسیار مهم"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "challenging",
-      "arduous"
+      [
+        "challenging",
+        "چالش‌برانگیز، دشوار"
+      ],
+      [
+        "arduous",
+        "سخت، طاقت‌فرسا"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "tactful",
-      "prudent"
+      [
+        "tactful",
+        "باتدبیر، دیپلماتیک"
+      ],
+      [
+        "prudent",
+        "محتاط، عاقلانه"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "varied",
-      "different"
+      [
+        "varied",
+        "متنوع، گوناگون"
+      ],
+      [
+        "different",
+        "متفاوت، گوناگون"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "detailed",
-      "complex"
+      [
+        "detailed",
+        "مفصل، جزئی"
+      ],
+      [
+        "complex",
+        "پیچیده"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "outstanding",
-      "remarkable"
+      [
+        "outstanding",
+        "برجسته، استثنایی"
+      ],
+      [
+        "remarkable",
+        "قابل‌توجه، چشمگیر"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "clear",
-      "direct"
+      [
+        "clear",
+        "واضح، شفاف"
+      ],
+      [
+        "direct",
+        "صریح، مستقیم"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "adaptable",
-      "versatile"
+      [
+        "adaptable",
+        "انعطاف‌پذیر"
+      ],
+      [
+        "versatile",
+        "چندمنظوره، انعطاف‌پذیر"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "basic",
-      "essential"
+      [
+        "basic",
+        "پایه‌ای، بنیادی"
+      ],
+      [
+        "essential",
+        "ضروری، اساسی"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "sincere",
-      "authentic"
+      [
+        "sincere",
+        "صادقانه، بی‌ریا"
+      ],
+      [
+        "authentic",
+        "اصیل، واقعی"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "slow",
-      "progressive"
+      [
+        "slow",
+        "آهسته، تدریجی"
+      ],
+      [
+        "progressive",
+        "تدریجی، پیش‌رونده"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "unavoidable",
-      "certain"
+      [
+        "unavoidable",
+        "اجتناب‌ناپذیر"
+      ],
+      [
+        "certain",
+        "حتمی، اجتناب‌ناپذیر"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "powerful",
-      "significant"
+      [
+        "powerful",
+        "قدرتمند، تأثیرگذار"
+      ],
+      [
+        "significant",
+        "قابل‌توجه، مهم"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "original",
-      "creative"
+      [
+        "original",
+        "اصیل، نوآورانه"
+      ],
+      [
+        "creative",
+        "خلاق، نوآورانه"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "deliberate",
-      "purposeful"
+      [
+        "deliberate",
+        "عمدی، آگاهانه"
+      ],
+      [
+        "purposeful",
+        "هدفمند، عمدی"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "rational",
-      "reasonable"
+      [
+        "rational",
+        "عقلانی، منطقی"
+      ],
+      [
+        "reasonable",
+        "منطقی، معقول"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "remarkable",
-      "significant"
+      [
+        "remarkable",
+        "قابل‌توجه، چشمگیر"
+      ],
+      [
+        "significant",
+        "قابل‌توجه، مهم"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "impartial",
-      "unbiased"
+      [
+        "impartial",
+        "بی‌طرف، عینی"
+      ],
+      [
+        "unbiased",
+        "بی‌طرف، عینی"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "determined",
-      "tenacious"
+      [
+        "determined",
+        "مصمم، پیگیر"
+      ],
+      [
+        "tenacious",
+        "پیگیر، مصمم"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "useful",
-      "realistic"
+      [
+        "useful",
+        "مفید"
+      ],
+      [
+        "realistic",
+        "واقع‌بینانه، عملی"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "exact",
-      "accurate"
+      [
+        "exact",
+        "دقیق"
+      ],
+      [
+        "accurate",
+        "دقیق"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "pertinent",
-      "applicable"
+      [
+        "pertinent",
+        "مرتبط، مربوط"
+      ],
+      [
+        "applicable",
+        "قابل‌اجرا، مرتبط"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "considerable",
-      "significant"
+      [
+        "considerable",
+        "قابل‌توجه، چشمگیر"
+      ],
+      [
+        "significant",
+        "قابل‌توجه، مهم"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "comprehensive",
-      "careful"
+      [
+        "comprehensive",
+        "جامع، کامل"
+      ],
+      [
+        "careful",
+        "دقیق، با احتیاط"
+      ]
     ],
     "examples": [
       {

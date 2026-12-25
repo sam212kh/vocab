@@ -5,8 +5,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "adapt to",
-      "fit"
+      [
+        "adapt to",
+        "سازگار شدن با"
+      ],
+      [
+        "fit",
+        "جا دادن، متناسب کردن"
+      ]
     ],
     "examples": [
       [
@@ -30,8 +36,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "support",
-      "promote"
+      [
+        "support",
+        "حمایت کردن، پشتیبانی کردن"
+      ],
+      [
+        "promote",
+        "ترویج کردن، طرفداری کردن"
+      ]
     ],
     "examples": [
       [
@@ -55,8 +67,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "random",
-      "unreasoned"
+      [
+        "random",
+        "تصادفی، دلبخواهی"
+      ],
+      [
+        "unreasoned",
+        "بدون استدلال، دلبخواهی"
+      ]
     ],
     "examples": [
       [
@@ -80,8 +98,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "stop",
-      "end"
+      [
+        "stop",
+        "متوقف کردن"
+      ],
+      [
+        "end",
+        "پایان دادن، متوقف کردن"
+      ]
     ],
     "examples": [
       [
@@ -105,8 +129,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "consistent",
-      "logical"
+      [
+        "consistent",
+        "سازگار، منسجم"
+      ],
+      [
+        "logical",
+        "منطقی، منسجم"
+      ]
     ],
     "examples": [
       [
@@ -130,8 +160,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "convincing",
-      "persuasive"
+      [
+        "convincing",
+        "متقاعدکننده، قانع‌کننده"
+      ],
+      [
+        "persuasive",
+        "متقاعدکننده"
+      ]
     ],
     "examples": [
       [
@@ -155,8 +191,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "consider",
-      "reflect on"
+      [
+        "consider",
+        "در نظر گرفتن، تأمل کردن"
+      ],
+      [
+        "reflect on",
+        "تأمل کردن در، اندیشیدن به"
+      ]
     ],
     "examples": [
       [
@@ -180,8 +222,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "conflict with",
-      "deny"
+      [
+        "conflict with",
+        "در تضاد بودن با"
+      ],
+      [
+        "deny",
+        "انکار کردن"
+      ]
     ],
     "examples": [
       [
@@ -205,8 +253,14 @@
     "level": "Batch 07",
     "pos": "noun",
     "synonyms": [
-      "equivalent",
-      "peer"
+      [
+        "equivalent",
+        "معادل، همتا"
+      ],
+      [
+        "peer",
+        "همتا، همکار"
+      ]
     ],
     "examples": [
       [
@@ -230,8 +284,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "worsen",
-      "decline"
+      [
+        "worsen",
+        "بدتر شدن"
+      ],
+      [
+        "decline",
+        "رو به زوال رفتن، افت کردن"
+      ]
     ],
     "examples": [
       [
@@ -255,8 +315,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "reduce",
-      "decrease"
+      [
+        "reduce",
+        "کاهش دادن"
+      ],
+      [
+        "decrease",
+        "کاهش دادن، کاهش یافتن"
+      ]
     ],
     "examples": [
       [
@@ -280,8 +346,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "reveal",
-      "divulge"
+      [
+        "reveal",
+        "آشکار کردن، فاش کردن"
+      ],
+      [
+        "divulge",
+        "افشا کردن"
+      ]
     ],
     "examples": [
       [
@@ -305,8 +377,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "separate",
-      "distinct"
+      [
+        "separate",
+        "جدا، متمایز"
+      ],
+      [
+        "distinct",
+        "متمایز، جدا"
+      ]
     ],
     "examples": [
       [
@@ -330,8 +408,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "remove",
-      "eradicate"
+      [
+        "remove",
+        "حذف کردن، برداشتن"
+      ],
+      [
+        "eradicate",
+        "ریشه‌کن کردن، حذف کردن"
+      ]
     ],
     "examples": [
       [
@@ -355,8 +439,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "observational",
-      "evidence-based"
+      [
+        "observational",
+        "مبتنی بر مشاهده، تجربی"
+      ],
+      [
+        "evidence-based",
+        "مبتنی بر شواهد، تجربی"
+      ]
     ],
     "examples": [
       [
@@ -380,8 +470,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "surpass",
-      "outstrip"
+      [
+        "surpass",
+        "فراتر رفتن از، پیشی گرفتن از"
+      ],
+      [
+        "outstrip",
+        "پیشی گرفتن از، فراتر رفتن از"
+      ]
     ],
     "examples": [
       [
@@ -405,8 +501,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "viable",
-      "practical"
+      [
+        "viable",
+        "عملی، شدنی"
+      ],
+      [
+        "practical",
+        "عملی، شدنی"
+      ]
     ],
     "examples": [
       [
@@ -430,8 +532,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "intrinsic",
-      "built-in"
+      [
+        "intrinsic",
+        "ذاتی، درونی"
+      ],
+      [
+        "built-in",
+        "ذاتی، درونی"
+      ]
     ],
     "examples": [
       [
@@ -455,8 +563,14 @@
     "level": "Batch 07",
     "pos": "noun",
     "synonyms": [
-      "wholeness",
-      "honesty"
+      [
+        "wholeness",
+        "یکپارچگی، تمامیت"
+      ],
+      [
+        "honesty",
+        "صداقت، درستی"
+      ]
     ],
     "examples": [
       [
@@ -480,8 +594,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "interfere",
-      "step in"
+      [
+        "interfere",
+        "دخالت کردن، مداخله کردن"
+      ],
+      [
+        "step in",
+        "مداخله کردن، دخالت کردن"
+      ]
     ],
     "examples": [
       [
@@ -505,8 +625,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "required",
-      "compulsory"
+      [
+        "required",
+        "الزامی، اجباری"
+      ],
+      [
+        "compulsory",
+        "اجباری، الزامی"
+      ]
     ],
     "examples": [
       [
@@ -530,8 +656,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "alleviate",
-      "reduce"
+      [
+        "alleviate",
+        "تسکین دادن، کاهش دادن"
+      ],
+      [
+        "reduce",
+        "کاهش دادن"
+      ]
     ],
     "examples": [
       [
@@ -555,8 +687,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "insignificant",
-      "minimal"
+      [
+        "insignificant",
+        "ناچیز، بی‌اهمیت"
+      ],
+      [
+        "minimal",
+        "حداقلی، ناچیز"
+      ]
     ],
     "examples": [
       [
@@ -580,8 +718,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "outdated",
-      "outmoded"
+      [
+        "outdated",
+        "منسوخ، قدیمی"
+      ],
+      [
+        "outmoded",
+        "منسوخ، ازمدافتاده"
+      ]
     ],
     "examples": [
       [
@@ -605,8 +749,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "widespread",
-      "common"
+      [
+        "widespread",
+        "گسترده، فراگیر"
+      ],
+      [
+        "common",
+        "رایج، متداول"
+      ]
     ],
     "examples": [
       [
@@ -630,8 +780,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "forbid",
-      "ban"
+      [
+        "forbid",
+        "ممنوع کردن"
+      ],
+      [
+        "ban",
+        "ممنوع کردن"
+      ]
     ],
     "examples": [
       [
@@ -655,8 +811,14 @@
     "level": "Batch 07",
     "pos": "noun",
     "synonyms": [
-      "hesitation",
-      "unwillingness"
+      [
+        "hesitation",
+        "تردید، بی‌میلی"
+      ],
+      [
+        "unwillingness",
+        "بی‌میلی"
+      ]
     ],
     "examples": [
       [
@@ -680,8 +842,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "continuous",
-      "tenacious"
+      [
+        "continuous",
+        "پیوسته، متوالی"
+      ],
+      [
+        "tenacious",
+        "پیگیر، مصمم"
+      ]
     ],
     "examples": [
       [
@@ -705,8 +873,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "concurrent",
-      "synchronous"
+      [
+        "concurrent",
+        "همزمان"
+      ],
+      [
+        "synchronous",
+        "همزمان"
+      ]
     ],
     "examples": [
       [
@@ -730,8 +904,14 @@
     "level": "Batch 07",
     "pos": "adverb",
     "synonyms": [
-      "only",
-      "exclusively"
+      [
+        "only",
+        "فقط، صرفاً"
+      ],
+      [
+        "exclusively",
+        "منحصراً، صرفاً"
+      ]
     ],
     "examples": [
       [
@@ -755,8 +935,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "define",
-      "state"
+      [
+        "define",
+        "تعریف کردن، مشخص کردن"
+      ],
+      [
+        "state",
+        "بیان کردن، اظهار کردن"
+      ]
     ],
     "examples": [
       [
@@ -780,8 +966,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "end",
-      "stop"
+      [
+        "end",
+        "پایان دادن، متوقف کردن"
+      ],
+      [
+        "stop",
+        "متوقف کردن"
+      ]
     ],
     "examples": [
       [
@@ -805,8 +997,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "unparalleled",
-      "novel"
+      [
+        "unparalleled",
+        "بی‌نظیر، بی‌سابقه"
+      ],
+      [
+        "novel",
+        "نو، بی‌سابقه"
+      ]
     ],
     "examples": [
       [
@@ -830,8 +1028,14 @@
     "level": "Batch 07",
     "pos": "adjective",
     "synonyms": [
-      "adaptable",
-      "flexible"
+      [
+        "adaptable",
+        "انعطاف‌پذیر"
+      ],
+      [
+        "flexible",
+        "انعطاف‌پذیر، چندمنظوره"
+      ]
     ],
     "examples": [
       [
@@ -855,8 +1059,14 @@
     "level": "Batch 07",
     "pos": "conjunction",
     "synonyms": [
-      "by which",
-      "through which"
+      [
+        "by which",
+        "که به‌وسیلهٔ آن"
+      ],
+      [
+        "through which",
+        "که از طریق آن"
+      ]
     ],
     "examples": [
       [
@@ -880,8 +1090,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "endure",
-      "resist"
+      [
+        "endure",
+        "تحمل کردن، دوام آوردن"
+      ],
+      [
+        "resist",
+        "مقاومت کردن"
+      ]
     ],
     "examples": [
       [
@@ -905,8 +1121,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "produce",
-      "generate"
+      [
+        "produce",
+        "تولید کردن، ایجاد کردن"
+      ],
+      [
+        "generate",
+        "تولید کردن، ایجاد کردن"
+      ]
     ],
     "examples": [
       [
@@ -930,8 +1152,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "verify",
-      "check"
+      [
+        "verify",
+        "تأیید کردن، اعتبارسنجی کردن"
+      ],
+      [
+        "check",
+        "بررسی کردن، تأیید کردن"
+      ]
     ],
     "examples": [
       [
@@ -955,8 +1183,14 @@
     "level": "Batch 07",
     "pos": "verb",
     "synonyms": [
-      "remove",
-      "retreat"
+      [
+        "remove",
+        "حذف کردن، برداشتن"
+      ],
+      [
+        "retreat",
+        "عقب‌نشینی کردن"
+      ]
     ],
     "examples": [
       [

@@ -5,8 +5,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "assign",
-      "distribute"
+      [
+        "assign",
+        "اختصاص دادن، تخصیص دادن"
+      ],
+      [
+        "distribute",
+        "توزیع کردن، تخصیص دادن"
+      ]
     ],
     "examples": [
       [
@@ -30,8 +36,14 @@
     "level": "Batch 05",
     "pos": "noun",
     "synonyms": [
-      "option",
-      "substitute"
+      [
+        "option",
+        "گزینه، جایگزین"
+      ],
+      [
+        "substitute",
+        "جایگزین"
+      ]
     ],
     "examples": [
       [
@@ -55,8 +67,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "yearly",
-      "per-year"
+      [
+        "yearly",
+        "سالانه"
+      ],
+      [
+        "per-year",
+        "سالانه"
+      ]
     ],
     "examples": [
       [
@@ -80,8 +98,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "obvious",
-      "evident"
+      [
+        "obvious",
+        "واضح، آشکار"
+      ],
+      [
+        "evident",
+        "آشکار، واضح"
+      ]
     ],
     "examples": [
       [
@@ -105,8 +129,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "occur",
-      "emerge"
+      [
+        "occur",
+        "رخ دادن، پیش آمدن"
+      ],
+      [
+        "emerge",
+        "پدیدار شدن، پیش آمدن"
+      ]
     ],
     "examples": [
       [
@@ -130,8 +160,14 @@
     "level": "Batch 05",
     "pos": "noun",
     "synonyms": [
-      "feature",
-      "element"
+      [
+        "feature",
+        "ویژگی، جنبه"
+      ],
+      [
+        "element",
+        "عنصر، جنبه"
+      ]
     ],
     "examples": [
       [
@@ -155,8 +191,14 @@
     "level": "Batch 05",
     "pos": "noun",
     "synonyms": [
-      "belief",
-      "presumption"
+      [
+        "belief",
+        "باور، فرض"
+      ],
+      [
+        "presumption",
+        "فرض، گمان"
+      ]
     ],
     "examples": [
       [
@@ -180,8 +222,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "try",
-      "effort"
+      [
+        "try",
+        "تلاش کردن"
+      ],
+      [
+        "effort",
+        "تلاش، کوشش"
+      ]
     ],
     "examples": [
       [
@@ -205,8 +253,14 @@
     "level": "Batch 05",
     "pos": "noun",
     "synonyms": [
-      "ability",
-      "volume"
+      [
+        "ability",
+        "توانایی"
+      ],
+      [
+        "volume",
+        "حجم، ظرفیت"
+      ]
     ],
     "examples": [
       [
@@ -230,8 +284,14 @@
     "level": "Batch 05",
     "pos": "noun",
     "synonyms": [
-      "condition",
-      "situation"
+      [
+        "condition",
+        "شرایط، وضعیت"
+      ],
+      [
+        "situation",
+        "وضعیت، موقعیت"
+      ]
     ],
     "examples": [
       [
@@ -255,8 +315,14 @@
     "level": "Batch 05",
     "pos": "noun",
     "synonyms": [
-      "explanation",
-      "elucidation"
+      [
+        "explanation",
+        "توضیح، روشن‌سازی"
+      ],
+      [
+        "elucidation",
+        "توضیح، روشنگری"
+      ]
     ],
     "examples": [
       [
@@ -280,8 +346,14 @@
     "level": "Batch 05",
     "pos": "noun",
     "synonyms": [
-      "result",
-      "outcome"
+      [
+        "result",
+        "نتیجه، پیامد"
+      ],
+      [
+        "outcome",
+        "نتیجه، پیامد"
+      ]
     ],
     "examples": [
       [
@@ -305,8 +377,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "substantial",
-      "significant"
+      [
+        "substantial",
+        "قابل‌توجه، چشمگیر"
+      ],
+      [
+        "significant",
+        "قابل‌توجه، مهم"
+      ]
     ],
     "examples": [
       [
@@ -330,8 +408,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "use",
-      "expend"
+      [
+        "use",
+        "استفاده کردن، مصرف کردن"
+      ],
+      [
+        "expend",
+        "مصرف کردن، صرف کردن"
+      ]
     ],
     "examples": [
       [
@@ -355,8 +439,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "assist",
-      "add"
+      [
+        "assist",
+        "کمک کردن، یاری کردن"
+      ],
+      [
+        "add",
+        "افزودن، مشارکت کردن"
+      ]
     ],
     "examples": [
       [
@@ -380,8 +470,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "organize",
-      "align"
+      [
+        "organize",
+        "سازماندهی کردن، هماهنگ کردن"
+      ],
+      [
+        "align",
+        "هماهنگ کردن، مطابقت دادن"
+      ]
     ],
     "examples": [
       [
@@ -405,8 +501,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "critical",
-      "vital"
+      [
+        "critical",
+        "حیاتی، بسیار مهم"
+      ],
+      [
+        "vital",
+        "حیاتی، ضروری"
+      ]
     ],
     "examples": [
       [
@@ -430,8 +532,14 @@
     "level": "Batch 05",
     "pos": "preposition",
     "synonyms": [
-      "regardless of",
-      "in spite of"
+      [
+        "regardless of",
+        "صرف‌نظر از، با وجود"
+      ],
+      [
+        "in spite of",
+        "با وجود، علی‌رغم"
+      ]
     ],
     "examples": [
       [
@@ -455,8 +563,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "identify",
-      "discover"
+      [
+        "identify",
+        "شناسایی کردن، تشخیص دادن"
+      ],
+      [
+        "discover",
+        "کشف کردن، تشخیص دادن"
+      ]
     ],
     "examples": [
       [
@@ -480,8 +594,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "establish",
-      "decide"
+      [
+        "establish",
+        "اثبات کردن، مشخص کردن"
+      ],
+      [
+        "decide",
+        "تصمیم گرفتن، مشخص کردن"
+      ]
     ],
     "examples": [
       [
@@ -505,8 +625,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "varied",
-      "different"
+      [
+        "varied",
+        "متنوع، گوناگون"
+      ],
+      [
+        "different",
+        "متفاوت، گوناگون"
+      ]
     ],
     "examples": [
       [
@@ -530,8 +656,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "allow",
-      "facilitate"
+      [
+        "allow",
+        "اجازه دادن، امکان‌پذیر کردن"
+      ],
+      [
+        "facilitate",
+        "تسهیل کردن، امکان‌پذیر کردن"
+      ]
     ],
     "examples": [
       [
@@ -555,8 +687,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "face",
-      "experience"
+      [
+        "face",
+        "مواجه شدن با، روبه‌رو شدن با"
+      ],
+      [
+        "experience",
+        "تجربه کردن"
+      ]
     ],
     "examples": [
       [
@@ -580,8 +718,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "equal",
-      "comparable"
+      [
+        "equal",
+        "برابر، معادل"
+      ],
+      [
+        "comparable",
+        "قابل‌مقایسه، معادل"
+      ]
     ],
     "examples": [
       [
@@ -605,8 +749,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "create",
-      "set up"
+      [
+        "create",
+        "ایجاد کردن، به وجود آوردن"
+      ],
+      [
+        "set up",
+        "تأسیس کردن، برپا کردن"
+      ]
     ],
     "examples": [
       [
@@ -630,8 +780,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "approximate",
-      "assess"
+      [
+        "approximate",
+        "تقریبی، تخمینی"
+      ],
+      [
+        "assess",
+        "ارزیابی کردن، برآورد کردن"
+      ]
     ],
     "examples": [
       [
@@ -655,8 +811,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "subject",
-      "reveal"
+      [
+        "subject",
+        "در معرض قرار دادن"
+      ],
+      [
+        "reveal",
+        "آشکار کردن، فاش کردن"
+      ]
     ],
     "examples": [
       [
@@ -680,8 +842,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "produce",
-      "create"
+      [
+        "produce",
+        "تولید کردن، ایجاد کردن"
+      ],
+      [
+        "create",
+        "ایجاد کردن، به وجود آوردن"
+      ]
     ],
     "examples": [
       [
@@ -705,8 +873,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "unavoidable",
-      "certain"
+      [
+        "unavoidable",
+        "اجتناب‌ناپذیر"
+      ],
+      [
+        "certain",
+        "حتمی، اجتناب‌ناپذیر"
+      ]
     ],
     "examples": [
       [
@@ -730,8 +904,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "defend",
-      "validate"
+      [
+        "defend",
+        "دفاع کردن، توجیه کردن"
+      ],
+      [
+        "validate",
+        "تأیید کردن، اعتبارسنجی کردن"
+      ]
     ],
     "examples": [
       [
@@ -755,8 +935,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "alter",
-      "adjust"
+      [
+        "alter",
+        "تغییر دادن"
+      ],
+      [
+        "adjust",
+        "تنظیم کردن، سازگار کردن"
+      ]
     ],
     "examples": [
       [
@@ -780,8 +966,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "acquire",
-      "get"
+      [
+        "acquire",
+        "به دست آوردن، کسب کردن"
+      ],
+      [
+        "get",
+        "به دست آوردن"
+      ]
     ],
     "examples": [
       [
@@ -805,8 +997,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "happen",
-      "take place"
+      [
+        "happen",
+        "اتفاق افتادن، رخ دادن"
+      ],
+      [
+        "take place",
+        "رخ دادن، اتفاق افتادن"
+      ]
     ],
     "examples": [
       [
@@ -830,8 +1028,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "possible",
-      "prospective"
+      [
+        "possible",
+        "ممکن، بالقوه"
+      ],
+      [
+        "prospective",
+        "احتمالی، بالقوه"
+      ]
     ],
     "examples": [
       [
@@ -855,8 +1059,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "pertinent",
-      "germane"
+      [
+        "pertinent",
+        "مرتبط، مربوط"
+      ],
+      [
+        "germane",
+        "مرتبط، مربوط"
+      ]
     ],
     "examples": [
       [
@@ -880,8 +1090,14 @@
     "level": "Batch 05",
     "pos": "adjective",
     "synonyms": [
-      "considerable",
-      "significant"
+      [
+        "considerable",
+        "قابل‌توجه، چشمگیر"
+      ],
+      [
+        "significant",
+        "قابل‌توجه، مهم"
+      ]
     ],
     "examples": [
       [
@@ -905,8 +1121,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "change",
-      "convert"
+      [
+        "change",
+        "تغییر کردن، نوسان داشتن"
+      ],
+      [
+        "convert",
+        "تبدیل کردن"
+      ]
     ],
     "examples": [
       [
@@ -930,8 +1152,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "use",
-      "employ"
+      [
+        "use",
+        "استفاده کردن، مصرف کردن"
+      ],
+      [
+        "employ",
+        "به کار بردن، استفاده کردن"
+      ]
     ],
     "examples": [
       [
@@ -955,8 +1183,14 @@
     "level": "Batch 05",
     "pos": "verb",
     "synonyms": [
-      "confirm",
-      "check"
+      [
+        "confirm",
+        "تأیید کردن"
+      ],
+      [
+        "check",
+        "بررسی کردن، تأیید کردن"
+      ]
     ],
     "examples": [
       [

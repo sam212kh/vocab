@@ -7,8 +7,14 @@
     "level": "Upper-Intermediate",
     "pos": "verb",
     "synonyms": [
-      "refrain",
-      "avoid"
+      [
+        "refrain",
+        "خودداری کردن، پرهیز کردن"
+      ],
+      [
+        "avoid",
+        "اجتناب کردن، پرهیز کردن"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Upper-Intermediate",
     "pos": "verb",
     "synonyms": [
-      "improve",
-      "alleviate"
+      [
+        "improve",
+        "بهبود بخشیدن"
+      ],
+      [
+        "alleviate",
+        "تسکین دادن، کاهش دادن"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "unusual",
-      "atypical"
+      [
+        "unusual",
+        "غیرعادی، نامتعارف"
+      ],
+      [
+        "atypical",
+        "غیرعادی، نابهنجار"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "hostile",
-      "aggressive"
+      [
+        "hostile",
+        "خصمانه، متخاصم"
+      ],
+      [
+        "aggressive",
+        "پرخاشگر، ستیزه‌جو"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "cautious",
-      "prudent"
+      [
+        "cautious",
+        "محتاط، با احتیاط"
+      ],
+      [
+        "prudent",
+        "محتاط، عاقلانه"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Upper-Intermediate",
     "pos": "noun",
     "synonyms": [
-      "puzzle",
-      "riddle"
+      [
+        "puzzle",
+        "معما"
+      ],
+      [
+        "riddle",
+        "معما، چیستان"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Upper-Intermediate",
     "pos": "verb",
     "synonyms": [
-      "confirm",
-      "support"
+      [
+        "confirm",
+        "تأیید کردن"
+      ],
+      [
+        "support",
+        "حمایت کردن، پشتیبانی کردن"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Upper-Intermediate",
     "pos": "noun",
     "synonyms": [
-      "respect",
-      "regard"
+      [
+        "respect",
+        "احترام"
+      ],
+      [
+        "regard",
+        "احترام، توجه"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Upper-Intermediate",
     "pos": "verb",
     "synonyms": [
-      "outline",
-      "define"
+      [
+        "outline",
+        "ترسیم کردن، طرح کلی دادن"
+      ],
+      [
+        "define",
+        "تعریف کردن، مشخص کردن"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "outrageous",
-      "shocking"
+      [
+        "outrageous",
+        "وحشتناک، فاحش"
+      ],
+      [
+        "shocking",
+        "تکان‌دهنده، فاحش"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "ambiguous",
-      "uncertain"
+      [
+        "ambiguous",
+        "مبهم، دوپهلو"
+      ],
+      [
+        "uncertain",
+        "نامطمئن، مردد"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "meticulous",
-      "demanding"
+      [
+        "meticulous",
+        "دقیق، موشکاف"
+      ],
+      [
+        "demanding",
+        "سخت‌گیر، پرتوقع"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "fortunate",
-      "lucky"
+      [
+        "fortunate",
+        "خوش‌شانس، بخت‌یار"
+      ],
+      [
+        "lucky",
+        "خوش‌شانس، بخت‌یار"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "pretentious",
-      "extravagant"
+      [
+        "pretentious",
+        "متظاهر، پرافاده"
+      ],
+      [
+        "extravagant",
+        "پرزرق‌وبرق، گزاف"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "accidental",
-      "unintentional"
+      [
+        "accidental",
+        "تصادفی، سهوی"
+      ],
+      [
+        "unintentional",
+        "غیرعمدی، سهوی"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "tireless",
-      "persistent"
+      [
+        "tireless",
+        "خستگی‌ناپذیر"
+      ],
+      [
+        "persistent",
+        "پیگیر، خستگی‌ناپذیر"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "unyielding",
-      "inflexible"
+      [
+        "unyielding",
+        "سرسخت، انعطاف‌ناپذیر"
+      ],
+      [
+        "inflexible",
+        "انعطاف‌ناپذیر، سرسخت"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "terse",
-      "brief"
+      [
+        "terse",
+        "کوتاه و مختصر"
+      ],
+      [
+        "brief",
+        "مختصر، کوتاه"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "generous",
-      "noble"
+      [
+        "generous",
+        "سخاوتمند، بزرگ‌منش"
+      ],
+      [
+        "noble",
+        "شریف، بزرگ‌منش"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "volatile",
-      "changeable"
+      [
+        "volatile",
+        "بی‌ثبات، ناپایدار"
+      ],
+      [
+        "changeable",
+        "بی‌ثبات، دمدمی‌مزاج"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Upper-Intermediate",
     "pos": "verb",
     "synonyms": [
-      "lessen",
-      "reduce"
+      [
+        "lessen",
+        "کاهش دادن"
+      ],
+      [
+        "reduce",
+        "کاهش دادن"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Upper-Intermediate",
     "pos": "verb",
     "synonyms": [
-      "confuse",
-      "obscure"
+      [
+        "confuse",
+        "گیج کردن، مبهم کردن"
+      ],
+      [
+        "obscure",
+        "مبهم کردن، تاریک کردن"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "apparent",
-      "supposed"
+      [
+        "apparent",
+        "ظاهری، به‌ظاهر"
+      ],
+      [
+        "supposed",
+        "ظاهراً چنین، فرضی"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "cursory",
-      "superficial"
+      [
+        "cursory",
+        "سرسری، گذرا"
+      ],
+      [
+        "superficial",
+        "سطحی، ظاهری"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "typical",
-      "classic"
+      [
+        "typical",
+        "معمول، نمونهٔ کامل"
+      ],
+      [
+        "classic",
+        "کلاسیک، نمونهٔ کامل"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "stubborn",
-      "uncooperative"
+      [
+        "stubborn",
+        "لجوج، یک‌دنده"
+      ],
+      [
+        "uncooperative",
+        "ناهمکار، سرسخت"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "wise",
-      "shrewd"
+      [
+        "wise",
+        "خردمند، عاقل"
+      ],
+      [
+        "shrewd",
+        "زیرک، باهوش"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "persistent",
-      "determined"
+      [
+        "persistent",
+        "پیگیر، خستگی‌ناپذیر"
+      ],
+      [
+        "determined",
+        "مصمم، پیگیر"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "widespread",
-      "omnipresent"
+      [
+        "widespread",
+        "گسترده، فراگیر"
+      ],
+      [
+        "omnipresent",
+        "همه‌جاحاضر، فراگیر"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "loud",
-      "vehement"
+      [
+        "loud",
+        "بلند، پرسروصدا"
+      ],
+      [
+        "vehement",
+        "پرشور، پرسروصدا"
+      ]
     ],
     "examples": [
       {

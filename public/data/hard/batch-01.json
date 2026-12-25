@@ -7,8 +7,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "plentiful",
-      "ample"
+      [
+        "plentiful",
+        "فراوان"
+      ],
+      [
+        "ample",
+        "فراوان، کافی و زیاد"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "correct",
-      "exact"
+      [
+        "correct",
+        "درست، دقیق"
+      ],
+      [
+        "exact",
+        "دقیق"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "sufficient",
-      "acceptable"
+      [
+        "sufficient",
+        "کافی"
+      ],
+      [
+        "acceptable",
+        "قابل‌قبول"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "commendable",
-      "praiseworthy"
+      [
+        "commendable",
+        "ستودنی، قابل‌تحسین"
+      ],
+      [
+        "praiseworthy",
+        "ستودنی، قابل‌تحسین"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "evident",
-      "obvious"
+      [
+        "evident",
+        "آشکار، واضح"
+      ],
+      [
+        "obvious",
+        "واضح، آشکار"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "suitable",
-      "proper"
+      [
+        "suitable",
+        "مناسب، سازگار"
+      ],
+      [
+        "proper",
+        "مناسب، درست"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "confident",
-      "firm"
+      [
+        "confident",
+        "مطمئن، قاطع"
+      ],
+      [
+        "firm",
+        "قاطع، استوار"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "observant",
-      "careful"
+      [
+        "observant",
+        "تیزبین، دقیق"
+      ],
+      [
+        "careful",
+        "دقیق، با احتیاط"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "genuine",
-      "real"
+      [
+        "genuine",
+        "اصیل، واقعی"
+      ],
+      [
+        "real",
+        "واقعی، اصیل"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "helpful",
-      "useful"
+      [
+        "helpful",
+        "مفید، سازنده"
+      ],
+      [
+        "useful",
+        "مفید"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "able",
-      "competent"
+      [
+        "able",
+        "توانا، قادر"
+      ],
+      [
+        "competent",
+        "توانا، کارآمد"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "careful",
-      "wary"
+      [
+        "careful",
+        "دقیق، با احتیاط"
+      ],
+      [
+        "wary",
+        "محتاط، مراقب"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "capable",
-      "qualified"
+      [
+        "capable",
+        "توانا، کاردان"
+      ],
+      [
+        "qualified",
+        "واجد شرایط، صلاحیت‌دار"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "thoughtful",
-      "kind"
+      [
+        "thoughtful",
+        "بافکر، ملاحظه‌کار"
+      ],
+      [
+        "kind",
+        "مهربان، دلسوز"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "steady",
-      "reliable"
+      [
+        "steady",
+        "پایدار، ثابت"
+      ],
+      [
+        "reliable",
+        "قابل‌اعتماد، معتبر"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "helpful",
-      "productive"
+      [
+        "helpful",
+        "مفید، سازنده"
+      ],
+      [
+        "productive",
+        "مولد، کارآمد"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "persuasive",
-      "credible"
+      [
+        "persuasive",
+        "متقاعدکننده"
+      ],
+      [
+        "credible",
+        "قابل‌باور، معتبر"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "polite",
-      "respectful"
+      [
+        "polite",
+        "مؤدب، محترمانه"
+      ],
+      [
+        "respectful",
+        "محترمانه، مؤدب"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "believable",
-      "reliable"
+      [
+        "believable",
+        "باورپذیر، قابل‌قبول"
+      ],
+      [
+        "reliable",
+        "قابل‌اعتماد، معتبر"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "firm",
-      "conclusive"
+      [
+        "firm",
+        "قاطع، استوار"
+      ],
+      [
+        "conclusive",
+        "قطعی، قاطع"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "intentional",
-      "careful"
+      [
+        "intentional",
+        "عمدی، آگاهانه"
+      ],
+      [
+        "careful",
+        "دقیق، با احتیاط"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "reliable",
-      "trustworthy"
+      [
+        "reliable",
+        "قابل‌اعتماد، معتبر"
+      ],
+      [
+        "trustworthy",
+        "قابل‌اعتماد"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "wanted",
-      "preferable"
+      [
+        "wanted",
+        "مطلوب، خواستنی"
+      ],
+      [
+        "preferable",
+        "ترجیحی، مطلوب‌تر"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "hardworking",
-      "conscientious"
+      [
+        "hardworking",
+        "سخت‌کوش، پرتلاش"
+      ],
+      [
+        "conscientious",
+        "وظیفه‌شناس، پرتلاش"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "different",
-      "separate"
+      [
+        "different",
+        "متفاوت، گوناگون"
+      ],
+      [
+        "separate",
+        "جدا، متمایز"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "successful",
-      "productive"
+      [
+        "successful",
+        "موفق، مؤثر"
+      ],
+      [
+        "productive",
+        "مولد، کارآمد"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "productive",
-      "competent"
+      [
+        "productive",
+        "مولد، کارآمد"
+      ],
+      [
+        "competent",
+        "توانا، کارآمد"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "qualified",
-      "entitled"
+      [
+        "qualified",
+        "واجد شرایط، صلاحیت‌دار"
+      ],
+      [
+        "entitled",
+        "مستحق، واجد شرایط"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "eager",
-      "keen"
+      [
+        "eager",
+        "مشتاق"
+      ],
+      [
+        "keen",
+        "مشتاق، علاقه‌مند"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Upper-Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "necessary",
-      "vital"
+      [
+        "necessary",
+        "ضروری"
+      ],
+      [
+        "vital",
+        "حیاتی، ضروری"
+      ]
     ],
     "examples": [
       {
