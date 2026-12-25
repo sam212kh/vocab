@@ -7,8 +7,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "doubtful",
-      "questionable"
+      [
+        "doubtful",
+        "مشکوک"
+      ],
+      [
+        "questionable",
+        "جای تردید دارنده"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "deceit",
-      "deception"
+      [
+        "deceit",
+        "فریبکاری"
+      ],
+      [
+        "deception",
+        "نیرنگ"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "varied",
-      "selective"
+      [
+        "varied",
+        "متنوع"
+      ],
+      [
+        "selective",
+        "گزیده و انتخابی"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "effective",
-      "potent"
+      [
+        "effective",
+        "مؤثر"
+      ],
+      [
+        "potent",
+        "کارآمد و قوی"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "outrageous",
-      "flagrant"
+      [
+        "outrageous",
+        "زشت و افراطی"
+      ],
+      [
+        "flagrant",
+        "آشکار و شرم‌آور"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "evoke",
-      "draw out"
+      [
+        "evoke",
+        "برانگیختن"
+      ],
+      [
+        "draw out",
+        "بیرون کشیدن"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "evasive",
-      "slippery"
+      [
+        "evasive",
+        "طفره‌رو"
+      ],
+      [
+        "slippery",
+        "دستنیافتنی"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "decorate",
-      "ornament"
+      [
+        "decorate",
+        "تزیین کردن"
+      ],
+      [
+        "ornament",
+        "آراستن"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "distinguished",
-      "renowned"
+      [
+        "distinguished",
+        "برجسته"
+      ],
+      [
+        "renowned",
+        "مشهور"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "experimental",
-      "observational"
+      [
+        "experimental",
+        "آزمایشی"
+      ],
+      [
+        "observational",
+        "مبتنی بر مشاهده"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "mystery",
-      "puzzle"
+      [
+        "mystery",
+        "راز"
+      ],
+      [
+        "puzzle",
+        "معما"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "hostility",
-      "animosity"
+      [
+        "hostility",
+        "خصومت"
+      ],
+      [
+        "animosity",
+        "کینه‌توزی"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "fleeting",
-      "temporary"
+      [
+        "fleeting",
+        "زودگذر"
+      ],
+      [
+        "temporary",
+        "موقت"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "composure",
-      "calmness"
+      [
+        "composure",
+        "خونسردی"
+      ],
+      [
+        "calmness",
+        "آرامش"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "hedge",
-      "prevaricate"
+      [
+        "hedge",
+        "طفره رفتن"
+      ],
+      [
+        "prevaricate",
+        "واقعیت را پوشاندن"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "learned",
-      "scholarly"
+      [
+        "learned",
+        "دانش‌اندوخته"
+      ],
+      [
+        "scholarly",
+        "فرهیخته"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "arcane",
-      "specialized"
+      [
+        "arcane",
+        "رمزآلود"
+      ],
+      [
+        "specialized",
+        "تخصصی و ویژه"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "show",
-      "demonstrate"
+      [
+        "show",
+        "نشان دادن"
+      ],
+      [
+        "demonstrate",
+        "به نمایش گذاشتن"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "worsen",
-      "aggravate"
+      [
+        "worsen",
+        "بدتر کردن"
+      ],
+      [
+        "aggravate",
+        "تشدید کردن"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "absolve",
-      "acquit"
+      [
+        "absolve",
+        "تبرئه کردن"
+      ],
+      [
+        "acquit",
+        "بی‌گناه اعلام کردن"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "practical",
-      "convenient"
+      [
+        "practical",
+        "عملی"
+      ],
+      [
+        "convenient",
+        "مقتضی و به‌صرفه"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "praise",
-      "glorify"
+      [
+        "praise",
+        "ستودن"
+      ],
+      [
+        "glorify",
+        "تمجید کردن"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "flawed",
-      "unsound"
+      [
+        "flawed",
+        "دارای ایراد منطقی"
+      ],
+      [
+        "unsound",
+        "نادرست و بی‌پایه"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "meticulous",
-      "fussy"
+      [
+        "meticulous",
+        "دقیق و موشکاف"
+      ],
+      [
+        "fussy",
+        "سخت‌پسند"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "passionate",
-      "ardent"
+      [
+        "passionate",
+        "پرشور"
+      ],
+      [
+        "ardent",
+        "آتشین"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "blatant",
-      "glaring"
+      [
+        "blatant",
+        "آشکار"
+      ],
+      [
+        "glaring",
+        "چشمگیر و واضح"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "vary",
-      "oscillate"
+      [
+        "vary",
+        "نوسان کردن"
+      ],
+      [
+        "oscillate",
+        "نوسان داشتن"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "refrain",
-      "abstain"
+      [
+        "refrain",
+        "خودداری کردن"
+      ],
+      [
+        "abstain",
+        "پرهیز کردن"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "fortunate",
-      "lucky"
+      [
+        "fortunate",
+        "خوش‌اقبال"
+      ],
+      [
+        "lucky",
+        "شانسی"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "trivial",
-      "silly"
+      [
+        "trivial",
+        "بی‌اهمیت"
+      ],
+      [
+        "silly",
+        "سبک‌سرانه"
+      ]
     ],
     "examples": [
       {

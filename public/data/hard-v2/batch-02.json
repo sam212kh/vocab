@@ -7,8 +7,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "remorse",
-      "regret"
+      [
+        "remorse",
+        "پشیمانی"
+      ],
+      [
+        "regret",
+        "افسوس"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "admit",
-      "acknowledge"
+      [
+        "admit",
+        "اعتراف کردن"
+      ],
+      [
+        "acknowledge",
+        "پذیرفتن"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "fire",
-      "blaze"
+      [
+        "fire",
+        "آتش"
+      ],
+      [
+        "blaze",
+        "آتش‌سوزی بزرگ"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "speculation",
-      "supposition"
+      [
+        "speculation",
+        "حدس و گمان"
+      ],
+      [
+        "supposition",
+        "فرض"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "dutiful",
-      "diligent"
+      [
+        "dutiful",
+        "وظیفه‌شناس"
+      ],
+      [
+        "diligent",
+        "کوشا"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "scornful",
-      "disdainful"
+      [
+        "scornful",
+        "تحقیرآمیز"
+      ],
+      [
+        "disdainful",
+        "کم‌توجه و تحقیرکننده"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "dispute",
-      "argument"
+      [
+        "dispute",
+        "اختلاف نظر"
+      ],
+      [
+        "argument",
+        "جدل"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "remorseful",
-      "repentant"
+      [
+        "remorseful",
+        "پشیمان"
+      ],
+      [
+        "repentant",
+        "توبه‌کار"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "abundant",
-      "plentiful"
+      [
+        "abundant",
+        "فراوان"
+      ],
+      [
+        "plentiful",
+        "بسیار و فراوان"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "confirm",
-      "verify"
+      [
+        "confirm",
+        "تأیید کردن"
+      ],
+      [
+        "verify",
+        "راستی‌آزمایی کردن"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "mysterious",
-      "enigmatic"
+      [
+        "mysterious",
+        "مرموز"
+      ],
+      [
+        "enigmatic",
+        "معماگونه"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "hasty",
-      "superficial"
+      [
+        "hasty",
+        "شتاب‌زده"
+      ],
+      [
+        "superficial",
+        "سطحی"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "intimidate",
-      "discourage"
+      [
+        "intimidate",
+        "مرعوب کردن"
+      ],
+      [
+        "discourage",
+        "دلسرد کردن"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "weaken",
-      "enfeeble"
+      [
+        "weaken",
+        "ضعیف کردن"
+      ],
+      [
+        "enfeeble",
+        "ناتوان کردن"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "propriety",
-      "etiquette"
+      [
+        "propriety",
+        "نزاکت"
+      ],
+      [
+        "etiquette",
+        "آداب معاشرت"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "condemn",
-      "denounce"
+      [
+        "condemn",
+        "محکوم کردن"
+      ],
+      [
+        "denounce",
+        "افشا و محکوم کردن"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "respect",
-      "regard"
+      [
+        "respect",
+        "احترام"
+      ],
+      [
+        "regard",
+        "ارج و احترام"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "harmful",
-      "damaging"
+      [
+        "harmful",
+        "مضر"
+      ],
+      [
+        "damaging",
+        "زیان‌آور"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "agitator",
-      "rabble-rouser"
+      [
+        "agitator",
+        "آشوبگر سیاسی"
+      ],
+      [
+        "rabble-rouser",
+        "عوام‌فریب"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "mock",
-      "ridicule"
+      [
+        "mock",
+        "مسخره کردن"
+      ],
+      [
+        "ridicule",
+        "به ریشخند گرفتن"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "hopeless",
-      "dejected"
+      [
+        "hopeless",
+        "ناامید"
+      ],
+      [
+        "dejected",
+        "دلسرد و افسرده"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "instructive",
-      "educational"
+      [
+        "instructive",
+        "آموزنده"
+      ],
+      [
+        "educational",
+        "آموزشی"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "shy",
-      "hesitant"
+      [
+        "shy",
+        "خجالتی"
+      ],
+      [
+        "hesitant",
+        "مردد"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "deviate",
-      "wander"
+      [
+        "deviate",
+        "منحرف شدن"
+      ],
+      [
+        "wander",
+        "پرسه زدن در موضوع"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "industrious",
-      "hardworking"
+      [
+        "industrious",
+        "سخت‌کوش"
+      ],
+      [
+        "hardworking",
+        "زحمت‌کش"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "perceptive",
-      "astute"
+      [
+        "perceptive",
+        "تیزبین"
+      ],
+      [
+        "astute",
+        "زیرک"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "scorn",
-      "contempt"
+      [
+        "scorn",
+        "تحقیر"
+      ],
+      [
+        "contempt",
+        "خوارشماری"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "belittle",
-      "denigrate"
+      [
+        "belittle",
+        "کوچک شمردن"
+      ],
+      [
+        "denigrate",
+        "بدنام کردن"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "spread",
-      "circulate"
+      [
+        "spread",
+        "گسترش دادن"
+      ],
+      [
+        "circulate",
+        "پخش کردن"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "rigid",
-      "doctrinaire"
+      [
+        "rigid",
+        "جزم‌اندیش و انعطاف‌ناپذیر"
+      ],
+      [
+        "doctrinaire",
+        "متعصب به عقیده"
+      ]
     ],
     "examples": [
       {

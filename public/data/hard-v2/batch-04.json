@@ -7,8 +7,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "talkative",
-      "loquacious"
+      [
+        "talkative",
+        "پرحرف"
+      ],
+      [
+        "loquacious",
+        "وراج"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "sociable",
-      "outgoing"
+      [
+        "sociable",
+        "اجتماعی"
+      ],
+      [
+        "outgoing",
+        "برون‌گرا"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "cunning",
-      "deceit"
+      [
+        "cunning",
+        "زیرکی فریبکارانه"
+      ],
+      [
+        "deceit",
+        "فریب"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "clichéd",
-      "stale"
+      [
+        "clichéd",
+        "کلیشه‌ای"
+      ],
+      [
+        "stale",
+        "کهنه و بی‌روح"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "tirade",
-      "diatribe"
+      [
+        "tirade",
+        "سخنرانی تند و طولانی"
+      ],
+      [
+        "diatribe",
+        "انتقاد تند و پیاپی"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "careless",
-      "inattentive"
+      [
+        "careless",
+        "بی‌احتیاط"
+      ],
+      [
+        "inattentive",
+        "بی‌توجه"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "nonconformist",
-      "rebel"
+      [
+        "nonconformist",
+        "ناهمنوا با سنت"
+      ],
+      [
+        "rebel",
+        "شورشی"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "peculiar",
-      "individual"
+      [
+        "peculiar",
+        "خاص و غیرمعمول"
+      ],
+      [
+        "individual",
+        "منحصر به فرد"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unchangeable",
-      "fixed"
+      [
+        "unchangeable",
+        "تغییرناپذیر"
+      ],
+      [
+        "fixed",
+        "ثابت"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "neutral",
-      "unbiased"
+      [
+        "neutral",
+        "بی‌طرف"
+      ],
+      [
+        "unbiased",
+        "فاقد جانبداری"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "poor",
-      "penniless"
+      [
+        "poor",
+        "فقیر"
+      ],
+      [
+        "penniless",
+        "بی‌پول"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "domineering",
-      "commanding"
+      [
+        "domineering",
+        "مستبدانه"
+      ],
+      [
+        "commanding",
+        "آمرانه"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "insolent",
-      "rude"
+      [
+        "insolent",
+        "گستاخ"
+      ],
+      [
+        "rude",
+        "بی‌ادب"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unyielding",
-      "relentless"
+      [
+        "unyielding",
+        "سرسخت و آشتی‌ناپذیر"
+      ],
+      [
+        "relentless",
+        "بی‌امان"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unspoken",
-      "indirect"
+      [
+        "unspoken",
+        "ناگفته"
+      ],
+      [
+        "indirect",
+        "غیرمستقیم"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "accidental",
-      "unintentional"
+      [
+        "accidental",
+        "تصادفی"
+      ],
+      [
+        "unintentional",
+        "غیرعمدی"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "inflammatory",
-      "provocative"
+      [
+        "inflammatory",
+        "تحریک‌کننده"
+      ],
+      [
+        "provocative",
+        "آتش‌افروز و تحریک‌آمیز"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "sharp",
-      "penetrating"
+      [
+        "sharp",
+        "تیزهوشانه"
+      ],
+      [
+        "penetrating",
+        "ژرف و نافذ"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "incompatible",
-      "inconsistent"
+      [
+        "incompatible",
+        "ناهمخوان"
+      ],
+      [
+        "inconsistent",
+        "ناهماهنگ"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "tireless",
-      "untiring"
+      [
+        "tireless",
+        "خستگی‌ناپذیر"
+      ],
+      [
+        "untiring",
+        "بی‌وقفه"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "outraged",
-      "resentful"
+      [
+        "outraged",
+        "خشمگین از بی‌عدالتی"
+      ],
+      [
+        "resentful",
+        "دلخور و کینه‌توز"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "lazy",
-      "sluggish"
+      [
+        "lazy",
+        "تنبل"
+      ],
+      [
+        "sluggish",
+        "کاهل"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "indescribable",
-      "inexpressible"
+      [
+        "indescribable",
+        "وصف‌ناپذیر"
+      ],
+      [
+        "inexpressible",
+        "بیان‌ناپذیر"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unerring",
-      "flawless"
+      [
+        "unerring",
+        "خطاناپذیر"
+      ],
+      [
+        "flawless",
+        "بی‌نقص"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "intrinsic",
-      "innate"
+      [
+        "intrinsic",
+        "ذاتی"
+      ],
+      [
+        "innate",
+        "فطری"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "hostile",
-      "adverse"
+      [
+        "hostile",
+        "خصمانه"
+      ],
+      [
+        "adverse",
+        "نامساعد و زیان‌آور"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "treacherous",
-      "stealthy"
+      [
+        "treacherous",
+        "موذیانه"
+      ],
+      [
+        "stealthy",
+        "پنهانی و خزنده"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "dull",
-      "bland"
+      [
+        "dull",
+        "بی‌مزه"
+      ],
+      [
+        "bland",
+        "بی‌روح و یکنواخت"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "impudent",
-      "disrespectful"
+      [
+        "impudent",
+        "گستاخ"
+      ],
+      [
+        "disrespectful",
+        "بی‌احترام"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "fearless",
-      "bold"
+      [
+        "fearless",
+        "بی‌باک"
+      ],
+      [
+        "bold",
+        "نترس"
+      ]
     ],
     "examples": [
       {

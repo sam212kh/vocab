@@ -7,8 +7,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "apparent",
-      "supposed"
+      [
+        "apparent",
+        "ظاهری"
+      ],
+      [
+        "supposed",
+        "فرضی"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "exclude",
-      "shun"
+      [
+        "exclude",
+        "طرد کردن"
+      ],
+      [
+        "shun",
+        "کنار گذاشتن و دوری کردن"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "model",
-      "pattern"
+      [
+        "model",
+        "الگو"
+      ],
+      [
+        "pattern",
+        "چارچوب"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "contradiction",
-      "puzzle"
+      [
+        "contradiction",
+        "تناقض"
+      ],
+      [
+        "puzzle",
+        "معما"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "ideal",
-      "model"
+      [
+        "ideal",
+        "الگوی کامل"
+      ],
+      [
+        "model",
+        "سرمشق"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "stingy",
-      "miserly"
+      [
+        "stingy",
+        "خسیس"
+      ],
+      [
+        "miserly",
+        "تنگ‌نظر در خرج"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "fussy",
-      "academic"
+      [
+        "fussy",
+        "ایرادگیر در جزئیات"
+      ],
+      [
+        "academic",
+        "کتابی و خشک"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "inclination",
-      "preference"
+      [
+        "inclination",
+        "تمایل"
+      ],
+      [
+        "preference",
+        "ترجیح"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "cursory",
-      "mechanical"
+      [
+        "cursory",
+        "سرسری"
+      ],
+      [
+        "mechanical",
+        "ماشین‌وار و بی‌روح"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "harmful",
-      "destructive"
+      [
+        "harmful",
+        "مضر"
+      ],
+      [
+        "destructive",
+        "مخرب"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "astute",
-      "perceptive"
+      [
+        "astute",
+        "زیرک"
+      ],
+      [
+        "perceptive",
+        "تیزبین"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "relevant",
-      "applicable"
+      [
+        "relevant",
+        "مرتبط"
+      ],
+      [
+        "applicable",
+        "قابل‌اجرا"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "widespread",
-      "prevalent"
+      [
+        "widespread",
+        "فراگیر"
+      ],
+      [
+        "prevalent",
+        "رایج"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "calm",
-      "stoical"
+      [
+        "calm",
+        "خونسرد"
+      ],
+      [
+        "stoical",
+        "بی‌تفاوت و صبور"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "appease",
-      "soothe"
+      [
+        "appease",
+        "آرام کردن"
+      ],
+      [
+        "soothe",
+        "تسکین دادن"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "credible",
-      "believable"
+      [
+        "credible",
+        "قابل‌باور"
+      ],
+      [
+        "believable",
+        "باورپذیر"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "abundance",
-      "excess"
+      [
+        "abundance",
+        "فراوانی"
+      ],
+      [
+        "excess",
+        "زیاده‌روی"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "practical",
-      "realistic"
+      [
+        "practical",
+        "عملگرا"
+      ],
+      [
+        "realistic",
+        "واقع‌بینانه"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "advanced",
-      "mature"
+      [
+        "advanced",
+        "زودرس و پیشرفته"
+      ],
+      [
+        "mature",
+        "زودبالغ"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "dilemma",
-      "plight"
+      [
+        "dilemma",
+        "دوراهی دشوار"
+      ],
+      [
+        "plight",
+        "وضعیت ناگوار"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "prevent",
-      "rule out"
+      [
+        "prevent",
+        "مانع شدن"
+      ],
+      [
+        "rule out",
+        "منتفی کردن"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "absurd",
-      "ridiculous"
+      [
+        "absurd",
+        "مسخره"
+      ],
+      [
+        "ridiculous",
+        "پوچ"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "arrogant",
-      "overconfident"
+      [
+        "arrogant",
+        "گستاخ و خودخواه"
+      ],
+      [
+        "overconfident",
+        "بیش از حد مطمئن به خود"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "wasteful",
-      "extravagant"
+      [
+        "wasteful",
+        "ولخرج"
+      ],
+      [
+        "extravagant",
+        "اسراف‌کار"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "productive",
-      "fertile"
+      [
+        "productive",
+        "پرکار و پرمحصول"
+      ],
+      [
+        "fertile",
+        "بارور"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "advocate",
-      "supporter"
+      [
+        "advocate",
+        "طرفدار"
+      ],
+      [
+        "supporter",
+        "حامی"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "dull",
-      "ordinary"
+      [
+        "dull",
+        "کسل‌کننده"
+      ],
+      [
+        "ordinary",
+        "معمولی و بی‌روح"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "narrow-minded",
-      "parochial"
+      [
+        "narrow-minded",
+        "تنگ‌نظر"
+      ],
+      [
+        "parochial",
+        "محدود به دیدگاه محلی"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "wise",
-      "cautious"
+      [
+        "wise",
+        "عاقلانه"
+      ],
+      [
+        "cautious",
+        "محتاطانه"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "aggressive",
-      "combative"
+      [
+        "aggressive",
+        "ستیزه‌جو"
+      ],
+      [
+        "combative",
+        "آماده نزاع"
+      ]
     ],
     "examples": [
       {

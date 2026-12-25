@@ -7,8 +7,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "audacity",
-      "boldness"
+      [
+        "audacity",
+        "گستاخی بی‌پروا"
+      ],
+      [
+        "boldness",
+        "جسارت"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "persistent",
-      "resolute"
+      [
+        "persistent",
+        "پیگیر"
+      ],
+      [
+        "resolute",
+        "مصمم"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "diatribe",
-      "rant"
+      [
+        "diatribe",
+        "انتقاد تند و طولانی"
+      ],
+      [
+        "rant",
+        "دادوفریاد"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "sluggish",
-      "lethargic"
+      [
+        "sluggish",
+        "کرخت"
+      ],
+      [
+        "lethargic",
+        "بی‌حال"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "temporary",
-      "fleeting"
+      [
+        "temporary",
+        "موقت"
+      ],
+      [
+        "fleeting",
+        "زودگذر"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "apprehension",
-      "fear"
+      [
+        "apprehension",
+        "دلهره"
+      ],
+      [
+        "fear",
+        "ترس"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "aggressive",
-      "belligerent"
+      [
+        "aggressive",
+        "ستیزه‌جو"
+      ],
+      [
+        "belligerent",
+        "پرخاشگر"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "omnipresent",
-      "pervasive"
+      [
+        "omnipresent",
+        "همه‌جاحاضر"
+      ],
+      [
+        "pervasive",
+        "فراگیر"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "modest",
-      "humble"
+      [
+        "modest",
+        "متواضع"
+      ],
+      [
+        "humble",
+        "فروتن"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "incomprehensible",
-      "mysterious"
+      [
+        "incomprehensible",
+        "غیرقابل‌درک"
+      ],
+      [
+        "mysterious",
+        "رازآلود"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unambiguous",
-      "definite"
+      [
+        "unambiguous",
+        "بدون ابهام"
+      ],
+      [
+        "definite",
+        "قطعی"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unparalleled",
-      "novel"
+      [
+        "unparalleled",
+        "بی‌مانند"
+      ],
+      [
+        "novel",
+        "بی‌سابقه و تازه"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "oily",
-      "ingratiating"
+      [
+        "oily",
+        "چاپلوسانه و تصنعی"
+      ],
+      [
+        "ingratiating",
+        "خودشیرین"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "indefensible",
-      "unsustainable"
+      [
+        "indefensible",
+        "غیرقابل دفاع"
+      ],
+      [
+        "unsustainable",
+        "غیرقابل‌تداوم"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "seize",
-      "appropriate"
+      [
+        "seize",
+        "غصب کردن"
+      ],
+      [
+        "appropriate",
+        "تصاحب کردن"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "waver",
-      "hesitate"
+      [
+        "waver",
+        "مردد بودن"
+      ],
+      [
+        "hesitate",
+        "تردید کردن"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "revere",
-      "honor"
+      [
+        "revere",
+        "تکریم کردن"
+      ],
+      [
+        "honor",
+        "گرامی داشتن"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "wordy",
-      "long-winded"
+      [
+        "wordy",
+        "پرحرف در نوشتار"
+      ],
+      [
+        "long-winded",
+        "طولانی و خسته‌کننده"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "indirect",
-      "secondhand"
+      [
+        "indirect",
+        "غیرمستقیم"
+      ],
+      [
+        "secondhand",
+        "دست‌دوم و از طریق دیگران"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "exonerate",
-      "clear"
+      [
+        "exonerate",
+        "تبرئه کردن"
+      ],
+      [
+        "clear",
+        "پاک کردن از اتهام"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "poisonous",
-      "hostile"
+      [
+        "poisonous",
+        "سمی"
+      ],
+      [
+        "hostile",
+        "خصمانه و شدید"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "caustic",
-      "bitter"
+      [
+        "caustic",
+        "گزنده"
+      ],
+      [
+        "bitter",
+        "تلخ"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "loud",
-      "clamorous"
+      [
+        "loud",
+        "پرسروصدا"
+      ],
+      [
+        "clamorous",
+        "جنجالی"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "reckless",
-      "unrestrained"
+      [
+        "reckless",
+        "بی‌پروا"
+      ],
+      [
+        "unrestrained",
+        "بی‌بندوبار"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "cautious",
-      "watchful"
+      [
+        "cautious",
+        "محتاط"
+      ],
+      [
+        "watchful",
+        "هوشیار"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "capricious",
-      "fanciful"
+      [
+        "capricious",
+        "هوس‌آلود"
+      ],
+      [
+        "fanciful",
+        "خیال‌پردازانه"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "yearning",
-      "melancholic"
+      [
+        "yearning",
+        "حسرت‌آلود"
+      ],
+      [
+        "melancholic",
+        "اندوهگین"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "fervent",
-      "passionate"
+      [
+        "fervent",
+        "پرشور"
+      ],
+      [
+        "passionate",
+        "مشتاقانه"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "fanaticism",
-      "extremism"
+      [
+        "fanaticism",
+        "تعصب افراطی"
+      ],
+      [
+        "extremism",
+        "افراط‌گرایی"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "peak",
-      "summit"
+      [
+        "peak",
+        "اوج"
+      ],
+      [
+        "summit",
+        "قله"
+      ]
     ],
     "examples": [
       {

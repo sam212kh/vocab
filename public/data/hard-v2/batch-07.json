@@ -7,8 +7,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "predicament",
-      "muddle"
+      [
+        "predicament",
+        "وضعیت دشوار"
+      ],
+      [
+        "muddle",
+        "آشفتگی"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "suppress",
-      "calm"
+      [
+        "suppress",
+        "سرکوب کردن"
+      ],
+      [
+        "calm",
+        "فرونشاندن"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "complaining",
-      "whiny"
+      [
+        "complaining",
+        "شاکی"
+      ],
+      [
+        "whiny",
+        "غرغرو"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "archetypal",
-      "classic"
+      [
+        "archetypal",
+        "نمونه اصیل و کامل"
+      ],
+      [
+        "classic",
+        "کلاسیک و تمام‌عیار"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "defiant",
-      "uncooperative"
+      [
+        "defiant",
+        "سرکش"
+      ],
+      [
+        "uncooperative",
+        "ناهمکار"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "solitary",
-      "withdrawn"
+      [
+        "solitary",
+        "گوشه‌گیر"
+      ],
+      [
+        "withdrawn",
+        "منزوی"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "formidable",
-      "daunting"
+      [
+        "formidable",
+        "مهیب و قدرتمند"
+      ],
+      [
+        "daunting",
+        "ترسناک و دلهره‌آور"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unruly",
-      "stubborn"
+      [
+        "unruly",
+        "سرکش و رام‌نشدنی"
+      ],
+      [
+        "stubborn",
+        "لجوج"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "demote",
-      "downgrade"
+      [
+        "demote",
+        "تنزل دادن"
+      ],
+      [
+        "downgrade",
+        "رده پایین‌تر بردن"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "negligent",
-      "careless"
+      [
+        "negligent",
+        "سهل‌انگار"
+      ],
+      [
+        "careless",
+        "بی‌دقت"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "blameworthy",
-      "shameful"
+      [
+        "blameworthy",
+        "سرزنش‌پذیر"
+      ],
+      [
+        "shameful",
+        "شرم‌آور"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "scoundrel",
-      "degenerate"
+      [
+        "scoundrel",
+        "آدم رذل"
+      ],
+      [
+        "degenerate",
+        "فاسد و منحط"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "reject",
-      "disown"
+      [
+        "reject",
+        "رد کردن"
+      ],
+      [
+        "disown",
+        "از خود راندن و نپذیرفتن"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "revoke",
-      "cancel"
+      [
+        "revoke",
+        "لغو کردن"
+      ],
+      [
+        "cancel",
+        "باطل کردن"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "reserved",
-      "uncommunicative"
+      [
+        "reserved",
+        "کم‌حرف"
+      ],
+      [
+        "uncommunicative",
+        "کم‌ارتباط"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "respectful",
-      "devout"
+      [
+        "respectful",
+        "محترمانه"
+      ],
+      [
+        "devout",
+        "متدین و فروتن"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "oratorical",
-      "figurative"
+      [
+        "oratorical",
+        "خطابی"
+      ],
+      [
+        "figurative",
+        "مجازی"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "wise",
-      "shrewd"
+      [
+        "wise",
+        "دانا"
+      ],
+      [
+        "shrewd",
+        "زیرک"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "prominent",
-      "notable"
+      [
+        "prominent",
+        "برجسته"
+      ],
+      [
+        "notable",
+        "قابل‌توجه"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "self-righteous",
-      "hypocritical"
+      [
+        "self-righteous",
+        "خودپسند در تقوا"
+      ],
+      [
+        "hypocritical",
+        "ریاکار"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "conscientious",
-      "meticulous"
+      [
+        "conscientious",
+        "باوجدان"
+      ],
+      [
+        "meticulous",
+        "موشکاف"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "false",
-      "counterfeit"
+      [
+        "false",
+        "جعلی"
+      ],
+      [
+        "counterfeit",
+        "تقلبی"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "sedate",
-      "sober"
+      [
+        "sedate",
+        "آرام و متین"
+      ],
+      [
+        "sober",
+        "رزین و موقر"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "loyal",
-      "steadfast"
+      [
+        "loyal",
+        "وفادار"
+      ],
+      [
+        "steadfast",
+        "ثابت‌قدم"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "strict",
-      "rigorous"
+      [
+        "strict",
+        "سخت‌گیرانه"
+      ],
+      [
+        "rigorous",
+        "دقیق و بی‌اغماض"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "conquer",
-      "dominate"
+      [
+        "conquer",
+        "مطیع و تابع کردن"
+      ],
+      [
+        "dominate",
+        "تحت سلطه درآوردن"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "haughty",
-      "condescending"
+      [
+        "haughty",
+        "متکبرانه"
+      ],
+      [
+        "condescending",
+        "از بالا نگاه‌کننده"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "secret",
-      "stealthy"
+      [
+        "secret",
+        "پنهانی"
+      ],
+      [
+        "stealthy",
+        "مخفیانه"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "reserved",
-      "quiet"
+      [
+        "reserved",
+        "کم‌حرف"
+      ],
+      [
+        "quiet",
+        "ساکت"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "equivalent",
-      "equal"
+      [
+        "equivalent",
+        "معادل"
+      ],
+      [
+        "equal",
+        "برابر"
+      ]
     ],
     "examples": [
       {

@@ -7,8 +7,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "anomaly",
-      "deviation"
+      [
+        "anomaly",
+        "ناهنجاری"
+      ],
+      [
+        "deviation",
+        "انحراف"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "detest",
-      "loathe"
+      [
+        "detest",
+        "به‌شدت متنفر بودن از"
+      ],
+      [
+        "loathe",
+        "نفرت داشتن از"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "miserable",
-      "degraded"
+      [
+        "miserable",
+        "بدبخت و رقت‌انگیز"
+      ],
+      [
+        "degraded",
+        "تنزل‌یافته و خوار"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "obscure",
-      "arcane"
+      [
+        "obscure",
+        "مبهم"
+      ],
+      [
+        "arcane",
+        "رمزآلود و نامفهوم"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "comply",
-      "consent"
+      [
+        "comply",
+        "اطاعت کردن"
+      ],
+      [
+        "consent",
+        "رضایت دادن"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "bitter",
-      "hostile"
+      [
+        "bitter",
+        "تلخ"
+      ],
+      [
+        "hostile",
+        "خصمانه"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unyielding",
-      "inflexible"
+      [
+        "unyielding",
+        "سرسخت و تسلیم‌ناپذیر"
+      ],
+      [
+        "inflexible",
+        "انعطاف‌ناپذیر"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "rebuke",
-      "reprimand"
+      [
+        "rebuke",
+        "توبیخ کردن"
+      ],
+      [
+        "reprimand",
+        "تنبیه لفظی کردن"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "artistic",
-      "beautiful"
+      [
+        "artistic",
+        "هنری"
+      ],
+      [
+        "beautiful",
+        "زیبا"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "friendly",
-      "cordial"
+      [
+        "friendly",
+        "دوستانه"
+      ],
+      [
+        "cordial",
+        "صمیمی"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "eagerness",
-      "readiness"
+      [
+        "eagerness",
+        "اشتیاق"
+      ],
+      [
+        "readiness",
+        "آمادگی"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "uncertain",
-      "conflicted"
+      [
+        "uncertain",
+        "نامطمئن"
+      ],
+      [
+        "conflicted",
+        "دچار تعارض درونی"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "outdated",
-      "out-of-place"
+      [
+        "outdated",
+        "منسوخ و قدیمی"
+      ],
+      [
+        "out-of-place",
+        "نامتناسب با زمان"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "provoke",
-      "alienate"
+      [
+        "provoke",
+        "تحریک کردن"
+      ],
+      [
+        "alienate",
+        "بیگانه و دور کردن"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "indifferent",
-      "unconcerned"
+      [
+        "indifferent",
+        "بی‌تفاوت"
+      ],
+      [
+        "unconcerned",
+        "بی‌اعتنا"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "passionate",
-      "fervent"
+      [
+        "passionate",
+        "پرشور"
+      ],
+      [
+        "fervent",
+        "آتشین و پرحرارت"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "diligent",
-      "industrious"
+      [
+        "diligent",
+        "کوشا"
+      ],
+      [
+        "industrious",
+        "سخت‌کوش"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "bold",
-      "daring"
+      [
+        "bold",
+        "جسورانه"
+      ],
+      [
+        "daring",
+        "بی‌باکانه"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "severe",
-      "plain"
+      [
+        "severe",
+        "سخت‌گیرانه"
+      ],
+      [
+        "plain",
+        "ساده و بی‌پیرایه"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "dislike",
-      "antipathy"
+      [
+        "dislike",
+        "ناخوشایندی"
+      ],
+      [
+        "antipathy",
+        "نفرت و بیزاری"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "hostile",
-      "aggressive"
+      [
+        "hostile",
+        "خصمانه"
+      ],
+      [
+        "aggressive",
+        "پرخاشگر"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "kind",
-      "charitable"
+      [
+        "kind",
+        "مهربان"
+      ],
+      [
+        "charitable",
+        "نیکوکار"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "strengthen",
-      "support"
+      [
+        "strengthen",
+        "تقویت کردن"
+      ],
+      [
+        "support",
+        "حمایت کردن"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "bold",
-      "shameless"
+      [
+        "bold",
+        "گستاخانه"
+      ],
+      [
+        "shameless",
+        "بی‌شرمانه"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "conciseness",
-      "shortness"
+      [
+        "conciseness",
+        "ایجاز"
+      ],
+      [
+        "shortness",
+        "کوتاهی"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "coax",
-      "persuade"
+      [
+        "coax",
+        "با چرب‌زبانی متقاعد کردن"
+      ],
+      [
+        "persuade",
+        "متقاعد کردن"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unpredictable",
-      "fickle"
+      [
+        "unpredictable",
+        "غیرقابل پیش‌بینی"
+      ],
+      [
+        "fickle",
+        "بی‌ثبات و زودتغییر"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "criticize",
-      "condemn"
+      [
+        "criticize",
+        "انتقاد کردن"
+      ],
+      [
+        "condemn",
+        "محکوم کردن"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "force",
-      "compel"
+      [
+        "force",
+        "با زور وادار کردن"
+      ],
+      [
+        "compel",
+        "مجبور کردن"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "convincing",
-      "persuasive"
+      [
+        "convincing",
+        "قانع‌کننده"
+      ],
+      [
+        "persuasive",
+        "اقناع‌کننده"
+      ]
     ],
     "examples": [
       {

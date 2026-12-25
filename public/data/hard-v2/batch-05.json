@@ -7,8 +7,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "habitual",
-      "deep-rooted"
+      [
+        "habitual",
+        "عادت‌شده و ریشه‌دوانده"
+      ],
+      [
+        "deep-rooted",
+        "ریشه‌دار"
+      ]
     ],
     "examples": [
       {
@@ -34,8 +40,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "irritable",
-      "short-tempered"
+      [
+        "irritable",
+        "زودرنج"
+      ],
+      [
+        "short-tempered",
+        "تندخو"
+      ]
     ],
     "examples": [
       {
@@ -61,8 +73,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "blameless",
-      "faultless"
+      [
+        "blameless",
+        "بی‌تقصیر"
+      ],
+      [
+        "faultless",
+        "بی‌عیب"
+      ]
     ],
     "examples": [
       {
@@ -88,8 +106,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "wise",
-      "sensible"
+      [
+        "wise",
+        "خردمندانه"
+      ],
+      [
+        "sensible",
+        "معقول"
+      ]
     ],
     "examples": [
       {
@@ -115,8 +139,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "terse",
-      "concise"
+      [
+        "terse",
+        "موجز"
+      ],
+      [
+        "concise",
+        "کوتاه و فشرده"
+      ]
     ],
     "examples": [
       {
@@ -142,8 +172,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "praiseworthy",
-      "commendable"
+      [
+        "praiseworthy",
+        "ستودنی"
+      ],
+      [
+        "commendable",
+        "درخور تحسین"
+      ]
     ],
     "examples": [
       {
@@ -169,8 +205,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "sluggish",
-      "inactive"
+      [
+        "sluggish",
+        "کاهل"
+      ],
+      [
+        "inactive",
+        "بی‌تحرک"
+      ]
     ],
     "examples": [
       {
@@ -196,8 +238,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "talkative",
-      "garrulous"
+      [
+        "talkative",
+        "پرحرف"
+      ],
+      [
+        "garrulous",
+        "وراج"
+      ]
     ],
     "examples": [
       {
@@ -223,8 +271,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "generous",
-      "noble"
+      [
+        "generous",
+        "بخشنده"
+      ],
+      [
+        "noble",
+        "بزرگ‌منشانه"
+      ]
     ],
     "examples": [
       {
@@ -250,8 +304,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "malicious",
-      "spiteful"
+      [
+        "malicious",
+        "بدخواه"
+      ],
+      [
+        "spiteful",
+        "کینه‌توزانه"
+      ]
     ],
     "examples": [
       {
@@ -277,8 +337,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "pliable",
-      "flexible"
+      [
+        "pliable",
+        "انعطاف‌پذیر"
+      ],
+      [
+        "flexible",
+        "نرم و شکل‌پذیر"
+      ]
     ],
     "examples": [
       {
@@ -304,8 +370,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "nonconformist",
-      "individualist"
+      [
+        "nonconformist",
+        "ناهمنوا با جریان رایج"
+      ],
+      [
+        "individualist",
+        "فردگرا"
+      ]
     ],
     "examples": [
       {
@@ -331,8 +403,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "wander",
-      "ramble"
+      [
+        "wander",
+        "پرسه زدن"
+      ],
+      [
+        "ramble",
+        "بی‌هدف حرکت کردن"
+      ]
     ],
     "examples": [
       {
@@ -358,8 +436,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "thorough",
-      "precise"
+      [
+        "thorough",
+        "دقیق و کامل"
+      ],
+      [
+        "precise",
+        "موشکافانه"
+      ]
     ],
     "examples": [
       {
@@ -385,8 +469,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "alleviate",
-      "lessen"
+      [
+        "alleviate",
+        "تسکین دادن"
+      ],
+      [
+        "lessen",
+        "کاهش دادن"
+      ]
     ],
     "examples": [
       {
@@ -412,8 +502,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "appease",
-      "pacify"
+      [
+        "appease",
+        "آرام کردن"
+      ],
+      [
+        "pacify",
+        "فرونشاندن خشم"
+      ]
     ],
     "examples": [
       {
@@ -439,8 +535,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "sullen",
-      "gloomy"
+      [
+        "sullen",
+        "اخمو"
+      ],
+      [
+        "gloomy",
+        "افسرده و غمگین"
+      ]
     ],
     "examples": [
       {
@@ -466,8 +568,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "generous",
-      "lavish"
+      [
+        "generous",
+        "سخاوتمند"
+      ],
+      [
+        "lavish",
+        "پرخرج و دست‌ودل‌باز"
+      ]
     ],
     "examples": [
       {
@@ -493,8 +601,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "wicked",
-      "villainous"
+      [
+        "wicked",
+        "شرور"
+      ],
+      [
+        "villainous",
+        "شیطانی"
+      ]
     ],
     "examples": [
       {
@@ -520,8 +634,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "careless",
-      "remiss"
+      [
+        "careless",
+        "سهل‌انگار"
+      ],
+      [
+        "remiss",
+        "کوتاهی‌کننده در وظیفه"
+      ]
     ],
     "examples": [
       {
@@ -547,8 +667,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "casual",
-      "unconcerned"
+      [
+        "casual",
+        "بی‌خیال"
+      ],
+      [
+        "unconcerned",
+        "بی‌اعتنا"
+      ]
     ],
     "examples": [
       {
@@ -574,8 +700,14 @@
     "level": "Advanced",
     "pos": "noun",
     "synonyms": [
-      "infamy",
-      "disrepute"
+      [
+        "infamy",
+        "بدنامی"
+      ],
+      [
+        "disrepute",
+        "رسوایی"
+      ]
     ],
     "examples": [
       {
@@ -601,8 +733,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "new",
-      "original"
+      [
+        "new",
+        "تازه"
+      ],
+      [
+        "original",
+        "ابتکاری"
+      ]
     ],
     "examples": [
       {
@@ -628,8 +766,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "stubborn",
-      "unyielding"
+      [
+        "stubborn",
+        "لجوج"
+      ],
+      [
+        "unyielding",
+        "سرسخت"
+      ]
     ],
     "examples": [
       {
@@ -655,8 +799,14 @@
     "level": "Advanced",
     "pos": "verb",
     "synonyms": [
-      "confuse",
-      "obscure"
+      [
+        "confuse",
+        "گیج کردن"
+      ],
+      [
+        "obscure",
+        "مبهم کردن"
+      ]
     ],
     "examples": [
       {
@@ -682,8 +832,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unaware",
-      "heedless"
+      [
+        "unaware",
+        "بی‌خبر"
+      ],
+      [
+        "heedless",
+        "بی‌توجه"
+      ]
     ],
     "examples": [
       {
@@ -709,8 +865,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "servile",
-      "sycophantic"
+      [
+        "servile",
+        "چاپلوسانه"
+      ],
+      [
+        "sycophantic",
+        "متملقانه"
+      ]
     ],
     "examples": [
       {
@@ -736,8 +898,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "threatening",
-      "foreboding"
+      [
+        "threatening",
+        "تهدیدآمیز"
+      ],
+      [
+        "foreboding",
+        "شوم و نحس"
+      ]
     ],
     "examples": [
       {
@@ -763,8 +931,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "burdensome",
-      "arduous"
+      [
+        "burdensome",
+        "سنگین و طاقت‌فرسا"
+      ],
+      [
+        "arduous",
+        "دشوار"
+      ]
     ],
     "examples": [
       {
@@ -790,8 +964,14 @@
     "level": "Advanced",
     "pos": "adjective",
     "synonyms": [
-      "luxurious",
-      "lavish"
+      [
+        "luxurious",
+        "پرتجمل"
+      ],
+      [
+        "lavish",
+        "مجلل"
+      ]
     ],
     "examples": [
       {
