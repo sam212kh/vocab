@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "skill"
+      [
+        "skill",
+        "مهارت"
+      ]
     ],
     "examples": [
       {
@@ -60,7 +63,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "can"
+      [
+        "can",
+        "توانستن"
+      ]
     ],
     "examples": [
       {
@@ -96,7 +102,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "band"
+      [
+        "band",
+        "گروه موسیقی"
+      ]
     ],
     "examples": [
       {

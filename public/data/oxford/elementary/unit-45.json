@@ -214,7 +214,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "kg"
+      [
+        "kg",
+        "کیلوگرم"
+      ]
     ],
     "examples": [
       {

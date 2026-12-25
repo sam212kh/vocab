@@ -296,7 +296,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "ending"
+      [
+        "ending",
+        "پایان"
+      ]
     ],
     "examples": [
       {

@@ -24,7 +24,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "advertisement"
+      [
+        "advertisement",
+        "آگهی"
+      ]
     ],
     "examples": [
       {
@@ -43,7 +46,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "advert"
+      [
+        "advert",
+        "آگهی"
+      ]
     ],
     "examples": [
       {
@@ -96,7 +102,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "suggest"
+      [
+        "suggest",
+        "پیشنهاد دادن"
+      ]
     ],
     "examples": [
       {

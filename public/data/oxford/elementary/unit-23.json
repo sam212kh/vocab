@@ -61,7 +61,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "end"
+      [
+        "end",
+        "تمام کردن"
+      ]
     ],
     "examples": [
       {
@@ -406,7 +409,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "usually"
+      [
+        "usually",
+        "معمولاً"
+      ]
     ],
     "examples": [
       {
@@ -425,7 +431,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "usually"
+      [
+        "usually",
+        "معمولاً"
+      ]
     ],
     "examples": [
       {

@@ -58,7 +58,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "definitely"
+      [
+        "definitely",
+        "قطعاً"
+      ]
     ],
     "examples": [
       {
@@ -264,7 +267,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "certainly"
+      [
+        "certainly",
+        "قطعاً"
+      ]
     ],
     "examples": [
       {

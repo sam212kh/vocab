@@ -163,7 +163,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "trash"
+      [
+        "trash",
+        "زباله"
+      ]
     ],
     "examples": [
       {

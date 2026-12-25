@@ -41,7 +41,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "purchase"
+      [
+        "purchase",
+        "خریدن"
+      ]
     ],
     "examples": [
       {

@@ -7,8 +7,14 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "a little",
-      "slightly"
+      [
+        "a little",
+        "کمی"
+      ],
+      [
+        "slightly",
+        "کمی"
+      ]
     ],
     "examples": [
       {
@@ -27,8 +33,14 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "many",
-      "much"
+      [
+        "many",
+        "زیاد"
+      ],
+      [
+        "much",
+        "زیاد"
+      ]
     ],
     "examples": [
       {

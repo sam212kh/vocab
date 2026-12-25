@@ -132,7 +132,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "apologize"
+      [
+        "apologize",
+        "عذرخواهی کردن"
+      ]
     ],
     "examples": [
       {

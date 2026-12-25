@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "wonderful"
+      [
+        "wonderful",
+        "فوق‌العاده"
+      ]
     ],
     "examples": [
       {
@@ -60,7 +63,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "amazing"
+      [
+        "amazing",
+        "شگفت‌انگیز"
+      ]
     ],
     "examples": [
       {
@@ -190,7 +196,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "entire"
+      [
+        "entire",
+        "کامل"
+      ]
     ],
     "examples": [
       {

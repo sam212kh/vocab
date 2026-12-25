@@ -330,7 +330,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "opinion"
+      [
+        "opinion",
+        "نظر"
+      ]
     ],
     "examples": [
       {

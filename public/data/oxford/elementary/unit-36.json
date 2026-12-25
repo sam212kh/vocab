@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "old"
+      [
+        "old",
+        "قدیمی"
+      ]
     ],
     "examples": [
       {
@@ -94,7 +97,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "km"
+      [
+        "km",
+        "کیلومتر"
+      ]
     ],
     "examples": [
       {
@@ -289,7 +295,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "sea"
+      [
+        "sea",
+        "دریا"
+      ]
     ],
     "examples": [
       {
@@ -308,7 +317,10 @@
     "level": "Elementary",
     "pos": "preposition",
     "synonyms": [
-      "more than"
+      [
+        "more than",
+        "بیشتر از"
+      ]
     ],
     "examples": [
       {

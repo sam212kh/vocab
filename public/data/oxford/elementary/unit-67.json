@@ -132,7 +132,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "grade"
+      [
+        "grade",
+        "نمره"
+      ]
     ],
     "examples": [
       {
@@ -151,7 +154,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "choice"
+      [
+        "choice",
+        "انتخاب"
+      ]
     ],
     "examples": [
       {

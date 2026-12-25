@@ -169,7 +169,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "perhaps"
+      [
+        "perhaps",
+        "شاید"
+      ]
     ],
     "examples": [
       {
@@ -205,7 +208,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "maybe"
+      [
+        "maybe",
+        "شاید"
+      ]
     ],
     "examples": [
       {

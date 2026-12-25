@@ -24,7 +24,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "bicycle"
+      [
+        "bicycle",
+        "دوچرخه"
+      ]
     ],
     "examples": [
       {
@@ -250,7 +253,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "easy"
+      [
+        "easy",
+        "آسان"
+      ]
     ],
     "examples": [
       {
@@ -286,7 +292,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "subway"
+      [
+        "subway",
+        "مترو"
+      ]
     ],
     "examples": [
       {

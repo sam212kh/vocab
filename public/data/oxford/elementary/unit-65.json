@@ -75,7 +75,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "difficult"
+      [
+        "difficult",
+        "سخت"
+      ]
     ],
     "examples": [
       {

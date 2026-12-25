@@ -126,7 +126,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "fine"
+      [
+        "fine",
+        "خوب"
+      ]
     ],
     "examples": [
       {

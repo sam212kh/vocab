@@ -248,7 +248,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "kind"
+      [
+        "kind",
+        "نوع"
+      ]
     ],
     "examples": [
       {

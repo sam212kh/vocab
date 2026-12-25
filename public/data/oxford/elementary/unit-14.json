@@ -274,7 +274,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "mum"
+      [
+        "mum",
+        "مامان"
+      ]
     ],
     "examples": [
       {
@@ -293,7 +296,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "mother"
+      [
+        "mother",
+        "مادر"
+      ]
     ],
     "examples": [
       {

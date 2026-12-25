@@ -160,7 +160,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "great"
+      [
+        "great",
+        "عالی"
+      ]
     ],
     "examples": [
       {

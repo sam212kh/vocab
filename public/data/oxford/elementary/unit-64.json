@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "determiner",
     "synonyms": [
-      "some"
+      [
+        "some",
+        "مقداری"
+      ]
     ],
     "examples": [
       {
@@ -26,7 +29,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "just"
+      [
+        "just",
+        "فقط"
+      ]
     ],
     "examples": [
       {
@@ -45,7 +51,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "quite"
+      [
+        "quite",
+        "نسبتاً"
+      ]
     ],
     "examples": [
       {

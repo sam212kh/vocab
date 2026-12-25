@@ -245,7 +245,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "pants"
+      [
+        "pants",
+        "شلوار"
+      ]
     ],
     "examples": [
       {

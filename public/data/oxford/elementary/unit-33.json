@@ -95,7 +95,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "area"
+      [
+        "area",
+        "منطقه"
+      ]
     ],
     "examples": [
       {

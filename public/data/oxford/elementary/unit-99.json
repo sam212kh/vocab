@@ -24,7 +24,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "leave"
+      [
+        "leave",
+        "ترک کردن"
+      ]
     ],
     "examples": [
       {
@@ -46,7 +49,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "continue"
+      [
+        "continue",
+        "ادامه دادن"
+      ]
     ],
     "examples": [
       {

@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "start"
+      [
+        "start",
+        "شروع کردن"
+      ]
     ],
     "examples": [
       {
@@ -80,7 +83,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "allow"
+      [
+        "allow",
+        "اجازه دادن"
+      ]
     ],
     "examples": [
       {
@@ -136,7 +142,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "call"
+      [
+        "call",
+        "زنگ زدن"
+      ]
     ],
     "examples": [
       {
@@ -209,7 +218,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "talk"
+      [
+        "talk",
+        "صحبت کردن"
+      ]
     ],
     "examples": [
       {

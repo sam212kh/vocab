@@ -41,7 +41,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "discover"
+      [
+        "discover",
+        "کشف کردن"
+      ]
     ],
     "examples": [
       {
@@ -77,7 +80,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "newspaper"
+      [
+        "newspaper",
+        "روزنامه"
+      ]
     ],
     "examples": [
       {

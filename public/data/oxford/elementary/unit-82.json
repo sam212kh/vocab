@@ -92,7 +92,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "defeat"
+      [
+        "defeat",
+        "شکست دادن"
+      ]
     ],
     "examples": [
       {
@@ -128,7 +131,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "soccer"
+      [
+        "soccer",
+        "فوتبال"
+      ]
     ],
     "examples": [
       {
@@ -238,7 +244,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "game"
+      [
+        "game",
+        "بازی"
+      ]
     ],
     "examples": [
       {
@@ -396,7 +405,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "football"
+      [
+        "football",
+        "فوتبال"
+      ]
     ],
     "examples": [
       {

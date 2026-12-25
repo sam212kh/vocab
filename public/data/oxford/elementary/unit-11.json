@@ -24,7 +24,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "normal"
+      [
+        "normal",
+        "عادی"
+      ]
     ],
     "examples": [
       {
@@ -60,7 +63,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "pretty"
+      [
+        "pretty",
+        "زیبا"
+      ]
     ],
     "examples": [
       {

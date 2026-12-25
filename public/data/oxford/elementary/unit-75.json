@@ -41,7 +41,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "goodbye"
+      [
+        "goodbye",
+        "خداحافظ"
+      ]
     ],
     "examples": [
       {
@@ -301,7 +304,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "zero"
+      [
+        "zero",
+        "صفر"
+      ]
     ],
     "examples": [
       {

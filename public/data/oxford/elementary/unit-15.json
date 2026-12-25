@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "energetic"
+      [
+        "energetic",
+        "پرانرژی"
+      ]
     ],
     "examples": [
       {
@@ -128,7 +131,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "nice"
+      [
+        "nice",
+        "مهربان"
+      ]
     ],
     "examples": [
       {
@@ -147,8 +153,14 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "clever",
-      "smart"
+      [
+        "clever",
+        "باهوش"
+      ],
+      [
+        "smart",
+        "باهوش"
+      ]
     ],
     "examples": [
       {
@@ -269,7 +281,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "alone"
+      [
+        "alone",
+        "تنها"
+      ]
     ],
     "examples": [
       {

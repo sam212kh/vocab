@@ -251,7 +251,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "close"
+      [
+        "close",
+        "بستن"
+      ]
     ],
     "examples": [
       {

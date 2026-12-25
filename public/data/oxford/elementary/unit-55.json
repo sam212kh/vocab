@@ -109,7 +109,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "broken"
+      [
+        "broken",
+        "خراب"
+      ]
     ],
     "examples": [
       {
@@ -162,7 +165,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "closed"
+      [
+        "closed",
+        "بسته"
+      ]
     ],
     "examples": [
       {
@@ -249,7 +255,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "exit"
+      [
+        "exit",
+        "خروجی"
+      ]
     ],
     "examples": [
       {

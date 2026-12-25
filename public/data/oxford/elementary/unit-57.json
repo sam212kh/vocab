@@ -177,7 +177,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "have"
+      [
+        "have",
+        "داشتن"
+      ]
     ],
     "examples": [
       {
@@ -213,7 +216,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "choose"
+      [
+        "choose",
+        "انتخاب کردن"
+      ]
     ],
     "examples": [
       {

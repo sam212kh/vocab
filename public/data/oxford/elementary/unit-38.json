@@ -177,7 +177,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "mouse"
+      [
+        "mouse",
+        "موش"
+      ]
     ],
     "examples": [
       {

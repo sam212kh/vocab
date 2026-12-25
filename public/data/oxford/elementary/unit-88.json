@@ -243,7 +243,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "journey"
+      [
+        "journey",
+        "سفر"
+      ]
     ],
     "examples": [
       {

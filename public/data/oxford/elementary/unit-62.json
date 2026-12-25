@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "sure"
+      [
+        "sure",
+        "مطمئن"
+      ]
     ],
     "examples": [
       {
@@ -145,7 +148,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "unsure"
+      [
+        "unsure",
+        "نامطمئن"
+      ]
     ],
     "examples": [
       {
@@ -198,7 +204,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "uncertain"
+      [
+        "uncertain",
+        "نامطمئن"
+      ]
     ],
     "examples": [
       {

@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "region"
+      [
+        "region",
+        "منطقه"
+      ]
     ],
     "examples": [
       {
@@ -256,7 +259,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "look for"
+      [
+        "look for",
+        "دنبال گشتن"
+      ]
     ],
     "examples": [
       {

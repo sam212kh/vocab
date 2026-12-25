@@ -186,7 +186,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "fix"
+      [
+        "fix",
+        "تعمیر کردن"
+      ]
     ],
     "examples": [
       {

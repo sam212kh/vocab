@@ -61,7 +61,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "excellent"
+      [
+        "excellent",
+        "عالی"
+      ]
     ],
     "examples": [
       {
@@ -100,7 +103,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "movie"
+      [
+        "movie",
+        "فیلم"
+      ]
     ],
     "examples": [
       {
@@ -173,8 +179,14 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "sort",
-      "type"
+      [
+        "sort",
+        "نوع"
+      ],
+      [
+        "type",
+        "نوع"
+      ]
     ],
     "examples": [
       {
@@ -227,7 +239,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "film"
+      [
+        "film",
+        "فیلم"
+      ]
     ],
     "examples": [
       {
@@ -314,7 +329,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "sci-fi"
+      [
+        "sci-fi",
+        "علمی‌تخیلی"
+      ]
     ],
     "examples": [
       {
@@ -333,7 +351,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "science fiction"
+      [
+        "science fiction",
+        "علمی‌تخیلی"
+      ]
     ],
     "examples": [
       {
@@ -352,8 +373,14 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "type",
-      "kind"
+      [
+        "type",
+        "نوع"
+      ],
+      [
+        "kind",
+        "نوع"
+      ]
     ],
     "examples": [
       {

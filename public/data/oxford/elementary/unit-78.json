@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "organize"
+      [
+        "organize",
+        "سازماندهی کردن"
+      ]
     ],
     "examples": [
       {
@@ -29,7 +32,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "plan"
+      [
+        "plan",
+        "برنامه"
+      ]
     ],
     "examples": [
       {

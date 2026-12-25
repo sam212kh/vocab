@@ -24,7 +24,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "terrible"
+      [
+        "terrible",
+        "وحشتناک"
+      ]
     ],
     "examples": [
       {
@@ -43,7 +46,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "large"
+      [
+        "large",
+        "بزرگ"
+      ]
     ],
     "examples": [
       {
@@ -147,7 +153,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "big"
+      [
+        "big",
+        "بزرگ"
+      ]
     ],
     "examples": [
       {
@@ -183,7 +192,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "small"
+      [
+        "small",
+        "کوچک"
+      ]
     ],
     "examples": [
       {
@@ -304,7 +316,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "little"
+      [
+        "little",
+        "کوچک"
+      ]
     ],
     "examples": [
       {

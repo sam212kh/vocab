@@ -194,7 +194,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "picture"
+      [
+        "picture",
+        "عکس"
+      ]
     ],
     "examples": [
       {
@@ -213,7 +216,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "photo"
+      [
+        "photo",
+        "عکس"
+      ]
     ],
     "examples": [
       {
@@ -317,8 +323,14 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "monitor",
-      "display"
+      [
+        "monitor",
+        "مانیتور"
+      ],
+      [
+        "display",
+        "نمایشگر"
+      ]
     ],
     "examples": [
       {

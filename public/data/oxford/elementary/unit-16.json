@@ -328,7 +328,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "visit"
+      [
+        "visit",
+        "دیدن"
+      ]
     ],
     "examples": [
       {
@@ -350,7 +353,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "apart"
+      [
+        "apart",
+        "جدا"
+      ]
     ],
     "examples": [
       {

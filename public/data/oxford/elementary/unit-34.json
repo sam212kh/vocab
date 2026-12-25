@@ -81,7 +81,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "rise"
+      [
+        "rise",
+        "افزایش"
+      ]
     ],
     "examples": [
       {

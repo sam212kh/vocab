@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "agree to"
+      [
+        "agree to",
+        "موافقت کردن با"
+      ]
     ],
     "examples": [
       {
@@ -145,7 +148,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "noon"
+      [
+        "noon",
+        "ظهر"
+      ]
     ],
     "examples": [
       {
@@ -215,7 +221,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "almost"
+      [
+        "almost",
+        "تقریباً"
+      ]
     ],
     "examples": [
       {
@@ -251,7 +260,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "midday"
+      [
+        "midday",
+        "ظهر"
+      ]
     ],
     "examples": [
       {

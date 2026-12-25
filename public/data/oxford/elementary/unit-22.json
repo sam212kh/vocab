@@ -92,7 +92,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "present"
+      [
+        "present",
+        "هدیه"
+      ]
     ],
     "examples": [
       {
@@ -247,7 +250,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "gift"
+      [
+        "gift",
+        "هدیه"
+      ]
     ],
     "examples": [
       {

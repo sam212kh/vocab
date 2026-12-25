@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "phone"
+      [
+        "phone",
+        "تلفن کردن"
+      ]
     ],
     "examples": [
       {
@@ -319,7 +322,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "answer"
+      [
+        "answer",
+        "پاسخ"
+      ]
     ],
     "examples": [
       {

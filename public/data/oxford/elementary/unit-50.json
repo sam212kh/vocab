@@ -356,7 +356,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "chair"
+      [
+        "chair",
+        "صندلی"
+      ]
     ],
     "examples": [
       {

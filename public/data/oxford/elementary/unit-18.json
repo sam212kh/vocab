@@ -75,7 +75,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "now"
+      [
+        "now",
+        "الان"
+      ]
     ],
     "examples": [
       {

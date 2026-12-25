@@ -197,7 +197,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "ocean"
+      [
+        "ocean",
+        "اقیانوس"
+      ]
     ],
     "examples": [
       {
@@ -250,7 +253,10 @@
     "level": "Elementary",
     "pos": "adjective",
     "synonyms": [
-      "usual"
+      [
+        "usual",
+        "معمول"
+      ]
     ],
     "examples": [
       {

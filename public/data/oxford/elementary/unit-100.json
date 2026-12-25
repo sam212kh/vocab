@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "immediately"
+      [
+        "immediately",
+        "فوراً"
+      ]
     ],
     "examples": [
       {
@@ -270,7 +273,10 @@
     "level": "Elementary",
     "pos": "adverb",
     "synonyms": [
-      "immediately"
+      [
+        "immediately",
+        "فوراً"
+      ]
     ],
     "examples": [
       {

@@ -200,7 +200,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "get"
+      [
+        "get",
+        "گرفتن"
+      ]
     ],
     "examples": [
       {
@@ -239,7 +242,10 @@
     "level": "Elementary",
     "pos": "verb",
     "synonyms": [
-      "look up"
+      [
+        "look up",
+        "جستجو کردن"
+      ]
     ],
     "examples": [
       {
@@ -261,7 +267,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "website"
+      [
+        "website",
+        "وبسایت"
+      ]
     ],
     "examples": [
       {

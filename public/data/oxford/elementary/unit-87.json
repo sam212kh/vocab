@@ -7,7 +7,10 @@
     "level": "Elementary",
     "pos": "phrase",
     "synonyms": [
-      "per night"
+      [
+        "per night",
+        "در شب"
+      ]
     ],
     "examples": [
       {
@@ -26,7 +29,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "lodging"
+      [
+        "lodging",
+        "اقامتگاه"
+      ]
     ],
     "examples": [
       {

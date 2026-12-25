@@ -163,7 +163,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "baggage"
+      [
+        "baggage",
+        "چمدان"
+      ]
     ],
     "examples": [
       {
@@ -199,7 +202,10 @@
     "level": "Elementary",
     "pos": "noun",
     "synonyms": [
-      "aeroplane"
+      [
+        "aeroplane",
+        "هواپیما"
+      ]
     ],
     "examples": [
       {
