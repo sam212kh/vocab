@@ -303,6 +303,228 @@
         }
       ],
       "file": "./problem-statement-palindrome.json"
+    },
+    {
+      "id": "ecommerce-platform",
+      "title": "System Design: E-commerce Platform",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "ecom-requirements",
+          "text": "Identify functional and non-functional requirements of an e-commerce platform",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک پلتفرم فروشگاه اینترنتی را شناسایی کن"
+        },
+        {
+          "id": "ecom-architecture",
+          "text": "Understand service decomposition and component responsibilities in an e-commerce architecture",
+          "textPersian": "تقسیم‌بندی سرویس‌ها و مسئولیت‌های اجزا را در معماری یک فروشگاه اینترنتی بفهم"
+        },
+        {
+          "id": "ecom-consistency",
+          "text": "Reason about idempotency and consistency trade-offs in checkout and inventory",
+          "textPersian": "دربارهٔ ایدمپوتنسی و مصالحه‌های سازگاری در پرداخت نهایی و موجودی استدلال کن"
+        },
+        {
+          "id": "ecom-reliability",
+          "text": "Understand failure handling and recovery in order processing",
+          "textPersian": "مدیریت خرابی و بازیابی را در پردازش سفارش بفهم"
+        }
+      ],
+      "file": "./ecommerce-platform.json"
+    },
+    {
+      "id": "chat-application",
+      "title": "System Design: Chat Application",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "chat-requirements",
+          "text": "Identify functional and non-functional requirements of a real-time chat application",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک برنامهٔ گفتگوی بلادرنگ را شناسایی کن"
+        },
+        {
+          "id": "chat-architecture",
+          "text": "Understand connection-server architecture and message delivery components",
+          "textPersian": "معماری سرور اتصال و اجزای تحویل پیام را بفهم"
+        },
+        {
+          "id": "chat-consistency",
+          "text": "Reason about message ordering and fan-out strategies for groups",
+          "textPersian": "دربارهٔ ترتیب پیام و راهبردهای فن‌اوت برای گروه‌ها استدلال کن"
+        },
+        {
+          "id": "chat-reliability",
+          "text": "Understand reconnection, deduplication, and failure recovery",
+          "textPersian": "اتصال مجدد، حذف تکرار و بازیابی از خرابی را بفهم"
+        }
+      ],
+      "file": "./chat-application.json"
+    },
+    {
+      "id": "payment-processing",
+      "title": "System Design: Payment Processing",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "pay-requirements",
+          "text": "Identify functional and non-functional requirements of a payment processing system",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سیستم پردازش پرداخت را شناسایی کن"
+        },
+        {
+          "id": "pay-flow",
+          "text": "Understand the authorization/capture flow and idempotent charge handling",
+          "textPersian": "جریان تأیید اعتبار/برداشت و مدیریت ایدمپوتنتِ شارژ را بفهم"
+        },
+        {
+          "id": "pay-security",
+          "text": "Understand PCI scope reduction through tokenization",
+          "textPersian": "کاهش محدودهٔ PCI از طریق توکنایز کردن را بفهم"
+        },
+        {
+          "id": "pay-reliability",
+          "text": "Understand reconciliation and failure handling around settlement",
+          "textPersian": "تطبیق حساب‌ها و مدیریت خرابی پیرامون تسویه را بفهم"
+        }
+      ],
+      "file": "./payment-processing.json"
+    },
+    {
+      "id": "search-service",
+      "title": "System Design: Search Service",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "search-requirements",
+          "text": "Identify functional and non-functional requirements of a search service",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس جستجو را شناسایی کن"
+        },
+        {
+          "id": "search-architecture",
+          "text": "Understand inverted-index architecture and the ingestion/query split",
+          "textPersian": "معماری ایندکس معکوس و تفکیک دریافت/پرسمان را بفهم"
+        },
+        {
+          "id": "search-consistency",
+          "text": "Reason about index lag and its intersection with access control",
+          "textPersian": "دربارهٔ تأخیر ایندکس و تقاطع آن با کنترل دسترسی استدلال کن"
+        },
+        {
+          "id": "search-scalability",
+          "text": "Understand scatter-gather trade-offs and sharding for scale",
+          "textPersian": "مصالحه‌های پخش-و-جمع و شاردینگ برای مقیاس را بفهم"
+        }
+      ],
+      "file": "./search-service.json"
+    },
+    {
+      "id": "analytics-platform",
+      "title": "System Design: Analytics Platform",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "analytics-requirements",
+          "text": "Identify functional and non-functional requirements of an analytics platform",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک پلتفرم تحلیل داده را شناسایی کن"
+        },
+        {
+          "id": "analytics-architecture",
+          "text": "Understand the stream/batch split for event processing",
+          "textPersian": "تفکیک پردازش جریانی/دسته‌ای رویدادها را بفهم"
+        },
+        {
+          "id": "analytics-consistency",
+          "text": "Reason about eventual accuracy and freshness guarantees",
+          "textPersian": "دربارهٔ دقت نهایی و تضمین‌های تازگی داده استدلال کن"
+        },
+        {
+          "id": "analytics-reliability",
+          "text": "Understand backpressure handling and idempotent aggregation",
+          "textPersian": "مدیریت فشار بازگشتی و تجمیع ایدمپوتنت را بفهم"
+        }
+      ],
+      "file": "./analytics-platform.json"
+    },
+    {
+      "id": "multi-tenant-saas",
+      "title": "System Design: Multi-tenant SaaS",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "saas-requirements",
+          "text": "Identify functional and non-functional requirements of a multi-tenant SaaS platform",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک پلتفرم SaaS چندمستأجری را شناسایی کن"
+        },
+        {
+          "id": "saas-isolation",
+          "text": "Understand tenant isolation strategies and their trade-offs",
+          "textPersian": "راهبردهای جداسازی مستأجر و مصالحه‌های آن‌ها را بفهم"
+        },
+        {
+          "id": "saas-architecture",
+          "text": "Understand pooled-model architecture and tenant-scoped data access",
+          "textPersian": "معماری مدل استخری و دسترسی دادهٔ محدوده‌بندی‌شده به مستأجر را بفهم"
+        },
+        {
+          "id": "saas-reliability",
+          "text": "Understand noisy-neighbor mitigation and blast-radius containment",
+          "textPersian": "کاهش اثر همسایهٔ پرسروصدا و مهار شعاع انفجار را بفهم"
+        }
+      ],
+      "file": "./multi-tenant-saas.json"
     }
   ]
 }

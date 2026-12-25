@@ -135,14 +135,15 @@ describe('shipped Track C interviews', () => {
     const manifest = JSON.parse(readFileSync(`${root}/scenarios/manifest.json`, 'utf8'))
     const interviews = manifest.scenarios.filter((entry: { kind?: string }) => entry.kind === 'interview')
 
-    it('registers all ten interview types, every one now written and live', () => {
-        expect(interviews.length).toBe(10)
+    it('registers all fourteen interview types, every one now written and live', () => {
+        expect(interviews.length).toBe(14)
 
         const liveOnes = interviews.filter((entry: { status: string }) => entry.status === 'live')
 
         expect(liveOnes.map((entry: { id: string }) => entry.id).sort()).toEqual([
-            'interview-algorithms', 'interview-architect', 'interview-behavioral', 'interview-database',
-            'interview-frontend', 'interview-laravel', 'interview-problem-solving', 'interview-remote',
+            'interview-algorithms', 'interview-api-engineer', 'interview-architect', 'interview-behavioral',
+            'interview-database', 'interview-frontend', 'interview-junior-backend', 'interview-laravel',
+            'interview-mid-backend', 'interview-php-backend', 'interview-problem-solving', 'interview-remote',
             'interview-senior-backend', 'interview-system-design',
         ])
     })

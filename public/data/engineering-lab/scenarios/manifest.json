@@ -202,6 +202,58 @@
         "technical"
       ],
       "estimatedDuration": 20
+    },
+    {
+      "id": "interview-junior-backend",
+      "title": "Interview: Junior Backend Engineer",
+      "titlePersian": "مصاحبه: مهندس بک‌اند جونیور",
+      "kind": "interview",
+      "status": "live",
+      "file": "interviews/junior-backend.json",
+      "cefrLevel": "B1-B2",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "interview-mid-backend",
+      "title": "Interview: Mid-level Backend Engineer",
+      "titlePersian": "مصاحبه: مهندس بک‌اند میان‌رده",
+      "kind": "interview",
+      "status": "live",
+      "file": "interviews/mid-backend.json",
+      "cefrLevel": "B2",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "interview-api-engineer",
+      "title": "Interview: API Engineer",
+      "titlePersian": "مصاحبه: مهندس API",
+      "kind": "interview",
+      "status": "live",
+      "file": "interviews/api-engineer.json",
+      "cefrLevel": "C1",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "interview-php-backend",
+      "title": "Interview: PHP Backend Engineer",
+      "titlePersian": "مصاحبه: مهندس بک‌اند PHP",
+      "kind": "interview",
+      "status": "live",
+      "file": "interviews/php-backend.json",
+      "cefrLevel": "B2-C1",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
     }
   ]
 }

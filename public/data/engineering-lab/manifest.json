@@ -71,6 +71,397 @@
         "technical"
       ],
       "estimatedDuration": 20
+    },
+    {
+      "id": "algo-complexity-bigo",
+      "track": "technical",
+      "title": "Complexity Analysis & Big O Notation",
+      "titlePersian": "تحلیل پیچیدگی و نماد O بزرگ",
+      "status": "live",
+      "file": "technical/algo-complexity-bigo.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "algo-arrays-strings",
+      "track": "technical",
+      "title": "Arrays and Strings",
+      "titlePersian": "آرایه‌ها و رشته‌ها",
+      "status": "live",
+      "file": "technical/algo-arrays-strings.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "algo-hashmaps-sets",
+      "track": "technical",
+      "title": "Hash Maps and Sets",
+      "titlePersian": "هش‌مپ‌ها و مجموعه‌ها",
+      "status": "live",
+      "file": "technical/algo-hashmaps-sets.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-linked-lists",
+      "track": "technical",
+      "title": "Linked Lists",
+      "titlePersian": "لیست‌های پیوندی",
+      "status": "live",
+      "file": "technical/algo-linked-lists.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-stacks-queues",
+      "track": "technical",
+      "title": "Stacks and Queues",
+      "titlePersian": "پشته‌ها و صف‌ها",
+      "status": "live",
+      "file": "technical/algo-stacks-queues.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 25
+    },
+    {
+      "id": "algo-binary-trees",
+      "track": "technical",
+      "title": "Binary Trees",
+      "titlePersian": "درخت‌های دودویی",
+      "status": "live",
+      "file": "technical/algo-binary-trees.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-bst",
+      "track": "technical",
+      "title": "Binary Search Trees",
+      "titlePersian": "درخت‌های جستجوی دودویی",
+      "status": "live",
+      "file": "technical/algo-bst.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-heaps",
+      "track": "technical",
+      "title": "Heaps and Priority Queues",
+      "titlePersian": "هرم‌ها و صف‌های اولویت‌دار",
+      "status": "live",
+      "file": "technical/algo-heaps.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-graphs",
+      "track": "technical",
+      "title": "Graphs: Representation and Traversal Basics",
+      "titlePersian": "گراف‌ها: نمایش و مبانی پیمایش",
+      "status": "live",
+      "file": "technical/algo-graphs.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-bfs-dfs",
+      "track": "technical",
+      "title": "BFS and DFS",
+      "titlePersian": "جستجوی سطحی و عمقی",
+      "status": "live",
+      "file": "technical/algo-bfs-dfs.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-binary-search",
+      "track": "technical",
+      "title": "Binary Search",
+      "titlePersian": "جستجوی دودویی",
+      "status": "live",
+      "file": "technical/algo-binary-search.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "algo-sorting",
+      "track": "technical",
+      "title": "Sorting Algorithms",
+      "titlePersian": "الگوریتم‌های مرتب‌سازی",
+      "status": "live",
+      "file": "technical/algo-sorting.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-recursion-backtracking",
+      "track": "technical",
+      "title": "Recursion and Backtracking",
+      "titlePersian": "بازگشت و بازگشت به عقب",
+      "status": "live",
+      "file": "technical/algo-recursion-backtracking.json",
+      "cefrLevel": "B1-B2",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 25
+    },
+    {
+      "id": "algo-dynamic-programming",
+      "track": "technical",
+      "title": "Dynamic Programming",
+      "titlePersian": "برنامه‌نویسی پویا",
+      "status": "live",
+      "file": "technical/algo-dynamic-programming.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 25
+    },
+    {
+      "id": "algo-greedy",
+      "track": "technical",
+      "title": "Greedy Algorithms",
+      "titlePersian": "الگوریتم‌های حریصانه",
+      "status": "live",
+      "file": "technical/algo-greedy.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-sliding-window",
+      "track": "technical",
+      "title": "Sliding Window",
+      "titlePersian": "پنجرهٔ لغزان",
+      "status": "live",
+      "file": "technical/algo-sliding-window.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "algo-two-pointers",
+      "track": "technical",
+      "title": "Two Pointers",
+      "titlePersian": "دو اشاره‌گر",
+      "status": "live",
+      "file": "technical/algo-two-pointers.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
+    },
+    {
+      "id": "algo-monotonic-stack",
+      "track": "technical",
+      "title": "Monotonic Stack",
+      "titlePersian": "پشتهٔ یکنوا",
+      "status": "live",
+      "file": "technical/algo-monotonic-stack.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-union-find",
+      "track": "technical",
+      "title": "Union-Find (Disjoint Set)",
+      "titlePersian": "اتحاد-یافتن (مجموعهٔ منفصل)",
+      "status": "live",
+      "file": "technical/algo-union-find.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-topological-sort",
+      "track": "technical",
+      "title": "Topological Sorting",
+      "titlePersian": "مرتب‌سازی توپولوژیک",
+      "status": "live",
+      "file": "technical/algo-topological-sort.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 22
+    },
+    {
+      "id": "algo-shortest-path",
+      "track": "technical",
+      "title": "Shortest Path Algorithms",
+      "titlePersian": "الگوریتم‌های کوتاه‌ترین مسیر",
+      "status": "live",
+      "file": "technical/algo-shortest-path.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 25
+    },
+    {
+      "id": "algo-advanced-graphs",
+      "track": "technical",
+      "title": "Advanced Graph Problems: Minimum Spanning Tree",
+      "titlePersian": "مسائل پیشرفتهٔ گراف: درخت پوشای کمینه",
+      "status": "live",
+      "file": "technical/algo-advanced-graphs.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 25
+    },
+    {
+      "id": "algo-optimization-tradeoffs",
+      "track": "technical",
+      "title": "Optimization and Trade-offs",
+      "titlePersian": "بهینه‌سازی و موازنه‌ها",
+      "status": "live",
+      "file": "technical/algo-optimization-tradeoffs.json",
+      "cefrLevel": "B2-C1",
+      "skillTags": [
+        "speaking",
+        "vocabulary"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 25
     }
   ]
 }
