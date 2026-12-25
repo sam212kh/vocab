@@ -1,0 +1,94 @@
+{
+  "id": "interview-algorithms",
+  "title": "Interview: Algorithms and Data Structures",
+  "titlePersian": "مصاحبه: الگوریتم‌ها و ساختمان‌داده‌ها",
+  "role": "interviewer",
+  "learnerRole": "Candidate asked to diagnose a slow function and propose a faster algorithm",
+  "situation": "A technical interview about a function that finds duplicate values in an array by comparing every pair of elements. The interviewer asks you to analyze its complexity, propose a faster approach, then follows your answer wherever it leads: a request to clarify a complexity claim, a disagreement, and finally a trade-off question between two correct solutions.",
+  "situationPersian": "یک مصاحبهٔ فنی دربارهٔ تابعی که با مقایسهٔ هر جفت از عناصر یک آرایه، مقادیر تکراری را پیدا می‌کند. مصاحبه‌کننده از شما می‌خواهد پیچیدگی آن را تحلیل کنید، روشی سریع‌تر پیشنهاد دهید، و سپس پاسخ شما را دنبال می‌کند: درخواست روشن‌سازی یک ادعای پیچیدگی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه میان دو راه‌حل درست.",
+  "cefrLevel": "B2-C1",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "complexity",
+      "term": "time and space complexity",
+      "termPersian": "پیچیدگی زمانی و فضایی",
+      "facts": [
+        "A function that compares every pair of elements in an array of size n does on the order of n²/2 comparisons, so its time complexity is O(n²).",
+        "O(n²) means the work grows roughly with the square of the input size: doubling the input roughly quadruples the comparisons.",
+        "A nested-loop pair comparison typically needs no extra memory beyond a few variables, so its space complexity is O(1).",
+        "Big-O describes how work scales as input grows, not the exact running time on one specific input or machine.",
+        "A faster time complexity is not automatically the right choice: it can cost more memory, and for small inputs the 'slower' algorithm may run faster in practice because of lower constant overhead."
+      ]
+    },
+    {
+      "id": "hash-set",
+      "term": "hash sets for duplicate detection",
+      "termPersian": "مجموعه‌های درهم‌سازی برای تشخیص مقادیر تکراری",
+      "facts": [
+        "A hash set gives average-case O(1) insert and lookup, so scanning an array once and checking each element against a hash set finds duplicates in average-case O(n) time.",
+        "The O(n) hash-set approach needs O(n) extra space in the worst case, to store up to n elements in the set.",
+        "Hash set lookups degrade to O(n) in the worst case when many keys collide into the same bucket, though a reasonable hash function makes this rare in practice.",
+        "Sorting the array first (O(n log n)) and then checking adjacent elements for equality also finds duplicates, using only O(1) extra space if the sort is in-place — trading time for memory compared to the hash-set approach.",
+        "Sorting first also returns the elements in order as a side effect, which the hash-set approach does not."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "State the time and space complexity of the original nested-loop function correctly.",
+      "objectivePersian": "پیچیدگی زمانی و فضایی تابع تودرتوی اصلی را به‌درستی بیان کنید.",
+      "aiOpening": "Here's a function: it takes an array and, for every element, compares it against every other element, to find duplicates. What's its time and space complexity?",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["complexity"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Name both the time complexity and the space complexity — the question asked for both.",
+      "hintPersian": "هم پیچیدگی زمانی و هم پیچیدگی فضایی را نام ببرید — سؤال هر دو را پرسیده است."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Propose a concrete faster algorithm, not just 'optimize it'.",
+      "objectivePersian": "یک الگوریتم سریع‌تر مشخص پیشنهاد دهید، نه فقط «بهینه‌اش کنید».",
+      "aiOpening": "Right. Two million elements, so O(n squared) is too slow. How would you rewrite it, and what does that cost you instead?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["hash-set"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify a complexity claim precisely when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، یک ادعای پیچیدگی را دقیق روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You said the hash set approach is O(n). Is that always true, or are you leaving something out?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["hash-set"],
+      "hint": "Being asked to clarify is not being told you are wrong. Say what the average case assumes and when it can fail.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. بگویید حالت میانگین چه چیزی را فرض می‌کند و کِی ممکن است درست نباشد."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — if the array only has ten elements, isn't your 'slow' nested loop actually fine, maybe even faster than building a hash set?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["complexity"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare the hash-set approach and the sort-first approach and name the cost of the one you prefer.",
+      "objectivePersian": "رویکرد مجموعهٔ درهم‌سازی و رویکرد مرتب‌سازی اول را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one, different angle. Say memory is tight on this service. Hash set or sort-first, for finding the duplicates — and what does your choice cost you?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["hash-set"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate correctly stated both time and space complexity of the nested-loop function, proposed a concrete faster algorithm with its own cost, precisely clarified the average-vs-worst-case nature of hash-set lookups under pressure, defended or revised their position when challenged about small inputs with a stated reason, and compared the hash-set and sort-first approaches including the cost of their own choice under a memory constraint."
+}

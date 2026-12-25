@@ -176,6 +176,19 @@
         "business"
       ],
       "estimatedDuration": 18
+    },
+    {
+      "id": "interview-algorithms",
+      "title": "Interview: Algorithms and Data Structures",
+      "titlePersian": "مصاحبه: الگوریتم‌ها و ساختمان‌داده‌ها",
+      "kind": "interview",
+      "status": "live",
+      "file": "interviews/algorithms.json",
+      "cefrLevel": "B2-C1",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
     }
   ]
 }
