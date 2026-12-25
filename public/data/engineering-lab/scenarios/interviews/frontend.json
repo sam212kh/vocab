@@ -1,0 +1,93 @@
+{
+  "id": "interview-frontend",
+  "title": "Interview: Frontend Engineer",
+  "titlePersian": "مصاحبه: مهندس فرانت‌اند",
+  "role": "interviewer",
+  "learnerRole": "Candidate asked to diagnose a slow React list and justify a rendering trade-off",
+  "situation": "A technical interview about a React list component that re-renders far too often. The interviewer asks you to diagnose why, then follows your answer wherever it leads: a request for a concrete fix, a clarification about what memoization actually guarantees, a disagreement, and finally a trade-off question about rendering strategy.",
+  "situationPersian": "یک مصاحبهٔ فنی دربارهٔ یک کامپوننت لیست در React که بیش از حد دوباره رندر می‌شود. مصاحبه‌کننده از شما می‌خواهد دلیل آن را تشخیص دهید و سپس پاسخ شما را دنبال می‌کند: درخواست یک راه‌حل مشخص، روشن‌سازی دربارهٔ آنچه memoization واقعاً تضمین می‌کند، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنهٔ استراتژی رندر.",
+  "cefrLevel": "B2-C1",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "rerenders",
+      "term": "React re-renders and memoization",
+      "termPersian": "رندرهای مجدد در React و memoization",
+      "facts": [
+        "In React, when a parent component's state changes, every child component re-renders by default, even if that child's own data never changed.",
+        "React.memo skips a child's re-render when its props are shallow-equal to the previous render's props.",
+        "Passing an inline arrow function or a new object/array literal as a prop creates a new reference on every parent render, so a memoized child still re-renders even though the function 'looks the same'.",
+        "useCallback and useMemo keep a function or value's reference stable across renders, which is what lets React.memo actually skip work.",
+        "Re-rendering a component is not the same cost as writing to the real DOM: React still runs the component function and diffs the virtual DOM, which has a real CPU cost even when no DOM nodes end up changing."
+      ]
+    },
+    {
+      "id": "rendering-strategy",
+      "term": "client-side vs server-side rendering",
+      "termPersian": "رندر سمت کاربر در برابر رندر سمت سرور",
+      "facts": [
+        "Client-side rendering (CSR) ships a mostly-empty HTML page and builds the UI in the browser with JavaScript, so the first contentful paint waits for the JS bundle to download, parse and run.",
+        "Server-side rendering (SSR) sends fully-rendered HTML on first load, so content appears faster and is visible to crawlers without running JavaScript, at the cost of extra server CPU per request and more deployment complexity.",
+        "SSR still needs the client-side JavaScript to load afterward for the page to become interactive (hydration); a slow hydration step can make a page look ready before it actually responds to input.",
+        "CSR is simpler to host (static files, a CDN) and shifts rendering cost to the user's device instead of the server."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Correctly diagnose why the child row component re-renders on every keystroke.",
+      "objectivePersian": "به‌درستی تشخیص دهید چرا کامپوننت ردیف فرزند با هر ضربه کلید دوباره رندر می‌شود.",
+      "aiOpening": "Here's a list component: a search box controls its own state in the parent, and each row is wrapped in React.memo. Typing in the search box still re-renders every row on every keystroke. Why?",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["rerenders"],
+      "audience": "a senior frontend engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "React.memo only helps if the props it compares are actually stable across renders. Look at what's passed to each row.",
+      "hintPersian": "React.memo فقط زمانی کمک می‌کند که propهایی که مقایسه می‌کند واقعاً بین رندرها پایدار باشند. به چیزی که به هر ردیف پاس داده می‌شود نگاه کنید."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Propose a concrete fix, not just 'memoize it'.",
+      "objectivePersian": "یک راه‌حل مشخص پیشنهاد دهید، نه فقط «آن را memoize کنید».",
+      "aiOpening": "Right, so what do you actually change in the code to stop that?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["rerenders"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify precisely what React.memo guarantees, without backing away from a correct point.",
+      "objectivePersian": "دقیقاً روشن کنید React.memo چه چیزی را تضمین می‌کند، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You said wrapping it in React.memo fixes this. Does React.memo guarantee a component never re-renders, or is there more to it?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["rerenders"],
+      "hint": "Being asked to clarify is not being told you are wrong. Say exactly what the shallow comparison checks, and when it still lets a re-render through.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. دقیقاً بگویید مقایسهٔ سطحی چه چیزی را بررسی می‌کند و کِی هنوز اجازهٔ رندر مجدد می‌دهد."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — this list only has twelve rows. Isn't optimizing re-renders here a waste of time compared to things that actually matter?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["rerenders"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare CSR and SSR for this product and name the cost of the one you prefer.",
+      "objectivePersian": "رندر سمت کاربر و رندر سمت سرور را برای این محصول مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Different angle. This product needs fast first paint and to be indexed by search engines. CSR or SSR — and what does your choice cost you?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["rendering-strategy"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets harder or slower under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی سخت‌تر یا کندتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate correctly diagnosed the unstable prop reference breaking React.memo, proposed a concrete fix (useCallback/useMemo or moving state down), precisely clarified that React.memo only skips re-renders under shallow-equal props rather than guaranteeing no re-render at all, defended or revised their position when challenged about the optimization mattering on a small list, and compared CSR and SSR including the cost of their own choice for a product needing fast first paint and SEO."
+}

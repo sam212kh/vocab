@@ -189,6 +189,19 @@
         "technical"
       ],
       "estimatedDuration": 20
+    },
+    {
+      "id": "interview-frontend",
+      "title": "Interview: Frontend Engineer",
+      "titlePersian": "مصاحبه: مهندس فرانت‌اند",
+      "kind": "interview",
+      "status": "live",
+      "file": "interviews/frontend.json",
+      "cefrLevel": "B2-C1",
+      "domainTags": [
+        "technical"
+      ],
+      "estimatedDuration": 20
     }
   ]
 }
