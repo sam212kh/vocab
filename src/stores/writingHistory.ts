@@ -17,6 +17,9 @@ const STORAGE_KEY = 'english-upgrade-writing-history'
  */
 const STORAGE_VERSION = 2
 
+const MAX_SUBMISSIONS = 150
+const MAX_EVALUATIONS_PER_SUBMISSION = 20
+
 const repository = createVersionedRepository<WritingSubmission[]>({
     key: STORAGE_KEY,
     version: STORAGE_VERSION,
@@ -50,6 +53,9 @@ export const useWritingHistoryStore = defineStore('writingHistory', () => {
         }
 
         submissions.value.push(submission)
+        if (submissions.value.length > MAX_SUBMISSIONS) {
+            submissions.value = submissions.value.slice(-MAX_SUBMISSIONS)
+        }
         save()
 
         return submission
@@ -62,6 +68,9 @@ export const useWritingHistoryStore = defineStore('writingHistory', () => {
         if (!submission) return
 
         submission.evaluations.push(evaluation)
+        if (submission.evaluations.length > MAX_EVALUATIONS_PER_SUBMISSION) {
+            submission.evaluations = submission.evaluations.slice(-MAX_EVALUATIONS_PER_SUBMISSION)
+        }
         save()
     }
 

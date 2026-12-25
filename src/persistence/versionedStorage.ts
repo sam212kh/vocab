@@ -55,8 +55,10 @@ export function createVersionedRepository<T>(
     config: RepositoryConfig<T>
 ): Repository<T> {
     function load(): LoadResult<T> {
+        let raw: string | null = null
+
         try {
-            const raw = localStorage.getItem(config.key)
+            raw = localStorage.getItem(config.key)
 
             if (!raw) {
                 return { value: config.defaultValue(), migratedFromLegacy: false }
@@ -75,7 +77,17 @@ export function createVersionedRepository<T>(
                 value: config.migrate(parsed, null),
                 migratedFromLegacy: true,
             }
-        } catch {
+        } catch (error) {
+            // Back up whatever was in storage before resetting to default, so a
+            // corrupted/unreadable value is never silently discarded.
+            if (raw) {
+                try {
+                    localStorage.setItem(`${config.key}.corrupted.${Date.now()}`, raw)
+                } catch {
+                    // Storage unavailable or full; nothing more we can do.
+                }
+            }
+            console.error(`[versionedStorage] failed to load "${config.key}", resetting to default`, error)
             return { value: config.defaultValue(), migratedFromLegacy: false }
         }
     }
@@ -86,7 +98,11 @@ export function createVersionedRepository<T>(
             data: value,
         }
 
-        localStorage.setItem(config.key, JSON.stringify(envelope))
+        try {
+            localStorage.setItem(config.key, JSON.stringify(envelope))
+        } catch (error) {
+            console.error(`[versionedStorage] failed to save "${config.key}"`, error)
+        }
     }
 
     function clear(): void {

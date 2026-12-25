@@ -10,6 +10,9 @@ import type { EvidenceAssistance } from '../types/evidence'
 const STORAGE_KEY = 'english-upgrade-lab-answer-history'
 const STORAGE_VERSION = 1
 
+const MAX_SUBMISSIONS = 150
+const MAX_EVALUATIONS_PER_SUBMISSION = 20
+
 const repository = createVersionedRepository<LabAnswerSubmission[]>({
     key: STORAGE_KEY,
     version: STORAGE_VERSION,
@@ -53,6 +56,9 @@ export const useLabAnswerHistoryStore = defineStore('labAnswerHistory', () => {
         }
 
         submissions.value.push(submission)
+        if (submissions.value.length > MAX_SUBMISSIONS) {
+            submissions.value = submissions.value.slice(-MAX_SUBMISSIONS)
+        }
         save()
 
         return submission
@@ -65,6 +71,9 @@ export const useLabAnswerHistoryStore = defineStore('labAnswerHistory', () => {
         if (!submission) return
 
         submission.evaluations.push(evaluation)
+        if (submission.evaluations.length > MAX_EVALUATIONS_PER_SUBMISSION) {
+            submission.evaluations = submission.evaluations.slice(-MAX_EVALUATIONS_PER_SUBMISSION)
+        }
         save()
     }
 
