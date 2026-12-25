@@ -245,7 +245,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "leave out"
+      [
+        "leave out",
+        "حذف کردن"
+      ]
     ],
     "examples": [
       {
@@ -332,7 +335,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "join"
+      [
+        "join",
+        "وصل کردن"
+      ]
     ],
     "examples": [
       {
@@ -351,7 +357,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "like"
+      [
+        "like",
+        "مثل"
+      ]
     ],
     "examples": [
       {

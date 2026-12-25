@@ -24,7 +24,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "ill"
+      [
+        "ill",
+        "بیمار"
+      ]
     ],
     "examples": [
       {
@@ -228,7 +231,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "take care of sb"
+      [
+        "take care of sb",
+        "مراقبت کردن از کسی"
+      ]
     ],
     "examples": [
       {
@@ -247,7 +253,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "get over sth"
+      [
+        "get over sth",
+        "بهبود یافتن از چیزی"
+      ]
     ],
     "examples": [
       {

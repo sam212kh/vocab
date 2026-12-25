@@ -245,7 +245,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "ugly"
+      [
+        "ugly",
+        "زشت"
+      ]
     ],
     "examples": [
       {
@@ -264,7 +267,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "be expecting a baby"
+      [
+        "be expecting a baby",
+        "منتظر فرزند بودن"
+      ]
     ],
     "examples": [
       {
@@ -354,7 +360,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "tidy"
+      [
+        "tidy",
+        "مرتب"
+      ]
     ],
     "examples": [
       {

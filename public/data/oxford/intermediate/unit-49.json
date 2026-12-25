@@ -81,7 +81,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "happen"
+      [
+        "happen",
+        "رخ دادن"
+      ]
     ],
     "examples": [
       {
@@ -211,7 +214,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "guilty (opp)"
+      [
+        "guilty (opp)",
+        "گناهکار (متضاد)"
+      ]
     ],
     "examples": [
       {

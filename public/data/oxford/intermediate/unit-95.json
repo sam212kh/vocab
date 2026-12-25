@@ -41,7 +41,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "disobey (opp)"
+      [
+        "disobey (opp)",
+        "نافرمانی کردن (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -83,7 +86,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "make sb do sth"
+      [
+        "make sb do sth",
+        "کسی را مجبور کردن"
+      ]
     ],
     "examples": [
       {
@@ -142,7 +148,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "should do sth"
+      [
+        "should do sth",
+        "باید کاری انجام شود"
+      ]
     ],
     "examples": [
       {

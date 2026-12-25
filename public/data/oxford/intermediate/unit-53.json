@@ -121,7 +121,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "become independent"
+      [
+        "become independent",
+        "مستقل شدن"
+      ]
     ],
     "examples": [
       {

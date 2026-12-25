@@ -24,8 +24,14 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "by yourself",
-      "alone"
+      [
+        "by yourself",
+        "به‌تنهایی"
+      ],
+      [
+        "alone",
+        "تنها"
+      ]
     ],
     "examples": [
       {
@@ -121,7 +127,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "full-time job (opp)"
+      [
+        "full-time job (opp)",
+        "شغل تمام‌وقت (متضاد)"
+      ]
     ],
     "examples": [
       {

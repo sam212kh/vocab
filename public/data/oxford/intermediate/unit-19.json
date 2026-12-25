@@ -92,7 +92,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "essential"
+      [
+        "essential",
+        "ضروری"
+      ]
     ],
     "examples": [
       {
@@ -145,7 +148,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "astonished"
+      [
+        "astonished",
+        "متحیر"
+      ]
     ],
     "examples": [
       {

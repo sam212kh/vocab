@@ -7,7 +7,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "set out"
+      [
+        "set out",
+        "راه افتادن (سفر)"
+      ]
     ],
     "examples": [
       {
@@ -185,7 +188,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "hand sth out"
+      [
+        "hand sth out",
+        "پخش کردن (بین افراد)"
+      ]
     ],
     "examples": [
       {
@@ -204,7 +210,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "go through sth"
+      [
+        "go through sth",
+        "با دقت بررسی کردن"
+      ]
     ],
     "examples": [
       {

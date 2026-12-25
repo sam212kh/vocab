@@ -214,7 +214,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "split up"
+      [
+        "split up",
+        "از هم جدا شدن"
+      ]
     ],
     "examples": [
       {

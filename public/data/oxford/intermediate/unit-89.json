@@ -109,7 +109,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "except for"
+      [
+        "except for",
+        "به جز"
+      ]
     ],
     "examples": [
       {

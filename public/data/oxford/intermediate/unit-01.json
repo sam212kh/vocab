@@ -251,7 +251,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "chance"
+      [
+        "chance",
+        "فرصت"
+      ]
     ],
     "examples": [
       {
@@ -324,7 +327,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "way"
+      [
+        "way",
+        "روش"
+      ]
     ],
     "examples": [
       {

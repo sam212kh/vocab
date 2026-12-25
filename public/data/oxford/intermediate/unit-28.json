@@ -172,7 +172,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "out of fashion (opp)"
+      [
+        "out of fashion (opp)",
+        "از مد افتاده (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -191,7 +194,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "high/good quality (opp)"
+      [
+        "high/good quality (opp)",
+        "کیفیت بالا (متضاد)"
+      ]
     ],
     "examples": [
       {

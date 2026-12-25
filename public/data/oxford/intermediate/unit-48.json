@@ -7,7 +7,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "legal (opp)"
+      [
+        "legal (opp)",
+        "قانونی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -86,7 +89,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "serious (opp)"
+      [
+        "serious (opp)",
+        "جدی، شدید (متضاد)"
+      ]
     ],
     "examples": [
       {

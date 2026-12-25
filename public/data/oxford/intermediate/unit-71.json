@@ -58,7 +58,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "reliable (opp)"
+      [
+        "reliable (opp)",
+        "قابل اعتماد (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -77,7 +80,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "likely (opp)"
+      [
+        "likely (opp)",
+        "محتمل (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -96,7 +102,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "fit (opp)"
+      [
+        "fit (opp)",
+        "سالم، آماده‌ی جسمانی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -115,7 +124,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "suitable (opp)"
+      [
+        "suitable (opp)",
+        "مناسب (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -134,7 +146,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "lucky (opp)"
+      [
+        "lucky (opp)",
+        "خوش‌شانس (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -153,7 +168,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "legal (opp)"
+      [
+        "legal (opp)",
+        "قانونی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -172,7 +190,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "honest (opp)"
+      [
+        "honest (opp)",
+        "صادق (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -191,7 +212,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "organized (opp)"
+      [
+        "organized (opp)",
+        "منظم (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -210,7 +234,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "agree (opp)"
+      [
+        "agree (opp)",
+        "موافق بودن (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -229,7 +256,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "polite (opp)"
+      [
+        "polite (opp)",
+        "مودب (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -248,7 +278,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "legible (opp)"
+      [
+        "legible (opp)",
+        "خوانا (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -267,7 +300,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "regular (opp)"
+      [
+        "regular (opp)",
+        "منظم، با قاعده (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -286,7 +322,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "recycle"
+      [
+        "recycle",
+        "بازیافت کردن"
+      ]
     ],
     "examples": [
       {

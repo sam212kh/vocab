@@ -109,7 +109,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "in other words"
+      [
+        "in other words",
+        "به عبارت دیگر"
+      ]
     ],
     "examples": [
       {

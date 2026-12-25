@@ -113,8 +113,14 @@
     "level": "Intermediate",
     "pos": "conjunction",
     "synonyms": [
-      "though",
-      "even though"
+      [
+        "though",
+        "اگرچه"
+      ],
+      [
+        "even though",
+        "با وجود اینکه"
+      ]
     ],
     "examples": [
       {
@@ -171,7 +177,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "all the same"
+      [
+        "all the same",
+        "با این حال"
+      ]
     ],
     "examples": [
       {

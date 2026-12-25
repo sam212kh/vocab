@@ -41,7 +41,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "fall in sth (opp)"
+      [
+        "fall in sth (opp)",
+        "کاهش در چیزی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -60,7 +63,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "disadvantage (opp)"
+      [
+        "disadvantage (opp)",
+        "نقطه ضعف (متضاد)"
+      ]
     ],
     "examples": [
       {

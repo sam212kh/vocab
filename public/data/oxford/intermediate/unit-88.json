@@ -7,7 +7,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "optimistic (opp)"
+      [
+        "optimistic (opp)",
+        "خوش‌بین (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -43,7 +46,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "unlikely (opp)"
+      [
+        "unlikely (opp)",
+        "بعید (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -96,7 +102,10 @@
     "level": "Intermediate",
     "pos": "modal verb",
     "synonyms": [
-      "may"
+      [
+        "may",
+        "ممکن است"
+      ]
     ],
     "examples": [
       {
@@ -132,7 +141,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "fair (opp)"
+      [
+        "fair (opp)",
+        "عادلانه (متضاد)"
+      ]
     ],
     "examples": [
       {

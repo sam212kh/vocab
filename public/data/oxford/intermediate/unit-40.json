@@ -7,7 +7,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "in private (opp)"
+      [
+        "in private (opp)",
+        "در خلوت (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -128,7 +131,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "in danger (of sth)"
+      [
+        "in danger (of sth)",
+        "در خطر (چیزی)"
+      ]
     ],
     "examples": [
       {
@@ -147,7 +153,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "on the whole"
+      [
+        "on the whole",
+        "به طور کلی"
+      ]
     ],
     "examples": [
       {

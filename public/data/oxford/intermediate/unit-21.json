@@ -129,7 +129,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "seldom"
+      [
+        "seldom",
+        "به‌ندرت"
+      ]
     ],
     "examples": [
       {
@@ -148,7 +151,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "approximately"
+      [
+        "approximately",
+        "تقریبا"
+      ]
     ],
     "examples": [
       {
@@ -167,7 +173,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "mostly"
+      [
+        "mostly",
+        "عمدتا"
+      ]
     ],
     "examples": [
       {
@@ -186,7 +195,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "often"
+      [
+        "often",
+        "اغلب"
+      ]
     ],
     "examples": [
       {
@@ -205,7 +217,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "a little bit"
+      [
+        "a little bit",
+        "کمی"
+      ]
     ],
     "examples": [
       {
@@ -224,7 +239,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "on the whole"
+      [
+        "on the whole",
+        "به طور کلی"
+      ]
     ],
     "examples": [
       {
@@ -243,8 +261,14 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "pretty",
-      "rather"
+      [
+        "pretty",
+        "نسبتا"
+      ],
+      [
+        "rather",
+        "نسبتا"
+      ]
     ],
     "examples": [
       {

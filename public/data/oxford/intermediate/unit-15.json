@@ -146,8 +146,14 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "awful",
-      "terrible"
+      [
+        "awful",
+        "افتضاح"
+      ],
+      [
+        "terrible",
+        "وحشتناک"
+      ]
     ],
     "examples": [
       {
@@ -186,7 +192,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "happen"
+      [
+        "happen",
+        "رخ دادن"
+      ]
     ],
     "examples": [
       {

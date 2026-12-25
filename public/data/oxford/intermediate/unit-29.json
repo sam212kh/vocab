@@ -64,7 +64,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "sometimes"
+      [
+        "sometimes",
+        "گاهی اوقات"
+      ]
     ],
     "examples": [
       {
@@ -151,7 +154,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "painless (opp)"
+      [
+        "painless (opp)",
+        "بدون درد (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -227,7 +233,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "by accident"
+      [
+        "by accident",
+        "تصادفا"
+      ]
     ],
     "examples": [
       {

@@ -143,7 +143,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "meanwhile"
+      [
+        "meanwhile",
+        "در این فاصله"
+      ]
     ],
     "examples": [
       {

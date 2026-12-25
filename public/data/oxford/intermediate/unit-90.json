@@ -58,7 +58,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "perfect"
+      [
+        "perfect",
+        "کامل، بی‌نقص"
+      ]
     ],
     "examples": [
       {
@@ -94,7 +97,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "simple (opp)"
+      [
+        "simple (opp)",
+        "ساده (متضاد)"
+      ]
     ],
     "examples": [
       {

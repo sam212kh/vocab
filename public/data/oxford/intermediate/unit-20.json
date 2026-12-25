@@ -41,7 +41,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "natural (opp)"
+      [
+        "natural (opp)",
+        "طبیعی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -60,7 +63,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "old-fashioned (opp)"
+      [
+        "old-fashioned (opp)",
+        "قدیمی، از مد افتاده (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -79,7 +85,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "ineffective (opp)"
+      [
+        "ineffective (opp)",
+        "بی‌اثر (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -98,7 +107,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "permanent (opp)"
+      [
+        "permanent (opp)",
+        "دائمی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -117,7 +129,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "private (opp)"
+      [
+        "private (opp)",
+        "خصوصی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -136,7 +151,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "expected (opp)"
+      [
+        "expected (opp)",
+        "مورد انتظار (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -155,7 +173,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "inconvenient (opp)"
+      [
+        "inconvenient (opp)",
+        "نامناسب، دردسرساز (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -174,7 +195,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "real (opp)"
+      [
+        "real (opp)",
+        "واقعی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -193,7 +217,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "tight (opp)"
+      [
+        "tight (opp)",
+        "تنگ (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -212,7 +239,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "outdoor (opp)"
+      [
+        "outdoor (opp)",
+        "بیرون از ساختمان (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -231,7 +261,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "common (opp)"
+      [
+        "common (opp)",
+        "رایج، معمولی (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -250,7 +283,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "indirect (opp)"
+      [
+        "indirect (opp)",
+        "غیرمستقیم (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -269,7 +305,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "guilty (opp)"
+      [
+        "guilty (opp)",
+        "گناهکار (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -288,7 +327,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "careless (opp)"
+      [
+        "careless (opp)",
+        "بی‌دقت، بی‌احتیاط (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -307,7 +349,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "useless (opp)"
+      [
+        "useless (opp)",
+        "بی‌فایده (متضاد)"
+      ]
     ],
     "examples": [
       {

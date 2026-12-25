@@ -92,7 +92,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "famous"
+      [
+        "famous",
+        "مشهور"
+      ]
     ],
     "examples": [
       {

@@ -78,7 +78,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "what about ...?"
+      [
+        "what about ...?",
+        "نظرت درباره‌ی ... چیست؟"
+      ]
     ],
     "examples": [
       {
@@ -117,7 +120,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "be meant to do sth"
+      [
+        "be meant to do sth",
+        "قرار بودن کاری انجام شود"
+      ]
     ],
     "examples": [
       {
@@ -136,7 +142,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "put sth off"
+      [
+        "put sth off",
+        "به تعویق انداختن"
+      ]
     ],
     "examples": [
       {

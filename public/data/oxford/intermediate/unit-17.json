@@ -243,7 +243,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "turn sth off/on"
+      [
+        "turn sth off/on",
+        "روشن/خاموش کردن"
+      ]
     ],
     "examples": [
       {

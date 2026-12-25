@@ -92,7 +92,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "miss (opp)"
+      [
+        "miss (opp)",
+        "از دست دادن (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -131,7 +134,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "delay"
+      [
+        "delay",
+        "معطل کردن"
+      ]
     ],
     "examples": [
       {
@@ -167,7 +173,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "arrive"
+      [
+        "arrive",
+        "رسیدن"
+      ]
     ],
     "examples": [
       {

@@ -78,7 +78,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "immediately"
+      [
+        "immediately",
+        "فورا"
+      ]
     ],
     "examples": [
       {
@@ -97,7 +100,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "congratulations"
+      [
+        "congratulations",
+        "تبریک می‌گویم"
+      ]
     ],
     "examples": [
       {
@@ -150,7 +156,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "it depends"
+      [
+        "it depends",
+        "بستگی دارد"
+      ]
     ],
     "examples": [
       {
@@ -203,7 +212,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "what a shame"
+      [
+        "what a shame",
+        "چه حیف"
+      ]
     ],
     "examples": [
       {

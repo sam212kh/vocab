@@ -98,7 +98,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "MP"
+      [
+        "MP",
+        "نماینده‌ی پارلمان (مخفف)"
+      ]
     ],
     "examples": [
       {
@@ -134,7 +137,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "minority (opp)"
+      [
+        "minority (opp)",
+        "اقلیت (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -238,7 +244,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "aim"
+      [
+        "aim",
+        "هدف"
+      ]
     ],
     "examples": [
       {

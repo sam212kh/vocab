@@ -7,7 +7,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "sweets (British)"
+      [
+        "sweets (British)",
+        "آب‌نبات (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -26,7 +29,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "mobile phone (British)"
+      [
+        "mobile phone (British)",
+        "تلفن همراه (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -45,7 +51,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "lift (British)"
+      [
+        "lift (British)",
+        "آسانسور (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -64,7 +73,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "lorry (British)"
+      [
+        "lorry (British)",
+        "کامیون (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -83,7 +95,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "petrol (British)"
+      [
+        "petrol (British)",
+        "بنزین (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -102,7 +117,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "holiday (British)"
+      [
+        "holiday (British)",
+        "تعطیلات (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -121,7 +139,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "pavement (British)"
+      [
+        "pavement (British)",
+        "پیاده‌رو (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -140,7 +161,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "underground (British)"
+      [
+        "underground (British)",
+        "مترو (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -159,7 +183,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "cinema (British)"
+      [
+        "cinema (British)",
+        "سینما (بریتانیایی)"
+      ]
     ],
     "examples": [
       {
@@ -178,8 +205,14 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "lawyer",
-      "barrister (British)"
+      [
+        "lawyer",
+        "وکیل"
+      ],
+      [
+        "barrister (British)",
+        "وکیل دادگاه (بریتانیایی)"
+      ]
     ],
     "examples": [
       {

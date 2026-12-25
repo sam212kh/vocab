@@ -197,7 +197,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "each other"
+      [
+        "each other",
+        "یکدیگر"
+      ]
     ],
     "examples": [
       {
@@ -256,7 +259,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "not any longer"
+      [
+        "not any longer",
+        "دیگر نه"
+      ]
     ],
     "examples": [
       {

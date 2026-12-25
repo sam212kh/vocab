@@ -24,7 +24,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "go off"
+      [
+        "go off",
+        "منفجر شدن"
+      ]
     ],
     "examples": [
       {
@@ -140,7 +143,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "get away"
+      [
+        "get away",
+        "فرار کردن"
+      ]
     ],
     "examples": [
       {

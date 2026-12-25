@@ -24,7 +24,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "plain (opp)"
+      [
+        "plain (opp)",
+        "ساده، بدون طرح (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -128,7 +131,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "patterned (opp)"
+      [
+        "patterned (opp)",
+        "طرح‌دار (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -181,7 +187,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "baggy (opp)"
+      [
+        "baggy (opp)",
+        "گشاد (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -237,7 +246,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "get undressed (opp)"
+      [
+        "get undressed (opp)",
+        "لباس درآوردن (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -259,7 +271,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "undo (opp)"
+      [
+        "undo (opp)",
+        "باز کردن (متضاد)"
+      ]
     ],
     "examples": [
       {

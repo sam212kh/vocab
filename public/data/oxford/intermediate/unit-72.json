@@ -141,7 +141,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "powerful (opp)"
+      [
+        "powerful (opp)",
+        "قدرتمند (متضاد)"
+      ]
     ],
     "examples": [
       {

@@ -24,8 +24,14 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "begin",
-      "start"
+      [
+        "begin",
+        "شروع شدن"
+      ],
+      [
+        "start",
+        "شروع شدن"
+      ]
     ],
     "examples": [
       {
@@ -61,7 +67,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "happen"
+      [
+        "happen",
+        "رخ دادن"
+      ]
     ],
     "examples": [
       {
@@ -83,7 +92,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "buy"
+      [
+        "buy",
+        "خریدن"
+      ]
     ],
     "examples": [
       {
@@ -122,7 +134,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "help"
+      [
+        "help",
+        "کمک"
+      ]
     ],
     "examples": [
       {
@@ -141,7 +156,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "get"
+      [
+        "get",
+        "به دست آوردن"
+      ]
     ],
     "examples": [
       {
@@ -163,7 +181,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "I don't know"
+      [
+        "I don't know",
+        "نمی‌دانم"
+      ]
     ],
     "examples": [
       {
@@ -182,7 +203,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "want"
+      [
+        "want",
+        "خواستن"
+      ]
     ],
     "examples": [
       {
@@ -201,7 +225,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "lend sb a hand"
+      [
+        "lend sb a hand",
+        "به کسی کمک کردن"
+      ]
     ],
     "examples": [
       {
@@ -220,7 +247,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "hold on"
+      [
+        "hold on",
+        "صبر کن"
+      ]
     ],
     "examples": [
       {

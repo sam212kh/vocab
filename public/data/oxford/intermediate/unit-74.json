@@ -61,7 +61,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "private school (opp)"
+      [
+        "private school (opp)",
+        "مدرسه‌ی غیرانتفاعی (متضاد)"
+      ]
     ],
     "examples": [
       {

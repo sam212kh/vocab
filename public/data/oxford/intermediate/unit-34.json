@@ -75,7 +75,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "landing (opp)"
+      [
+        "landing (opp)",
+        "فرود (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -182,7 +185,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "first class"
+      [
+        "first class",
+        "کلاس یک (هواپیما)"
+      ]
     ],
     "examples": [
       {

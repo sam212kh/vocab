@@ -75,7 +75,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "improve"
+      [
+        "improve",
+        "بهتر شدن"
+      ]
     ],
     "examples": [
       {
@@ -131,7 +134,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "clear"
+      [
+        "clear",
+        "واضح"
+      ]
     ],
     "examples": [
       {
@@ -221,7 +227,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "aim"
+      [
+        "aim",
+        "هدف"
+      ]
     ],
     "examples": [
       {
@@ -396,7 +405,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "include"
+      [
+        "include",
+        "شامل بودن"
+      ]
     ],
     "examples": [
       {

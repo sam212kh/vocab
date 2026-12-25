@@ -115,7 +115,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "mainly"
+      [
+        "mainly",
+        "عمدتا"
+      ]
     ],
     "examples": [
       {
@@ -202,7 +205,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "calm (opp)"
+      [
+        "calm (opp)",
+        "آرام (متضاد)"
+      ]
     ],
     "examples": [
       {

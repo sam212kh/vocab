@@ -152,7 +152,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "especially"
+      [
+        "especially",
+        "به‌ویژه"
+      ]
     ],
     "examples": [
       {

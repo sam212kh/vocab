@@ -58,7 +58,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "pharmacist"
+      [
+        "pharmacist",
+        "داروساز"
+      ]
     ],
     "examples": [
       {
@@ -111,7 +114,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "exporter (opp)"
+      [
+        "exporter (opp)",
+        "صادرکننده (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -150,7 +156,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "responsible for"
+      [
+        "responsible for",
+        "مسئول"
+      ]
     ],
     "examples": [
       {

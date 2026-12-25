@@ -41,7 +41,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "background (opp)"
+      [
+        "background (opp)",
+        "پس‌زمینه (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -151,7 +154,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "dark (opp)"
+      [
+        "dark (opp)",
+        "تاریک (متضاد)"
+      ]
     ],
     "examples": [
       {

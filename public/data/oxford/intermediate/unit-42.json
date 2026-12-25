@@ -262,8 +262,14 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "repair",
-      "fix"
+      [
+        "repair",
+        "تعمیر کردن"
+      ],
+      [
+        "fix",
+        "درست کردن"
+      ]
     ],
     "examples": [
       {

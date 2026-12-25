@@ -7,7 +7,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "extremely"
+      [
+        "extremely",
+        "فوق‌العاده"
+      ]
     ],
     "examples": [
       {
@@ -60,7 +63,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "at the moment"
+      [
+        "at the moment",
+        "در حال حاضر"
+      ]
     ],
     "examples": [
       {
@@ -221,7 +227,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "invent"
+      [
+        "invent",
+        "ساختن، اختراع کردن"
+      ]
     ],
     "examples": [
       {
@@ -342,7 +351,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "intend"
+      [
+        "intend",
+        "قصد داشتن"
+      ]
     ],
     "examples": [
       {
@@ -361,7 +373,10 @@
     "level": "Intermediate",
     "pos": "adjective",
     "synonyms": [
-      "strange"
+      [
+        "strange",
+        "عجیب"
+      ]
     ],
     "examples": [
       {

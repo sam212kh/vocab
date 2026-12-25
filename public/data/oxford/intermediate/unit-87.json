@@ -92,7 +92,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "hate"
+      [
+        "hate",
+        "متنفر بودن از"
+      ]
     ],
     "examples": [
       {
@@ -151,7 +154,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "would prefer to do sth"
+      [
+        "would prefer to do sth",
+        "ترجیح دادن انجام کاری"
+      ]
     ],
     "examples": [
       {

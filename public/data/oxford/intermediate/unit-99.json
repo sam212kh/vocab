@@ -58,7 +58,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "as soon as possible"
+      [
+        "as soon as possible",
+        "هر چه زودتر"
+      ]
     ],
     "examples": [
       {
@@ -111,7 +114,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "refrigerator"
+      [
+        "refrigerator",
+        "یخچال (رسمی)"
+      ]
     ],
     "examples": [
       {
@@ -130,7 +136,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "gymnasium"
+      [
+        "gymnasium",
+        "باشگاه ورزشی (رسمی)"
+      ]
     ],
     "examples": [
       {
@@ -149,7 +158,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "university"
+      [
+        "university",
+        "دانشگاه"
+      ]
     ],
     "examples": [
       {
@@ -168,7 +180,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "public house"
+      [
+        "public house",
+        "میخانه (رسمی)"
+      ]
     ],
     "examples": [
       {

@@ -262,7 +262,10 @@
     "level": "Intermediate",
     "pos": "noun",
     "synonyms": [
-      "amount"
+      [
+        "amount",
+        "مقدار"
+      ]
     ],
     "examples": [
       {

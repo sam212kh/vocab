@@ -7,7 +7,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "particularly"
+      [
+        "particularly",
+        "به ویژه"
+      ]
     ],
     "examples": [
       {
@@ -26,7 +29,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "of course"
+      [
+        "of course",
+        "البته"
+      ]
     ],
     "examples": [
       {
@@ -45,7 +51,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "clearly"
+      [
+        "clearly",
+        "واضح است که"
+      ]
     ],
     "examples": [
       {
@@ -64,7 +73,10 @@
     "level": "Intermediate",
     "pos": "phrase",
     "synonyms": [
-      "actually"
+      [
+        "actually",
+        "در واقع"
+      ]
     ],
     "examples": [
       {
@@ -137,7 +149,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "just"
+      [
+        "just",
+        "فقط"
+      ]
     ],
     "examples": [
       {
@@ -309,7 +324,10 @@
     "level": "Intermediate",
     "pos": "adverb",
     "synonyms": [
-      "in secret"
+      [
+        "in secret",
+        "مخفیانه"
+      ]
     ],
     "examples": [
       {

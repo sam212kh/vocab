@@ -183,7 +183,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "upload (opp)"
+      [
+        "upload (opp)",
+        "بارگذاری کردن (متضاد)"
+      ]
     ],
     "examples": [
       {
@@ -202,7 +205,10 @@
     "level": "Intermediate",
     "pos": "verb",
     "synonyms": [
-      "remove"
+      [
+        "remove",
+        "حذف کردن"
+      ]
     ],
     "examples": [
       {
