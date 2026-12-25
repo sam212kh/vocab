@@ -725,7 +725,7 @@ onMounted(async () => {
 
                 <div v-if="waitingForTutor" class="flex justify-start">
                     <div class="rounded-2xl rounded-bl-sm border border-gray-200 bg-white px-4 py-3 shadow-sm">
-                        <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-gray-900 align-middle" />
+                        <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-gray-900 align-middle motion-reduce:animate-none" />
                         <span class="ml-2 text-sm text-gray-400">thinking…</span>
                     </div>
                 </div>
@@ -779,14 +779,14 @@ onMounted(async () => {
                 <p v-if="draftFromVoice" class="mb-1 text-xs text-gray-400">
                     Transcribed — edit before sending if the recognition made mistakes.
                 </p>
-                <p v-if="voiceError" class="mb-1 text-xs text-red-500">{{ voiceError }}</p>
+                <p v-if="voiceError" class="mb-1 text-xs text-red-600">{{ voiceError }}</p>
 
                 <div class="flex items-end gap-2">
                     <button
                         v-if="speakingEnabled && voiceSupported"
                         type="button"
                         class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
-                        :class="isListening ? 'animate-pulse bg-red-100 text-red-600' : 'bg-accent-soft text-accent-ink hover:bg-gray-100'"
+                        :class="isListening ? 'animate-pulse bg-red-100 text-red-600 motion-reduce:animate-none' : 'bg-accent-soft text-accent-ink hover:bg-gray-100'"
                         :title="isListening ? 'Listening…' : 'Speak your message'"
                         :disabled="waitingForTutor"
                         @click="recordVoice"
@@ -822,7 +822,7 @@ onMounted(async () => {
         <!-- ============ SUMMARY ============ -->
         <div v-else-if="phase === 'summary'" class="overflow-y-auto pb-8">
             <div v-if="summarizing" class="py-16 text-center">
-                <div class="inline-block h-8 w-8 animate-spin rounded-full border-2 border-gray-300 border-t-gray-900" />
+                <div class="inline-block h-8 w-8 animate-spin rounded-full border-2 border-gray-300 border-t-gray-900 motion-reduce:animate-none" />
                 <p class="mt-4 text-gray-500">Writing your session summary…</p>
             </div>
 

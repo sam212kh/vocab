@@ -320,7 +320,7 @@ onMounted(async () => {
                     <p class="mt-3 text-xs text-gray-400">
                         {{ t('guidedSpeaking.voiceDisclaimer') }}
                     </p>
-                    <p v-if="speechError" class="mt-3 text-sm text-red-500">{{ speechError }}</p>
+                    <p v-if="speechError" class="mt-3 text-sm text-red-600">{{ speechError }}</p>
 
                     <button
                         type="button"

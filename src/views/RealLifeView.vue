@@ -607,8 +607,8 @@ watch(() => [route.query.scenario, route.query.step], () => { void applyRouteQue
                             Speak
                         </button>
                         <div v-else class="inline-block rounded-lg bg-gray-100 px-8 py-3 text-gray-600">Listening…</div>
-                        <p v-if="!voiceSupported" class="mt-2 text-xs text-red-500">Speech recognition is not supported in this browser.</p>
-                        <p v-if="voiceError" class="mt-2 text-xs text-red-500">{{ voiceError }}</p>
+                        <p v-if="!voiceSupported" class="mt-2 text-xs text-red-600">Speech recognition is not supported in this browser.</p>
+                        <p v-if="voiceError" class="mt-2 text-xs text-red-600">{{ voiceError }}</p>
                     </div>
 
                     <div v-if="speakRecord" class="mt-4 rounded-xl bg-gray-50 p-4">
@@ -621,7 +621,7 @@ watch(() => [route.query.scenario, route.query.step], () => { void applyRouteQue
                         <div v-if="speakDiff && speakDiff.corrections.length && speakDiff.matchRatio >= 0.5" class="mt-2 text-sm text-gray-600">
                             <span class="text-xs text-gray-500">vs "{{ speakDiff.closestAccepted }}": </span>
                             <span v-for="(op, i) in speakDiff.corrections" :key="i" class="mr-2">
-                                <template v-if="op.type === 'replace'"><s class="text-red-500">{{ op.learner }}</s> → <b class="text-green-700">{{ op.expected }}</b></template>
+                                <template v-if="op.type === 'replace'"><s class="text-red-600">{{ op.learner }}</s> → <b class="text-green-700">{{ op.expected }}</b></template>
                             </span>
                         </div>
                     </div>

@@ -522,7 +522,7 @@ const sectionIcon = (id: string) => SECTION_ICON[id] ?? 'briefcase'
                             v-if="speakingEnabled && voiceSupported"
                             type="button"
                             class="rounded-full px-3 py-2 text-sm transition"
-                            :class="isListening ? 'animate-pulse bg-red-100 text-red-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+                            :class="isListening ? 'animate-pulse bg-red-100 text-red-600 motion-reduce:animate-none' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
                             @click="recordAnswerVoice"
                         >
                             {{ isListening ? 'Listening…' : 'Answer by voice' }}
@@ -532,7 +532,7 @@ const sectionIcon = (id: string) => SECTION_ICON[id] ?? 'briefcase'
                         </span>
                     </div>
                     <p v-if="answerFromVoice" class="mt-1 text-xs text-gray-400">Transcribed — edit before evaluating.</p>
-                    <p v-if="voiceError" class="mt-1 text-xs text-red-500">{{ voiceError }}</p>
+                    <p v-if="voiceError" class="mt-1 text-xs text-red-600">{{ voiceError }}</p>
                 </div>
 
                 <!-- Evaluate -->
@@ -754,7 +754,7 @@ const sectionIcon = (id: string) => SECTION_ICON[id] ?? 'briefcase'
                             v-if="speakingEnabled && voiceSupported"
                             type="button"
                             class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
-                            :class="isListening ? 'animate-pulse bg-red-100 text-red-600' : 'bg-accent-soft text-accent-ink hover:bg-gray-100'"
+                            :class="isListening ? 'animate-pulse bg-red-100 text-red-600 motion-reduce:animate-none' : 'bg-accent-soft text-accent-ink hover:bg-gray-100'"
                             :disabled="mockWaiting"
                             @click="recordMockVoice"
                         ><AppIcon name="mic" :size="20" /><span class="sr-only">Speak your message</span></button>

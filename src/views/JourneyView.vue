@@ -1032,7 +1032,7 @@ const FLOW = [
                     <template v-else>
                         <button v-if="!isListening && !speakResult" type="button" class="mt-5 rounded-full bg-accent px-8 py-3 text-white hover:bg-accent-strong" @click="speakCurrent">{{ t('journey.speak') }}</button>
                         <p v-else-if="isListening" class="mt-5 text-gray-500">{{ t('journey.listening') }}</p>
-                        <p v-if="voiceError" class="mt-2 text-xs text-red-500">{{ voiceError }}</p>
+                        <p v-if="voiceError" class="mt-2 text-xs text-red-600">{{ voiceError }}</p>
                         <div v-if="speakResult" class="mt-4 rounded-xl bg-gray-50 p-3 text-left text-sm">
                             <p class="text-xs text-gray-500">{{ t('journey.youSaid') }}</p>
                             <p class="font-medium text-gray-800">{{ speakResult.transcript }}</p>

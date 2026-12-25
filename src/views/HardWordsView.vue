@@ -697,7 +697,7 @@ function removeCurrentWord() {
 
                     <p
                         v-if="!isSupported"
-                        class="mt-4 text-sm text-red-500"
+                        class="mt-4 text-sm text-red-600"
                     >
                         Speech recognition is
                         not supported in this
@@ -706,7 +706,7 @@ function removeCurrentWord() {
 
                     <p
                         v-if="speechError"
-                        class="mt-4 text-sm text-red-500"
+                        class="mt-4 text-sm text-red-600"
                     >
                         {{ speechError }}
                     </p>
@@ -845,7 +845,7 @@ function removeCurrentWord() {
 
                     <button
                         type="button"
-                        class="text-sm text-red-500 hover:underline"
+                        class="text-sm text-red-600 hover:underline"
                         @click="
                             removeCurrentWord
                         "

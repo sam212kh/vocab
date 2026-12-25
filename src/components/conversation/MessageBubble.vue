@@ -130,7 +130,7 @@ function saveExpression() {
                 <span class="flex-1">{{ assistReply }}</span>
                 <SpeechButton :text="assistReply" lang="en-US" />
             </p>
-            <p v-if="assistError" class="mt-1 text-xs text-red-500">{{ assistError }}</p>
+            <p v-if="assistError" class="mt-1 text-xs text-red-600">{{ assistError }}</p>
 
             <!-- Corrections on learner messages -->
             <div v-if="message.corrections.length" class="mt-1">
