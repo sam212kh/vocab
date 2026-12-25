@@ -12,6 +12,7 @@ import LessonPicker from '../components/practice/LessonPicker.vue'
 import AudioPlayer from '../components/learn/AudioPlayer.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
+import { useClickGuard } from '../composables/useClickGuard'
 
 interface Tile {
     id: string
@@ -103,6 +104,8 @@ async function startMatching() {
         loading.value = false
     }
 }
+
+const tileClickGuard = useClickGuard((tile: Tile) => selectTile(tile))
 
 function selectTile(tile: Tile) {
     if (tile.matched || wrongPairIds.value.length) return
@@ -213,11 +216,13 @@ onMounted(async () => {
             </div>
 
             <div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                <button
+                <div
                     v-for="tile in tiles"
                     :key="tile.id"
-                    type="button"
-                    class="choice !min-h-[4.5rem] justify-center text-center text-sm font-medium"
+                    role="button"
+                    :tabindex="tile.matched ? -1 : 0"
+                    :aria-disabled="tile.matched"
+                    class="choice cursor-pointer !min-h-[4.5rem] justify-center text-center text-sm font-medium"
                     :class="[
                         tile.matched
                             ? 'invisible'
@@ -227,12 +232,14 @@ onMounted(async () => {
                                     ? 'choice-selected'
                                     : '',
                     ]"
-                    :disabled="tile.matched"
                     dir="auto"
-                    @click="selectTile(tile)"
+                    @click="tileClickGuard.click(tile)"
+                    @dblclick="tileClickGuard.cancelPending()"
+                    @keydown.enter.prevent="tileClickGuard.click(tile)"
+                    @keydown.space.prevent="tileClickGuard.click(tile)"
                 >
                     {{ tile.label }}
-                </button>
+                </div>
             </div>
         </article>
     </ActivityPage>
