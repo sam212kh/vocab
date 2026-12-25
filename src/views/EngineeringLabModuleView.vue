@@ -66,6 +66,10 @@ async function load() {
         if (!entry) { status.value = 'missing'; return }
 
         lesson.value = await loadLabLesson(entry)
+        checkIndex.value = 0
+        checkResult.value = null
+        checkCorrect.value = 0
+        checkAnswered.value = 0
 
         const resume = lab.state.last?.moduleId === moduleId.value ? lab.state.last.step : 'teach'
 
