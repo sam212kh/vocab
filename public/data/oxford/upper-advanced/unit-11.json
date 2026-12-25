@@ -7,8 +7,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "vision",
-      "sight"
+      [
+        "vision",
+        "بینایی"
+      ],
+      [
+        "sight",
+        "دید"
+      ]
     ],
     "examples": [
       {
@@ -254,7 +260,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "only just"
+      [
+        "only just",
+        "به‌زحمت"
+      ]
     ],
     "examples": [
       {

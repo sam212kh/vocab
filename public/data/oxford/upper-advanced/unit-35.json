@@ -177,7 +177,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "exchange"
+      [
+        "exchange",
+        "مبادله کردن"
+      ]
     ],
     "examples": [
       {
@@ -335,7 +338,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "make a living"
+      [
+        "make a living",
+        "امرار معاش کردن"
+      ]
     ],
     "examples": [
       {

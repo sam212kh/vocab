@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "evidently"
+      [
+        "evidently",
+        "به طور آشکار"
+      ]
     ],
     "examples": [
       {
@@ -77,7 +80,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "to be (perfectly) honest"
+      [
+        "to be (perfectly) honest",
+        "صادقانه بگویم"
+      ]
     ],
     "examples": [
       {
@@ -113,7 +119,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "essentially"
+      [
+        "essentially",
+        "اساساً"
+      ]
     ],
     "examples": [
       {
@@ -132,7 +141,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "virtually"
+      [
+        "virtually",
+        "تقریباً"
+      ]
     ],
     "examples": [
       {
@@ -151,8 +163,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "oddly (enough)",
-      "curiously (enough)"
+      [
+        "oddly (enough)",
+        "عجیب اینکه"
+      ],
+      [
+        "curiously (enough)",
+        "جالب اینکه"
+      ]
     ],
     "examples": [
       {
@@ -256,8 +274,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "chiefly",
-      "predominantly"
+      [
+        "chiefly",
+        "عمدتاً"
+      ],
+      [
+        "predominantly",
+        "به طور عمده"
+      ]
     ],
     "examples": [
       {
@@ -276,7 +300,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "absolutely"
+      [
+        "absolutely",
+        "کاملاً"
+      ]
     ],
     "examples": [
       {

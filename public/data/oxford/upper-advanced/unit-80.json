@@ -41,7 +41,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "restriction"
+      [
+        "restriction",
+        "محدودیت"
+      ]
     ],
     "examples": [
       {
@@ -100,7 +103,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "resist"
+      [
+        "resist",
+        "مقاومت کردن"
+      ]
     ],
     "examples": [
       {

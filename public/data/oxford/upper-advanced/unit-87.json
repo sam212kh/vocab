@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "still"
+      [
+        "still",
+        "با این حال"
+      ]
     ],
     "examples": [
       {
@@ -26,7 +29,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "by the way"
+      [
+        "by the way",
+        "راستی"
+      ]
     ],
     "examples": [
       {
@@ -130,8 +136,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "all the same",
-      "nevertheless"
+      [
+        "all the same",
+        "به هر حال"
+      ],
+      [
+        "nevertheless",
+        "با این وجود"
+      ]
     ],
     "examples": [
       {
@@ -150,9 +162,18 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "to a large extent",
-      "on the whole",
-      "broadly speaking"
+      [
+        "to a large extent",
+        "تا حد زیادی"
+      ],
+      [
+        "on the whole",
+        "در مجموع"
+      ],
+      [
+        "broadly speaking",
+        "به طور کلی"
+      ]
     ],
     "examples": [
       {
@@ -171,8 +192,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "anyway",
-      "besides"
+      [
+        "anyway",
+        "به هر حال"
+      ],
+      [
+        "besides",
+        "علاوه بر این"
+      ]
     ],
     "examples": [
       {

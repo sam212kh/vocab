@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "worn out"
+      [
+        "worn out",
+        "از پا افتاده"
+      ]
     ],
     "examples": [
       {
@@ -43,7 +46,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "go to sleep"
+      [
+        "go to sleep",
+        "به خواب رفتن"
+      ]
     ],
     "examples": [
       {
@@ -99,7 +105,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "in a deep sleep"
+      [
+        "in a deep sleep",
+        "در خواب عمیق"
+      ]
     ],
     "examples": [
       {
@@ -263,7 +272,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "conjunction",
     "synonyms": [
-      "provided that"
+      [
+        "provided that",
+        "مشروط بر اینکه"
+      ]
     ],
     "examples": [
       {

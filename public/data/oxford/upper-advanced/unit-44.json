@@ -223,8 +223,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "call round",
-      "call on sb"
+      [
+        "call round",
+        "سر زدن"
+      ],
+      [
+        "call on sb",
+        "به دیدن کسی رفتن"
+      ]
     ],
     "examples": [
       {

@@ -58,7 +58,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "support"
+      [
+        "support",
+        "حمایت"
+      ]
     ],
     "examples": [
       {
@@ -256,7 +259,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "rocket"
+      [
+        "rocket",
+        "به سرعت افزایش یافتن"
+      ]
     ],
     "examples": [
       {
@@ -349,7 +355,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "plummet"
+      [
+        "plummet",
+        "به شدت سقوط کردن"
+      ]
     ],
     "examples": [
       {

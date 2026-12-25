@@ -41,7 +41,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "ridiculous"
+      [
+        "ridiculous",
+        "مسخره"
+      ]
     ],
     "examples": [
       {
@@ -60,7 +63,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "well informed"
+      [
+        "well informed",
+        "آگاه"
+      ]
     ],
     "examples": [
       {
@@ -133,7 +139,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "shy"
+      [
+        "shy",
+        "خجالتی"
+      ]
     ],
     "examples": [
       {
@@ -152,7 +161,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "lack sth"
+      [
+        "lack sth",
+        "فاقد چیزی بودن"
+      ]
     ],
     "examples": [
       {
@@ -307,7 +319,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "come over (as sth)"
+      [
+        "come over (as sth)",
+        "به نظر آمدن"
+      ]
     ],
     "examples": [
       {

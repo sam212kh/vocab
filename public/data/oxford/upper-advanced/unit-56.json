@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "weapons"
+      [
+        "weapons",
+        "سلاح‌ها"
+      ]
     ],
     "examples": [
       {
@@ -26,7 +29,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "investigation"
+      [
+        "investigation",
+        "تحقیقات"
+      ]
     ],
     "examples": [
       {
@@ -133,7 +139,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "attempt"
+      [
+        "attempt",
+        "تلاش"
+      ]
     ],
     "examples": [
       {
@@ -376,7 +385,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "conspiracy"
+      [
+        "conspiracy",
+        "توطئه"
+      ]
     ],
     "examples": [
       {

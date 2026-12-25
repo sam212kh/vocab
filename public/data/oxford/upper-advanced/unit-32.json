@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "expenditure"
+      [
+        "expenditure",
+        "هزینه‌ها"
+      ]
     ],
     "examples": [
       {
@@ -114,8 +117,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrasal verb",
     "synonyms": [
-      "build up",
-      "accumulate"
+      [
+        "build up",
+        "رو به افزایش گذاشتن"
+      ],
+      [
+        "accumulate",
+        "انباشته شدن"
+      ]
     ],
     "examples": [
       {
@@ -245,7 +254,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "work sth out"
+      [
+        "work sth out",
+        "محاسبه کردن"
+      ]
     ],
     "examples": [
       {
@@ -264,7 +276,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "take sth away (from sth)"
+      [
+        "take sth away (from sth)",
+        "کم کردن از"
+      ]
     ],
     "examples": [
       {
@@ -317,7 +332,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "make cutbacks"
+      [
+        "make cutbacks",
+        "کاهش هزینه دادن"
+      ]
     ],
     "examples": [
       {

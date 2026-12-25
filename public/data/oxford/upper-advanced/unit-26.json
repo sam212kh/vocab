@@ -257,7 +257,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "speed up"
+      [
+        "speed up",
+        "تند کردن"
+      ]
     ],
     "examples": [
       {
@@ -415,7 +418,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "possible"
+      [
+        "possible",
+        "ممکن"
+      ]
     ],
     "examples": [
       {

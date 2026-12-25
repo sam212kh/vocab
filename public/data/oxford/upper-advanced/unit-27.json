@@ -41,7 +41,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "witness"
+      [
+        "witness",
+        "شاهد"
+      ]
     ],
     "examples": [
       {
@@ -154,7 +157,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "huge"
+      [
+        "huge",
+        "عظیم"
+      ]
     ],
     "examples": [
       {

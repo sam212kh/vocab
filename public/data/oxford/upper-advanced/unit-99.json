@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "outstanding"
+      [
+        "outstanding",
+        "برجسته"
+      ]
     ],
     "examples": [
       {
@@ -60,7 +63,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "vicious"
+      [
+        "vicious",
+        "وحشیانه"
+      ]
     ],
     "examples": [
       {
@@ -79,8 +85,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "weird",
-      "peculiar"
+      [
+        "weird",
+        "عجیب"
+      ],
+      [
+        "peculiar",
+        "غیرعادی"
+      ]
     ],
     "examples": [
       {
@@ -116,7 +128,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unwilling"
+      [
+        "unwilling",
+        "بی‌میل"
+      ]
     ],
     "examples": [
       {
@@ -135,7 +150,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "evil"
+      [
+        "evil",
+        "شرور"
+      ]
     ],
     "examples": [
       {
@@ -154,7 +172,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "upsetting"
+      [
+        "upsetting",
+        "ناراحت‌کننده"
+      ]
     ],
     "examples": [
       {
@@ -173,7 +194,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "infamous"
+      [
+        "infamous",
+        "بدنام"
+      ]
     ],
     "examples": [
       {

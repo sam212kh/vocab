@@ -95,7 +95,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "face (up to) sth"
+      [
+        "face (up to) sth",
+        "با چیزی روبرو شدن"
+      ]
     ],
     "examples": [
       {
@@ -131,7 +134,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "solve"
+      [
+        "solve",
+        "حل کردن"
+      ]
     ],
     "examples": [
       {
@@ -170,7 +176,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "grow"
+      [
+        "grow",
+        "افزایش یافتن"
+      ]
     ],
     "examples": [
       {

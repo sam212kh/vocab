@@ -24,7 +24,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "now and again"
+      [
+        "now and again",
+        "گهگاه"
+      ]
     ],
     "examples": [
       {
@@ -94,7 +97,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "looking back"
+      [
+        "looking back",
+        "با نگاهی به گذشته"
+      ]
     ],
     "examples": [
       {
@@ -255,8 +261,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "generally speaking",
-      "on the whole"
+      [
+        "generally speaking",
+        "به طور کلی"
+      ],
+      [
+        "on the whole",
+        "روی‌هم‌رفته"
+      ]
     ],
     "examples": [
       {

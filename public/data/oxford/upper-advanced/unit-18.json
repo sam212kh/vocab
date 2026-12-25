@@ -7,8 +7,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "delighted",
-      "over the moon"
+      [
+        "delighted",
+        "بسیار خوشحال"
+      ],
+      [
+        "over the moon",
+        "در پوست خود نگنجیدن"
+      ]
     ],
     "examples": [
       {
@@ -61,7 +67,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "astounded"
+      [
+        "astounded",
+        "مبهوت"
+      ]
     ],
     "examples": [
       {
@@ -97,7 +106,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "heartbroken"
+      [
+        "heartbroken",
+        "دل‌شکسته"
+      ]
     ],
     "examples": [
       {
@@ -238,7 +250,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "disclose"
+      [
+        "disclose",
+        "فاش کردن"
+      ]
     ],
     "examples": [
       {

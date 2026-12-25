@@ -166,7 +166,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "extent"
+      [
+        "extent",
+        "میزان"
+      ]
     ],
     "examples": [
       {
@@ -185,8 +188,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "encourage",
-      "promote"
+      [
+        "encourage",
+        "تشویق کردن"
+      ],
+      [
+        "promote",
+        "ترویج کردن"
+      ]
     ],
     "examples": [
       {
@@ -242,7 +251,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "rewarding"
+      [
+        "rewarding",
+        "رضایت‌بخش"
+      ]
     ],
     "examples": [
       {

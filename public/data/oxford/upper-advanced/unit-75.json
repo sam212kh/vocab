@@ -92,7 +92,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "therefore"
+      [
+        "therefore",
+        "بنابراین"
+      ]
     ],
     "examples": [
       {
@@ -162,7 +165,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "considering"
+      [
+        "considering",
+        "با توجه به"
+      ]
     ],
     "examples": [
       {
@@ -215,7 +221,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "hence"
+      [
+        "hence",
+        "از این رو"
+      ]
     ],
     "examples": [
       {
@@ -234,7 +243,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "regarding"
+      [
+        "regarding",
+        "در رابطه با"
+      ]
     ],
     "examples": [
       {

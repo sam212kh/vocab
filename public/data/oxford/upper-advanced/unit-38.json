@@ -109,7 +109,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrasal verb",
     "synonyms": [
-      "install"
+      [
+        "install",
+        "نصب کردن"
+      ]
     ],
     "examples": [
       {
@@ -128,7 +131,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "essentially"
+      [
+        "essentially",
+        "اساساً"
+      ]
     ],
     "examples": [
       {
@@ -181,7 +187,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "mostly"
+      [
+        "mostly",
+        "عمدتاً"
+      ]
     ],
     "examples": [
       {
@@ -268,7 +277,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "loft"
+      [
+        "loft",
+        "زیرشیروانی"
+      ]
     ],
     "examples": [
       {

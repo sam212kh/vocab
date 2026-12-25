@@ -24,7 +24,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "excellent"
+      [
+        "excellent",
+        "عالی"
+      ]
     ],
     "examples": [
       {
@@ -239,7 +242,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "display"
+      [
+        "display",
+        "به نمایش گذاشتن"
+      ]
     ],
     "examples": [
       {

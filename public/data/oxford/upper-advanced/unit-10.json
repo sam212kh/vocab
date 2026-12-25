@@ -64,7 +64,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "trip (over)"
+      [
+        "trip (over)",
+        "سکندری خوردن"
+      ]
     ],
     "examples": [
       {
@@ -146,7 +149,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "run after"
+      [
+        "run after",
+        "دنبال کردن"
+      ]
     ],
     "examples": [
       {
@@ -293,7 +299,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "think sth up"
+      [
+        "think sth up",
+        "ابداع کردن"
+      ]
     ],
     "examples": [
       {
@@ -397,8 +406,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "essential",
-      "crucial"
+      [
+        "essential",
+        "ضروری"
+      ],
+      [
+        "crucial",
+        "تعیین‌کننده"
+      ]
     ],
     "examples": [
       {

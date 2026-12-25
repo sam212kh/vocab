@@ -41,7 +41,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "bravery"
+      [
+        "bravery",
+        "شجاعت"
+      ]
     ],
     "examples": [
       {
@@ -202,7 +205,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "detest"
+      [
+        "detest",
+        "نفرت داشتن از"
+      ]
     ],
     "examples": [
       {
@@ -298,7 +304,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "can't stand"
+      [
+        "can't stand",
+        "تحمل نکردن"
+      ]
     ],
     "examples": [
       {
@@ -334,7 +343,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "distress"
+      [
+        "distress",
+        "پریشانی"
+      ]
     ],
     "examples": [
       {

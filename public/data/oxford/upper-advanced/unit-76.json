@@ -41,7 +41,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "assess"
+      [
+        "assess",
+        "ارزیابی کردن"
+      ]
     ],
     "examples": [
       {
@@ -233,7 +236,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "position"
+      [
+        "position",
+        "موضع"
+      ]
     ],
     "examples": [
       {

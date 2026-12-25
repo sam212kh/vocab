@@ -64,7 +64,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "kind"
+      [
+        "kind",
+        "مهربان"
+      ]
     ],
     "examples": [
       {
@@ -83,7 +86,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "be busy"
+      [
+        "be busy",
+        "مشغول بودن"
+      ]
     ],
     "examples": [
       {
@@ -122,7 +128,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "stupid"
+      [
+        "stupid",
+        "کودن"
+      ]
     ],
     "examples": [
       {
@@ -158,7 +167,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrasal verb",
     "synonyms": [
-      "avoid"
+      [
+        "avoid",
+        "اجتناب کردن از"
+      ]
     ],
     "examples": [
       {
@@ -194,7 +206,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "persuade"
+      [
+        "persuade",
+        "متقاعد کردن"
+      ]
     ],
     "examples": [
       {
@@ -349,7 +364,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "be enough"
+      [
+        "be enough",
+        "کافی بودن"
+      ]
     ],
     "examples": [
       {

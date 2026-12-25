@@ -64,7 +64,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "twist"
+      [
+        "twist",
+        "پیچ خوردن"
+      ]
     ],
     "examples": [
       {
@@ -86,7 +89,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "sprain"
+      [
+        "sprain",
+        "رگ‌به‌رگ شدن"
+      ]
     ],
     "examples": [
       {
@@ -148,7 +154,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "masses (of sth)"
+      [
+        "masses (of sth)",
+        "انبوهی از"
+      ]
     ],
     "examples": [
       {

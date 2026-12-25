@@ -24,7 +24,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "or thereabouts"
+      [
+        "or thereabouts",
+        "یا در همین حدود"
+      ]
     ],
     "examples": [
       {
@@ -43,8 +46,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "tons of sth",
-      "piles of sth"
+      [
+        "tons of sth",
+        "عالمی از"
+      ],
+      [
+        "piles of sth",
+        "انبوهی از"
+      ]
     ],
     "examples": [
       {
@@ -63,7 +72,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "approximately"
+      [
+        "approximately",
+        "تقریباً"
+      ]
     ],
     "examples": [
       {
@@ -99,8 +111,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "or somebody",
-      "or somewhere"
+      [
+        "or somebody",
+        "یا یک نفر دیگر"
+      ],
+      [
+        "or somewhere",
+        "یا یک جای دیگر"
+      ]
     ],
     "examples": [
       {
@@ -119,7 +137,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "kind of"
+      [
+        "kind of",
+        "یه‌جورایی"
+      ]
     ],
     "examples": [
       {
@@ -206,8 +227,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "something along those lines",
-      "something of that sort"
+      [
+        "something along those lines",
+        "یک چیزی از این قبیل"
+      ],
+      [
+        "something of that sort",
+        "یک چیزی از این دست"
+      ]
     ],
     "examples": [
       {

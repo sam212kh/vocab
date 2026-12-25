@@ -246,7 +246,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "principal concern"
+      [
+        "principal concern",
+        "دغدغه‌ی اصلی"
+      ]
     ],
     "examples": [
       {
@@ -350,7 +353,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "the exact opposite"
+      [
+        "the exact opposite",
+        "دقیقاً نقطه‌ی مقابل"
+      ]
     ],
     "examples": [
       {

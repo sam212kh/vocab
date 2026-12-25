@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "strike"
+      [
+        "strike",
+        "ضربه زدن"
+      ]
     ],
     "examples": [
       {
@@ -344,7 +347,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "intentionally"
+      [
+        "intentionally",
+        "از روی عمد"
+      ]
     ],
     "examples": [
       {
@@ -414,7 +420,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "bravery"
+      [
+        "bravery",
+        "شجاعت"
+      ]
     ],
     "examples": [
       {

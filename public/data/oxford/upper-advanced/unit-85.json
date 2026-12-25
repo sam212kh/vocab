@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "back and forth"
+      [
+        "back and forth",
+        "رفت و برگشت"
+      ]
     ],
     "examples": [
       {
@@ -111,8 +114,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "now and then",
-      "on and off"
+      [
+        "now and then",
+        "هر از گاهی"
+      ],
+      [
+        "on and off",
+        "گاه‌به‌گاه"
+      ]
     ],
     "examples": [
       {
@@ -165,7 +174,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "sick to death of sth"
+      [
+        "sick to death of sth",
+        "به شدت خسته از"
+      ]
     ],
     "examples": [
       {
@@ -184,7 +196,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "bits and pieces"
+      [
+        "bits and pieces",
+        "خرت‌وپرت"
+      ]
     ],
     "examples": [
       {

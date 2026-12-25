@@ -7,7 +7,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "the armed forces"
+      [
+        "the armed forces",
+        "نیروهای مسلح"
+      ]
     ],
     "examples": [
       {
@@ -46,8 +49,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "consist of",
-      "make up"
+      [
+        "consist of",
+        "متشکل بودن از"
+      ],
+      [
+        "make up",
+        "تشکیل دادن"
+      ]
     ],
     "examples": [
       {
@@ -157,7 +166,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "obligatory"
+      [
+        "obligatory",
+        "الزامی"
+      ]
     ],
     "examples": [
       {

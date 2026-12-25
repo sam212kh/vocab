@@ -58,8 +58,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "bear",
-      "put up with"
+      [
+        "bear",
+        "تحمل کردن"
+      ],
+      [
+        "put up with",
+        "کنار آمدن با"
+      ]
     ],
     "examples": [
       {
@@ -285,7 +291,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "trip"
+      [
+        "trip",
+        "سکندری خوردن"
+      ]
     ],
     "examples": [
       {
@@ -418,7 +427,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "notice"
+      [
+        "notice",
+        "متوجه شدن"
+      ]
     ],
     "examples": [
       {

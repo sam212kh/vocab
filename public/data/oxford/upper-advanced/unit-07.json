@@ -41,8 +41,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "slim",
-      "slender"
+      [
+        "slim",
+        "لاغر"
+      ],
+      [
+        "slender",
+        "باریک‌اندام"
+      ]
     ],
     "examples": [
       {
@@ -78,7 +84,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "stunning"
+      [
+        "stunning",
+        "خیره‌کننده"
+      ]
     ],
     "examples": [
       {
@@ -270,7 +279,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "hide"
+      [
+        "hide",
+        "پنهان کردن"
+      ]
     ],
     "examples": [
       {
@@ -377,7 +389,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "wide"
+      [
+        "wide",
+        "پهن"
+      ]
     ],
     "examples": [
       {

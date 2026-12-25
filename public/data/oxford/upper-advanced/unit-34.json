@@ -240,8 +240,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "in general",
-      "generally"
+      [
+        "in general",
+        "به طور کلی"
+      ],
+      [
+        "generally",
+        "عموماً"
+      ]
     ],
     "examples": [
       {
@@ -311,7 +317,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "convenient (for sth)"
+      [
+        "convenient (for sth)",
+        "مناسب برای"
+      ]
     ],
     "examples": [
       {
@@ -330,7 +339,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "disadvantage"
+      [
+        "disadvantage",
+        "عیب"
+      ]
     ],
     "examples": [
       {
@@ -417,7 +429,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "pity"
+      [
+        "pity",
+        "حیف"
+      ]
     ],
     "examples": [
       {

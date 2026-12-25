@@ -58,7 +58,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "own"
+      [
+        "own",
+        "مالک بودن"
+      ]
     ],
     "examples": [
       {
@@ -148,7 +151,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "probability"
+      [
+        "probability",
+        "احتمال"
+      ]
     ],
     "examples": [
       {
@@ -286,8 +292,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "similar",
-      "equivalent"
+      [
+        "similar",
+        "مشابه"
+      ],
+      [
+        "equivalent",
+        "معادل"
+      ]
     ],
     "examples": [
       {
@@ -340,7 +352,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "the human race"
+      [
+        "the human race",
+        "نوع بشر"
+      ]
     ],
     "examples": [
       {

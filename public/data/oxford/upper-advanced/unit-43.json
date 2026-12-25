@@ -7,8 +7,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "sensational",
-      "superb"
+      [
+        "sensational",
+        "فوق‌العاده هیجان‌انگیز"
+      ],
+      [
+        "superb",
+        "عالی"
+      ]
     ],
     "examples": [
       {
@@ -166,7 +172,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "clapping"
+      [
+        "clapping",
+        "کف زدن"
+      ]
     ],
     "examples": [
       {
@@ -290,7 +299,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adverb",
     "synonyms": [
-      "rather"
+      [
+        "rather",
+        "تا حدی"
+      ]
     ],
     "examples": [
       {

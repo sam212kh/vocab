@@ -299,7 +299,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "resign"
+      [
+        "resign",
+        "استعفا دادن"
+      ]
     ],
     "examples": [
       {
@@ -338,7 +341,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "unemployed"
+      [
+        "unemployed",
+        "بیکار"
+      ]
     ],
     "examples": [
       {
@@ -394,8 +400,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "fire",
-      "dismiss"
+      [
+        "fire",
+        "اخراج کردن"
+      ],
+      [
+        "dismiss",
+        "برکنار کردن"
+      ]
     ],
     "examples": [
       {

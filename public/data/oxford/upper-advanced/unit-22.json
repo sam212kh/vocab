@@ -112,7 +112,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrasal verb",
     "synonyms": [
-      "raise"
+      [
+        "raise",
+        "بزرگ کردن"
+      ]
     ],
     "examples": [
       {
@@ -270,7 +273,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "obvious"
+      [
+        "obvious",
+        "آشکار"
+      ]
     ],
     "examples": [
       {

@@ -163,7 +163,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "thoughtful"
+      [
+        "thoughtful",
+        "باملاحظه"
+      ]
     ],
     "examples": [
       {
@@ -216,7 +219,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "genuine"
+      [
+        "genuine",
+        "اصیل"
+      ]
     ],
     "examples": [
       {
@@ -235,7 +241,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "sincere"
+      [
+        "sincere",
+        "صمیمانه"
+      ]
     ],
     "examples": [
       {

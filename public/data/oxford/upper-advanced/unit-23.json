@@ -177,7 +177,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "outstanding"
+      [
+        "outstanding",
+        "برجسته"
+      ]
     ],
     "examples": [
       {
@@ -304,7 +307,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "comment"
+      [
+        "comment",
+        "اظهار نظر"
+      ]
     ],
     "examples": [
       {

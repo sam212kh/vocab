@@ -135,7 +135,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "for instance"
+      [
+        "for instance",
+        "برای مثال"
+      ]
     ],
     "examples": [
       {
@@ -310,7 +313,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "probability"
+      [
+        "probability",
+        "احتمال"
+      ]
     ],
     "examples": [
       {

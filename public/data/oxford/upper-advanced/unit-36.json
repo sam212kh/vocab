@@ -24,7 +24,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "flourishing"
+      [
+        "flourishing",
+        "شکوفا"
+      ]
     ],
     "examples": [
       {
@@ -148,7 +151,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "take it easy"
+      [
+        "take it easy",
+        "آرامش گرفتن"
+      ]
     ],
     "examples": [
       {
@@ -258,7 +264,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "remote"
+      [
+        "remote",
+        "دورافتاده"
+      ]
     ],
     "examples": [
       {

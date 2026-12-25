@@ -92,7 +92,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "at a moment's notice"
+      [
+        "at a moment's notice",
+        "بدون اطلاع قبلی کافی"
+      ]
     ],
     "examples": [
       {
@@ -111,8 +114,14 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "right away",
-      "straight away"
+      [
+        "right away",
+        "فوراً"
+      ],
+      [
+        "straight away",
+        "بی‌درنگ"
+      ]
     ],
     "examples": [
       {
@@ -250,7 +259,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "phrase",
     "synonyms": [
-      "in power"
+      [
+        "in power",
+        "در قدرت"
+      ]
     ],
     "examples": [
       {

@@ -78,7 +78,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
     "synonyms": [
-      "tune"
+      [
+        "tune",
+        "آهنگ"
+      ]
     ],
     "examples": [
       {
@@ -114,7 +117,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "complex"
+      [
+        "complex",
+        "درهم‌تنیده"
+      ]
     ],
     "examples": [
       {
@@ -218,7 +224,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
     "synonyms": [
-      "establish"
+      [
+        "establish",
+        "تعیین کردن"
+      ]
     ],
     "examples": [
       {
@@ -254,7 +263,10 @@
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
     "synonyms": [
-      "unforgettable"
+      [
+        "unforgettable",
+        "فراموش‌نشدنی"
+      ]
     ],
     "examples": [
       {
