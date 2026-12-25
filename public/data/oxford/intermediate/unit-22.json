@@ -73,7 +73,10 @@
       }
     ],
     "miniContext": "In actual fact, we found a cheap flight.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "in actual fact"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

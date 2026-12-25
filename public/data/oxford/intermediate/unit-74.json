@@ -46,11 +46,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Attendance at school is required up to age 16.",
-        "persian": "حضور در مدرسه تا سن ۱۶ سالگی الزامی است."
+        "english": "Most children start to attend school at the age of five.",
+        "persian": "بیشتر بچه‌ها از سن پنج سالگی شروع به حضور در مدرسه می‌کنند."
       }
     ],
-    "miniContext": "Attendance at school is required up to age 16.",
+    "miniContext": "Most children start to attend school at the age of five.",
     "icon": "🏫"
   },
   {
@@ -124,7 +124,10 @@
       }
     ],
     "miniContext": "Teachers also set the students homework.",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "set the students homework"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

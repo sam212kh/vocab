@@ -120,7 +120,10 @@
       }
     ],
     "miniContext": "What is the connection between drugs and crime?",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "connection between drugs and crime"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

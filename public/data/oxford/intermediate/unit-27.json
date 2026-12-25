@@ -219,12 +219,15 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Sarah's dressed in brown.",
-        "persian": "سارا لباس قهوه‌ای پوشیده است."
+        "english": "Sarah was dressed in brown.",
+        "persian": "سارا لباس قهوه‌ای پوشیده بود."
       }
     ],
-    "miniContext": "Sarah's dressed in brown.",
-    "icon": "👕"
+    "miniContext": "Sarah was dressed in brown.",
+    "icon": "👕",
+    "clozeVariants": [
+      "was dressed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -243,7 +246,10 @@
       }
     ],
     "miniContext": "Sarah got dressed quickly this morning.",
-    "icon": "👕"
+    "icon": "👕",
+    "clozeVariants": [
+      "got dressed"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

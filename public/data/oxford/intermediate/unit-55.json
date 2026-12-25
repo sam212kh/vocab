@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "He ran away before we saw him.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "ran away"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -68,7 +71,10 @@
       }
     ],
     "miniContext": "I sprang out of bed and tripped over my shoes.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "sprang"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -159,7 +165,10 @@
       }
     ],
     "miniContext": "We lay on the shore, exhausted.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "lay"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -176,7 +185,10 @@
       }
     ],
     "miniContext": "He hung up his coat.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "hung"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -273,6 +285,9 @@
       }
     ],
     "miniContext": "He shone a torch into my eye.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "shone"
+    ]
   }
 ]

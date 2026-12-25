@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "Greg turned up late again.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "turned up"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "How are you getting on, Suki?",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "getting on"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

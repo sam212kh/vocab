@@ -175,7 +175,10 @@
       }
     ],
     "miniContext": "I'm writing a thesis on artificial intelligence.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "writing a thesis"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -192,7 +195,10 @@
       }
     ],
     "miniContext": "He's doing research for a PhD.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "doing research"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

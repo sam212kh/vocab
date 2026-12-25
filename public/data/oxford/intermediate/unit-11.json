@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "She spent much of her childhood with foster parents.",
-    "icon": "👪"
+    "icon": "👪",
+    "clozeVariants": [
+      "foster parents"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -94,11 +97,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "One couple wanted to adopt her, but it wasn't possible.",
-        "persian": "یک زوج می‌خواستند او را به فرزندی بگیرند، اما ممکن نشد."
+        "english": "She always wanted to adopt a child of her own.",
+        "persian": "او همیشه می‌خواست کودکی را به فرزندی بپذیرد."
       }
     ],
-    "miniContext": "One couple wanted to adopt her, but it wasn't possible.",
+    "miniContext": "She always wanted to adopt a child of her own.",
     "icon": "👪"
   },
   {
@@ -355,12 +358,15 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Are you related to anyone who lives abroad?",
-        "persian": "آیا با کسی که خارج زندگی می‌کند فامیل هستی؟"
+        "english": "She is related to the family next door.",
+        "persian": "او با خانواده‌ی همسایه فامیل است."
       }
     ],
-    "miniContext": "Are you related to anyone who lives abroad?",
-    "icon": "👪"
+    "miniContext": "She is related to the family next door.",
+    "icon": "👪",
+    "clozeVariants": [
+      "is related"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -377,6 +383,9 @@
       }
     ],
     "miniContext": "My sister gave birth to a baby boy yesterday.",
-    "icon": "👪"
+    "icon": "👪",
+    "clozeVariants": [
+      "gave birth"
+    ]
   }
 ]

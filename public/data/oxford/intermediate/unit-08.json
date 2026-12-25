@@ -263,7 +263,10 @@
       }
     ],
     "miniContext": "He never shows his feelings in front of others.",
-    "icon": "💓"
+    "icon": "💓",
+    "clozeVariants": [
+      "shows his feelings"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -399,6 +402,9 @@
       }
     ],
     "miniContext": "I get annoyed, stressed or jealous quite easily.",
-    "icon": "💓"
+    "icon": "💓",
+    "clozeVariants": [
+      "get annoyed"
+    ]
   }
 ]

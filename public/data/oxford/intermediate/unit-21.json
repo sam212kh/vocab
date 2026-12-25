@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "Prices have risen sharply in the last year.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "risen sharply"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

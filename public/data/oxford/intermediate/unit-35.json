@@ -306,6 +306,9 @@
       }
     ],
     "miniContext": "It turned out that the hostel had no beaches nearby.",
-    "icon": "🏖️"
+    "icon": "🏖️",
+    "clozeVariants": [
+      "turned out"
+    ]
   }
 ]

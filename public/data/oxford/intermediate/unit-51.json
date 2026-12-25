@@ -34,7 +34,10 @@
       }
     ],
     "miniContext": "How often does your country hold elections?",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "hold elections"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,11 +102,11 @@
     ],
     "examples": [
       {
-        "english": "My uncle was elected as an MP a few years ago.",
-        "persian": "عمویم چند سال پیش به عنوان نماینده‌ی پارلمان انتخاب شد."
+        "english": "She has been a Member of Parliament since 2015.",
+        "persian": "او از سال ۲۰۱۵ نماینده‌ی پارلمان بوده است."
       }
     ],
-    "miniContext": "My uncle was elected as an MP a few years ago.",
+    "miniContext": "She has been a Member of Parliament since 2015.",
     "icon": "🏛️"
   },
   {

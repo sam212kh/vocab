@@ -102,7 +102,10 @@
       }
     ],
     "miniContext": "The driver fell asleep for a few seconds.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "fell asleep"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -243,6 +246,9 @@
       }
     ],
     "miniContext": "I ended up getting a fine.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "ended up"
+    ]
   }
 ]

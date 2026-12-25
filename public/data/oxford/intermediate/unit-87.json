@@ -118,7 +118,10 @@
       }
     ],
     "miniContext": "I don't like takeaway food at all.",
-    "icon": "❤️"
+    "icon": "❤️",
+    "clozeVariants": [
+      "at all"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "Do you prefer lamb to beef?",
-    "icon": "❤️"
+    "icon": "❤️",
+    "clozeVariants": [
+      "prefer lamb to beef"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

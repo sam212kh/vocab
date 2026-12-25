@@ -34,7 +34,10 @@
       }
     ],
     "miniContext": "Some students are not used to being on their own.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "on their own"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -127,7 +130,10 @@
       }
     ],
     "miniContext": "Many students find part-time jobs.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "part-time jobs"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

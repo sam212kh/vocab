@@ -177,7 +177,10 @@
       }
     ],
     "miniContext": "I had a high temperature and a cough.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "had a high temperature"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -250,7 +253,10 @@
       }
     ],
     "miniContext": "I tripped over and hurt my knees.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "tripped over"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

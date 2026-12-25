@@ -84,7 +84,10 @@
       }
     ],
     "miniContext": "My English is getting better every day.",
-    "icon": "🎯"
+    "icon": "🎯",
+    "clozeVariants": [
+      "getting better"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -171,7 +174,10 @@
       }
     ],
     "miniContext": "My progress slowed down at the intermediate level.",
-    "icon": "🎯"
+    "icon": "🎯",
+    "clozeVariants": [
+      "slowed down"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

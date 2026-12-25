@@ -107,7 +107,10 @@
       }
     ],
     "miniContext": "We placed an order for a new car.",
-    "icon": "🛍️"
+    "icon": "🛍️",
+    "clozeVariants": [
+      "placed an order"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

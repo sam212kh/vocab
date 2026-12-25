@@ -139,7 +139,10 @@
       }
     ],
     "miniContext": "I would be grateful if you could send more information.",
-    "icon": "✉️"
+    "icon": "✉️",
+    "clozeVariants": [
+      "I would be grateful if you could"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

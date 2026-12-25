@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Is it OK if I leave now?",
-    "icon": "🙏"
+    "icon": "🙏",
+    "clozeVariants": [
+      "Is it OK if I"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -31,7 +34,10 @@
       }
     ],
     "miniContext": "Would it be all right if I left early?",
-    "icon": "🙏"
+    "icon": "🙏",
+    "clozeVariants": [
+      "Would it be all right if I"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +54,10 @@
       }
     ],
     "miniContext": "Could I possibly leave my coat here?",
-    "icon": "🙏"
+    "icon": "🙏",
+    "clozeVariants": [
+      "Could I possibly"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +74,10 @@
       }
     ],
     "miniContext": "Do you mind if I sit here?",
-    "icon": "🙏"
+    "icon": "🙏",
+    "clozeVariants": [
+      "Do you mind if I"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -82,7 +94,10 @@
       }
     ],
     "miniContext": "I wonder if I could use your mobile.",
-    "icon": "🙏"
+    "icon": "🙏",
+    "clozeVariants": [
+      "I wonder if I could"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

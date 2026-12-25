@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Can you make it on Monday morning?",
-    "icon": "📅"
+    "icon": "📅",
+    "clozeVariants": [
+      "can you make it"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -84,7 +87,10 @@
       }
     ],
     "miniContext": "How about Tuesday afternoon?",
-    "icon": "📅"
+    "icon": "📅",
+    "clozeVariants": [
+      "how about"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

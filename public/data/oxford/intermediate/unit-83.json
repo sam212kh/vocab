@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "The driver pulled up in front of the hospital.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "pulled up"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "We stayed up late to watch the match.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "stayed up"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +71,10 @@
       }
     ],
     "miniContext": "I woke up when the alarm clock went off.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "went off"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

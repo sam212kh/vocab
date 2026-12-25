@@ -101,7 +101,10 @@
       }
     ],
     "miniContext": "He was a well-known guitarist.",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "well-known"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

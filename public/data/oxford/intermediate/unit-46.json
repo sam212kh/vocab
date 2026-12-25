@@ -62,12 +62,15 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "They're having an enjoyable afternoon on their day off.",
-        "persian": "آن‌ها در روز مرخصی‌شان یک بعدازظهر لذت‌بخش دارند."
+        "english": "They're having a day off and relaxing by the river.",
+        "persian": "آن‌ها یک روز مرخصی دارند و کنار رودخانه استراحت می‌کنند."
       }
     ],
-    "miniContext": "They're having an enjoyable afternoon on their day off.",
-    "icon": "🖼️"
+    "miniContext": "They're having a day off and relaxing by the river.",
+    "icon": "🖼️",
+    "clozeVariants": [
+      "having a day off"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

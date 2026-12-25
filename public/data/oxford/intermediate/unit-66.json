@@ -53,7 +53,10 @@
       }
     ],
     "miniContext": "241 competitors took part in nine sports.",
-    "icon": "🏟️"
+    "icon": "🏟️",
+    "clozeVariants": [
+      "took part"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -203,7 +206,10 @@
       }
     ],
     "miniContext": "The World Cup is held every four years.",
-    "icon": "🏟️"
+    "icon": "🏟️",
+    "clozeVariants": [
+      "held"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

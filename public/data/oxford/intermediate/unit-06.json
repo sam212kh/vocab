@@ -273,7 +273,10 @@
       }
     ],
     "miniContext": "She was pregnant; in fact, she was expecting me.",
-    "icon": "👓"
+    "icon": "👓",
+    "clozeVariants": [
+      "was pregnant"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

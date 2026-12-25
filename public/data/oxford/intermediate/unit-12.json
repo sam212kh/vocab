@@ -150,7 +150,10 @@
       }
     ],
     "miniContext": "Several people made speeches at the reception.",
-    "icon": "💍"
+    "icon": "💍",
+    "clozeVariants": [
+      "made speeches"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

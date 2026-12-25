@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "We haven't made up our minds about that yet.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "made up our minds"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -53,7 +53,10 @@
       }
     ],
     "miniContext": "Have you ever committed a crime?",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "committed a crime"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -70,7 +73,10 @@
       }
     ],
     "miniContext": "I've never broken the law.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "broken the law"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -123,7 +129,10 @@
       }
     ],
     "miniContext": "He went to prison for a long time.",
-    "icon": "🚔"
+    "icon": "🚔",
+    "clozeVariants": [
+      "went to prison"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

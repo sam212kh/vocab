@@ -88,7 +88,10 @@
       }
     ],
     "miniContext": "My son takes his final exam tomorrow.",
-    "icon": "🤲"
+    "icon": "🤲",
+    "clozeVariants": [
+      "takes his final exam"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -125,7 +128,10 @@
       }
     ],
     "miniContext": "We took lots of photos on holiday.",
-    "icon": "🤲"
+    "icon": "🤲",
+    "clozeVariants": [
+      "took lots of photos"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

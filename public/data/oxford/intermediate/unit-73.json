@@ -65,7 +65,11 @@
       }
     ],
     "miniContext": "The train was not only late but also very crowded.",
-    "icon": "🔗"
+    "icon": "🔗",
+    "clozeVariants": [
+      "not only",
+      "but also"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -153,7 +157,11 @@
       }
     ],
     "miniContext": "On the one hand, the job is well paid, but on the other, it's boring.",
-    "icon": "🔗"
+    "icon": "🔗",
+    "clozeVariants": [
+      "on the one hand",
+      "but on the other"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

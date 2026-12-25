@@ -294,7 +294,10 @@
       }
     ],
     "miniContext": "Everyone makes mistakes when learning a language.",
-    "icon": "📚"
+    "icon": "📚",
+    "clozeVariants": [
+      "makes mistakes"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

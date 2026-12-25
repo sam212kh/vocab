@@ -54,7 +54,10 @@
       }
     ],
     "miniContext": "Amundsen led the first expedition to reach the South Pole.",
-    "icon": "📜"
+    "icon": "📜",
+    "clozeVariants": [
+      "led"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -127,7 +130,10 @@
       }
     ],
     "miniContext": "India gained independence in 1947.",
-    "icon": "📜"
+    "icon": "📜",
+    "clozeVariants": [
+      "gained independence"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

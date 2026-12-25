@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "He felt an immediate attraction to Joanna.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "felt an immediate attraction"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -31,7 +34,10 @@
       }
     ],
     "miniContext": "I took a deep breath and jumped into the pool.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "took a deep breath"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +54,10 @@
       }
     ],
     "miniContext": "We reached the conclusion that she was lying.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "reached the conclusion"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +74,10 @@
       }
     ],
     "miniContext": "Changing the class times caused a lot of confusion.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "caused a lot of confusion"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +111,10 @@
       }
     ],
     "miniContext": "The new law has made a big improvement to road safety.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "made a big improvement"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

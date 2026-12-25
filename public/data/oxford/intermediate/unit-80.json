@@ -176,7 +176,10 @@
       }
     ],
     "miniContext": "Prices have remained stable.",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "remained stable"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -193,7 +196,10 @@
       }
     ],
     "miniContext": "Sales reached a peak in 2007.",
-    "icon": "💰"
+    "icon": "💰",
+    "clozeVariants": [
+      "reached a peak"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

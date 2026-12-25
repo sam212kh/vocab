@@ -162,7 +162,10 @@
       }
     ],
     "miniContext": "The event means a lot to the people.",
-    "icon": "🎉"
+    "icon": "🎉",
+    "clozeVariants": [
+      "means a lot"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

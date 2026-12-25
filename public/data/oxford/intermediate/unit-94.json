@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "You're making plans for your grandmother's birthday.",
-    "icon": "🌟"
+    "icon": "🌟",
+    "clozeVariants": [
+      "making plans"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

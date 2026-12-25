@@ -152,7 +152,10 @@
       }
     ],
     "miniContext": "It didn't make any difference.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "make any difference"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

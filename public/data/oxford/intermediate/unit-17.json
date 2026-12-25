@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Governments need to set targets to reduce pollution.",
-    "icon": "♻️"
+    "icon": "♻️",
+    "clozeVariants": [
+      "set targets"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "Developing countries need to sign up to environmental targets.",
-    "icon": "♻️"
+    "icon": "♻️",
+    "clozeVariants": [
+      "developing countries"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +71,10 @@
       }
     ],
     "miniContext": "Not every country has signed up to these targets.",
-    "icon": "♻️"
+    "icon": "♻️",
+    "clozeVariants": [
+      "signed up"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

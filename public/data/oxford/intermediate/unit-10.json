@@ -150,7 +150,10 @@
       }
     ],
     "miniContext": "He always tells the truth.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "tells the truth"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -220,7 +223,10 @@
       }
     ],
     "miniContext": "They got together for a weekend break.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "got together"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -237,7 +243,10 @@
       }
     ],
     "miniContext": "Things soon went wrong between them.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "went wrong"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -293,7 +302,10 @@
       }
     ],
     "miniContext": "Harry broke up with Amy last year.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "broke up"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -344,6 +356,9 @@
       }
     ],
     "miniContext": "He's in a serious relationship with Sophie.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "in a serious relationship"
+    ]
   }
 ]

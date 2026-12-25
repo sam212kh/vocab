@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "If you join the armed forces, you serve your country.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "the armed forces"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

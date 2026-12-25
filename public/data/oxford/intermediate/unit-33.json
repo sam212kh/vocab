@@ -118,7 +118,10 @@
       }
     ],
     "miniContext": "The train broke down on the way.",
-    "icon": "🚆"
+    "icon": "🚆",
+    "clozeVariants": [
+      "broke down"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -244,7 +247,10 @@
       }
     ],
     "miniContext": "My sister was meant to pick me up, but she forgot.",
-    "icon": "🚆"
+    "icon": "🚆",
+    "clozeVariants": [
+      "was meant to"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

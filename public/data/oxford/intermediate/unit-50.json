@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Doctors believe breathing difficulties are often caused by allergies.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "breathing difficulties"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -80,11 +83,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "There has been an increase in mental health issues among the young.",
-        "persian": "افزایشی در مشکلات سلامت روان در میان جوانان بوده است."
+        "english": "Mental illness affects many people, but it's often misunderstood.",
+        "persian": "بیماری روانی بسیاری از افراد را تحت تاثیر قرار می‌دهد، اما اغلب درست درک نمی‌شود."
       }
     ],
-    "miniContext": "There has been an increase in mental health issues among the young.",
+    "miniContext": "Mental illness affects many people, but it's often misunderstood.",
     "icon": "🏥"
   },
   {

@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "I hurt myself using that knife.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "hurt myself"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -31,7 +34,10 @@
       }
     ],
     "miniContext": "Why are you looking at yourself in the mirror?",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "looking at yourself"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -48,7 +54,10 @@
       }
     ],
     "miniContext": "We enjoyed ourselves at the club last night.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "enjoyed ourselves"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -65,7 +74,10 @@
       }
     ],
     "miniContext": "The children behaved themselves during the trip.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "behaved themselves"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -99,7 +111,10 @@
       }
     ],
     "miniContext": "They need to take care of themselves.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "take care of themselves"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -116,7 +131,10 @@
       }
     ],
     "miniContext": "He's too emotional and he can't control himself.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "control himself"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -150,6 +168,9 @@
       }
     ],
     "miniContext": "It took her a few minutes to calm herself down.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "calm herself"
+    ]
   }
 ]

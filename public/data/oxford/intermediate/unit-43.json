@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "My cousin has recently moved house to a place near Edinburgh.",
-    "icon": "🏠"
+    "icon": "🏠",
+    "clozeVariants": [
+      "moved house"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

@@ -203,7 +203,10 @@
       }
     ],
     "miniContext": "The region has been at war for several years.",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "clozeVariants": [
+      "been at war"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
@@ -220,7 +223,10 @@
       }
     ],
     "miniContext": "The countries have been holding talks for over a year.",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "clozeVariants": [
+      "holding talks"
+    ]
   },
   {
     "courseId": "oxford-intermediate",
