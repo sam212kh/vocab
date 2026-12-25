@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "He went off to get some milk.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "went off"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "I bet Elsa will be exhausted after yesterday.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "I bet"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -130,8 +130,8 @@
     ],
     "examples": [
       {
-        "english": "We had very heavy rain this morning.",
-        "persian": "امروز صبح باران سیل‌آسایی داشتیم."
+        "english": "The torrential rain that hit the coast overnight left several roads impassable by morning.",
+        "persian": "باران سیل‌آسایی که طی شب به سواحل زد، تا صبح چندین جاده را غیرقابل عبور کرد."
       }
     ],
     "miniContext": "Equally possible are torrential rain, thick fog, flashes of lightning, scattered showers and the odd rainbow.",
@@ -350,7 +350,10 @@
       }
     ],
     "miniContext": "Traffic comes to a standstill, and this causes widespread disruption on the roads.",
-    "icon": "⛅"
+    "icon": "⛅",
+    "clozeVariants": [
+      "came to a standstill"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

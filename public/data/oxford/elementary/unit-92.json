@@ -116,7 +116,10 @@
       }
     ],
     "miniContext": "Where's the nearest bank?",
-    "icon": "❓"
+    "icon": "❓",
+    "clozeVariants": [
+      "where's the nearest bank"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -201,7 +204,10 @@
       }
     ],
     "miniContext": "This museum is worth visiting.",
-    "icon": "❓"
+    "icon": "❓",
+    "clozeVariants": [
+      "worth visiting"
+    ]
   },
   {
     "courseId": "oxford-elementary",

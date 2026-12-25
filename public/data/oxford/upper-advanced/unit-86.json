@@ -150,7 +150,10 @@
       }
     ],
     "miniContext": "The new model is selling like hot cakes.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "selling like hot cakes"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -167,7 +170,10 @@
       }
     ],
     "miniContext": "I slept like a log last night.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "slept like a log"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -184,7 +190,10 @@
       }
     ],
     "miniContext": "The plan worked like a dream.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "worked like a dream"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

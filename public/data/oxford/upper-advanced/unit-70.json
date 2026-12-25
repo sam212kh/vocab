@@ -175,7 +175,10 @@
       }
     ],
     "miniContext": "He took out a bank loan and employed more staff.",
-    "icon": "📈"
+    "icon": "📈",
+    "clozeVariants": [
+      "took out a bank loan"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "We checked in at the hotel at noon.",
-    "icon": "🏨"
+    "icon": "🏨",
+    "clozeVariants": [
+      "checked in"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "We checked out of the hotel at ten.",
-    "icon": "🏨"
+    "icon": "🏨",
+    "clozeVariants": [
+      "checked out"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -65,7 +71,10 @@
       }
     ],
     "miniContext": "We are going on a trip next week.",
-    "icon": "🏨"
+    "icon": "🏨",
+    "clozeVariants": [
+      "going on a trip"
+    ]
   },
   {
     "courseId": "oxford-elementary",

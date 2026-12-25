@@ -204,7 +204,10 @@
       }
     ],
     "miniContext": "Over time, things settled down a bit.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "settled down"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -221,7 +224,10 @@
       }
     ],
     "miniContext": "Now two years on, things are looking up.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "looking up"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -271,8 +277,8 @@
     ],
     "examples": [
       {
-        "english": "They were really unwilling to leave.",
-        "persian": "آن‌ها واقعاً بی‌میل بودند که بروند."
+        "english": "Despite months of negotiation, the committee remained reluctant to approve the merger without further financial guarantees.",
+        "persian": "با وجود ماه‌ها مذاکره، کمیته همچنان بی‌میل بود که بدون تضمین‌های مالی بیشتر، ادغام را تأیید کند."
       }
     ],
     "miniContext": "Initially the kids were really nasty to me and reluctant to accept me.",

@@ -80,11 +80,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "He makes a lot of money.",
-        "persian": "او پول زیادی درمی‌آورد."
+        "english": "I want to make money this summer.",
+        "persian": "من می‌خواهم این تابستان پول دربیاورم."
       }
     ],
-    "miniContext": "He makes a lot of money.",
+    "miniContext": "I want to make money this summer.",
     "icon": "💰"
   },
   {
@@ -136,7 +136,10 @@
       }
     ],
     "miniContext": "I make my bed every morning.",
-    "icon": "🛠️"
+    "icon": "🛠️",
+    "clozeVariants": [
+      "make my bed"
+    ]
   },
   {
     "courseId": "oxford-elementary",

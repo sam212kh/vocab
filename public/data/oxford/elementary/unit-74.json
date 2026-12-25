@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "We got lost in the city centre.",
-    "icon": "📧"
+    "icon": "📧",
+    "clozeVariants": [
+      "got lost"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "How do you say this word in English?",
-    "icon": "📧"
+    "icon": "📧",
+    "clozeVariants": [
+      "how do you say this word in English"
+    ]
   },
   {
     "courseId": "oxford-elementary",

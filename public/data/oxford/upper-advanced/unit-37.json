@@ -364,7 +364,10 @@
       }
     ],
     "miniContext": "When we go away we are quite strict about them not using their phones.",
-    "icon": "🏨"
+    "icon": "🏨",
+    "clozeVariants": [
+      "going away"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -106,7 +106,10 @@
       }
     ],
     "miniContext": "We lost the match.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "lost"
+    ]
   },
   {
     "courseId": "oxford-elementary",

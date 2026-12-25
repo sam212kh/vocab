@@ -101,7 +101,10 @@
       }
     ],
     "miniContext": "He has a shave every morning.",
-    "icon": "🛏️"
+    "icon": "🛏️",
+    "clozeVariants": [
+      "has a shave"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -239,7 +242,10 @@
       }
     ],
     "miniContext": "There isn't much room in this car.",
-    "icon": "🛏️"
+    "icon": "🛏️",
+    "clozeVariants": [
+      "room"
+    ]
   },
   {
     "courseId": "oxford-elementary",

@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "I feel able to assert myself in different social situations.",
-    "icon": "😊"
+    "icon": "😊",
+    "clozeVariants": [
+      "assert myself"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

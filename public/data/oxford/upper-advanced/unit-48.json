@@ -195,7 +195,10 @@
       }
     ],
     "miniContext": "In the past, if you had a major operation, you would be confined to bed for weeks.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "was confined to bed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

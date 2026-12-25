@@ -84,7 +84,10 @@
       }
     ],
     "miniContext": "Candidates are assessed on a number of criteria.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "criteria"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -201,6 +201,9 @@
       }
     ],
     "miniContext": "I've got a new phone.",
-    "icon": "✅"
+    "icon": "✅",
+    "clozeVariants": [
+      "i've got"
+    ]
   }
 ]

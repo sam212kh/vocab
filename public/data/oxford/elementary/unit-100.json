@@ -33,7 +33,10 @@
       }
     ],
     "miniContext": "We got back from holiday yesterday.",
-    "icon": "🔙"
+    "icon": "🔙",
+    "clozeVariants": [
+      "got back"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -84,7 +87,10 @@
       }
     ],
     "miniContext": "He got out of the car quickly.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "got out"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -353,11 +359,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Well done on passing your exam!",
-        "persian": "آفرین که در امتحانت قبول شدی!"
+        "english": "Well done! You passed your exam.",
+        "persian": "آفرین! تو در امتحانت قبول شدی."
       }
     ],
-    "miniContext": "Well done on passing your exam!",
+    "miniContext": "Well done! You passed your exam.",
     "icon": "💬"
   },
   {

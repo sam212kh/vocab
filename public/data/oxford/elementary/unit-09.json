@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "The exam is in ten days.",
-    "icon": "⏳"
+    "icon": "⏳",
+    "clozeVariants": [
+      "in ten days"
+    ]
   },
   {
     "courseId": "oxford-elementary",

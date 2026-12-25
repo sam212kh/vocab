@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "What I learn in class goes in one ear and out the other.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "goes in one ear and out the other"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -67,7 +70,10 @@
       }
     ],
     "miniContext": "My mind goes blank the minute I open my mouth.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "the minute"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

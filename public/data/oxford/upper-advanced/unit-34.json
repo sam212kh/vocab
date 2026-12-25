@@ -105,7 +105,10 @@
       }
     ],
     "miniContext": "There was a gang of youths hanging around on one of the street corners.",
-    "icon": "🏙️"
+    "icon": "🏙️",
+    "clozeVariants": [
+      "hanging around"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

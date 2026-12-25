@@ -67,7 +67,10 @@
       }
     ],
     "miniContext": "The shop is open from nine to six.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "from nine to"
+    ]
   },
   {
     "courseId": "oxford-elementary",

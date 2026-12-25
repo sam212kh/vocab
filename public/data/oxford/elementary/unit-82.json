@@ -154,7 +154,10 @@
       }
     ],
     "miniContext": "We often go swimming in summer.",
-    "icon": "⚽"
+    "icon": "⚽",
+    "clozeVariants": [
+      "go swimming"
+    ]
   },
   {
     "courseId": "oxford-elementary",

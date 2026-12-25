@@ -217,7 +217,10 @@
       }
     ],
     "miniContext": "Workers say they are increasingly overwhelmed by emails.",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "overwhelmed by"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

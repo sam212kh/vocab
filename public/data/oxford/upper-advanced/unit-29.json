@@ -238,7 +238,10 @@
       }
     ],
     "miniContext": "At a recent fancy-dress party, my husband went as a woman cleaner wearing a wig and apron.",
-    "icon": "👕"
+    "icon": "👕",
+    "clozeVariants": [
+      "fancy-dress"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

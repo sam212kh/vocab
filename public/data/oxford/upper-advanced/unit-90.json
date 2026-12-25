@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "They were meant to stay together.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "were meant"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -65,7 +68,10 @@
       }
     ],
     "miniContext": "The meeting is scheduled for next week.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "is scheduled"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -82,7 +88,10 @@
       }
     ],
     "miniContext": "Four have been short-listed for the prize.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "been short-listed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -101,7 +110,10 @@
       }
     ],
     "miniContext": "Residents are empowered by the new law.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "are empowered"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -135,7 +147,10 @@
       }
     ],
     "miniContext": "The man has been jailed for the robbery.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "been jailed"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -152,7 +167,10 @@
       }
     ],
     "miniContext": "I was overcome with grief.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "was overcome"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -169,7 +187,10 @@
       }
     ],
     "miniContext": "Two girls have been suspended from school.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "been suspended"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -186,6 +207,9 @@
       }
     ],
     "miniContext": "We were caught up in a traffic jam.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "were caught up"
+    ]
   }
 ]

@@ -122,7 +122,10 @@
       }
     ],
     "miniContext": "Some animals are already dying out and are in danger of extinction.",
-    "icon": "🐾"
+    "icon": "🐾",
+    "clozeVariants": [
+      "died out"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

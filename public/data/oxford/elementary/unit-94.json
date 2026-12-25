@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "I'm sorry but I can't stay.",
-    "icon": "📩"
+    "icon": "📩",
+    "clozeVariants": [
+      "I'm sorry but I can't"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -153,7 +156,10 @@
       }
     ],
     "miniContext": "Everyone makes mistakes.",
-    "icon": "📩"
+    "icon": "📩",
+    "clozeVariants": [
+      "makes mistakes"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -225,7 +231,10 @@
       }
     ],
     "miniContext": "Shall we go to the cinema tonight?",
-    "icon": "📩"
+    "icon": "📩",
+    "clozeVariants": [
+      "shall we go"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -330,7 +339,10 @@
       }
     ],
     "miniContext": "What about going to the cinema?",
-    "icon": "📩"
+    "icon": "📩",
+    "clozeVariants": [
+      "what about going"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -347,6 +359,9 @@
       }
     ],
     "miniContext": "Would you like to come to my party?",
-    "icon": "📩"
+    "icon": "📩",
+    "clozeVariants": [
+      "would you like to come"
+    ]
   }
 ]

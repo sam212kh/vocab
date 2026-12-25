@@ -159,7 +159,10 @@
       }
     ],
     "miniContext": "The original estimate turned out to be a bit optimistic.",
-    "icon": "🆕"
+    "icon": "🆕",
+    "clozeVariants": [
+      "turned out"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

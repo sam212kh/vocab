@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "We went on a guided tour of the city.",
-    "icon": "🏖️"
+    "icon": "🏖️",
+    "clozeVariants": [
+      "went on a guided tour"
+    ]
   },
   {
     "courseId": "oxford-elementary",

@@ -316,7 +316,10 @@
       }
     ],
     "miniContext": "At first he came across as timid and lacking in confidence.",
-    "icon": "🧐"
+    "icon": "🧐",
+    "clozeVariants": [
+      "came across"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

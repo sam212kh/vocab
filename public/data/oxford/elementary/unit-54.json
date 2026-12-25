@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "Excuse me, how do I get to the station?",
-    "icon": "🧭"
+    "icon": "🧭",
+    "clozeVariants": [
+      "how do I get to the station"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "Is there a bank near here?",
-    "icon": "🧭"
+    "icon": "🧭",
+    "clozeVariants": [
+      "is there a bank near here"
+    ]
   },
   {
     "courseId": "oxford-elementary",

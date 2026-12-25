@@ -135,7 +135,10 @@
       }
     ],
     "miniContext": "Is that Sara?",
-    "icon": "📞"
+    "icon": "📞",
+    "clozeVariants": [
+      "is that Sara"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -443,7 +446,10 @@
       }
     ],
     "miniContext": "Hello, this is Maria calling.",
-    "icon": "📞"
+    "icon": "📞",
+    "clozeVariants": [
+      "this is Maria"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -455,11 +461,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Who's calling, please?",
-        "persian": "ببخشید، چه کسی تماس می‌گیرد؟"
+        "english": "Who's calling? This is Ali.",
+        "persian": "چه کسی تماس می‌گیرد؟ من علی هستم."
       }
     ],
-    "miniContext": "Who's calling, please?",
+    "miniContext": "Who's calling? This is Ali.",
     "icon": "📞"
   },
   {

@@ -139,7 +139,10 @@
       }
     ],
     "miniContext": "There are rising complaints about the number of civil servants.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "civil servants"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

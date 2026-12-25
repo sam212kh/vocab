@@ -11,11 +11,11 @@
     ],
     "examples": [
       {
-        "english": "More than 1.35 million people serve in the professional full-time military.",
-        "persian": "بیش از ۱.۳۵ میلیون نفر در ارتش حرفه‌ای تمام‌وقت خدمت می‌کنند."
+        "english": "After the coup, the military took control of state television and announced a nationwide curfew.",
+        "persian": "پس از کودتا، ارتش کنترل تلویزیون دولتی را به دست گرفت و منع رفت‌وآمد سراسری اعلام کرد."
       }
     ],
-    "miniContext": "More than 1.35 million people serve in the professional full-time military.",
+    "miniContext": "After the coup, the military took control of state television and announced a nationwide curfew.",
     "icon": "🎖️"
   },
   {

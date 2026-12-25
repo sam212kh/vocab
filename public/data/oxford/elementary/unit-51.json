@@ -188,7 +188,10 @@
       }
     ],
     "miniContext": "The car was driving at 70 mph.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "mph"
+    ]
   },
   {
     "courseId": "oxford-elementary",

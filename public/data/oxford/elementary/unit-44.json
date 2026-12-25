@@ -104,7 +104,10 @@
       }
     ],
     "miniContext": "We had a chat about the weekend.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "had a chat"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -121,7 +124,10 @@
       }
     ],
     "miniContext": "I had a strange dream last night.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "had a strange dream"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -138,7 +144,10 @@
       }
     ],
     "miniContext": "The brothers had a fight yesterday.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "had a fight"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -172,7 +181,10 @@
       }
     ],
     "miniContext": "This flower has a nice smell.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "has a nice smell"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -223,7 +235,10 @@
       }
     ],
     "miniContext": "He made a comment about the food.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "made a comment"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -257,7 +272,10 @@
       }
     ],
     "miniContext": "He made a promise to help me.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "made a promise"
+    ]
   },
   {
     "courseId": "oxford-elementary",

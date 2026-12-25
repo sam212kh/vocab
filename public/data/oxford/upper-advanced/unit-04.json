@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "It is their job to set a good example to their staff and students.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "set a good example"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "If things go well, the headteacher gets the credit; if they don't, he or she has to take the blame.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "gets the credit"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -116,7 +122,10 @@
       }
     ],
     "miniContext": "Carrie had been spreading a rumour that Sean and Sophie were going to have a baby.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "spreading a rumour"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -150,7 +159,10 @@
       }
     ],
     "miniContext": "It was quite a shock when Sean finally broke the news that they were going to get a cat.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "broke the news"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -167,7 +179,10 @@
       }
     ],
     "miniContext": "We all roared with laughter - everyone except Carrie.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "roared with laughter"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -184,7 +199,10 @@
       }
     ],
     "miniContext": "My boss never accepts responsibility for things. He always passes the buck.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "passes the buck"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

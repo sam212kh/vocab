@@ -257,7 +257,10 @@
       }
     ],
     "miniContext": "Possible side effects may include stomach disorders.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "side effects"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

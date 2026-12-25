@@ -28,12 +28,15 @@
     ],
     "examples": [
       {
-        "english": "The cat ran away when I opened the door.",
-        "persian": "گربه وقتی در را باز کردم فرار کرد."
+        "english": "She went away last weekend to visit her parents.",
+        "persian": "او آخر هفته گذشته برای دیدن والدینش رفت."
       }
     ],
-    "miniContext": "The cat ran away when I opened the door.",
-    "icon": "🔗"
+    "miniContext": "She went away last weekend to visit her parents.",
+    "icon": "🔗",
+    "clozeVariants": [
+      "went away"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -103,7 +106,10 @@
       }
     ],
     "miniContext": "Prices went down last month.",
-    "icon": "🔗"
+    "icon": "🔗",
+    "clozeVariants": [
+      "went down"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -120,7 +126,10 @@
       }
     ],
     "miniContext": "Prices went up again this year.",
-    "icon": "🔗"
+    "icon": "🔗",
+    "clozeVariants": [
+      "went up"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -137,7 +146,10 @@
       }
     ],
     "miniContext": "She grew up in a small village.",
-    "icon": "🔗"
+    "icon": "🔗",
+    "clozeVariants": [
+      "grew up"
+    ]
   },
   {
     "courseId": "oxford-elementary",

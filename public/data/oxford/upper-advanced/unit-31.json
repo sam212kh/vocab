@@ -125,7 +125,10 @@
       }
     ],
     "miniContext": "7.00am. The alarm goes off. It might wake you up, or you might be wide awake already.",
-    "icon": "😴"
+    "icon": "😴",
+    "clozeVariants": [
+      "goes off"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

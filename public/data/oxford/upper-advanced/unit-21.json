@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "Parents play a crucial part; other role models are less influential.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "play a crucial part"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "Parents play a crucial part; other role models are less influential.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "role models"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -306,7 +312,10 @@
       }
     ],
     "miniContext": "Encourage them to talk about their problems, but only in their own time and at their own pace.",
-    "icon": "🧍"
+    "icon": "🧍",
+    "clozeVariants": [
+      "in their own time"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

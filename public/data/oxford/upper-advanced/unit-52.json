@@ -241,7 +241,10 @@
       }
     ],
     "miniContext": "I know the staff were rushed off their feet, but nobody took any notice of my calls for help.",
-    "icon": "🏥"
+    "icon": "🏥",
+    "clozeVariants": [
+      "were rushed off their feet"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

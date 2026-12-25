@@ -34,7 +34,10 @@
       }
     ],
     "miniContext": "The Woman in Black is a fabulous ghost story.",
-    "icon": "🎭"
+    "icon": "🎭",
+    "clozeVariants": [
+      "ghost stories"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

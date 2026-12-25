@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "My sister had a baby last month.",
-    "icon": "👶"
+    "icon": "👶",
+    "clozeVariants": [
+      "had a baby"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -48,7 +51,10 @@
       }
     ],
     "miniContext": "My parents are divorced.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "are divorced"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -65,7 +71,10 @@
       }
     ],
     "miniContext": "They have been together for five years.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "been together"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -221,7 +230,10 @@
       }
     ],
     "miniContext": "I met her at a party.",
-    "icon": "🤝"
+    "icon": "🤝",
+    "clozeVariants": [
+      "met"
+    ]
   },
   {
     "courseId": "oxford-elementary",

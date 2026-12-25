@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "My mother passed away when I was only nine.",
-    "icon": "👪"
+    "icon": "👪",
+    "clozeVariants": [
+      "passed away"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

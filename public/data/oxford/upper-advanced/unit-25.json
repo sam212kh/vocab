@@ -254,7 +254,10 @@
       }
     ],
     "miniContext": "I pop in to the self-service canteen for something around 12.30.",
-    "icon": "🍲"
+    "icon": "🍲",
+    "clozeVariants": [
+      "popped in"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

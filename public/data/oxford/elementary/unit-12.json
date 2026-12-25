@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "He caught the ball with one hand.",
-    "icon": "🤸"
+    "icon": "🤸",
+    "clozeVariants": [
+      "caught"
+    ]
   },
   {
     "courseId": "oxford-elementary",

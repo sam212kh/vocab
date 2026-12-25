@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "Will a song stand the test of time?",
-    "icon": "🎵"
+    "icon": "🎵",
+    "clozeVariants": [
+      "stood the test of time"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

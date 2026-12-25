@@ -92,7 +92,10 @@
       }
     ],
     "miniContext": "They had an argument about money.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "had an argument"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -109,7 +112,10 @@
       }
     ],
     "miniContext": "I had a thought about the plan.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "had a thought"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -160,7 +166,10 @@
       }
     ],
     "miniContext": "She made a complaint to the manager.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "made a complaint"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -177,7 +186,10 @@
       }
     ],
     "miniContext": "Scientists made a new discovery.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "made a new discovery"
+    ]
   },
   {
     "courseId": "oxford-elementary",

@@ -254,7 +254,10 @@
       }
     ],
     "miniContext": "It's a very high-profile job.",
-    "icon": "🏛️"
+    "icon": "🏛️",
+    "clozeVariants": [
+      "high-profile"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

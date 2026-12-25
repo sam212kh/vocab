@@ -175,7 +175,10 @@
       }
     ],
     "miniContext": "I ran flat out to get home before the others.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "ran flat out"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -226,7 +229,10 @@
       }
     ],
     "miniContext": "The teenager ran away because she was unhappy living at home.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "ran away"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

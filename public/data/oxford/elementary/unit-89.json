@@ -299,7 +299,10 @@
       }
     ],
     "miniContext": "The plane takes off at six o'clock.",
-    "icon": "✈️"
+    "icon": "✈️",
+    "clozeVariants": [
+      "takes off"
+    ]
   },
   {
     "courseId": "oxford-elementary",

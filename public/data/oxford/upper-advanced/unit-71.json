@@ -90,7 +90,10 @@
       }
     ],
     "miniContext": "Since then we've gone from strength to strength.",
-    "icon": "🏆"
+    "icon": "🏆",
+    "clozeVariants": [
+      "gone from strength to strength"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -211,7 +214,10 @@
       }
     ],
     "miniContext": "Is the business going downhill?",
-    "icon": "🏆"
+    "icon": "🏆",
+    "clozeVariants": [
+      "going downhill"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -262,7 +268,10 @@
       }
     ],
     "miniContext": "Carla came bottom in the exams.",
-    "icon": "🏆"
+    "icon": "🏆",
+    "clozeVariants": [
+      "came bottom"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -279,7 +288,10 @@
       }
     ],
     "miniContext": "I only just scraped through.",
-    "icon": "🏆"
+    "icon": "🏆",
+    "clozeVariants": [
+      "scraped through"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

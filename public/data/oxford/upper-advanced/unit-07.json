@@ -330,7 +330,10 @@
       }
     ],
     "miniContext": "Wearing dark colours or vertical stripes will create the illusion of being slimmer.",
-    "icon": "👓"
+    "icon": "👓",
+    "clozeVariants": [
+      "create the illusion"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

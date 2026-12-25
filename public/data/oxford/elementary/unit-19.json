@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "She went into the house.",
-    "icon": "🧭"
+    "icon": "🧭",
+    "clozeVariants": [
+      "went into"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "We went over the bridge.",
-    "icon": "🧭"
+    "icon": "🧭",
+    "clozeVariants": [
+      "went over"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -116,7 +122,10 @@
       }
     ],
     "miniContext": "He went out of the room.",
-    "icon": "🧭"
+    "icon": "🧭",
+    "clozeVariants": [
+      "went out of"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -184,7 +193,10 @@
       }
     ],
     "miniContext": "The boat went under the bridge.",
-    "icon": "🧭"
+    "icon": "🧭",
+    "clozeVariants": [
+      "went under"
+    ]
   },
   {
     "courseId": "oxford-elementary",

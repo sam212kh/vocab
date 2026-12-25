@@ -34,7 +34,10 @@
       }
     ],
     "miniContext": "I was having second thoughts about staying with Marcus.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "having second thoughts"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -89,7 +92,10 @@
       }
     ],
     "miniContext": "I wasn't tied up, so I said 'yes'.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "tied up"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -179,7 +179,10 @@
       }
     ],
     "miniContext": "The police can arrest you if you are about to commit an offence.",
-    "icon": "👮"
+    "icon": "👮",
+    "clozeVariants": [
+      "are about to"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

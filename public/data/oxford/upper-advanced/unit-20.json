@@ -245,7 +245,10 @@
       }
     ],
     "miniContext": "I don't approve of drivers who lose their temper with other road users.",
-    "icon": "🦸"
+    "icon": "🦸",
+    "clozeVariants": [
+      "lose their temper"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

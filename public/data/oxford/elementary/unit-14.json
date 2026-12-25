@@ -31,7 +31,10 @@
       }
     ],
     "miniContext": "I was born in 1998.",
-    "icon": "👨‍👩‍👧"
+    "icon": "👨‍👩‍👧",
+    "clozeVariants": [
+      "was born"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "My parents got divorced last year.",
-    "icon": "👨‍👩‍👧"
+    "icon": "👨‍👩‍👧",
+    "clozeVariants": [
+      "got divorced"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -116,7 +122,10 @@
       }
     ],
     "miniContext": "They got married last summer.",
-    "icon": "👨‍👩‍👧"
+    "icon": "👨‍👩‍👧",
+    "clozeVariants": [
+      "got married"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -235,7 +244,10 @@
       }
     ],
     "miniContext": "She's got two brothers.",
-    "icon": "👨‍👩‍👧"
+    "icon": "👨‍👩‍👧",
+    "clozeVariants": [
+      "she's got"
+    ]
   },
   {
     "courseId": "oxford-elementary",

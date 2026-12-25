@@ -121,7 +121,10 @@
       }
     ],
     "miniContext": "She got dressed quickly.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "got dressed"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -567,7 +570,10 @@
       }
     ],
     "miniContext": "We stayed in and watched TV.",
-    "icon": "🔁"
+    "icon": "🔁",
+    "clozeVariants": [
+      "stayed in"
+    ]
   },
   {
     "courseId": "oxford-elementary",

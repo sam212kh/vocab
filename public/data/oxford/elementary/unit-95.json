@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Let me help you.",
-    "icon": "🙇"
+    "icon": "🙇",
+    "clozeVariants": [
+      "let me help you"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -206,6 +209,9 @@
       }
     ],
     "miniContext": "Would you like some tea?",
-    "icon": "🙇"
+    "icon": "🙇",
+    "clozeVariants": [
+      "would you like some tea"
+    ]
   }
 ]

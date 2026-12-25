@@ -201,8 +201,8 @@
     ],
     "examples": [
       {
-        "english": "When was the new dictionary published?",
-        "persian": "دیکشنری جدید کی منتشر شد؟"
+        "english": "Her debut novel is set to come out next spring, after years of rewrites.",
+        "persian": "رمان اولش بعد از سال‌ها بازنویسی، قرار است بهار آینده منتشر شود."
       }
     ],
     "miniContext": "When did the new dictionary come out?",
@@ -257,7 +257,10 @@
       }
     ],
     "miniContext": "I'm taking over from Sarah Miles next week.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "taking over"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -274,6 +277,9 @@
       }
     ],
     "miniContext": "My mum went through a difficult period when my dad died.",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "went through"
+    ]
   }
 ]

@@ -118,7 +118,10 @@
       }
     ],
     "miniContext": "Sounds too good to be true, doesn't it?",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "sounds too good to be true"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -135,7 +138,10 @@
       }
     ],
     "miniContext": "It's a good thing we got here early.",
-    "icon": "💬"
+    "icon": "💬",
+    "clozeVariants": [
+      "it's a good thing"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

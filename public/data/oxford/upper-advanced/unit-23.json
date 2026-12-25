@@ -237,7 +237,10 @@
       }
     ],
     "miniContext": "I just don't want to put my foot in it. I want to impress his family.",
-    "icon": "🙏"
+    "icon": "🙏",
+    "clozeVariants": [
+      "put my foot in it"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -288,7 +291,10 @@
       }
     ],
     "miniContext": "I really took exception to Adam's remarks. He thought they were humorous, but actually, they were deeply offensive.",
-    "icon": "🙏"
+    "icon": "🙏",
+    "clozeVariants": [
+      "took exception"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

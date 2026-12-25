@@ -174,7 +174,10 @@
       }
     ],
     "miniContext": "The wall is two metres high.",
-    "icon": "🏳️"
+    "icon": "🏳️",
+    "clozeVariants": [
+      "metres high"
+    ]
   },
   {
     "courseId": "oxford-elementary",

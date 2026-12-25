@@ -50,7 +50,10 @@
       }
     ],
     "miniContext": "Where are you from?",
-    "icon": "🪪"
+    "icon": "🪪",
+    "clozeVariants": [
+      "are you from"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -405,11 +408,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "What do you do for a living?",
-        "persian": "شغل تو چیست؟"
+        "english": "What do you do? Are you a teacher?",
+        "persian": "شغلت چیست؟ آیا معلم هستی؟"
       }
     ],
-    "miniContext": "What do you do for a living?",
+    "miniContext": "What do you do? Are you a teacher?",
     "icon": "🪪"
   },
   {
@@ -422,11 +425,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "What's your job exactly?",
-        "persian": "دقیقاً شغلت چیست؟"
+        "english": "What's your job? I'm curious.",
+        "persian": "شغلت چیست؟ من کنجکاوم."
       }
     ],
-    "miniContext": "What's your job exactly?",
+    "miniContext": "What's your job? I'm curious.",
     "icon": "💼"
   },
   {

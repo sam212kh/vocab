@@ -218,7 +218,10 @@
       }
     ],
     "miniContext": "This sets the tone for the rest of the piece.",
-    "icon": "📰"
+    "icon": "📰",
+    "clozeVariants": [
+      "sets the tone"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

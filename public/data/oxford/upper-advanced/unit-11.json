@@ -46,8 +46,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "If your vision is blurred, you cannot see clearly.",
-        "persian": "اگر دیدت تار باشد، نمی‌توانی واضح ببینی."
+        "english": "Blurred vision can be an early warning sign of several serious eye conditions, so it should never be ignored.",
+        "persian": "تاری دید می‌تواند نشانه اولیه چند بیماری جدی چشمی باشد، پس هرگز نباید آن را نادیده گرفت."
       }
     ],
     "miniContext": "Eye strain and blurred vision are common complaints.",
@@ -326,12 +326,15 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "They stood completely still, looking at us suspiciously.",
-        "persian": "کاملاً بی‌حرکت ایستادند و با سوءظن به ما نگاه کردند."
+        "english": "He stood still for a moment, listening for the faintest sound of footsteps.",
+        "persian": "او برای لحظه‌ای بی‌حرکت ایستاد و به دنبال کوچک‌ترین صدای قدم گوش داد."
       }
     ],
-    "miniContext": "They stood completely still, looking at us suspiciously.",
-    "icon": "👁️"
+    "miniContext": "He stood still for a moment, listening for the faintest sound of footsteps.",
+    "icon": "👁️",
+    "clozeVariants": [
+      "stood still"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

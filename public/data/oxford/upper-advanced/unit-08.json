@@ -14,7 +14,10 @@
       }
     ],
     "miniContext": "If you jump to conclusions when you are trying to interpret a gesture, you may misinterpret what it means.",
-    "icon": "🙆"
+    "icon": "🙆",
+    "clozeVariants": [
+      "jumping to conclusions"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -172,7 +175,10 @@
       }
     ],
     "miniContext": "She goes red all the time.",
-    "icon": "🙆"
+    "icon": "🙆",
+    "clozeVariants": [
+      "goes red"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

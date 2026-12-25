@@ -47,12 +47,15 @@
     ],
     "examples": [
       {
-        "english": "I feel sick today.",
-        "persian": "امروز حالم بد است."
+        "english": "He is sick today and can't go to school.",
+        "persian": "او امروز مریض است و نمی‌تواند به مدرسه برود."
       }
     ],
-    "miniContext": "I feel sick today.",
-    "icon": "🤒"
+    "miniContext": "He is sick today and can't go to school.",
+    "icon": "🤒",
+    "clozeVariants": [
+      "is sick"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -88,7 +91,10 @@
       }
     ],
     "miniContext": "I caught a cold last week.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "caught"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -122,7 +128,10 @@
       }
     ],
     "miniContext": "I've got a headache.",
-    "icon": "🤒"
+    "icon": "🤒",
+    "clozeVariants": [
+      "i've got"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -493,11 +502,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "What's the matter with you?",
-        "persian": "چه مشکلی داری؟"
+        "english": "Oh no, what's the matter?",
+        "persian": "اوه نه، چه مشکلی هست؟"
       }
     ],
-    "miniContext": "What's the matter with you?",
+    "miniContext": "Oh no, what's the matter?",
     "icon": "🤒"
   }
 ]

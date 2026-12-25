@@ -9,11 +9,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Anything else for you, sir?",
-        "persian": "چیز دیگه‌ای برای شما، آقا؟"
+        "english": "Anything else? That's all, thanks.",
+        "persian": "چیز دیگه‌ای؟ نه، همین کافی است، ممنون."
       }
     ],
-    "miniContext": "Anything else for you, sir?",
+    "miniContext": "Anything else? That's all, thanks.",
     "icon": "☕"
   },
   {
@@ -82,7 +82,10 @@
       }
     ],
     "miniContext": "Can I get a coffee, please?",
-    "icon": "☕"
+    "icon": "☕",
+    "clozeVariants": [
+      "Can I get a coffee"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -99,7 +102,10 @@
       }
     ],
     "miniContext": "Can I have the menu, please?",
-    "icon": "☕"
+    "icon": "☕",
+    "clozeVariants": [
+      "Can I have the menu"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -233,11 +239,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Is that everything for today?",
-        "persian": "همه چیز برای امروز همین است؟"
+        "english": "Is that everything? Yes, thanks.",
+        "persian": "همه چیز همین است؟ بله، ممنون."
       }
     ],
-    "miniContext": "Is that everything for today?",
+    "miniContext": "Is that everything? Yes, thanks.",
     "icon": "☕"
   },
   {
@@ -456,11 +462,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "What can I get you to drink?",
-        "persian": "چه چیزی برای نوشیدن برایتان بیاورم؟"
+        "english": "What can I get you? I'd like a coffee.",
+        "persian": "چه چیزی برایتان بیاورم؟ یک قهوه می‌خواهم."
       }
     ],
-    "miniContext": "What can I get you to drink?",
+    "miniContext": "What can I get you? I'd like a coffee.",
     "icon": "☕"
   },
   {
@@ -473,11 +479,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "What would you like for dinner?",
-        "persian": "برای شام چه چیزی میل دارید؟"
+        "english": "What would you like? I'd like some tea.",
+        "persian": "چه چیزی میل دارید؟ من چای می‌خواهم."
       }
     ],
-    "miniContext": "What would you like for dinner?",
+    "miniContext": "What would you like? I'd like some tea.",
     "icon": "☕"
   },
   {

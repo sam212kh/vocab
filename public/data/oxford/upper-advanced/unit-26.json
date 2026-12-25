@@ -134,11 +134,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "It identifies your car.",
-        "persian": "ماشینت را شناسایی می‌کند."
+        "english": "Police officers can run a number plate through the database within seconds to check whether a vehicle has been reported stolen.",
+        "persian": "افسران پلیس می‌توانند پلاک ماشین را در عرض چند ثانیه در پایگاه داده بررسی کنند تا ببینند آیا خودرو مسروقه گزارش شده است یا نه."
       }
     ],
-    "miniContext": "It identifies your car.",
+    "miniContext": "Police officers can run a number plate through the database within seconds to check whether a vehicle has been reported stolen.",
     "icon": "🚗"
   },
   {
@@ -156,7 +156,10 @@
       }
     ],
     "miniContext": "Do you have traffic wardens? What is your attitude to them?",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "traffic wardens"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -207,7 +210,10 @@
       }
     ],
     "miniContext": "It helps people to cross the road.",
-    "icon": "🚗"
+    "icon": "🚗",
+    "clozeVariants": [
+      "zebra crossings"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

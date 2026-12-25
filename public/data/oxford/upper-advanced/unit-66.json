@@ -99,7 +99,10 @@
       }
     ],
     "miniContext": "Working from home makes it easier to balance work and family.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "balance work and family"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

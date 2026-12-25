@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Talks have broken down again.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "broken down"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -133,7 +136,10 @@
       }
     ],
     "miniContext": "If the management gives in to the demands, it could set a precedent.",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "gives in"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -220,7 +226,10 @@
       }
     ],
     "miniContext": "What fringe benefits can you expect from your job?",
-    "icon": "🏢"
+    "icon": "🏢",
+    "clozeVariants": [
+      "fringe benefits"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

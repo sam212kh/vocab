@@ -52,7 +52,10 @@
       }
     ],
     "miniContext": "You can't break the rules at school.",
-    "icon": "📖"
+    "icon": "📖",
+    "clozeVariants": [
+      "break the rules"
+    ]
   },
   {
     "courseId": "oxford-elementary",

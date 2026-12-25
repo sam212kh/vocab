@@ -134,7 +134,10 @@
       }
     ],
     "miniContext": "She's putting on lipstick.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "putting on"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -186,8 +189,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She's tearing a piece of paper in half.",
-        "persian": "او یک تکه کاغذ را نصف می‌کند."
+        "english": "The old photograph had begun to tear in half right along the crease where it had been folded for decades.",
+        "persian": "عکس قدیمی درست از همان خط تایی که دهه‌ها رویش مانده بود، داشت از وسط پاره می‌شد."
       }
     ],
     "miniContext": "Marta was so angry, she tore his letter in half and threw it in the bin.",
@@ -240,8 +243,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "She's folding the blanket in half.",
-        "persian": "او پتو را نصف تا می‌کند."
+        "english": "After years of being carried in his wallet, the photograph was so worn that it threatened to fold in half on its own.",
+        "persian": "بعد از سال‌ها ماندن در کیف پول، عکس آنقدر فرسوده شده بود که داشت خودبه‌خود از وسط تا می‌شد."
       }
     ],
     "miniContext": "She's folding the blanket in half.",
@@ -282,7 +285,10 @@
       }
     ],
     "miniContext": "He's sewing on a button.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "sewing on"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -339,6 +345,9 @@
       }
     ],
     "miniContext": "You can shake your head (= move it from side to side) to say 'no'.",
-    "icon": "🏃"
+    "icon": "🏃",
+    "clozeVariants": [
+      "shook his head"
+    ]
   }
 ]

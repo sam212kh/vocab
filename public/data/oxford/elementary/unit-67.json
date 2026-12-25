@@ -102,7 +102,10 @@
       }
     ],
     "miniContext": "He left school at sixteen.",
-    "icon": "🏫"
+    "icon": "🏫",
+    "clozeVariants": [
+      "left school"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -364,7 +367,10 @@
       }
     ],
     "miniContext": "She works hard every day.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "works hard"
+    ]
   },
   {
     "courseId": "oxford-elementary",

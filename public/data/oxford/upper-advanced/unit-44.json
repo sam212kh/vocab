@@ -68,7 +68,10 @@
       }
     ],
     "miniContext": "Consider asking others to make a contribution and bring something.",
-    "icon": "🥂"
+    "icon": "🥂",
+    "clozeVariants": [
+      "made a contribution"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -173,7 +176,10 @@
       }
     ],
     "miniContext": "Parties take a while to get going.",
-    "icon": "🥂"
+    "icon": "🥂",
+    "clozeVariants": [
+      "got going"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -268,11 +268,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "I spend a lot of money on books.",
-        "persian": "من پول زیادی برای کتاب خرج می‌کنم."
+        "english": "I spend money on books every month.",
+        "persian": "من هر ماه برای کتاب پول خرج می‌کنم."
       }
     ],
-    "miniContext": "I spend a lot of money on books.",
+    "miniContext": "I spend money on books every month.",
     "icon": "💰"
   },
   {

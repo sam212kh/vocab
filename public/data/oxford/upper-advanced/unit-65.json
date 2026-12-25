@@ -308,7 +308,10 @@
       }
     ],
     "miniContext": "Another colleague handed in his notice.",
-    "icon": "💼"
+    "icon": "💼",
+    "clozeVariants": [
+      "handed in his notice"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

@@ -65,7 +65,10 @@
       }
     ],
     "miniContext": "My brother goes fishing every weekend.",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "goes fishing"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -82,7 +85,10 @@
       }
     ],
     "miniContext": "She goes out with her friends a lot.",
-    "icon": "⏰"
+    "icon": "⏰",
+    "clozeVariants": [
+      "goes out"
+    ]
   },
   {
     "courseId": "oxford-elementary",

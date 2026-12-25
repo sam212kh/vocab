@@ -421,11 +421,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "What's the weather like today?",
-        "persian": "امروز آب و هوا چطور است؟"
+        "english": "I'm not sure, what's the weather like?",
+        "persian": "مطمئن نیستم، آب و هوا چطور است؟"
       }
     ],
-    "miniContext": "What's the weather like today?",
+    "miniContext": "I'm not sure, what's the weather like?",
     "icon": "⛅"
   },
   {

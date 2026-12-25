@@ -286,7 +286,10 @@
       }
     ],
     "miniContext": "They shook hands and smiled.",
-    "icon": "👋"
+    "icon": "👋",
+    "clozeVariants": [
+      "shook hands"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -320,7 +323,10 @@
       }
     ],
     "miniContext": "This is my friend, Ali.",
-    "icon": "👋"
+    "icon": "👋",
+    "clozeVariants": [
+      "this is my friend"
+    ]
   },
   {
     "courseId": "oxford-elementary",

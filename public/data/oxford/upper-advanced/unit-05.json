@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "Have you got any loyalty cards for different shops? If so, which?",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "loyalty cards"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
@@ -65,7 +68,10 @@
       }
     ],
     "miniContext": "Is it easy to get spare parts for your car?",
-    "icon": "🔤"
+    "icon": "🔤",
+    "clozeVariants": [
+      "spare parts"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",

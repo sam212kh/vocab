@@ -48,7 +48,10 @@
       }
     ],
     "miniContext": "I love watching adventure films.",
-    "icon": "🎬"
+    "icon": "🎬",
+    "clozeVariants": [
+      "adventure films"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -157,7 +160,10 @@
       }
     ],
     "miniContext": "I don't like watching horror films.",
-    "icon": "🎬"
+    "icon": "🎬",
+    "clozeVariants": [
+      "horror films"
+    ]
   },
   {
     "courseId": "oxford-elementary",
@@ -490,11 +496,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "What's on TV tonight?",
-        "persian": "امشب چه برنامه‌ای در تلویزیون پخش می‌شود؟"
+        "english": "What's on? I want to watch something funny.",
+        "persian": "چی پخش می‌شود؟ می‌خواهم چیز خنده‌داری تماشا کنم."
       }
     ],
-    "miniContext": "What's on TV tonight?",
+    "miniContext": "What's on? I want to watch something funny.",
     "icon": "🎬"
   },
   {

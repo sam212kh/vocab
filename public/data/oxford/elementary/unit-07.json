@@ -357,11 +357,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "What's the time now?",
-        "persian": "الان ساعت چند است؟"
+        "english": "What's the time? I don't want to be late.",
+        "persian": "ساعت چند است؟ نمی‌خواهم دیر کنم."
       }
     ],
-    "miniContext": "What's the time now?",
+    "miniContext": "What's the time? I don't want to be late.",
     "icon": "🕐"
   }
 ]

@@ -116,8 +116,8 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "If you spend time with someone with a cold, you might catch their cold.",
-        "persian": "اگر با کسی که سرما خورده وقت بگذرانی، ممکن است سرما بخوری."
+        "english": "Standing in the rain without an umbrella for over an hour, she was almost certain to catch a cold by morning.",
+        "persian": "با ایستادن بیش از یک ساعت در باران بدون چتر، تقریباً مطمئن بود که تا صبح سرما می‌خورد."
       }
     ],
     "miniContext": "The sound of someone sneezing makes me worry I will be the next person to catch their cold.",
@@ -406,7 +406,10 @@
       }
     ],
     "miniContext": "It was a nightmare. I breathed a sigh of relief.",
-    "icon": "👂"
+    "icon": "👂",
+    "clozeVariants": [
+      "breathed a sigh of relief"
+    ]
   },
   {
     "courseId": "oxford-upper-advanced",
