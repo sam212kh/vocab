@@ -60,11 +60,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Yo Yo Ma is a great cellist.",
-        "persian": "یو یو ما یک ویولن‌سل‌نواز فوق‌العاده است."
+        "english": "She plays the cello beautifully.",
+        "persian": "او ویولن‌سل را زیبا می‌نوازد."
       }
     ],
-    "miniContext": "Yo Yo Ma is a great cellist.",
+    "miniContext": "She plays the cello beautifully.",
     "icon": "🎵"
   },
   {

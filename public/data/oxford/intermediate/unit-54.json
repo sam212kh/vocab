@@ -26,11 +26,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "The number of reported violent crimes has increased.",
-        "persian": "تعداد جرایم خشونت‌آمیز گزارش‌شده افزایش یافته است."
+        "english": "The film contains scenes of violence.",
+        "persian": "این فیلم صحنه‌هایی از خشونت دارد."
       }
     ],
-    "miniContext": "The number of reported violent crimes has increased.",
+    "miniContext": "The film contains scenes of violence.",
     "icon": "🧑‍🤝‍🧑"
   },
   {

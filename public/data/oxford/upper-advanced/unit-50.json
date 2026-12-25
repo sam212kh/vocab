@@ -46,11 +46,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "Socialists believe that wealth should be distributed equally.",
-        "persian": "سوسیالیست‌ها معتقدند ثروت باید به‌طور برابر توزیع شود."
+        "english": "The party's policies are based on socialism.",
+        "persian": "سیاست‌های آن حزب بر پایهٔ سوسیالیسم است."
       }
     ],
-    "miniContext": "Socialists believe that wealth should be distributed equally.",
+    "miniContext": "The party's policies are based on socialism.",
     "icon": "🏛️"
   },
   {
@@ -80,11 +80,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "A communist system is based on common ownership of the means of production.",
-        "persian": "نظام کمونیستی بر پایه‌ی مالکیت مشترک ابزار تولید است."
+        "english": "The country moved away from communism in the 1990s.",
+        "persian": "آن کشور در دههٔ ۱۹۹۰ از کمونیسم فاصله گرفت."
       }
     ],
-    "miniContext": "A communist system is based on common ownership of the means of production.",
+    "miniContext": "The country moved away from communism in the 1990s.",
     "icon": "🏛️"
   },
   {

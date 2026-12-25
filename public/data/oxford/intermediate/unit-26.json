@@ -85,11 +85,11 @@
     ],
     "examples": [
       {
-        "english": "I bought a second-hand car.",
-        "persian": "من یک ماشین دست‌دوم خریدم."
+        "english": "I don't want a new phone; a used one is cheaper.",
+        "persian": "گوشی جدید نمی‌خواهم؛ یک گوشی دست‌دوم ارزان‌تر است."
       }
     ],
-    "miniContext": "I bought a second-hand car.",
+    "miniContext": "I don't want a new phone; a used one is cheaper.",
     "icon": "🛍️"
   },
   {

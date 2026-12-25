@@ -193,11 +193,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "A man was being tried for the crime.",
-        "persian": "یک مرد برای آن جرم محاکمه می‌شد."
+        "english": "The trial lasted three weeks.",
+        "persian": "محاکمه سه هفته طول کشید."
       }
     ],
-    "miniContext": "A man was being tried for the crime.",
+    "miniContext": "The trial lasted three weeks.",
     "icon": "⚖️"
   },
   {

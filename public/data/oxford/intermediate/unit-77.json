@@ -43,11 +43,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "I've always been interested in photography.",
-        "persian": "من همیشه به عکاسی علاقه داشته‌ام."
+        "english": "The photographer took hundreds of pictures at the wedding.",
+        "persian": "عکاس صدها عکس در عروسی گرفت."
       }
     ],
-    "miniContext": "I've always been interested in photography.",
+    "miniContext": "The photographer took hundreds of pictures at the wedding.",
     "icon": "💼"
   },
   {
@@ -115,11 +115,11 @@
     ],
     "examples": [
       {
-        "english": "I've been an exporter for years.",
-        "persian": "من سال‌هاست صادرکننده هستم."
+        "english": "The company is a major importer of electronics.",
+        "persian": "آن شرکت واردکنندهٔ بزرگ لوازم الکترونیکی است."
       }
     ],
-    "miniContext": "I've been an exporter for years.",
+    "miniContext": "The company is a major importer of electronics.",
     "icon": "💼"
   },
   {

@@ -344,11 +344,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "A PC is the lowest rank in the police force.",
-        "persian": "یک افسر پلیس (PC) پایین‌ترین رتبه در نیروی پلیس است."
+        "english": "A police constable stopped the car for speeding.",
+        "persian": "یک افسر پلیس به‌خاطر سرعت زیاد جلوی ماشین را گرفت."
       }
     ],
-    "miniContext": "A PC is the lowest rank in the police force.",
+    "miniContext": "A police constable stopped the car for speeding.",
     "icon": "👮"
   },
   {

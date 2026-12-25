@@ -169,11 +169,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "A burglar broke into our house and took jewellery.",
-        "persian": "یک دزد وارد خانه‌ی ما شد و جواهرات را برد."
+        "english": "The burglary happened while the family was on holiday.",
+        "persian": "دزدی از خانه وقتی اتفاق افتاد که خانواده در تعطیلات بودند."
       }
     ],
-    "miniContext": "A burglar broke into our house and took jewellery.",
+    "miniContext": "The burglary happened while the family was on holiday.",
     "icon": "🚔"
   },
   {

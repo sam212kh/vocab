@@ -138,7 +138,10 @@
       }
     ],
     "miniContext": "We spent a lot of time in the lab.",
-    "icon": "🎓"
+    "icon": "🎓",
+    "clozeVariants": [
+      "lab"
+    ]
   },
   {
     "courseId": "oxford-intermediate",

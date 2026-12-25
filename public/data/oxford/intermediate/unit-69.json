@@ -9,11 +9,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "It's information which is stored on your computer.",
-        "persian": "این اطلاعاتی است که روی کامپیوترت ذخیره می‌شود."
+        "english": "We need more data before we can decide.",
+        "persian": "پیش از تصمیم‌گیری به داده‌های بیشتری نیاز داریم."
       }
     ],
-    "miniContext": "It's information which is stored on your computer.",
+    "miniContext": "We need more data before we can decide.",
     "icon": "🌐"
   },
   {

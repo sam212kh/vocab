@@ -62,11 +62,11 @@
     "synonyms": [],
     "examples": [
       {
-        "english": "A triangle has three straight sides.",
-        "persian": "مثلث سه ضلع مستقیم دارد."
+        "english": "The sign has a triangular shape.",
+        "persian": "آن تابلو شکل مثلثی دارد."
       }
     ],
-    "miniContext": "A triangle has three straight sides.",
+    "miniContext": "The sign has a triangular shape.",
     "icon": "🔺"
   },
   {
