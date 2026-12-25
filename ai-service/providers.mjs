@@ -22,7 +22,7 @@ export class AIProviderError extends Error {
   }
 }
 
-async function fetchWithTimeout(url, options, timeoutMs) {
+async function fetchOnce(url, options, timeoutMs) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
@@ -33,6 +33,21 @@ async function fetchWithTimeout(url, options, timeoutMs) {
     throw new AIProviderError('unreachable', 'Provider is unreachable')
   } finally {
     clearTimeout(timer)
+  }
+}
+
+// A network-level failure (DNS, connection refused/reset) before any HTTP
+// response is a transient blip as often as a real outage. One retry after a
+// short delay turns a one-off blip into a success instead of an immediate
+// user-facing failure, without risking a retry storm (one extra attempt,
+// never on 'timeout' or on any HTTP status the provider did respond with).
+async function fetchWithTimeout(url, options, timeoutMs) {
+  try {
+    return await fetchOnce(url, options, timeoutMs)
+  } catch (error) {
+    if (!(error instanceof AIProviderError) || error.code !== 'unreachable') throw error
+    await new Promise(resolve => setTimeout(resolve, 250))
+    return await fetchOnce(url, options, timeoutMs)
   }
 }
 
