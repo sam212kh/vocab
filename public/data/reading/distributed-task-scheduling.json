@@ -1,0 +1,189 @@
+{
+  "id": "distributed-task-scheduling",
+  "title": "System Design: Distributed Task Scheduling",
+  "paragraphs": [
+    { "english": "A distributed task scheduler is the system responsible for running a job — a unit of work like 'send this report' or 'charge this subscription' — at a specific time or on a recurring interval, across a fleet of worker machines, reliably enough that a job is neither silently skipped nor accidentally run twice when it was only supposed to run once.", "persian": "یک زمان‌بند توزیع‌شدهٔ وظیفه (distributed task scheduler) سیستمی است که مسئول اجرای یک job — یک واحد کار مثل «این گزارش را بفرست» یا «این اشتراک را شارژ کن» — در یک زمان مشخص یا با یک بازهٔ تکرارشونده، در میان گروهی از ماشین‌های worker است، به‌اندازه‌ای قابل‌اعتماد که یک job نه بی‌صدا رد شود و نه به‌اشتباه دوبار اجرا شود وقتی قرار بوده فقط یک‌بار اجرا شود." },
+    { "english": "The design brief: build a scheduler that can hold millions of scheduled jobs, fire each one at (or very close to) its scheduled time regardless of which machine happens to be available, retry a job that fails according to a configurable policy, and survive the loss of the machine that was supposed to run a given job without that job simply vanishing.", "persian": "خلاصهٔ طراحی: زمان‌بندی بساز که بتواند میلیون‌ها job زمان‌بندی‌شده را نگه دارد، هرکدام را در (یا خیلی نزدیک به) زمان زمان‌بندی‌شده‌اش، صرف‌نظر از اینکه کدام ماشین در دسترس است، اجرا کند، jobای که شکست می‌خورد را طبق یک سیاست قابل‌تنظیم دوباره تلاش کند، و با از دست رفتن ماشینی که قرار بوده یک job مشخص را اجرا کند، سرپا بماند بدون اینکه آن job صرفاً ناپدید شود." },
+    { "english": "Functionally, the system must let a client schedule a one-off job for a future time, schedule a recurring job on a cron-like expression, cancel or reschedule a job that hasn't run yet, query a job's current status (pending, running, succeeded, failed, retrying), and guarantee that a recurring job's next run is scheduled independently of how long the previous run took, so a slow run doesn't silently push every future run later and later.", "persian": "از نظر تابعی، سیستم باید به کلاینت اجازه دهد یک job یک‌باره را برای یک زمان آینده زمان‌بندی کند، یک job تکرارشونده را با یک عبارت شبیه cron زمان‌بندی کند، jobای که هنوز اجرا نشده را لغو یا دوباره زمان‌بندی کند، وضعیت فعلی یک job (در انتظار، در حال اجرا، موفق، ناموفق، در حال تلاش دوباره) را پرس‌وجو کند، و تضمین کند که اجرای بعدی یک job تکرارشونده مستقل از مدت زمان اجرای قبلی زمان‌بندی می‌شود، تا یک اجرای کند بی‌صدا هر اجرای آینده را دیرتر و دیرتر نکند." },
+    { "english": "It should also let a job declare its own idempotency key or safe-to-retry semantics, support a dead-letter path for a job that exhausts its retry budget so a human can investigate instead of the job silently disappearing, and let an operator inspect, by job type, how execution latency and failure rate are trending so a creeping regression in one job type is visible before it becomes an incident.", "persian": "همچنین باید به یک job اجازه دهد کلید idempotency خودش یا معنای امن‌برای‌تلاش‌دوباره خودش را اعلام کند، از یک مسیر dead-letter برای jobای که بودجهٔ تلاش دوباره‌اش را تمام کرده پشتیبانی کند تا یک انسان بتواند بررسی کند، نه اینکه job بی‌صدا ناپدید شود، و به اپراتور اجازه دهد، به‌ازای هر نوع job، روند latency اجرا و نرخ شکست را ببیند تا یک رگرسیون خزنده در یک نوع job پیش از تبدیل شدن به یک حادثه قابل‌مشاهده باشد." },
+    { "english": "Non-functionally, the scheduler has to fire time-sensitive jobs within a tight tolerance — typically within a second or two of their scheduled time even under load — must scale to dispatching tens of thousands of job executions per second across the fleet, and above all must guarantee that a given job instance is never executed by two workers at the same time, since double execution of something like a billing charge is a correctness bug, not just a performance annoyance.", "persian": "از نظر غیرتابعی، زمان‌بند باید jobهای حساس به زمان را در یک رواداری تنگ — معمولاً در عرض یکی‌دو ثانیه از زمان زمان‌بندی‌شده‌شان حتی زیر بار — شلیک کند، باید تا ده‌ها هزار اجرای job در ثانیه در کل گروه مقیاس‌پذیر باشد، و بالاتر از همه باید تضمین کند که یک نمونهٔ job هرگز توسط دو worker هم‌زمان اجرا نمی‌شود، چون اجرای دوگانهٔ چیزی مثل یک شارژ صورت‌حساب یک باگ درستی است، نه فقط یک مزاحمت کارایی." },
+    { "english": "A rough capacity sketch: a platform with 50 million users, each with an average of 3 scheduled recurring jobs (reminders, billing cycles, reports), holds 150 million active schedules; if jobs are, on average, due once a day, that is on the order of 1,700 job executions per second sustained, with predictable spikes around common schedule times such as midnight UTC or the top of every hour, when a large fraction of cron-style jobs tend to be scheduled — these are illustrative numbers meant to justify sharding the schedule store and smoothing out synchronized trigger times, not a specific SLA.", "persian": "یک برآورد تقریبی از ظرفیت: پلتفرمی با ۵۰ میلیون کاربر، هرکدام با میانگین ۳ job تکرارشوندهٔ زمان‌بندی‌شده (یادآور، چرخهٔ صورت‌حساب، گزارش)، ۱۵۰ میلیون زمان‌بندی فعال نگه می‌دارد؛ اگر jobها به‌طور متوسط هر روز یک‌بار سررسید باشند، این یعنی چیزی در حدود ۱٬۷۰۰ اجرای job در ثانیه به‌صورت پایدار، با جهش‌های قابل‌پیش‌بینی اطراف زمان‌های رایج زمان‌بندی مثل نیمه‌شب UTC یا ابتدای هر ساعت، وقتی بخش بزرگی از jobهای شبیه-cron زمان‌بندی می‌شوند — این‌ها اعداد نمایشی‌اند برای توجیه sharding فروشگاه زمان‌بندی و هموارسازی زمان‌های راه‌اندازی هم‌زمان، نه یک SLA مشخص." },
+    { "english": "The architecture separates scheduling from execution: a schedule store holds every job's next-run time and metadata, a set of dispatcher processes continuously scan for jobs whose time has come and hand them off for execution, a distributed lock or lease mechanism ensures only one dispatcher actually claims a given due job, and a fleet of stateless workers pulls claimed jobs from a queue and runs them, reporting success or failure back to the schedule store.", "persian": "معماری زمان‌بندی را از اجرا جدا می‌کند: یک فروشگاه زمان‌بندی زمان اجرای بعدی و متادیتای هر job را نگه می‌دارد، مجموعه‌ای از پردازه‌های dispatcher به‌طور پیوسته jobهایی که زمانشان رسیده را اسکن می‌کنند و برای اجرا تحویل می‌دهند، یک مکانیزم قفل یا lease توزیع‌شده تضمین می‌کند فقط یک dispatcher واقعاً یک job سررسید مشخص را claim می‌کند، و گروهی از workerهای بدون‌حالت (stateless) jobهای claim‌شده را از یک صف می‌گیرند و اجرا می‌کنند و موفقیت یا شکست را به فروشگاه زمان‌بندی گزارش می‌دهند." },
+    { "english": "A dispatcher is responsible for periodically scanning a time-ordered index of due jobs, acquiring a short-lived lease on each job it intends to hand off — the lease, not a permanent lock, matters, because a dispatcher that crashes mid-dispatch must not leave the job stuck forever, so the lease simply expires and another dispatcher can pick it up — and pushing the job onto an execution queue partitioned by job type or priority.", "persian": "یک dispatcher مسئول اسکن دوره‌ای یک ایندکس زمان‌مرتب از jobهای سررسیده، گرفتن یک lease کوتاه‌مدت روی هر jobی که قصد تحویل آن را دارد — lease، نه یک قفل دائمی، اهمیت دارد، چون یک dispatcher که در میانهٔ dispatch کردن crash می‌کند نباید job را برای همیشه گیر بیندازد، پس lease صرفاً منقضی می‌شود و dispatcher دیگری می‌تواند آن را بردارد — و قرار دادن job روی یک صف اجرا که بر اساس نوع job یا اولویت پارتیشن‌بندی شده، است." },
+    { "english": "A worker is responsible for pulling a job off the execution queue, re-verifying its own lease is still valid immediately before running (since significant time can pass between dequeue and execution under load), running the job's actual logic, and reporting the outcome; a worker that cannot confirm its lease is still valid should simply decline to run the job rather than risk a double execution racing against a different worker that has already taken over.", "persian": "یک worker مسئول برداشتن یک job از صف اجرا، تأیید دوبارهٔ معتبر بودن lease خودش درست پیش از اجرا (چون زمان قابل‌توجهی می‌تواند بین خارج‌شدن از صف و اجرا زیر بار بگذرد)، اجرای منطق واقعی job، و گزارش نتیجه است؛ workerای که نمی‌تواند تأیید کند lease‌اش هنوز معتبر است باید صرفاً از اجرای job خودداری کند، به‌جای ریسک یک اجرای دوگانه در رقابت با workerای دیگر که از قبل جایگزین شده." },
+    { "english": "The data model centers on a job record: an id, a job type, a payload, a next-run timestamp, a recurrence rule if any, a current lease holder and lease expiry if claimed, a retry count and backoff policy, and a status; recurring jobs are usually modeled as a template plus a separately tracked 'next scheduled instance', so that computing the next run time never depends on how the previous instance's execution went.", "persian": "مدل داده حول یک رکورد job می‌چرخد: یک شناسه، یک نوع job، یک payload، یک برچسب زمانی اجرای بعدی، یک قاعدهٔ تکرار در صورت وجود، دارندهٔ فعلی lease و زمان انقضای آن در صورت claim شدن، یک شمارندهٔ تلاش دوباره و سیاست backoff، و یک وضعیت؛ jobهای تکرارشونده معمولاً به‌صورت یک قالب به‌علاوهٔ یک «نمونهٔ زمان‌بندی‌شدهٔ بعدی» که جداگانه ردیابی می‌شود مدل می‌شوند، تا محاسبهٔ زمان اجرای بعدی هرگز به چگونگی اجرای نمونهٔ قبلی وابسته نباشد." },
+    { "english": "On the API surface, the most important decision is how a client specifies idempotency: a schedule-a-job call usually accepts a client-supplied idempotency key so that a retried scheduling request (because the client's own call timed out, say) does not create a second, duplicate schedule for the same logical job — the scheduler stores a short-lived mapping from idempotency key to job id and simply returns the existing job on a repeated call instead of creating a new one.", "persian": "در سطح API، مهم‌ترین تصمیم این است که کلاینت چطور idempotency را مشخص می‌کند: یک فراخوانی زمان‌بندی-یک-job معمولاً یک کلید idempotency که کلاینت ارائه می‌دهد را می‌پذیرد تا یک درخواست زمان‌بندی تکرارشده (چون مثلاً خودِ فراخوانی کلاینت timeout شده) یک زمان‌بندی دوم و تکراری برای همان job منطقی ایجاد نکند — زمان‌بند یک نگاشت کوتاه‌مدت از کلید idempotency به شناسهٔ job نگه می‌دارد و صرفاً در یک فراخوانی تکرارشده همان job موجود را برمی‌گرداند، به‌جای ایجاد یک job جدید." },
+    { "english": "A typical execution data flow: a dispatcher's periodic scan finds a job whose next-run time has passed, acquires a lease on it, and enqueues it; a worker picks it up, re-checks the lease, runs the job, and on success marks it complete and — if recurring — computes and writes the next scheduled instance; on failure, the worker reports the failure and the scheduler applies its retry policy, typically with exponential backoff and jitter, before making the job eligible for dispatch again.", "persian": "یک جریان دادهٔ اجرای معمولی: اسکن دوره‌ای یک dispatcher یک jobای که زمان اجرای بعدی‌اش گذشته را پیدا می‌کند، روی آن lease می‌گیرد، و آن را در صف قرار می‌دهد؛ یک worker آن را برمی‌دارد، lease را دوباره بررسی می‌کند، job را اجرا می‌کند، و در صورت موفقیت آن را کامل علامت می‌زند و — اگر تکرارشونده است — نمونهٔ زمان‌بندی‌شدهٔ بعدی را محاسبه و می‌نویسد؛ در صورت شکست، worker شکست را گزارش می‌دهد و زمان‌بند سیاست تلاش دوبارهٔ خودش را اعمال می‌کند، معمولاً با backoff نمایی و jitter، پیش از اینکه job دوباره واجد شرایط dispatch شود." },
+    { "english": "Scalability on the dispatch side comes from sharding the schedule store by a hash of job id or by time bucket, so multiple dispatchers can each own a shard and scan it independently without contending on the same rows, while scalability on the execution side comes from a standard work queue that autoscales worker count with queue depth — the two tiers scale independently, since dispatch throughput depends on schedule volume while execution throughput depends on how long each job's actual logic takes to run.", "persian": "مقیاس‌پذیری در سمت dispatch از sharding فروشگاه زمان‌بندی بر اساس هش شناسهٔ job یا bucket زمانی می‌آید، پس چند dispatcher می‌توانند هرکدام مالک یک shard باشند و مستقل آن را اسکن کنند بدون رقابت روی همان ردیف‌ها، در حالی‌که مقیاس‌پذیری در سمت اجرا از یک صف کار استاندارد می‌آید که تعداد worker را با عمق صف autoscale می‌کند — این دو لایه مستقل از هم مقیاس می‌گیرند، چون throughput dispatch به حجم زمان‌بندی وابسته است در حالی‌که throughput اجرا به اینکه منطق واقعی هر job چقدر طول می‌کشد وابسته است." },
+    { "english": "Reliability rests on the lease mechanism plus replication of the schedule store itself: the schedule store is typically a replicated database with its own leader and followers, so losing the schedule store's leader triggers the same kind of leader election used elsewhere in distributed systems, and because leases expire automatically, a dispatcher or worker crash never permanently strands a job — at worst, that job's execution is delayed by roughly one lease duration while a different process picks it up.", "persian": "پایداری بر پایهٔ مکانیزم lease به‌علاوهٔ تکرار خودِ فروشگاه زمان‌بندی استوار است: فروشگاه زمان‌بندی معمولاً یک پایگاه‌دادهٔ تکرارشده با leader و followerهای خودش است، پس از دست رفتن leader فروشگاه زمان‌بندی همان نوع انتخاب رهبری که در جاهای دیگر سیستم‌های توزیع‌شده استفاده می‌شود را راه می‌اندازد، و چون leaseها به‌طور خودکار منقضی می‌شوند، crash یک dispatcher یا worker هرگز یک job را برای همیشه گیر نمی‌اندازد — در بدترین حالت، اجرای آن job به‌اندازهٔ تقریباً یک مدت lease به تأخیر می‌افتد تا پردازهٔ دیگری آن را بردارد." },
+    { "english": "On security, the main consideration is that job payloads often carry sensitive parameters — an account id, an amount to charge, a destination address — and because jobs can sit in the schedule store for a long time before executing, encrypting payloads at rest and restricting which service accounts may schedule which job types matters as much as securing the execution path itself; a scheduler that lets any authenticated caller schedule an arbitrary job type is effectively granting that caller the permissions of whatever worker ends up executing it.", "persian": "در زمینهٔ امنیت، نکتهٔ اصلی این است که payloadهای job اغلب پارامترهای حساس حمل می‌کنند — یک شناسهٔ حساب، یک مبلغ برای شارژ، یک آدرس مقصد — و چون jobها می‌توانند مدت زیادی پیش از اجرا در فروشگاه زمان‌بندی بمانند، رمزنگاری payloadها در حالت سکون (at rest) و محدودکردن اینکه کدام service accountها مجازند کدام نوع jobها را زمان‌بندی کنند، به‌اندازهٔ ایمن‌سازی خودِ مسیر اجرا اهمیت دارد؛ زمان‌بندی که به هر تماس‌گیرندهٔ احرازشده اجازه دهد یک نوع job دلخواه را زمان‌بندی کند، عملاً دسترسی‌های هر workerای که نهایتاً آن را اجرا می‌کند را به آن تماس‌گیرنده اعطا کرده است." },
+    { "english": "The real, non-trivial bottleneck in distributed scheduling is clock skew across the fleet: if dispatcher machines disagree about the current time by even a few hundred milliseconds, two dispatchers can both believe, at the same real-world instant, that they are first to see a job as due and both attempt to claim its lease — the lease mechanism resolves who wins, but only if the underlying lock service's notion of time is authoritative, which is exactly why production schedulers lean on a centralized or quorum-based lock service's clock rather than trusting each dispatcher's local system clock for anything time-critical.", "persian": "گلوگاه واقعی و غیربدیهی در زمان‌بندی توزیع‌شده، انحراف ساعت (clock skew) در سرتاسر گروه است: اگر ماشین‌های dispatcher حتی چند صد میلی‌ثانیه دربارهٔ زمان فعلی اختلاف داشته باشند، دو dispatcher می‌توانند هر دو، در همان لحظهٔ واقعی، باور کنند که اولین کسی هستند که jobای را سررسیده می‌بینند و هر دو تلاش کنند lease آن را claim کنند — مکانیزم lease تعیین می‌کند چه کسی برنده می‌شود، اما فقط اگر مفهوم زمانِ سرویس قفل زیرین معتبر باشد، دقیقاً به همین دلیل زمان‌بندهای تولیدی روی ساعت یک سرویس قفل متمرکز یا مبتنی بر quorum تکیه می‌کنند، نه اعتماد به ساعت سیستم محلی هر dispatcher برای هر چیز زمان‌حساس." },
+    { "english": "The trade-off teams make here is accepting a small, bounded dispatch delay — typically the length of one lease plus a clock-synchronization margin — in exchange for the guarantee that two dispatchers never both successfully claim the same job; shrinking that margin to chase tighter timing precision increases the chance that ordinary clock drift causes either a missed claim or, worse, a brief window where the lease check itself becomes unreliable.", "persian": "trade-offای که تیم‌ها اینجا می‌پذیرند، پذیرفتن یک تأخیر dispatch کوچک و محدود است — معمولاً طول یک lease به‌علاوهٔ یک حاشیهٔ هم‌گام‌سازی ساعت — در ازای تضمین اینکه دو dispatcher هرگز هر دو با موفقیت همان job را claim نمی‌کنند؛ کوچک‌کردن آن حاشیه برای رسیدن به دقت زمانی تنگ‌تر، احتمال اینکه drift معمولی ساعت باعث یک claim از‌دست‌رفته یا، بدتر، یک پنجرهٔ کوتاه که خودِ بررسی lease غیرقابل‌اعتماد می‌شود، را افزایش می‌دهد." },
+    { "english": "Consider a concrete failure scenario: a dispatcher claims a lease on a billing job and crashes immediately after, before enqueuing it for execution. The lease has a 30-second expiry; for those 30 seconds, no other dispatcher will touch the job, since it appears claimed. Once the lease expires without the job having been marked complete, a different dispatcher's next scan picks it up, claims a fresh lease, and enqueues it normally. The customer sees their billing charge land about 30 seconds later than scheduled rather than not at all, and no other dispatcher ever double-claimed it, because the lease — not the crashed dispatcher's own state — is the single source of truth for ownership.", "persian": "یک سناریوی خرابی مشخص را در نظر بگیرید: یک dispatcher روی یک job صورت‌حساب lease می‌گیرد و بلافاصله بعد از آن، پیش از قرار دادن آن در صف برای اجرا، crash می‌کند. lease یک انقضای ۳۰ثانیه‌ای دارد؛ برای آن ۳۰ ثانیه، هیچ dispatcher دیگری به job دست نمی‌زند، چون به‌نظر claim‌شده می‌رسد. به‌محض اینکه lease بدون اینکه job کامل علامت‌گذاری شده باشد منقضی می‌شود، اسکن بعدیِ یک dispatcher متفاوت آن را برمی‌دارد، یک lease تازه claim می‌کند، و آن را به‌طور عادی در صف قرار می‌دهد. مشتری می‌بیند شارژ صورت‌حسابش حدود ۳۰ ثانیه دیرتر از زمان‌بندی‌شده می‌رسد، نه اصلاً نرسیده، و هیچ dispatcher دیگری هرگز آن را دوبار claim نکرد، چون lease — نه وضعیت خودِ dispatcher از‌کارافتاده — منبع حقیقت واحد برای مالکیت است." },
+    { "english": "A few questions worth sitting with: if a job's actual execution regularly takes longer than its lease duration, what specifically goes wrong, and how would you redesign the lease mechanism to tell the difference between 'the job is still legitimately running' and 'the process that claimed it is dead'? How would you prevent the thundering-herd effect of millions of recurring jobs that were all originally scheduled for a round number like midnight UTC from all becoming due in the same second? And if a job's logic is not actually idempotent — it genuinely cannot be safely retried — what should the scheduler do differently for that job type compared to one that can be retried freely?", "persian": "چند سؤال هست که ارزش فکر کردن دارند: اگر اجرای واقعی یک job مرتباً بیشتر از مدت lease آن طول بکشد، دقیقاً چه چیزی خراب می‌شود، و چطور مکانیزم lease را دوباره طراحی می‌کردید تا بین «job هنوز به‌طور مشروع در حال اجراست» و «پردازه‌ای که آن را claim کرده مرده است» تفاوت بگذارد؟ چطور از اثر ازدحام رمه برای میلیون‌ها job تکرارشونده که همگی در اصل برای یک عدد گرد مثل نیمه‌شب UTC زمان‌بندی شده‌اند و همگی در همان یک ثانیه سررسید می‌شوند جلوگیری می‌کردید؟ و اگر منطق یک job واقعاً idempotent نباشد — واقعاً نمی‌توان آن را با خیال راحت دوباره تلاش کرد — زمان‌بند باید برای آن نوع job چه کار متفاوتی نسبت به jobای که آزادانه می‌توان دوباره تلاش کرد انجام دهد؟" }
+  ],
+  "vocabulary": [
+    { "word": "lease", "meaning": "a time-limited claim of ownership over a resource that expires automatically if not renewed, so a crashed holder cannot block others forever", "persian": "لیز (مالکیت موقت)" },
+    { "word": "dead-letter path", "meaning": "a holding area for a job or message that has exhausted its retries, so a human can investigate instead of it silently vanishing", "persian": "مسیر نامهٔ مرده" },
+    { "word": "clock skew", "meaning": "a difference in the current time as measured by different machines in a distributed system", "persian": "انحراف ساعت" },
+    { "word": "exponential backoff", "meaning": "a retry strategy that waits progressively longer between attempts after each failure", "persian": "backoff نمایی" },
+    { "word": "jitter", "meaning": "a small randomized adjustment added to a delay so that many retrying clients don't all retry at exactly the same moment", "persian": "جیتر" },
+    { "word": "leader election", "meaning": "the process of promoting one replica to be the authoritative one for a resource after the previous leader fails", "persian": "انتخاب رهبر" },
+    { "word": "idempotency key", "meaning": "a client-supplied identifier used to recognize a retried request as a duplicate rather than a new one", "persian": "کلید idempotency" }
+  ],
+  "exercises": [
+    {
+      "id": "dts-1",
+      "objectiveId": "dts-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, why must a recurring job's next run be scheduled independently of how long the previous run took?",
+      "options": [
+        "So that the schedule store uses less memory",
+        "So a slow run doesn't silently push every future run later and later",
+        "So workers can run multiple jobs at once",
+        "So the dispatcher never needs to scan for due jobs"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"guarantee that a recurring job's next run is scheduled independently of how long the previous run took, so a slow run doesn't silently push every future run later and later\"",
+      "explanationPersian": "«تضمین کند که اجرای بعدی یک job تکرارشونده مستقل از مدت زمان اجرای قبلی زمان‌بندی می‌شود، تا یک اجرای کند بی‌صدا هر اجرای آینده را دیرتر و دیرتر نکند»"
+    },
+    {
+      "id": "dts-2",
+      "objectiveId": "dts-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, why does a dispatcher use a lease rather than a permanent lock when claiming a job?",
+      "options": [
+        "Leases are faster to check than locks",
+        "A dispatcher that crashes mid-dispatch must not leave the job stuck forever, so the lease simply expires",
+        "Permanent locks are not supported by any database",
+        "Leases let two dispatchers claim the same job at once on purpose"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a dispatcher that crashes mid-dispatch must not leave the job stuck forever, so the lease simply expires and another dispatcher can pick it up\"",
+      "explanationPersian": "«یک dispatcher که در میانهٔ dispatch کردن crash می‌کند نباید job را برای همیشه گیر بیندازد، پس lease صرفاً منقضی می‌شود و dispatcher دیگری می‌تواند آن را بردارد»"
+    },
+    {
+      "id": "dts-3",
+      "objectiveId": "dts-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what should a worker do if it cannot confirm its lease is still valid right before running a job?",
+      "acceptedAnswers": ["decline to run the job", "not run the job", "refuse to run it"],
+      "explanation": "\"a worker that cannot confirm its lease is still valid should simply decline to run the job rather than risk a double execution\"",
+      "explanationPersian": "«workerای که نمی‌تواند تأیید کند lease‌اش هنوز معتبر است باید صرفاً از اجرای job خودداری کند، به‌جای ریسک یک اجرای دوگانه»"
+    },
+    {
+      "id": "dts-4",
+      "objectiveId": "dts-clockskew",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is the real bottleneck in distributed scheduling, according to the passage?",
+      "options": [
+        "The number of job types supported",
+        "Clock skew across the fleet, which can let two dispatchers both believe they are first to claim a due job",
+        "The size of job payloads",
+        "The speed of the execution queue"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"The real, non-trivial bottleneck in distributed scheduling is clock skew across the fleet ... two dispatchers can both believe, at the same real-world instant, that they are first to see a job as due\"",
+      "explanationPersian": "«گلوگاه واقعی و غیربدیهی در زمان‌بندی توزیع‌شده، انحراف ساعت در سرتاسر گروه است ... دو dispatcher می‌توانند هر دو باور کنند که اولین کسی هستند که jobای را سررسیده می‌بینند»"
+    },
+    {
+      "id": "dts-5",
+      "objectiveId": "dts-clockskew",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why do production schedulers rely on a centralized or quorum-based lock service's clock rather than each dispatcher's local system clock?",
+      "options": [
+        "Local clocks are always slower than network calls",
+        "The lease mechanism only resolves who wins a race if the lock service's notion of time is authoritative",
+        "Local clocks cannot store lease expiry times",
+        "It reduces the total number of dispatchers needed"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the lease mechanism resolves who wins, but only if the underlying lock service's notion of time is authoritative\"",
+      "explanationPersian": "«مکانیزم lease تعیین می‌کند چه کسی برنده می‌شود، اما فقط اگر مفهوم زمانِ سرویس قفل زیرین معتبر باشد»"
+    },
+    {
+      "id": "dts-6",
+      "objectiveId": "dts-clockskew",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what do teams accept in exchange for the guarantee that two dispatchers never both successfully claim the same job?",
+      "acceptedAnswers": ["a small, bounded dispatch delay", "bounded dispatch delay", "a small dispatch delay"],
+      "explanation": "\"The trade-off teams make here is accepting a small, bounded dispatch delay ... in exchange for the guarantee that two dispatchers never both successfully claim the same job\"",
+      "explanationPersian": "«trade-offای که تیم‌ها اینجا می‌پذیرند، پذیرفتن یک تأخیر dispatch کوچک و محدود است ... در ازای تضمین اینکه دو dispatcher هرگز هر دو با موفقیت همان job را claim نمی‌کنند»"
+    },
+    {
+      "id": "dts-7",
+      "objectiveId": "dts-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the billing-job failure scenario, what happens to the customer's charge after the dispatcher crashes right after claiming the lease?",
+      "options": [
+        "It is lost permanently",
+        "It is charged twice, once by each dispatcher",
+        "It lands about 30 seconds later than scheduled, once the lease expires and another dispatcher picks it up",
+        "It is charged immediately by a backup system"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"The customer sees their billing charge land about 30 seconds later than scheduled rather than not at all\"",
+      "explanationPersian": "«مشتری می‌بیند شارژ صورت‌حسابش حدود ۳۰ ثانیه دیرتر از زمان‌بندی‌شده می‌رسد، نه اصلاً نرسیده»"
+    },
+    {
+      "id": "dts-8",
+      "objectiveId": "dts-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "In the failure scenario, what is described as the single source of truth for job ownership — not the crashed dispatcher's own state?",
+      "acceptedAnswers": ["the lease", "lease"],
+      "explanation": "\"no other dispatcher ever double-claimed it, because the lease — not the crashed dispatcher's own state — is the single source of truth for ownership\"",
+      "explanationPersian": "«هیچ dispatcher دیگری هرگز آن را دوبار claim نکرد، چون lease — نه وضعیت خودِ dispatcher از‌کارافتاده — منبع حقیقت واحد برای مالکیت است»"
+    },
+    {
+      "id": "dts-9",
+      "objectiveId": "dts-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What is a dead-letter path for, according to the passage?",
+      "options": [
+        "Permanently deleting failed jobs with no record",
+        "Holding a job that exhausts its retry budget so a human can investigate instead of it silently disappearing",
+        "Storing successfully completed jobs for auditing",
+        "Automatically rescheduling a job forever"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"support a dead-letter path for a job that exhausts its retry budget so a human can investigate instead of the job silently disappearing\"",
+      "explanationPersian": "«از یک مسیر dead-letter برای jobای که بودجهٔ تلاش دوباره‌اش را تمام کرده پشتیبانی کند تا یک انسان بتواند بررسی کند، نه اینکه job بی‌صدا ناپدید شود»"
+    }
+  ]
+}

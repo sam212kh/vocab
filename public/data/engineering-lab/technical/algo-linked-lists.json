@@ -1,0 +1,381 @@
+{
+  "id": "algo-linked-lists",
+  "track": "technical",
+  "title": "Linked Lists",
+  "titlePersian": "لیست‌های پیوندی",
+  "objectives": [
+    {
+      "id": "ll-explain",
+      "text": "Explain what a linked list is, how nodes connect, and why it differs from an array in memory layout.",
+      "textPersian": "توضیح دهید لیست پیوندی چیست، گره‌ها چگونه به هم متصل‌اند و چرا از نظر چیدمان حافظه با آرایه فرق دارد."
+    },
+    {
+      "id": "ll-tradeoff",
+      "text": "Compare linked lists and arrays and justify a choice for a given access pattern.",
+      "textPersian": "لیست پیوندی و آرایه را مقایسه کنید و انتخاب را برای یک الگوی دسترسی مشخص توجیه کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "linked-list-structure",
+      "term": "Linked list structure",
+      "termPersian": "ساختار لیست پیوندی",
+      "facts": [
+        "A singly linked list is a sequence of nodes, where each node holds a value and a reference (pointer) to the next node.",
+        "A doubly linked list adds a reference to the previous node as well, allowing traversal in both directions at the cost of extra memory per node.",
+        "Nodes are not required to sit next to each other in memory, unlike array elements; each node can live anywhere, connected only by its pointer.",
+        "Traversing a linked list to reach the k-th element takes O(k) time, because there is no way to jump directly to an index: you must follow pointers one node at a time.",
+        "The list keeps a reference to its head node (and often its tail), and the last node's next pointer is null, marking the end of the list."
+      ]
+    },
+    {
+      "id": "linked-list-operations",
+      "term": "Linked list insertion and deletion",
+      "termPersian": "درج و حذف در لیست پیوندی",
+      "facts": [
+        "Inserting or deleting a node at the head of a linked list is O(1), because it only requires updating a pointer, with no shifting of other elements.",
+        "Inserting or deleting at an arbitrary position still requires O(n) time to first traverse to that position, even though the pointer update itself is O(1) once there.",
+        "Unlike a dynamic array, a linked list never needs to copy all its elements into a bigger block to grow, since each new node is allocated independently.",
+        "Linked lists use more memory per element than arrays, because each node stores at least one extra pointer alongside its value.",
+        "Linked lists do not support O(1) random access by index; algorithms that need frequent access by position are generally a poor fit for them."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "ll1",
+      "english": "each node points to the next",
+      "context": "Describe the basic connection mechanism of a singly linked list.",
+      "contextPersian": "توصیف مکانیزم اتصال پایه در لیست پیوندی تکی.",
+      "meaningSource": "authored",
+      "meanings": [
+        "هر گره به گره بعدی اشاره می‌کند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In a singly linked list, each node points to the next, so you can only move forward.",
+          "persian": "در لیست پیوندی تکی، هر گره به گره بعدی اشاره می‌کند، پس فقط می‌توانید به جلو حرکت کنید."
+        }
+      ],
+      "conceptIds": [
+        "linked-list-structure"
+      ]
+    },
+    {
+      "id": "ll2",
+      "english": "we don't need contiguous memory",
+      "context": "Explain that linked list nodes can be scattered in memory, unlike arrays.",
+      "contextPersian": "توضیح اینکه گره‌های لیست پیوندی می‌توانند در حافظه پراکنده باشند، برخلاف آرایه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "به حافظهٔ پیوسته نیاز نداریم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Because we don't need contiguous memory, a linked list can keep growing without ever reallocating a block.",
+          "persian": "چون به حافظهٔ پیوسته نیاز نداریم، لیست پیوندی می‌تواند بدون نیاز به تخصیص دوبارهٔ یک بلوک، همچنان رشد کند."
+        }
+      ],
+      "conceptIds": [
+        "linked-list-structure"
+      ]
+    },
+    {
+      "id": "ll3",
+      "english": "you have to walk the list to get there",
+      "context": "Explain that reaching a position in a linked list requires traversal.",
+      "contextPersian": "توضیح اینکه رسیدن به یک موقعیت در لیست پیوندی نیازمند پیمایش است.",
+      "meaningSource": "authored",
+      "meanings": [
+        "باید لیست را پیمایش کنید تا به آنجا برسید"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "There's no index access: you have to walk the list to get there, one node at a time.",
+          "persian": "دسترسی با اندیس وجود ندارد: باید لیست را پیمایش کنید تا به آنجا برسید، گره به گره."
+        }
+      ],
+      "conceptIds": [
+        "linked-list-structure"
+      ]
+    },
+    {
+      "id": "ll4",
+      "english": "inserting at the head is cheap",
+      "context": "State that head insertion is O(1) because only a pointer changes.",
+      "contextPersian": "بیان اینکه درج در ابتدا O(1) است چون فقط یک اشاره‌گر تغییر می‌کند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "درج در ابتدای لیست ارزان است"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Unlike an array, inserting at the head is cheap for a linked list — just update one pointer.",
+          "persian": "برخلاف آرایه، درج در ابتدای لیست پیوندی ارزان است — فقط یک اشاره‌گر را به‌روزرسانی کنید."
+        }
+      ],
+      "conceptIds": [
+        "linked-list-operations"
+      ]
+    },
+    {
+      "id": "ll5",
+      "english": "we lose random access",
+      "context": "Name the main capability a linked list gives up compared to an array.",
+      "contextPersian": "نام‌گذاری توانایی اصلی‌ای که لیست پیوندی نسبت به آرایه از دست می‌دهد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "دسترسی تصادفی را از دست می‌دهیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "By switching to a linked list, we lose random access, so indexing becomes O(n) instead of O(1).",
+          "persian": "با تغییر به لیست پیوندی، دسترسی تصادفی را از دست می‌دهیم، پس اندیس‌گذاری به‌جای O(1) به O(n) تبدیل می‌شود."
+        }
+      ],
+      "conceptIds": [
+        "linked-list-structure",
+        "linked-list-operations"
+      ]
+    },
+    {
+      "id": "ll6",
+      "english": "no reallocation needed as it grows",
+      "context": "Describe how a linked list avoids the resize cost that dynamic arrays sometimes pay.",
+      "contextPersian": "توصیف اینکه چگونه لیست پیوندی از هزینهٔ تغییر اندازه‌ای که گاهی آرایهٔ پویا می‌پردازد، اجتناب می‌کند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "با رشد، نیازی به تخصیص مجدد نیست"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Each node is allocated on its own, so there's no reallocation needed as it grows.",
+          "persian": "هر گره جداگانه تخصیص داده می‌شود، پس با رشد لیست، نیازی به تخصیص مجدد نیست."
+        }
+      ],
+      "conceptIds": [
+        "linked-list-operations"
+      ]
+    },
+    {
+      "id": "ll7",
+      "english": "that's a poor fit for",
+      "context": "Say that a data structure does not suit a particular access pattern.",
+      "contextPersian": "گفتن اینکه یک ساختار داده برای یک الگوی دسترسی خاص مناسب نیست.",
+      "meaningSource": "authored",
+      "meanings": [
+        "آن برای ... گزینهٔ مناسبی نیست"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "If you need frequent access by index, a linked list — that's a poor fit for this case.",
+          "persian": "اگر به دسترسی مکرر با اندیس نیاز دارید، لیست پیوندی — آن برای این مورد گزینهٔ مناسبی نیست."
+        }
+      ],
+      "conceptIds": [
+        "linked-list-operations"
+      ]
+    },
+    {
+      "id": "ll8",
+      "english": "we can traverse both directions",
+      "context": "Describe the benefit a doubly linked list adds over a singly linked list.",
+      "contextPersian": "توصیف مزیت لیست پیوندی دوطرفه نسبت به لیست پیوندی تکی.",
+      "meaningSource": "authored",
+      "meanings": [
+        "می‌توانیم در هر دو جهت پیمایش کنیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "With a doubly linked list, we can traverse both directions, at the cost of an extra pointer per node.",
+          "persian": "با لیست پیوندی دوطرفه، می‌توانیم در هر دو جهت پیمایش کنیم، به قیمت یک اشاره‌گر اضافی به ازای هر گره."
+        }
+      ],
+      "conceptIds": [
+        "linked-list-structure"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "ll-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why does getting the k-th element of a linked list take O(k) time instead of O(1) like an array?",
+      "options": [
+        "Because there is no index access: you have to walk the list to get there, one node at a time.",
+        "Because linked lists store elements in reverse order.",
+        "Because each node is always the same size as an array element.",
+        "Because linked lists are sorted internally."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "you have to walk the list to get there"
+      ],
+      "objectiveId": "ll-explain",
+      "explanation": "Without contiguous memory, there is no address formula for position k; you must follow next pointers from the head, costing O(k).",
+      "explanationPersian": "بدون حافظهٔ پیوسته، فرمول آدرسی برای موقعیت k وجود ندارد؛ باید از ابتدا اشاره‌گرهای next را دنبال کرد که O(k) هزینه دارد."
+    },
+    {
+      "id": "ll-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You need a structure where you frequently insert at the front and rarely need to access by position. Would you prefer a linked list or an array here, and why?",
+      "options": [
+        "A linked list, because inserting at the head is cheap — O(1), just update a pointer — while an array would need to shift every element.",
+        "An array, because array insertion is always faster than linked list insertion.",
+        "A linked list, because it supports O(1) random access by index.",
+        "Either is equally good, since both cost O(n) for front insertion."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "inserting at the head is cheap",
+        "we lose random access"
+      ],
+      "objectiveId": "ll-tradeoff",
+      "explanation": "Linked list head insertion only rewires one pointer; array front insertion must shift every existing element, costing O(n).",
+      "explanationPersian": "درج در ابتدای لیست پیوندی فقط یک اشاره‌گر را دوباره سیم‌کشی می‌کند؛ درج در ابتدای آرایه باید همهٔ عناصر موجود را جابه‌جا کند که O(n) هزینه دارد."
+    },
+    {
+      "id": "ll-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A linked list node holds a value and a reference to the next node: ",
+      "after": " to form the chain.",
+      "acceptedAnswers": [
+        "each node points to the next",
+        "each node points to the next node"
+      ],
+      "targets": [
+        "each node points to the next"
+      ],
+      "objectiveId": "ll-explain",
+      "explanation": "The defining feature of a singly linked list is that each node's pointer links it to the following node, forming the chain.",
+      "explanationPersian": "ویژگی تعیین‌کنندهٔ لیست پیوندی تکی این است که اشاره‌گر هر گره آن را به گره بعدی متصل می‌کند و زنجیره را می‌سازد."
+    },
+    {
+      "id": "ll-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A workload that needs frequent access by index, like binary search on position — ",
+      "after": " a linked list.",
+      "acceptedAnswers": [
+        "that's a poor fit for",
+        "is a poor fit for"
+      ],
+      "targets": [
+        "that's a poor fit for"
+      ],
+      "objectiveId": "ll-tradeoff",
+      "explanation": "Linked lists lack O(1) random access, so position-based algorithms like index-based binary search do not work efficiently on them.",
+      "explanationPersian": "لیست‌های پیوندی دسترسی تصادفی O(1) ندارند، پس الگوریتم‌های مبتنی بر موقعیت مثل جست‌وجوی دودویی مبتنی بر اندیس روی آن‌ها کارآمد نیست."
+    },
+    {
+      "id": "ll-c5",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What is one cost a linked list pays in exchange for avoiding the resize-and-copy that a dynamic array occasionally needs?",
+      "options": [
+        "Extra memory per element, since each node stores at least one pointer alongside its value.",
+        "Slower insertion at the head compared to an array.",
+        "The inability to store more than a fixed number of elements.",
+        "Losing the ability to delete elements at all."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "no reallocation needed as it grows",
+        "we don't need contiguous memory"
+      ],
+      "objectiveId": "ll-tradeoff",
+      "explanation": "Each node's pointer overhead is the memory trade-off for never needing contiguous storage or a full-array copy on resize.",
+      "explanationPersian": "سربار اشاره‌گر هر گره، موازنهٔ حافظه‌ای برای نیازنداشتن به حافظهٔ پیوسته یا کپی کامل آرایه هنگام تغییر اندازه است."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Interviewer",
+      "english": "Why would you pick a linked list over an array for this queue-like use case?",
+      "persian": "چرا برای این مورد شبیه صف، لیست پیوندی را به آرایه ترجیح می‌دهید؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Because inserting at the head is cheap — O(1) — while an array would need to shift every element. We don't need contiguous memory here either.",
+      "persian": "چون درج در ابتدای لیست ارزان است — O(1) — در حالی که آرایه باید همهٔ عناصر را جابه‌جا کند. اینجا هم به حافظهٔ پیوسته نیاز نداریم."
+    },
+    {
+      "speaker": "Interviewer",
+      "english": "What do you give up by choosing it?",
+      "persian": "با انتخاب آن چه چیزی را از دست می‌دهید؟"
+    },
+    {
+      "speaker": "You",
+      "english": "We lose random access — if we ever need the k-th element directly, that's a poor fit for a linked list.",
+      "persian": "دسترسی تصادفی را از دست می‌دهیم — اگر روزی به‌طور مستقیم به عنصر k‌ام نیاز داشته باشیم، لیست پیوندی برای آن گزینهٔ مناسبی نیست."
+    }
+  ],
+  "produce": [
+    {
+      "id": "ll-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain the structure of a singly linked list and why accessing the k-th element takes O(k) time.",
+      "promptPersian": "با زبان خودتان ساختار لیست پیوندی تکی را توضیح دهید و بگویید چرا دسترسی به عنصر k‌ام O(k) زمان می‌برد.",
+      "conceptIds": [
+        "linked-list-structure"
+      ],
+      "targetExpressions": [
+        "each node points to the next",
+        "you have to walk the list to get there"
+      ],
+      "frame": "A linked list is structured as … Accessing the k-th element takes O(k) because …"
+    },
+    {
+      "id": "ll-p2",
+      "kind": "explain",
+      "prompt": "Compare a linked list and an array for a workload with frequent head insertions and rare index access. Explain the trade-off and state your choice.",
+      "promptPersian": "لیست پیوندی و آرایه را برای باری کاری با درج‌های مکرر در ابتدا و دسترسی نادر با اندیس مقایسه کنید. موازنه را توضیح دهید و انتخاب خود را بیان کنید.",
+      "conceptIds": [
+        "linked-list-operations"
+      ],
+      "targetExpressions": [
+        "inserting at the head is cheap",
+        "we lose random access"
+      ]
+    }
+  ],
+  "apply": [
+    {
+      "id": "ll-a1",
+      "kind": "role-play",
+      "prompt": "A teammate wants to use a linked list for a feature that needs frequent access by position, like 'get the 500th element.' Raise a concern and explain why that's a poor fit.",
+      "promptPersian": "یک هم‌تیمی می‌خواهد از لیست پیوندی برای ویژگی‌ای استفاده کند که نیاز به دسترسی مکرر با موقعیت دارد، مثل «عنصر ۵۰۰‌ام را بگیر». نگرانی را مطرح کنید و توضیح دهید چرا این گزینهٔ مناسبی نیست.",
+      "conceptIds": [
+        "linked-list-structure"
+      ],
+      "targetExpressions": [
+        "that's a poor fit for",
+        "you have to walk the list to get there"
+      ]
+    },
+    {
+      "id": "ll-a2",
+      "kind": "role-play",
+      "prompt": "In an interview, you are asked to justify choosing a linked list over an array for a text editor's undo history, which grows and shrinks at the front often. Explain your reasoning out loud.",
+      "promptPersian": "در یک مصاحبه، از شما می‌خواهند انتخاب لیست پیوندی به‌جای آرایه را برای تاریخچهٔ واگرد یک ویرایشگر متن توجیه کنید که اغلب از ابتدا رشد و کوچک می‌شود. استدلال خود را بلند توضیح دهید.",
+      "conceptIds": [
+        "linked-list-operations"
+      ],
+      "targetExpressions": [
+        "inserting at the head is cheap",
+        "no reallocation needed as it grows"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "interview-php-backend",
+  "title": "Interview: PHP Backend Engineer",
+  "titlePersian": "مصاحبه: مهندس بک‌اند PHP",
+  "role": "interviewer",
+  "learnerRole": "Candidate for a general PHP backend engineer role, framework-agnostic",
+  "situation": "A technical interview for a PHP backend position, focused on modern language features and general backend patterns rather than any one framework. The interviewer asks about a modern PHP language feature, then follows the candidate's answer wherever it leads: a follow-up, a request to clarify something the candidate said, a disagreement, and finally a trade-off question about ORM query performance.",
+  "situationPersian": "یک مصاحبهٔ فنی برای جایگاه مهندس بک‌اند PHP، با تمرکز بر ویژگی‌های مدرن زبان و الگوهای کلی بک‌اند، نه یک فریم‌ورک خاص. مصاحبه‌کننده دربارهٔ یک ویژگی مدرن زبان PHP می‌پرسد و سپس پاسخ داوطلب را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه در کارایی کوئری ORM.",
+  "cefrLevel": "B2-C1",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "modern-php-features",
+      "term": "modern PHP language features",
+      "termPersian": "ویژگی‌های مدرن زبان PHP",
+      "facts": [
+        "Typed properties, introduced in PHP 7.4, let a class declare the type of each property directly (for example `private int $id;`), so assigning a value of the wrong type raises a TypeError instead of silently storing bad data.",
+        "Readonly properties, introduced in PHP 8.1, can be assigned once, typically inside the constructor, and throw an error if code tries to modify them afterward — making 'this never changes after construction' enforced by the language rather than left as a comment or a convention.",
+        "Native enums, introduced in PHP 8.1, give a fixed, type-checked set of possible values (for example `enum Status { case Draft; case Published; }`), replacing the older pattern of loose class constants that nothing stops code from passing an invalid value for.",
+        "A backed enum, such as `enum Status: string`, attaches a scalar value to each case, which is useful for storing the enum in a database column or serializing it to JSON; a pure enum has no underlying value to store.",
+        "None of these features make code run faster at runtime; their value is catching mistakes earlier, either at the language level or through static analysis, rather than improving performance."
+      ]
+    },
+    {
+      "id": "container-and-n-plus-one",
+      "term": "service containers and ORM query performance",
+      "termPersian": "کانتینر سرویس (service container) و کارایی کوئری ORM",
+      "facts": [
+        "A service container is a general pattern, not specific to one framework, where an object graph's dependencies get resolved and wired together in one place, so application code asks the container for a ready-made object instead of constructing a chain of dependencies by hand.",
+        "Most service containers support at least two lifetimes for a binding: a new instance on every resolution, and a shared instance reused for the life of the request or process — using the shared lifetime for something that holds per-request state can leak that state across unrelated requests.",
+        "The N+1 query problem is not specific to any one ORM: it happens whenever a loop over N parent records triggers one additional query per record to fetch a related record, turning what should be a couple of queries into N+1.",
+        "Eager loading, fetching the related records in one extra batched query instead of one query per row, fixes N+1 at the cost of pulling in related data that some of those rows may not actually need.",
+        "An N+1 problem is often invisible in local development with a handful of test rows and only shows up as a production slowdown once the related table holds thousands of rows, which is why some ORMs offer a mode that logs or throws when a relation is lazily accessed outside an eager-loaded query."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening question with a clear explanation of what problem a modern PHP feature actually solves.",
+      "objectivePersian": "به پرسش آغازین با توضیحی روشن دربارهٔ اینکه یک ویژگی مدرن PHP واقعاً چه مشکلی را حل می‌کند پاسخ دهید.",
+      "aiOpening": "Let's start here: pick one PHP language feature added in the last few major versions and tell me what actual problem it solves, not just what it's called.",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["modern-php-features"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Name a real feature — readonly properties, enums, typed properties — and say what broke before it existed, not just what it does.",
+      "hintPersian": "یک ویژگی واقعی نام ببرید — readonly properties، enum یا typed properties — و بگویید پیش از وجود آن چه چیزی خراب می‌شد، نه فقط اینکه چه کاری انجام می‌دهد."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Give a concrete example of what a feature catches that used to pass silently.",
+      "objectivePersian": "یک نمونهٔ مشخص از چیزی که یک ویژگی می‌گیرد و پیش‌تر بی‌سروصدا رد می‌شد ارائه دهید.",
+      "aiOpening": "Concretely — say you model order status as a native PHP enum instead of string constants like `'draft'` and `'published'`. What exactly stops working today that used to silently pass?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["modern-php-features"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify, precisely, what readonly adds on top of a typed property.",
+      "objectivePersian": "به‌طور دقیق روشن کنید readonly چه چیزی را علاوه بر یک ویژگی تایپ‌دار اضافه می‌کند.",
+      "aiOpening": "You mentioned readonly properties. Be precise — readonly and typed properties aren't the same thing; what exactly does readonly add on top of a typed property that already has a type?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["modern-php-features"],
+      "hint": "Being asked to clarify is not being told you are wrong. Name the one thing readonly enforces that typing alone does not.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. آن یک چیز را که readonly اضافه می‌کند و تایپ به‌تنهایی تضمین نمی‌کند، نام ببرید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — a service container just sounds like indirection for its own sake. Why not let each class construct its own dependencies with `new` and skip the container entirely?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["container-and-n-plus-one"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare eager and lazy loading for a list-with-counts scenario and name the cost of the one you prefer.",
+      "objectivePersian": "eager loading و lazy loading را برای سناریوی فهرستی با شمارش مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one. You're listing 500 authors, each showing how many books they've written. Eager-load that relation, or leave it lazy — what do you give up either way?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["container-and-n-plus-one"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate named a real modern PHP feature and the concrete problem it solves, gave a concrete example of what readonly/enum usage catches that used to pass silently, precisely distinguished readonly from plain typing under pressure, responded to disagreement about service containers with a reason, and compared eager versus lazy loading for a list-with-counts scenario including the cost of their own choice."
+}

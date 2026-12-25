@@ -1,0 +1,274 @@
+{
+  "id": "algo-binary-search",
+  "track": "technical",
+  "title": "Binary Search",
+  "titlePersian": "جستجوی دودویی",
+  "objectives": [
+    {
+      "id": "bs-basics-obj",
+      "text": "Explain how binary search works and why it requires sorted input.",
+      "textPersian": "توضیح دهید جستجوی دودویی چگونه کار می‌کند و چرا به ورودی مرتب‌شده نیاز دارد."
+    },
+    {
+      "id": "bs-variants-obj",
+      "text": "Reason through common binary search variants and edge cases in an interview setting.",
+      "textPersian": "گونه‌ها و موارد خاص رایج جستجوی دودویی را در فضای مصاحبه استدلال کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "binary-search-basics",
+      "term": "binary search",
+      "termPersian": "جستجوی دودویی",
+      "facts": [
+        "Binary search finds a target in a sorted array by repeatedly comparing the target to the middle element and discarding the half that cannot contain it.",
+        "Binary search runs in O(log n) time, because each comparison eliminates half of the remaining search space.",
+        "Binary search requires the input to be sorted; running it on unsorted data gives no correctness guarantee at all.",
+        "Binary search uses O(1) extra space in its iterative form, but O(log n) space in its naive recursive form due to the call stack.",
+        "When the target appears multiple times, standard binary search returns some matching index, not necessarily the first or last occurrence; finding the first or last occurrence needs a modified binary search.",
+        "A classic bug is computing mid as (low + high) / 2, which can overflow for very large indices; mid = low + (high - low) / 2 avoids that."
+      ]
+    },
+    {
+      "id": "binary-search-variants",
+      "term": "binary search variant",
+      "termPersian": "گونه‌های جستجوی دودویی",
+      "facts": [
+        "Binary search can be adapted to find the first or last occurrence of a duplicate value by continuing to search after a match instead of returning immediately.",
+        "Binary search can be used on a rotated sorted array by first determining which half of the current range is properly sorted, then deciding which half to search.",
+        "Binary search generalizes to 'search on the answer': binary searching over a range of possible answers using a monotonic predicate, rather than searching an array directly.",
+        "Binary search assumes the comparison or predicate used is monotonic; if it is not, binary search can give a wrong answer without raising any error."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "bs1",
+      "english": "it narrows the search space in half each time",
+      "context": "Describe the core idea of binary search.",
+      "contextPersian": "توصیف ایدهٔ اصلی جستجوی دودویی.",
+      "meaningSource": "authored",
+      "meanings": ["هر بار فضای جستجو را به نصف کاهش می‌دهد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "By comparing to the middle element, it narrows the search space in half each time.",
+          "persian": "با مقایسه با عنصر میانی، آن هر بار فضای جستجو را به نصف کاهش می‌دهد."
+        }
+      ],
+      "conceptIds": ["binary-search-basics"]
+    },
+    {
+      "id": "bs2",
+      "english": "that only works because the array is sorted",
+      "context": "State the precondition for binary search correctness.",
+      "contextPersian": "بیان پیش‌شرط درستی جستجوی دودویی.",
+      "meaningSource": "authored",
+      "meanings": ["آن فقط به این دلیل کار می‌کند که آرایه مرتب است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "We can discard half the array safely, but that only works because the array is sorted.",
+          "persian": "می‌توانیم نیمی از آرایه را با اطمینان کنار بگذاریم، اما آن فقط به این دلیل کار می‌کند که آرایه مرتب است."
+        }
+      ],
+      "conceptIds": ["binary-search-basics"]
+    },
+    {
+      "id": "bs3",
+      "english": "we'd overflow computing the midpoint that way",
+      "context": "Warn about a classic implementation bug.",
+      "contextPersian": "هشدار دادن دربارهٔ یک باگ رایج پیاده‌سازی.",
+      "meaningSource": "authored",
+      "meanings": ["با آن روش، محاسبهٔ نقطهٔ میانی سرریز می‌شود"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "If low and high are both near the maximum index, we'd overflow computing the midpoint that way.",
+          "persian": "اگر low و high هر دو نزدیک حداکثر اندیس باشند، با آن روش، محاسبهٔ نقطهٔ میانی سرریز می‌شود."
+        }
+      ],
+      "conceptIds": ["binary-search-basics"]
+    },
+    {
+      "id": "bs4",
+      "english": "that finds a match, not necessarily the first occurrence",
+      "context": "Clarify a limitation of plain binary search with duplicates.",
+      "contextPersian": "توضیح یک محدودیت جستجوی دودویی ساده با مقادیر تکراری.",
+      "meaningSource": "authored",
+      "meanings": ["آن یک تطبیق پیدا می‌کند، نه لزوماً اولین رخداد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "With duplicate values present, that finds a match, not necessarily the first occurrence.",
+          "persian": "با وجود مقادیر تکراری، آن یک تطبیق پیدا می‌کند، نه لزوماً اولین رخداد."
+        }
+      ],
+      "conceptIds": ["binary-search-basics"]
+    },
+    {
+      "id": "bs5",
+      "english": "we binary search on the answer instead of the array",
+      "context": "Describe the 'search on the answer' pattern.",
+      "contextPersian": "توصیف الگوی «جستجوی دودویی روی پاسخ».",
+      "meaningSource": "authored",
+      "meanings": ["روی پاسخ جستجوی دودویی می‌کنیم، نه روی آرایه"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Since the predicate is monotonic, we binary search on the answer instead of the array.",
+          "persian": "چون محمول یکنواست، روی پاسخ جستجوی دودویی می‌کنیم، نه روی آرایه."
+        }
+      ],
+      "conceptIds": ["binary-search-variants"]
+    },
+    {
+      "id": "bs6",
+      "english": "in the worst case, it's O(log n) comparisons",
+      "context": "State the time complexity of binary search.",
+      "contextPersian": "بیان پیچیدگی زمانی جستجوی دودویی.",
+      "meaningSource": "authored",
+      "meanings": ["در بدترین حالت، آن O(log n) مقایسه است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "For a million-item array, in the worst case, it's O(log n) comparisons, about 20.",
+          "persian": "برای آرایه‌ای یک‌میلیونی، در بدترین حالت، آن O(log n) مقایسه است، حدود ۲۰."
+        }
+      ],
+      "conceptIds": ["binary-search-basics"]
+    },
+    {
+      "id": "bs7",
+      "english": "we check which half is still sorted",
+      "context": "Describe the key step for binary search on a rotated array.",
+      "contextPersian": "توصیف گام کلیدی جستجوی دودویی روی آرایهٔ چرخش‌یافته.",
+      "meaningSource": "authored",
+      "meanings": ["بررسی می‌کنیم کدام نیمه هنوز مرتب است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "On a rotated sorted array, we check which half is still sorted before deciding where to search.",
+          "persian": "روی یک آرایهٔ مرتب‌شدهٔ چرخش‌یافته، پیش از تصمیم‌گیری محل جستجو، بررسی می‌کنیم کدام نیمه هنوز مرتب است."
+        }
+      ],
+      "conceptIds": ["binary-search-variants"]
+    },
+    {
+      "id": "bs8",
+      "english": "the predicate needs to be monotonic",
+      "context": "State the requirement for binary search to generalize correctly.",
+      "contextPersian": "بیان شرط لازم برای تعمیم درست جستجوی دودویی.",
+      "meaningSource": "authored",
+      "meanings": ["محمول باید یکنوا باشد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "For 'search on the answer' to be correct, the predicate needs to be monotonic.",
+          "persian": "برای درست بودن «جستجوی دودویی روی پاسخ»، محمول باید یکنوا باشد."
+        }
+      ],
+      "conceptIds": ["binary-search-variants"]
+    }
+  ],
+  "check": [
+    {
+      "id": "bs-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Interviewer: 'Your binary search works on a normal sorted array, but now the array is rotated at an unknown pivot. How do you adapt it?' Which approach is correct?",
+      "options": [
+        "Binary search cannot work on rotated arrays at all",
+        "At each step, determine which half of the current range is properly sorted, then check whether the target lies within that half's range",
+        "Sort the array first in O(n log n) time, then binary search",
+        "Use linear search instead, since rotation breaks sortedness globally"
+      ],
+      "correctIndex": 1,
+      "targets": ["we check which half is still sorted"],
+      "objectiveId": "bs-variants-obj",
+      "explanation": "At least one half of a rotated sorted array is always properly ordered; checking the target against that half's bounds decides where to recurse.",
+      "explanationPersian": "دست‌کم یک نیمه از آرایهٔ مرتب‌شدهٔ چرخش‌یافته همیشه به‌درستی مرتب است؛ بررسی هدف نسبت به بازهٔ آن نیمه تصمیم می‌گیرد کجا ادامه یابد."
+    },
+    {
+      "id": "bs-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What is the time complexity of standard binary search on a sorted array of n elements?",
+      "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+      "correctIndex": 1,
+      "targets": ["in the worst case, it's O(log n) comparisons"],
+      "objectiveId": "bs-basics-obj",
+      "explanation": "Each comparison discards half of the remaining elements, so the number of comparisons needed is O(log n).",
+      "explanationPersian": "هر مقایسه نیمی از عناصر باقی‌مانده را حذف می‌کند، پس تعداد مقایسه‌های لازم O(log n) است."
+    },
+    {
+      "id": "bs-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Computing mid as (low + high) / 2 can ",
+      "after": " for very large index values; low + (high - low) / 2 avoids it.",
+      "acceptedAnswers": ["overflow"],
+      "targets": ["we'd overflow computing the midpoint that way"],
+      "objectiveId": "bs-basics-obj",
+      "explanation": "If low and high are both close to the maximum representable integer, their sum can exceed it; subtracting first avoids the overflow.",
+      "explanationPersian": "اگر low و high هر دو نزدیک بزرگ‌ترین عدد صحیح قابل‌نمایش باشند، جمع آن‌ها می‌تواند از آن فراتر برود؛ تفریق ابتدایی از سرریز جلوگیری می‌کند."
+    },
+    {
+      "id": "bs-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "An array contains the value 7 at indices 3, 4, and 5. A standard binary search for 7 is run. What can you guarantee about the index it returns?",
+      "options": [
+        "It always returns index 3, the first occurrence",
+        "It always returns index 5, the last occurrence",
+        "It returns some index where the value is 7, but not necessarily 3 or 5",
+        "It returns -1 because of the duplicates"
+      ],
+      "correctIndex": 2,
+      "targets": ["that finds a match, not necessarily the first occurrence"],
+      "objectiveId": "bs-variants-obj",
+      "explanation": "Standard binary search stops as soon as it finds any equal element, so with duplicates present it may land on any one of them.",
+      "explanationPersian": "جستجوی دودویی استاندارد به‌محض یافتن هر عنصر برابر متوقف می‌شود، پس با وجود تکرار ممکن است روی هرکدام از آن‌ها بنشیند."
+    },
+    {
+      "id": "bs-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "'Binary search on the answer' requires the predicate being tested to be ",
+      "after": ": true up to some point and false after.",
+      "acceptedAnswers": ["monotonic"],
+      "targets": ["the predicate needs to be monotonic"],
+      "objectiveId": "bs-variants-obj",
+      "explanation": "A monotonic predicate changes truth value at most once across the search range, which is exactly the structure binary search relies on.",
+      "explanationPersian": "یک محمول یکنوا حداکثر یک‌بار در طول بازهٔ جستجو مقدار درستی‌اش را تغییر می‌دهد، که دقیقاً همان ساختاری است که جستجوی دودویی به آن متکی است."
+    }
+  ],
+  "produce": [
+    {
+      "id": "bs-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain how binary search works, why it runs in O(log n) time, and why it requires the input to be sorted.",
+      "promptPersian": "با زبان خودتان توضیح دهید جستجوی دودویی چگونه کار می‌کند، چرا در زمان O(log n) اجرا می‌شود و چرا به ورودی مرتب‌شده نیاز دارد.",
+      "conceptIds": ["binary-search-basics"],
+      "targetExpressions": ["it narrows the search space in half each time", "that only works because the array is sorted"]
+    },
+    {
+      "id": "bs-p2",
+      "kind": "explain",
+      "prompt": "Explain, in your own words, how you would adapt binary search either to find the first occurrence of a duplicate value, or to search a rotated sorted array. Pick one and walk through your reasoning.",
+      "promptPersian": "با زبان خودتان توضیح دهید چگونه جستجوی دودویی را برای یافتن اولین رخداد یک مقدار تکراری، یا برای جستجو در یک آرایهٔ مرتب‌شدهٔ چرخش‌یافته تطبیق می‌دهید. یکی را انتخاب کنید و استدلالتان را مرحله‌به‌مرحله بیان کنید.",
+      "conceptIds": ["binary-search-variants"],
+      "targetExpressions": ["that finds a match, not necessarily the first occurrence", "we check which half is still sorted"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "bs-a1",
+      "kind": "role-play",
+      "prompt": "In an interview, you submit a binary search solution, and the interviewer points out it doesn't correctly handle an array with duplicate values. Clarify the requirement with the interviewer and explain how you would fix your approach.",
+      "promptPersian": "در یک مصاحبه، راه‌حل جستجوی دودویی خود را ارائه می‌دهید و مصاحبه‌گر اشاره می‌کند که آن با آرایهٔ دارای مقادیر تکراری به‌درستی کار نمی‌کند. نیازمندی را با مصاحبه‌گر روشن کنید و توضیح دهید چگونه رویکردتان را اصلاح می‌کنید.",
+      "conceptIds": ["binary-search-basics", "binary-search-variants"],
+      "targetExpressions": ["that finds a match, not necessarily the first occurrence", "we binary search on the answer instead of the array"]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "distributed-messaging",
+  "title": "System Design: Distributed Messaging",
+  "paragraphs": [
+    { "english": "A distributed messaging system — often called a message queue or event streaming platform — lets independent services exchange data without calling each other directly. Instead of Service A invoking Service B's API synchronously, A publishes a message and B consumes it whenever it is ready, which decouples the two services in time and in failure behavior.", "persian": "یک سیستم پیام‌رسانی توزیع‌شده — که اغلب صف پیام (message queue) یا پلتفرم استریم رویداد نامیده می‌شود — به سرویس‌های مستقل اجازه می‌دهد بدون فراخوانی مستقیم یکدیگر داده رد و بدل کنند. به‌جای اینکه سرویس A به‌صورت همزمان (synchronous) API سرویس B را صدا بزند، A یک پیام منتشر می‌کند و B هر وقت آماده بود آن را مصرف می‌کند؛ این کار دو سرویس را هم از نظر زمانی و هم از نظر رفتار در برابر خطا از هم جدا (decouple) می‌کند." },
+    { "english": "The starting design brief is usually blunt: build a system that can accept a continuous stream of messages from many producers, hold them durably, and deliver them to many independent consumers, potentially replaying old messages and scaling to a very large number of topics and partitions without a central bottleneck.", "persian": "خلاصهٔ طراحی اولیه معمولاً ساده و مستقیم است: سیستمی بساز که بتواند جریان پیوسته‌ای از پیام‌ها را از تولیدکننده‌های (producer) زیاد بپذیرد، آن‌ها را به‌صورت پایدار نگه دارد، و به مصرف‌کننده‌های (consumer) مستقل زیادی تحویل دهد؛ ضمن اینکه امکان بازپخش پیام‌های قدیمی و مقیاس‌پذیری به تعداد بسیار زیادی topic و partition را بدون هیچ گلوگاه (bottleneck) مرکزی داشته باشد." },
+    { "english": "Functionally, the system must let producers publish messages to a named topic, must let consumers subscribe to a topic (alone or as part of a consumer group) and read messages in order within some unit of parallelism, must retain messages for a configurable period so a slow or restarted consumer can catch up, and must support consumer groups so that multiple instances of the same service share the work of processing a topic without any two instances processing the same message twice under normal operation.", "persian": "از نظر تابعی (functional)، سیستم باید به تولیدکننده‌ها اجازه دهد پیام‌ها را روی یک topic با نام مشخص منتشر کنند، باید به مصرف‌کننده‌ها اجازه دهد در یک topic مشترک شوند (به‌تنهایی یا به‌عنوان بخشی از یک consumer group) و پیام‌ها را درون یک واحد از موازی‌سازی به‌ترتیب بخوانند، باید پیام‌ها را برای یک بازهٔ زمانی قابل‌تنظیم نگه دارد تا مصرف‌کنندهٔ کند یا تازه‌راه‌اندازی‌شده بتواند خودش را برساند، و باید از consumer groupها پشتیبانی کند تا چند نمونه از یک سرویس کار پردازش یک topic را بین خود تقسیم کنند، بدون اینکه در شرایط عادی دو نمونه یک پیام را دو بار پردازش کنند." },
+    { "english": "It should also let an operator add partitions as throughput grows, let a consumer group rebalance its partition assignments when members join or leave, and expose consumer lag — the gap between the latest produced offset and the latest offset a consumer has acknowledged — as a first-class, queryable metric, because lag is usually the earliest signal that something downstream is falling behind.", "persian": "همچنین باید به اپراتور اجازه دهد با رشد throughput، partitionهای بیشتری اضافه کند، به یک consumer group اجازه دهد هنگام پیوستن یا خروج اعضا، تخصیص partitionهایش را rebalance کند، و consumer lag — یعنی فاصلهٔ بین آخرین offset تولیدشده و آخرین offsetی که مصرف‌کننده تأیید کرده — را به‌عنوان یک متریک درجه‌یک و قابل‌کوئری نمایش دهد، چون lag معمولاً زودترین نشانهٔ عقب‌افتادن چیزی در پایین‌دست (downstream) است." },
+    { "english": "Non-functionally, the system has to sustain high sustained write throughput — comfortably in the range of hundreds of thousands of messages per second across a cluster — while keeping end-to-end publish-to-consume latency in the tens of milliseconds for the common case, and it must not lose an acknowledged message even if the machine that first received it fails a moment later.", "persian": "از نظر غیرتابعی (non-functional)، سیستم باید throughput نوشتن پایدار و بالایی را تحمل کند — چیزی در حدود چند صد هزار پیام در ثانیه در کل یک کلاستر — و در همان حال latency سرتاسری از انتشار تا مصرف را در حالت معمول در حد چند ده میلی‌ثانیه نگه دارد، و نباید هیچ پیامِ تأییدشده‌ای را از دست بدهد، حتی اگر ماشینی که ابتدا آن را دریافت کرده لحظاتی بعد از کار بیفتد." },
+    { "english": "A rough capacity sketch helps size the cluster before any code is written. If a fleet of order-processing services publishes on the order of 50,000 events per second, with an average message size of 1 KB, that is about 50 MB/s of raw write traffic; with a replication factor of three for durability, the real disk and network write volume is closer to 150 MB/s, and if messages are retained for seven days that single topic alone needs on the order of tens of terabytes of storage — these are illustrative, order-of-magnitude numbers meant to justify a partition count and a retention policy, not a committed SLA.", "persian": "یک برآورد تقریبی از ظرفیت، پیش از نوشتن حتی یک خط کد، به تعیین اندازهٔ کلاستر کمک می‌کند. اگر مجموعه‌ای از سرویس‌های پردازش سفارش چیزی در حدود ۵۰٬۰۰۰ رویداد در ثانیه منتشر کنند، با اندازهٔ متوسط پیام ۱ کیلوبایت، این یعنی حدود ۵۰ مگابایت بر ثانیه ترافیک نوشتن خام؛ با ضریب تکرار (replication factor) سه برای پایداری، حجم واقعی نوشتن روی دیسک و شبکه به حدود ۱۵۰ مگابایت بر ثانیه نزدیک‌تر است، و اگر پیام‌ها هفت روز نگه داشته شوند، همین یک topic به‌تنهایی به ده‌ها ترابایت فضای ذخیره‌سازی نیاز دارد — این‌ها اعداد نمایشی و در حد مرتبهٔ بزرگی هستند که فقط برای توجیه تعداد partition و سیاست نگهداری به کار می‌روند، نه یک SLA قطعی." },
+    { "english": "The architecture that fits these requirements is a cluster of broker nodes, each owning a subset of partitions, where every topic is split into an ordered, append-only log of partitions rather than a single log, so that writes and reads for the same topic can be spread across many machines in parallel.", "persian": "معماری‌ای که با این نیازمندی‌ها جور درمی‌آید، خوشه‌ای از گره‌های broker است که هرکدام مالک زیرمجموعه‌ای از partitionها هستند، جایی که هر topic به‌جای یک log واحد، به چند log مرتب و فقط‌الحاقی (append-only) به نام partition تقسیم می‌شود، تا نوشتن و خواندن روی یک topic بتواند به‌صورت موازی بین چند ماشین پخش شود." },
+    { "english": "A producer client is responsible for choosing which partition a message goes to — typically by hashing a message key so that all messages sharing a key land on the same partition and therefore keep their relative order — and for batching small messages together before sending, which trades a little latency for a large gain in throughput.", "persian": "کلاینت producer مسئول تعیین این است که هر پیام به کدام partition برود — معمولاً با هش کردن کلید پیام، طوری‌که همهٔ پیام‌های با کلید یکسان روی یک partition بنشینند و ترتیب نسبی‌شان حفظ شود — و همچنین مسئول دسته‌بندی (batch) کردن پیام‌های کوچک پیش از ارسال است، کاری که کمی latency را فدای افزایش قابل‌توجه throughput می‌کند." },
+    { "english": "Each broker is responsible for appending incoming messages to the partition log it owns, assigning each message a monotonically increasing offset within that partition, replicating the log to a configured number of follower brokers, and serving read requests from consumers starting at any offset they request.", "persian": "هر broker مسئول الحاق پیام‌های ورودی به log آن partition که مالک آن است، تخصیص یک offset یکنواخت‌افزاینده (monotonically increasing) به هر پیام درون آن partition، تکرار (replicate) کردن log به تعداد مشخصی از brokerهای follower، و پاسخ‌دهی به درخواست‌های خواندن مصرف‌کننده‌ها از هر offsetی که درخواست کنند، است." },
+    { "english": "A separate coordination layer — historically a dedicated service like ZooKeeper, or a built-in quorum-based controller in newer designs — tracks which broker is the leader for each partition, detects broker failures through missed heartbeats, and triggers leader election so a follower can take over a partition's leadership without the whole cluster stalling.", "persian": "یک لایهٔ هماهنگ‌سازی جداگانه — که تاریخاً یک سرویس اختصاصی مثل ZooKeeper بود و در طراحی‌های جدیدتر یک کنترلر مبتنی بر quorum و داخلی است — مشخص می‌کند کدام broker رهبر (leader) هر partition است، خرابی brokerها را از طریق از دست رفتن heartbeatها تشخیص می‌دهد، و فرایند انتخاب رهبر (leader election) را راه می‌اندازد تا یک follower بتواند رهبری یک partition را بدون متوقف شدن کل کلاستر به دست بگیرد." },
+    { "english": "A consumer-group coordinator, usually one broker per group, assigns partitions to the individual consumer instances in a group, keeping the invariant that within one group, each partition is read by exactly one consumer instance at a time, and re-assigns partitions during a rebalance when an instance joins, leaves, or is judged dead.", "persian": "یک هماهنگ‌کنندهٔ consumer group — معمولاً یک broker برای هر گروه — partitionها را بین نمونه‌های (instance) مصرف‌کنندهٔ یک گروه تخصیص می‌دهد و این ناوردا (invariant) را حفظ می‌کند که در یک گروه، هر partition در هر لحظه فقط توسط یک نمونهٔ مصرف‌کننده خوانده می‌شود، و هنگام rebalance — وقتی یک نمونه می‌پیوندد، خارج می‌شود، یا مرده تشخیص داده می‌شود — partitionها را دوباره تخصیص می‌دهد." },
+    { "english": "The data model is intentionally simple: a message is an opaque byte payload plus an optional key and a set of headers, and the broker does not interpret the payload at all — schema and meaning belong to the producer and consumer, not the broker, which is why many real systems layer a schema registry on top to keep producer and consumer formats compatible over time.", "persian": "مدل داده عمداً ساده نگه داشته می‌شود: یک پیام یک payload بایتی مات (opaque) به‌همراه یک کلید اختیاری و مجموعه‌ای از headerها است، و broker اصلاً payload را تفسیر نمی‌کند — schema و معنای پیام متعلق به producer و consumer است، نه broker، به همین دلیل بسیاری از سیستم‌های واقعی یک schema registry روی آن اضافه می‌کنند تا فرمت producer و consumer در طول زمان سازگار بماند." },
+    { "english": "On the API surface, the two decisions that matter most are how offsets are committed and how delivery acknowledgment works: a consumer can commit its offset automatically on a timer, which risks reprocessing a few messages after a crash, or manually after the message is fully processed, which is slower per message but lets the consumer control exactly when a message counts as 'done'.", "persian": "در سطح API، دو تصمیمی که بیشترین اهمیت را دارند این‌اند که offsetها چگونه commit می‌شوند و تأیید تحویل (delivery acknowledgment) چگونه کار می‌کند: یک مصرف‌کننده می‌تواند offset خود را به‌صورت خودکار و بر اساس یک تایمر commit کند، که خطر پردازش دوبارهٔ چند پیام پس از یک crash را دارد، یا آن را به‌صورت دستی و پس از پردازش کامل پیام commit کند، که برای هر پیام کندتر است اما به مصرف‌کننده کنترل دقیقی می‌دهد که دقیقاً چه زمانی یک پیام «تمام‌شده» حساب می‌شود." },
+    { "english": "A typical write path looks like this: the producer resolves the target partition, sends a batch to that partition's leader broker, the leader appends the batch to its local log and waits for a quorum of replicas to acknowledge the write, and only then returns success to the producer; a typical read path has the consumer fetch a contiguous block of messages starting at its last committed offset, process them, and periodically commit a new offset once it is confident the work is durable on its own side.", "persian": "یک مسیر نوشتن معمولی این‌طور است: producer ابتدا partition مقصد را مشخص می‌کند، یک batch به broker رهبر آن partition می‌فرستد، رهبر آن batch را به log محلی خود الحاق می‌کند و منتظر تأیید نوشتن از سوی quorum تکرارها (replicas) می‌ماند، و فقط پس از آن موفقیت را به producer برمی‌گرداند؛ یک مسیر خواندن معمولی این است که مصرف‌کننده یک بلوک پیوستهٔ پیام از آخرین offset تأییدشده‌اش دریافت می‌کند، آن‌ها را پردازش می‌کند، و هر چند وقت یک‌بار، پس از اطمینان از پایداری کار در سمت خودش، یک offset جدید commit می‌کند." },
+    { "english": "Partitioning is the main scalability lever: the number of partitions in a topic caps the maximum parallelism of both writes and a single consumer group's reads, so a topic that is under-partitioned cannot be sped up later just by adding more consumer instances — extra instances beyond the partition count simply sit idle — which is why partition count is usually chosen generously up front, even though more partitions also means more open file handles and more replication traffic per broker.", "persian": "تقسیم‌بندی به partition اصلی‌ترین اهرم مقیاس‌پذیری است: تعداد partitionهای یک topic، سقف حداکثر موازی‌سازی هم برای نوشتن و هم برای خواندنِ یک consumer group را تعیین می‌کند؛ بنابراین topicی که partition کمی دارد را بعداً نمی‌توان فقط با افزودن نمونه‌های بیشتر مصرف‌کننده سریع‌تر کرد — نمونه‌های اضافی فراتر از تعداد partition صرفاً بی‌کار می‌مانند — به همین دلیل تعداد partition معمولاً از ابتدا سخاوتمندانه انتخاب می‌شود، هرچند partition بیشتر یعنی file handleهای باز بیشتر و ترافیک تکرار بیشتر روی هر broker." },
+    { "english": "Consumer-group semantics deserve care: a rebalance that reassigns partitions stops consumption on the affected partitions until the new assignment is confirmed, so a naive rebalance strategy can cause a visible processing pause across an entire group; cooperative or incremental rebalancing protocols reduce this by only moving the specific partitions that changed hands instead of revoking every partition from every member first.", "persian": "معنای دقیق (semantics) consumer group نیاز به دقت دارد: یک rebalance که partitionها را دوباره تخصیص می‌دهد، مصرف را روی partitionهای تحت‌تأثیر تا تأیید تخصیص جدید متوقف می‌کند؛ پس یک استراتژی rebalance ساده‌لوحانه می‌تواند یک توقف پردازشی قابل‌مشاهده در کل گروه ایجاد کند. پروتکل‌های rebalancing تعاونی (cooperative) یا تدریجی (incremental) این اثر را کاهش می‌دهند، چون فقط همان partitionهایی را که واقعاً دست عوض می‌کنند جابه‌جا می‌کنند، به‌جای اینکه ابتدا همهٔ partitionها را از همهٔ اعضا پس بگیرند." },
+    { "english": "Reliability rests on replication and quorum writes: each partition has one leader and some number of follower replicas, and a producer can ask for acknowledgment from just the leader (fast, but a leader crash can lose the last unreplicated writes), from a quorum of in-sync replicas — the followers that are fully caught up with the leader's log — (a balanced default), or from all in-sync replicas (slowest, but a write survives the loss of any single replica).", "persian": "پایداری سیستم بر پایهٔ تکرار (replication) و نوشتن با quorum استوار است: هر partition یک leader و تعدادی replica از نوع follower دارد، و producer می‌تواند تأیید را فقط از leader بخواهد (سریع، اما از کار افتادن leader می‌تواند آخرین نوشته‌های تکرار‌نشده را از دست بدهد)، یا از یک quorum از replicaهای in-sync — یعنی followerهایی که کاملاً با log رهبر هم‌تراز هستند — بخواهد (یک پیش‌فرض متعادل)، یا از همهٔ replicaهای in-sync بخواهد (کندترین حالت، اما نوشته حتی با از دست رفتن هر یک replica هم باقی می‌ماند)." },
+    { "english": "When a leader fails, the controller promotes one of the in-sync followers to leader, and any producer or consumer talking to the old leader gets redirected once it discovers the new one; teams that depend on this path in production typically rehearse it deliberately — killing a broker process under load in a staging environment — because leader election code that is never exercised tends to have bugs that only show up during a real incident.", "persian": "وقتی یک leader از کار می‌افتد، کنترلر یکی از followerهای in-sync را به leader ارتقا می‌دهد، و هر producer یا consumer که با leader قدیمی صحبت می‌کرد، به‌محض یافتن leader جدید به آن هدایت می‌شود؛ تیم‌هایی که در تولید به این مسیر وابسته‌اند معمولاً آن را عمداً تمرین می‌کنند — با از کار انداختن یک پردازهٔ broker زیر بار در محیط staging — چون کدِ leader election که هرگز آزمایش نشده معمولاً باگ‌هایی دارد که فقط در یک حادثهٔ واقعی خودشان را نشان می‌دهند." },
+    { "english": "On security, the most consequential decision is usually topic-level authorization: because any service that can produce to a topic can impersonate any other producer unless messages are also authenticated, production clusters generally pair TLS between all clients and brokers with per-principal ACLs that restrict which service accounts may produce to or consume from which topics, rather than relying on network segmentation alone.", "persian": "در زمینهٔ امنیت، مهم‌ترین تصمیم معمولاً مجوزدهی (authorization) در سطح topic است: چون هر سرویسی که بتواند روی یک topic تولید کند، در صورت نبود احراز هویت پیام، می‌تواند جای هر producer دیگری را بگیرد، کلاسترهای تولیدی معمولاً TLS بین همهٔ کلاینت‌ها و brokerها را با ACLهای به‌ازای هر principal ترکیب می‌کنند که مشخص می‌کنند کدام service accountها مجازند روی کدام topicها تولید یا از آن‌ها مصرف کنند، به‌جای تکیهٔ صرف بر تفکیک شبکه (network segmentation)." },
+    { "english": "The hardest trade-off in the whole design is delivery semantics. At-least-once delivery is what the system gives you almost for free: if a consumer crashes after processing a message but before committing its offset, the message is simply redelivered, so every consumer must be written to tolerate processing the same message twice. True exactly-once delivery requires either idempotent writes on the consumer side (safe to apply the same message twice because the write itself is naturally idempotent, such as a SET of a value keyed by message id) or a transactional protocol that atomically ties a consumer's offset commit to its downstream writes and to any messages it re-publishes — and that transactional path adds real coordination overhead and latency, so most systems default to at-least-once and push idempotency onto the consumer rather than paying for exactly-once everywhere.", "persian": "سخت‌ترین trade-off در کل این طراحی، معنای دقیق تحویل (delivery semantics) است. at-least-once تحویلی است که سیستم تقریباً رایگان در اختیارتان می‌گذارد: اگر یک مصرف‌کننده پس از پردازش یک پیام اما پیش از commit کردن offsetش crash کند، پیام صرفاً دوباره تحویل داده می‌شود؛ پس هر مصرف‌کننده باید طوری نوشته شود که تحمل پردازش دوبارهٔ همان پیام را داشته باشد. تحویل واقعاً exactly-once یا به نوشتن‌های idempotent در سمت مصرف‌کننده نیاز دارد (اعمال دوبارهٔ همان پیام بی‌خطر است چون خودِ نوشتن طبیعتاً idempotent است، مثل یک SET روی مقداری که با شناسهٔ پیام کلید خورده) یا به یک پروتکل تراکنشی که commit کردن offset مصرف‌کننده را به‌طور اتمیک به نوشته‌های پایین‌دست و هر پیامی که دوباره منتشر می‌کند گره می‌زند — و این مسیر تراکنشی هزینهٔ هماهنگ‌سازی و latency واقعی اضافه می‌کند؛ به همین دلیل بیشتر سیستم‌ها به‌صورت پیش‌فرض at-least-once را انتخاب می‌کنند و بار idempotent بودن را به مصرف‌کننده می‌سپارند، به‌جای پرداخت هزینهٔ exactly-once در همه‌جا." },
+    { "english": "Consider a concrete failure: a broker holding the leader replica for a hot partition loses network connectivity for eight seconds during a rolling upgrade. Producers targeting that partition see write timeouts and retry; because retries are not automatically deduplicated, a producer that does not set an idempotent-producer flag can end up writing the same batch twice once the partition recovers. Consumers reading that partition stall for the same eight seconds, their lag climbs, and once the controller elects a new leader from an in-sync replica, both producers and consumers reconnect and resume — the system degrades to higher latency and a lag spike rather than losing data, provided the replica that took over was actually in sync when the old leader disappeared.", "persian": "یک خرابی مشخص را در نظر بگیرید: brokerای که replica رهبر یک partition پرترافیک را دارد، در طول یک rolling upgrade به مدت هشت ثانیه اتصال شبکه‌اش را از دست می‌دهد. producerهایی که آن partition را هدف گرفته‌اند با timeout نوشتن مواجه می‌شوند و دوباره تلاش می‌کنند؛ چون retryها به‌طور خودکار deduplicate نمی‌شوند، یک producer که پرچم idempotent-producer را تنظیم نکرده باشد، ممکن است پس از بازگشت partition همان batch را دوبار بنویسد. مصرف‌کننده‌هایی که آن partition را می‌خوانند هم به همان اندازه هشت ثانیه متوقف می‌شوند، lagشان بالا می‌رود، و به‌محض اینکه کنترلر یک leader جدید از میان replicaهای in-sync انتخاب می‌کند، هم producerها و هم consumerها دوباره وصل شده و ادامه می‌دهند — سیستم به‌جای از دست دادن داده، به latency بالاتر و یک جهش در lag تنزل پیدا می‌کند، به شرطی که replicaای که جایگزین شده واقعاً در لحظهٔ ناپدید شدن leader قدیمی in-sync بوده باشد." },
+    { "english": "A few questions worth sitting with: if an out-of-sync replica were allowed to become leader to keep the partition available, what exactly would be lost, and is that trade-off ever acceptable for your use case? How would you design a cross-region setup so that a regional outage does not force a choice between losing the region's unreplicated writes and blocking every producer in that region until replication catches up? And if two producers race to publish logically conflicting events to the same partition, where in the stack should that conflict actually get resolved — the producer, the broker, or the consumer?", "persian": "چند سؤال هست که ارزش فکر کردن دارند: اگر اجازه داده شود یک replicaی out-of-sync برای حفظ در دسترس بودن partition به leader تبدیل شود، دقیقاً چه چیزی از دست می‌رود، و آیا این trade-off هرگز برای مورد استفادهٔ شما قابل‌قبول است؟ یک سامانهٔ چندمنطقه‌ای (cross-region) را چطور طراحی می‌کردید که یک قطعی منطقه‌ای شما را مجبور نکند بین از دست دادن نوشته‌های تکرار‌نشدهٔ آن منطقه و مسدود کردن همهٔ producerهای آن منطقه تا رسیدن replication یکی را انتخاب کنید؟ و اگر دو producer برای انتشار رویدادهای از نظر منطقی متناقض روی یک partition با هم رقابت کنند، این تعارض دقیقاً کجای پشته (stack) باید حل شود — producer، broker، یا consumer؟" }
+  ],
+  "vocabulary": [
+    { "word": "consumer group", "meaning": "a set of consumer instances that cooperate to split the work of reading a topic, where each partition is read by only one member at a time", "persian": "گروه مصرف‌کننده" },
+    { "word": "partition", "meaning": "one ordered, append-only slice of a topic's log; the unit of parallelism for both writing and reading", "persian": "پارتیشن" },
+    { "word": "offset", "meaning": "a message's position within its partition, used by a consumer to track how far it has read", "persian": "آفست / موقعیت پیام" },
+    { "word": "quorum", "meaning": "the minimum number of replicas that must acknowledge a write before it counts as durable", "persian": "کوورم / حد نصاب" },
+    { "word": "leader election", "meaning": "the process of promoting one replica to be the authoritative one for a partition after the previous leader fails", "persian": "انتخاب رهبر" },
+    { "word": "idempotent", "meaning": "describing an operation that produces the same result no matter how many times it is applied", "persian": "ایدم‌پوتنت (بی‌اثر در تکرار)" },
+    { "word": "rebalance", "meaning": "reassigning which consumer instance owns which partition within a group, usually triggered by membership changes", "persian": "بازتوزیع (ری‌بالانس)" },
+    { "word": "exactly-once delivery", "meaning": "a delivery guarantee that a message's effect is applied exactly one time, even across retries and failures", "persian": "تحویل دقیقاً یک‌بار" }
+  ],
+  "exercises": [
+    {
+      "id": "dm-1",
+      "objectiveId": "dm-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "According to the passage, what is the fundamental benefit of using a message queue instead of a direct synchronous service call?",
+      "options": [
+        "It processes messages faster than any synchronous call could",
+        "It decouples the two services in time and in failure behavior",
+        "It guarantees exactly-once delivery automatically",
+        "It removes the need for any message retention"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"A publishes a message and B consumes it whenever it is ready, which decouples the two services in time and in failure behavior.\"",
+      "explanationPersian": "«A یک پیام منتشر می‌کند و B هر وقت آماده بود آن را مصرف می‌کند؛ این کار دو سرویس را هم از نظر زمانی و هم از نظر رفتار در برابر خطا از هم جدا می‌کند.»"
+    },
+    {
+      "id": "dm-2",
+      "objectiveId": "dm-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Within a single consumer group, how many consumer instances read a given partition at any one time?",
+      "options": [
+        "Exactly one",
+        "As many as there are partitions",
+        "All instances in the group simultaneously",
+        "It depends on the message key"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"within one group, each partition is read by exactly one consumer instance at a time\"",
+      "explanationPersian": "«در یک گروه، هر partition در هر لحظه فقط توسط یک نمونهٔ مصرف‌کننده خوانده می‌شود»"
+    },
+    {
+      "id": "dm-3",
+      "objectiveId": "dm-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "A topic has 4 partitions, but its consumer group scales up to 10 instances. Based on the passage, what happens to the 6 extra instances?",
+      "options": [
+        "They each take a fraction of a partition",
+        "They sit idle, since partition count caps parallelism",
+        "They force the broker to automatically create more partitions",
+        "They are rejected and crash the group"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"extra instances beyond the partition count simply sit idle\"",
+      "explanationPersian": "«نمونه‌های اضافی فراتر از تعداد partition صرفاً بی‌کار می‌مانند»"
+    },
+    {
+      "id": "dm-4",
+      "objectiveId": "dm-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what visible effect can a naive (non-incremental) rebalance strategy cause across an entire consumer group?",
+      "acceptedAnswers": ["a visible processing pause", "processing pause", "a pause in processing"],
+      "explanation": "\"a naive rebalance strategy can cause a visible processing pause across an entire group\"",
+      "explanationPersian": "«یک استراتژی rebalance ساده‌لوحانه می‌تواند یک توقف پردازشی قابل‌مشاهده در کل گروه ایجاد کند»"
+    },
+    {
+      "id": "dm-5",
+      "objectiveId": "dm-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Which acknowledgment level does the passage describe as the slowest, but able to survive the loss of any single replica?",
+      "options": [
+        "Acknowledgment from just the leader",
+        "Acknowledgment from a quorum of in-sync replicas",
+        "Acknowledgment from all in-sync replicas",
+        "No acknowledgment at all"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"from all in-sync replicas (slowest, but a write survives the loss of any single replica)\"",
+      "explanationPersian": "«از همهٔ replicaهای in-sync (کندترین حالت، اما نوشته حتی با از دست رفتن هر یک replica هم باقی می‌ماند)»"
+    },
+    {
+      "id": "dm-6",
+      "objectiveId": "dm-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the failure scenario, what happens to consumer lag on the affected partition while the leader is unreachable?",
+      "options": [
+        "It drops to zero immediately",
+        "It climbs, because consumers reading that partition stall",
+        "It is unaffected, since consumers switch partitions automatically",
+        "The consumer group is permanently destroyed"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"Consumers reading that partition stall for the same eight seconds, their lag climbs\"",
+      "explanationPersian": "«مصرف‌کننده‌هایی که آن partition را می‌خوانند هم به همان اندازه هشت ثانیه متوقف می‌شوند، lagشان بالا می‌رود»"
+    },
+    {
+      "id": "dm-7",
+      "objectiveId": "dm-tradeoff",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What delivery semantics does the system provide 'almost for free', according to the passage?",
+      "acceptedAnswers": ["at-least-once", "at least once", "at-least-once delivery"],
+      "explanation": "\"At-least-once delivery is what the system gives you almost for free.\"",
+      "explanationPersian": "«at-least-once تحویلی است که سیستم تقریباً رایگان در اختیارتان می‌گذارد.»"
+    },
+    {
+      "id": "dm-8",
+      "objectiveId": "dm-tradeoff",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does the passage say most systems default to at-least-once delivery rather than exactly-once everywhere?",
+      "options": [
+        "Exactly-once delivery is theoretically impossible",
+        "The transactional coordination exactly-once requires adds real overhead and latency",
+        "Consumers are incapable of detecting duplicate messages",
+        "At-least-once is mandated by network protocols"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"that transactional path adds real coordination overhead and latency, so most systems default to at-least-once and push idempotency onto the consumer\"",
+      "explanationPersian": "«این مسیر تراکنشی هزینهٔ هماهنگ‌سازی و latency واقعی اضافه می‌کند؛ به همین دلیل بیشتر سیستم‌ها به‌صورت پیش‌فرض at-least-once را انتخاب می‌کنند و بار idempotent بودن را به مصرف‌کننده می‌سپارند»"
+    },
+    {
+      "id": "dm-9",
+      "objectiveId": "dm-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does the passage say production clusters pair with TLS to restrict which service accounts may produce to or consume from which topics?",
+      "acceptedAnswers": ["per-principal acls", "acls", "access control lists", "per-principal access control lists"],
+      "explanation": "\"production clusters generally pair TLS between all clients and brokers with per-principal ACLs that restrict which service accounts may produce to or consume from which topics\"",
+      "explanationPersian": "«کلاسترهای تولیدی معمولاً TLS بین همهٔ کلاینت‌ها و brokerها را با ACLهای به‌ازای هر principal ترکیب می‌کنند که مشخص می‌کنند کدام service accountها مجازند روی کدام topicها تولید یا از آن‌ها مصرف کنند»"
+    }
+  ]
+}

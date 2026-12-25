@@ -1,0 +1,325 @@
+{
+  "id": "algo-sliding-window",
+  "track": "technical",
+  "title": "Sliding Window",
+  "titlePersian": "پنجرهٔ لغزان",
+  "objectives": [
+    {
+      "id": "sw-explain",
+      "text": "Explain how a sliding window turns a brute-force O(n^2) or O(n*k) scan into an O(n) pass.",
+      "textPersian": "توضیح دهید چگونه پنجرهٔ لغزان یک پویش بی‌پروای O(n^2) یا O(n*k) را به یک گذر O(n) تبدیل می‌کند."
+    },
+    {
+      "id": "sw-tradeoff",
+      "text": "Distinguish fixed-size and variable-size windows and say which window type fits which problem.",
+      "textPersian": "پنجرهٔ ثابت و متغیر را از هم تشخیص دهید و بگویید کدام نوع پنجره برای کدام مسئله مناسب است."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sw-fixed-window",
+      "term": "fixed-size sliding window",
+      "termPersian": "پنجرهٔ لغزان با اندازهٔ ثابت",
+      "facts": [
+        "A fixed-size sliding window maintains a window of constant width k over the array, advancing one position at a time by adding the new right element and removing the old left element.",
+        "Computing every length-k subarray sum from scratch costs O(n*k); a fixed sliding window reduces this to O(n) by reusing the previous window's sum and adjusting it by only the entering and leaving elements.",
+        "The window's internal state (such as a running sum, a frequency map, or a count of distinct elements) must support both an efficient 'add element' and an efficient 'remove element' operation for the window to stay O(1) amortized per step.",
+        "A fixed window is the right fit when the problem explicitly asks about subarrays or substrings of exactly length k, such as 'the maximum sum of any k consecutive elements'."
+      ]
+    },
+    {
+      "id": "sw-variable-window",
+      "term": "variable-size sliding window",
+      "termPersian": "پنجرهٔ لغزان با اندازهٔ متغیر",
+      "facts": [
+        "A variable-size (two-pointer) sliding window has a left and right boundary that both move forward only, never backward, over the array or string; this monotonic movement is what keeps the total work O(n) instead of O(n^2).",
+        "The right pointer expands the window to bring in more elements; the left pointer contracts the window (typically inside a while loop) once some constraint is violated, such as a sum exceeding a target or a character count exceeding a limit.",
+        "'Smallest subarray with sum at least S' and 'longest substring with at most k distinct characters' are both solved by a variable window: the right pointer always advances, and the left pointer advances only when the current window stops satisfying the problem's condition.",
+        "A variable window relies on monotonicity: once a window of a given right boundary stops satisfying the condition by shrinking from the left, shrinking further would not help, so the algorithm never needs to re-examine positions the left pointer has already passed.",
+        "If the underlying condition is not monotonic in window size (shrinking the window could flip the condition back and forth unpredictably), a naive two-pointer sliding window is not correct and a different technique is needed."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "sw1",
+      "english": "We can slide the window instead of recomputing from scratch",
+      "context": "Propose reusing previous work instead of rescanning the whole range.",
+      "contextPersian": "پیشنهاد استفادهٔ دوباره از کار قبلی به‌جای پویش دوبارهٔ کل بازه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "می‌توانیم پنجره را بلغزانیم به‌جای محاسبهٔ دوباره از صفر"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "We can slide the window instead of recomputing from scratch, so each step only adjusts for one element entering and one leaving.",
+          "persian": "می‌توانیم پنجره را بلغزانیم به‌جای محاسبهٔ دوباره از صفر، پس هر گام فقط برای یک عنصر ورودی و یک عنصر خروجی تنظیم می‌شود."
+        }
+      ],
+      "conceptIds": ["sw-fixed-window"]
+    },
+    {
+      "id": "sw2",
+      "english": "This brings it down from O(n*k) to O(n)",
+      "context": "State the complexity improvement a technique achieves.",
+      "contextPersian": "بیان بهبود پیچیدگی حاصل از یک تکنیک.",
+      "meaningSource": "authored",
+      "meanings": [
+        "این آن را از O(n*k) به O(n) کاهش می‌دهد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "This brings it down from O(n*k) to O(n), since we never rescan the whole window.",
+          "persian": "این آن را از O(n*k) به O(n) کاهش می‌دهد، چون هرگز کل پنجره را دوباره پویش نمی‌کنیم."
+        }
+      ],
+      "conceptIds": ["sw-fixed-window"]
+    },
+    {
+      "id": "sw3",
+      "english": "The left pointer only moves forward",
+      "context": "State the monotonicity invariant that keeps the algorithm linear.",
+      "contextPersian": "بیان ناوردای یکنوایی که الگوریتم را خطی نگه می‌دارد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "اشاره‌گر چپ فقط به جلو حرکت می‌کند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "The left pointer only moves forward, which is exactly why the total work stays O(n).",
+          "persian": "اشاره‌گر چپ فقط به جلو حرکت می‌کند، و دقیقاً به همین دلیل کل کار O(n) باقی می‌ماند."
+        }
+      ],
+      "conceptIds": ["sw-variable-window"]
+    },
+    {
+      "id": "sw4",
+      "english": "We shrink the window until the constraint holds again",
+      "context": "Describe the contraction step of a variable window.",
+      "contextPersian": "توصیف گام کوچک‌شدن یک پنجرهٔ متغیر.",
+      "meaningSource": "authored",
+      "meanings": [
+        "پنجره را کوچک می‌کنیم تا محدودیت دوباره برقرار شود"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Once the sum exceeds the target, we shrink the window until the constraint holds again.",
+          "persian": "وقتی مجموع از هدف فراتر رود، پنجره را کوچک می‌کنیم تا محدودیت دوباره برقرار شود."
+        }
+      ],
+      "conceptIds": ["sw-variable-window"]
+    },
+    {
+      "id": "sw5",
+      "english": "That relies on the condition being monotonic in window size",
+      "context": "Flag the correctness assumption a sliding window depends on.",
+      "contextPersian": "اشاره به فرض درستی‌ای که پنجرهٔ لغزان به آن وابسته است.",
+      "meaningSource": "authored",
+      "meanings": [
+        "آن به یکنوا بودن شرط نسبت به اندازهٔ پنجره وابسته است"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "That relies on the condition being monotonic in window size — if shrinking could flip it back and forth, this approach breaks.",
+          "persian": "آن به یکنوا بودن شرط نسبت به اندازهٔ پنجره وابسته است — اگر کوچک شدن بتواند آن را به‌طور نامنظم عوض کند، این رویکرد می‌شکند."
+        }
+      ],
+      "conceptIds": ["sw-variable-window"]
+    },
+    {
+      "id": "sw6",
+      "english": "We maintain a running sum instead of recalculating it",
+      "context": "Describe maintaining incremental window state.",
+      "contextPersian": "توصیف نگه‌داری وضعیت فزایندهٔ پنجره.",
+      "meaningSource": "authored",
+      "meanings": [
+        "یک مجموع در حال اجرا را نگه می‌داریم به‌جای محاسبهٔ دوبارهٔ آن"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "We maintain a running sum instead of recalculating it, adjusting it by the element entering and the element leaving.",
+          "persian": "یک مجموع در حال اجرا را نگه می‌داریم به‌جای محاسبهٔ دوبارهٔ آن، و آن را با عنصر ورودی و عنصر خروجی تنظیم می‌کنیم."
+        }
+      ],
+      "conceptIds": ["sw-fixed-window"]
+    },
+    {
+      "id": "sw7",
+      "english": "This is a fixed-size window problem, not a variable one",
+      "context": "Classify which window type a problem calls for.",
+      "contextPersian": "دسته‌بندی اینکه یک مسئله به کدام نوع پنجره نیاز دارد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "این یک مسئلهٔ پنجرهٔ با اندازهٔ ثابت است، نه متغیر"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Since it asks for exactly k consecutive elements, this is a fixed-size window problem, not a variable one.",
+          "persian": "چون دقیقاً k عنصر متوالی خواسته شده، این یک مسئلهٔ پنجرهٔ با اندازهٔ ثابت است، نه متغیر."
+        }
+      ],
+      "conceptIds": ["sw-fixed-window"]
+    },
+    {
+      "id": "sw8",
+      "english": "The right pointer expands, the left pointer contracts",
+      "context": "Summarize the roles of the two pointers in a variable window.",
+      "contextPersian": "خلاصه کردن نقش دو اشاره‌گر در پنجرهٔ متغیر.",
+      "meaningSource": "authored",
+      "meanings": [
+        "اشاره‌گر راست گسترش می‌دهد، اشاره‌گر چپ جمع می‌کند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "The right pointer expands, the left pointer contracts, so every position is visited by each pointer at most once.",
+          "persian": "اشاره‌گر راست گسترش می‌دهد، اشاره‌گر چپ جمع می‌کند، پس هر موقعیت حداکثر یک‌بار توسط هر اشاره‌گر بازدید می‌شود."
+        }
+      ],
+      "conceptIds": ["sw-variable-window"]
+    }
+  ],
+  "check": [
+    {
+      "id": "sw-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why does a fixed-size sliding window reduce 'max sum of any k consecutive elements' from O(n*k) to O(n)?",
+      "options": [
+        "It reuses the previous window's sum and only adjusts for the one element entering and the one leaving, instead of resumming all k elements each time.",
+        "It sorts the array first, which makes summation faster.",
+        "It uses recursion to cache every possible window.",
+        "It only works when k equals 1."
+      ],
+      "correctIndex": 0,
+      "targets": ["We can slide the window instead of recomputing from scratch", "This brings it down from O(n*k) to O(n)"],
+      "objectiveId": "sw-explain",
+      "explanation": "The saving comes from incremental maintenance of the window sum rather than full resummation at every position.",
+      "explanationPersian": "صرفه‌جویی از نگه‌داری فزایندهٔ مجموع پنجره ناشی می‌شود، نه جمع دوبارهٔ کامل در هر موقعیت."
+    },
+    {
+      "id": "sw-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Interview reasoning: a problem asks for the length of the longest substring with at most k distinct characters. Why is a variable window, not a fixed window, the right tool?",
+      "options": [
+        "Because the valid window length is not known in advance and changes as the right pointer scans; the window must grow and shrink to maintain the 'at most k distinct' constraint.",
+        "Because variable windows are always faster than fixed windows.",
+        "Because the string must be sorted first.",
+        "Because fixed windows cannot use two pointers."
+      ],
+      "correctIndex": 0,
+      "targets": ["This is a fixed-size window problem, not a variable one", "We shrink the window until the constraint holds again"],
+      "objectiveId": "sw-tradeoff",
+      "explanation": "A fixed window assumes a known target width; here the answer's width is exactly what you're searching for, so the window must adapt.",
+      "explanationPersian": "پنجرهٔ ثابت عرض هدف را از پیش می‌داند؛ اینجا عرض پاسخ دقیقاً همان چیزی است که دنبالش هستیم، پس پنجره باید سازگار شود."
+    },
+    {
+      "id": "sw-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "In a correct variable sliding window, the left pointer only moves ",
+      "after": ", which is what keeps the total work linear.",
+      "acceptedAnswers": ["forward", "forwards"],
+      "targets": ["The left pointer only moves forward"],
+      "objectiveId": "sw-explain",
+      "explanation": "Because the left pointer never moves backward, each position is visited by it at most once across the whole scan, bounding total work to O(n).",
+      "explanationPersian": "چون اشاره‌گر چپ هرگز به عقب حرکت نمی‌کند، هر موقعیت در کل پویش حداکثر یک‌بار توسط آن بازدید می‌شود، که کل کار را به O(n) محدود می‌کند."
+    },
+    {
+      "id": "sw-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "A teammate wants to use a simple two-pointer sliding window on a condition where shrinking the window can make it both pass and then fail again unpredictably as you keep shrinking. What's the issue?",
+      "options": [
+        "The condition isn't monotonic in window size, so the naive sliding window is not guaranteed correct.",
+        "There is no issue; sliding windows always work regardless of monotonicity.",
+        "The fix is simply to use a bigger array.",
+        "The right pointer should move backward instead."
+      ],
+      "correctIndex": 0,
+      "targets": ["That relies on the condition being monotonic in window size"],
+      "objectiveId": "sw-tradeoff",
+      "explanation": "Sliding window correctness depends on monotonicity: once shrinking breaks the condition, shrinking more must not fix it, or the left pointer's one-directional movement is unsound.",
+      "explanationPersian": "درستی پنجرهٔ لغزان به یکنوایی وابسته است: وقتی کوچک شدن شرط را می‌شکند، کوچک‌تر شدن نباید آن را دوباره درست کند، وگرنه حرکت یک‌جهتهٔ اشاره‌گر چپ نادرست است."
+    },
+    {
+      "id": "sw-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "In a variable window, the ",
+      "after": " pointer expands the window, and the left pointer contracts it.",
+      "acceptedAnswers": ["right"],
+      "targets": ["The right pointer expands, the left pointer contracts"],
+      "objectiveId": "sw-explain",
+      "explanation": "The right pointer always advances to bring in new elements; the left pointer advances only to restore a broken constraint.",
+      "explanationPersian": "اشاره‌گر راست همیشه برای آوردن عناصر جدید پیش می‌رود؛ اشاره‌گر چپ فقط برای بازگرداندن محدودیت شکسته‌شده پیش می‌رود."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Teammate",
+      "english": "This function recomputes the sum of every k-length window from scratch — it's O(n*k) and it's slow on large arrays.",
+      "persian": "این تابع مجموع هر پنجرهٔ k-تایی را از صفر دوباره محاسبه می‌کند — O(n*k) است و روی آرایه‌های بزرگ کند است."
+    },
+    {
+      "speaker": "You",
+      "english": "We can slide the window instead of recomputing from scratch — we maintain a running sum instead of recalculating it. This brings it down from O(n*k) to O(n).",
+      "persian": "می‌توانیم پنجره را بلغزانیم به‌جای محاسبهٔ دوباره از صفر — یک مجموع در حال اجرا را نگه می‌داریم به‌جای محاسبهٔ دوبارهٔ آن. این آن را از O(n*k) به O(n) کاهش می‌دهد."
+    },
+    {
+      "speaker": "Teammate",
+      "english": "Would the same trick work if k wasn't fixed — like 'smallest window with sum at least S'?",
+      "persian": "آیا همین ترفند اگر k ثابت نبود کار می‌کرد — مثل «کوچک‌ترین پنجره با مجموع حداقل S»؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Yes, but that's a variable window: the right pointer expands, the left pointer contracts, and we shrink the window until the constraint holds again.",
+      "persian": "بله، اما آن یک پنجرهٔ متغیر است: اشاره‌گر راست گسترش می‌دهد، اشاره‌گر چپ جمع می‌کند، و پنجره را کوچک می‌کنیم تا محدودیت دوباره برقرار شود."
+    }
+  ],
+  "produce": [
+    {
+      "id": "sw-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain how a fixed-size sliding window improves 'max sum of any k consecutive elements' from O(n*k) to O(n). Be specific about what work is reused between steps.",
+      "promptPersian": "با زبان خودتان توضیح دهید چگونه یک پنجرهٔ لغزان با اندازهٔ ثابت مسئلهٔ «بیشینهٔ مجموع هر k عنصر متوالی» را از O(n*k) به O(n) بهبود می‌دهد. مشخص کنید چه کاری میان گام‌ها دوباره استفاده می‌شود.",
+      "conceptIds": ["sw-fixed-window"],
+      "targetExpressions": ["We can slide the window instead of recomputing from scratch", "This brings it down from O(n*k) to O(n)"],
+      "frame": "A fixed sliding window reuses … because …"
+    },
+    {
+      "id": "sw-p2",
+      "kind": "explain",
+      "prompt": "Explain the difference between a fixed-size and a variable-size sliding window, and describe one problem that needs each kind. Mention why monotonicity matters for the variable window.",
+      "promptPersian": "تفاوت میان پنجرهٔ لغزان با اندازهٔ ثابت و اندازهٔ متغیر را توضیح دهید و یک مسئله که به هر کدام نیاز دارد را توصیف کنید. اشاره کنید چرا یکنوایی برای پنجرهٔ متغیر اهمیت دارد.",
+      "conceptIds": ["sw-variable-window"],
+      "targetExpressions": ["This is a fixed-size window problem, not a variable one", "That relies on the condition being monotonic in window size"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "sw-a1",
+      "kind": "role-play",
+      "prompt": "A teammate wrote a nested-loop O(n^2) solution for 'longest substring with at most 2 distinct characters' and asks for a review. Propose the sliding window fix, and explain in plain terms why the left pointer never needs to move backward.",
+      "promptPersian": "یک هم‌تیمی راه‌حل حلقهٔ تودرتوی O(n^2) برای «طولانی‌ترین زیررشته با حداکثر ۲ کاراکتر متفاوت» نوشته و از شما بازبینی می‌خواهد. راه‌حل پنجرهٔ لغزان را پیشنهاد دهید و به زبان ساده توضیح دهید چرا اشاره‌گر چپ هرگز نیازی به حرکت به عقب ندارد.",
+      "conceptIds": ["sw-variable-window"],
+      "targetExpressions": ["The left pointer only moves forward", "The right pointer expands, the left pointer contracts"]
+    },
+    {
+      "id": "sw-a2",
+      "kind": "role-play",
+      "prompt": "An interviewer gives you a problem, and you propose a sliding window. They push back: 'how do you know shrinking the window is safe here?' Defend your approach or admit when it would not apply.",
+      "promptPersian": "یک مصاحبه‌گر یک مسئله می‌دهد و شما پنجرهٔ لغزان پیشنهاد می‌دهید. او مخالفت می‌کند: «از کجا می‌دانید کوچک کردن پنجره اینجا امن است؟» از رویکرد خود دفاع کنید یا بپذیرید کِی قابل اعمال نیست.",
+      "conceptIds": ["sw-variable-window"],
+      "targetExpressions": ["That relies on the condition being monotonic in window size", "We shrink the window until the constraint holds again"]
+    }
+  ]
+}

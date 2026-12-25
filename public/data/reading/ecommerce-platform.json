@@ -1,0 +1,175 @@
+{
+  "id": "ecommerce-platform",
+  "paragraphs": [
+    { "english": "An e-commerce platform lets merchants list products and lets customers browse, search, add items to a cart, and complete a purchase, all while the catalog, inventory, and order records stay consistent for millions of concurrent shoppers.", "persian": "یک پلتفرم فروشگاه اینترنتی به فروشندگان اجازه می‌دهد محصولات را عرضه کنند و به مشتریان اجازه می‌دهد محصولات را مرور، جستجو، به سبد خرید اضافه و در نهایت خریداری کنند، در حالی که کاتالوگ، موجودی انبار و سوابق سفارش‌ها برای میلیون‌ها خریدار هم‌زمان سازگار باقی می‌مانند." },
+    { "english": "On the functional side, the system must support product discovery: category browsing, free-text search with filters like price and brand, and a product detail page that shows price, images, description, and current availability.", "persian": "از نظر نیازمندی‌های عملکردی، سیستم باید از کشف محصول پشتیبانی کند: مرور بر اساس دسته‌بندی، جستجوی متنی آزاد با فیلترهایی مثل قیمت و برند، و صفحهٔ جزئیات محصول که قیمت، تصاویر، توضیحات و موجودی فعلی را نشان می‌دهد." },
+    { "english": "It must also support a shopping cart that persists across sessions and devices, plus a checkout flow that collects shipping information, applies promotions, and hands off to a payment step.", "persian": "همچنین باید از سبد خریدی پشتیبانی کند که بین نشست‌ها و دستگاه‌های مختلف پایدار می‌ماند، به‌علاوهٔ فرایند پرداخت نهایی که اطلاعات ارسال را جمع‌آوری می‌کند، تخفیف‌ها را اعمال می‌کند و در نهایت به مرحلهٔ پرداخت می‌رسد." },
+    { "english": "Inventory must be tracked close to real time, because selling a unit that no longer exists — overselling — breaks trust and creates costly refunds and apologies.", "persian": "موجودی انبار باید تقریباً به‌صورت لحظه‌ای دنبال شود، چون فروختن کالایی که دیگر وجود ندارد — یعنی فروش بیش از موجودی (overselling) — اعتماد مشتری را از بین می‌برد و باعث بازپرداخت‌ها و عذرخواهی‌های پرهزینه می‌شود." },
+    { "english": "Finally, the platform needs order management: creating an order, tracking its status from placed to shipped to delivered, and handling cancellations and returns.", "persian": "در نهایت، پلتفرم به مدیریت سفارش نیاز دارد: ایجاد سفارش، پیگیری وضعیت آن از ثبت تا ارسال و تحویل، و رسیدگی به لغو سفارش و مرجوعی کالا." },
+    { "english": "On the non-functional side, availability matters more than almost anything else: during a flash sale or a holiday rush, the read path — browsing and searching — must stay up even if traffic spikes far above a normal day.", "persian": "از نظر نیازمندی‌های غیرعملکردی، در دسترس بودن از تقریباً هر چیز دیگری مهم‌تر است: در زمان یک فروش ویژهٔ کوتاه‌مدت یا شلوغی تعطیلات، مسیر خواندن — یعنی مرور و جستجو — باید حتی اگر ترافیک بسیار بالاتر از یک روز عادی باشد، همچنان پابرجا بماند." },
+    { "english": "Latency matters too: a product page that takes seconds to load measurably increases cart abandonment, so catalog reads are the part of the system most worth caching aggressively.", "persian": "تأخیر هم مهم است: صفحهٔ محصولی که چند ثانیه طول می‌کشد تا بارگذاری شود، به‌طور محسوسی رهاشدن سبد خرید را افزایش می‌دهد، پس خواندن کاتالوگ بخشی از سیستم است که بیشترین ارزش را برای کش کردن فشرده دارد." },
+    { "english": "Consistency requirements are uneven across the system: the catalog can tolerate a few seconds of staleness, but inventory counts and payment state need much stronger guarantees, because the cost of being wrong is a broken order rather than a slightly out-of-date description; engineers often call this relaxed catalog guarantee eventual consistency.", "persian": "نیاز به سازگاری در سراسر سیستم یکسان نیست: کاتالوگ می‌تواند چند ثانیه قدیمی بودن اطلاعات را تحمل کند، اما تعداد موجودی و وضعیت پرداخت به تضمین‌های بسیار قوی‌تری نیاز دارند، چون هزینهٔ اشتباه در اینجا یک سفارش خراب‌شده است، نه فقط توضیحی کمی قدیمی؛ مهندسان معمولاً این تضمین شل‌ترِ کاتالوگ را سازگاری نهایی (eventual consistency) می‌نامند." },
+    { "english": "A rough capacity sketch helps size the system, even if the exact numbers are only illustrative: a platform with on the order of ten million monthly shoppers might see a few hundred thousand orders a day on average, but a flash sale can push read traffic to many times the normal peak within minutes, so the catalog and search paths should be designed for bursts an order of magnitude above the typical day rather than for the average alone.", "persian": "یک برآورد تقریبی از ظرفیت به تعیین اندازهٔ سیستم کمک می‌کند، حتی اگر اعداد دقیق فقط جنبهٔ نمایشی داشته باشند: پلتفرمی با چیزی در حدود ده میلیون خریدار ماهانه ممکن است به‌طور متوسط چند صد هزار سفارش در روز داشته باشد، اما یک فروش ویژه می‌تواند ترافیک خواندن را در عرض چند دقیقه چندین برابر اوج معمول برساند، پس مسیرهای کاتالوگ و جستجو باید برای جهش‌هایی یک مرتبه بزرگ‌تر از روز معمولی طراحی شوند، نه فقط بر اساس میانگین." },
+    { "english": "A workable architecture splits the system into focused services behind an API gateway: a catalog service, a search service, a cart service, an inventory service, and an order service that coordinates checkout.", "persian": "یک معماری کارآمد سیستم را به سرویس‌های متمرکز پشت یک دروازهٔ API تقسیم می‌کند: سرویس کاتالوگ، سرویس جستجو، سرویس سبد خرید، سرویس موجودی، و سرویس سفارش که فرایند پرداخت نهایی را هماهنگ می‌کند." },
+    { "english": "The catalog service owns product metadata and is read almost entirely from caches and read replicas; the search service maintains an inverted index over product titles and attributes so free-text queries return in milliseconds; the cart service stores a small, frequently-written document per shopper in a fast key-value store; the inventory service is the single source of truth for stock counts and exposes an atomic, conditional decrement so two shoppers can't both claim the last unit; and the order service orchestrates checkout as a short sequence of steps — reserve stock, charge payment, confirm order — compensating earlier steps if a later one fails, a pattern sometimes called a saga.", "persian": "سرویس کاتالوگ مالک متادیتای محصول است و تقریباً به‌طور کامل از کش‌ها و کپی‌های فقط‌خواندنی خوانده می‌شود؛ سرویس جستجو یک ایندکس معکوس (inverted index) روی عنوان‌ها و ویژگی‌های محصول نگه می‌دارد تا جستجوهای متنی در حد میلی‌ثانیه پاسخ بدهند؛ سرویس سبد خرید یک سند کوچک و پرتکرار برای هر خریدار در یک فروشگاه کلید-مقدار سریع ذخیره می‌کند؛ سرویس موجودی تنها منبع معتبر برای تعداد کالاها است و یک عملیات کاهشِ اتمیک و شرطی ارائه می‌دهد تا دو خریدار نتوانند هر دو آخرین واحد را ادعا کنند؛ و سرویس سفارش فرایند پرداخت نهایی را به‌صورت یک دنبالهٔ کوتاه از مراحل هماهنگ می‌کند — رزرو موجودی، دریافت پرداخت، تأیید سفارش — و اگر مرحله‌ای بعداً شکست بخورد، مراحل قبلی را جبران می‌کند؛ الگویی که گاهی سایا (saga) نامیده می‌شود." },
+    { "english": "The data model keeps products keyed by a stable SKU, with a denormalized read model optimized for display separate from the normalized write model used for updates; inventory is tracked per SKU per warehouse as an available count and a reserved count; and orders hold line items plus a status field that moves through a small set of states such as created, reserved, paid, shipped, and cancelled, with every transition appended to an event log so the order's history can be replayed or audited later.", "persian": "مدل داده محصولات را با یک SKU پایدار شناسایی می‌کند، با یک مدل خواندنیِ غیرنرمال‌شده (denormalized) که برای نمایش بهینه شده و از مدل نوشتنیِ نرمال‌شده که برای به‌روزرسانی استفاده می‌شود جدا است؛ موجودی به ازای هر SKU در هر انبار به‌صورت یک تعداد در دسترس و یک تعداد رزروشده دنبال می‌شود؛ و سفارش‌ها اقلام سفارش به‌علاوهٔ یک فیلد وضعیت را نگه می‌دارند که در مجموعه‌ای کوچک از حالت‌ها مثل ثبت‌شده، رزروشده، پرداخت‌شده، ارسال‌شده و لغوشده حرکت می‌کند، در حالی که هر انتقال به یک لاگ رویداد افزوده می‌شود تا تاریخچهٔ سفارش بعداً قابل بازپخش یا ممیزی باشد." },
+    { "english": "A key API decision is that the checkout endpoint must be idempotent: the client sends a unique idempotency key with the request, and if a network retry sends the same request twice, the order service recognizes the key and returns the original result instead of creating a second order.", "persian": "یک تصمیم کلیدی در طراحی API این است که نقطهٔ پایانی پرداخت نهایی باید ایدمپوتنت (idempotent) باشد: کلاینت یک کلید ایدمپوتنسی (idempotency key) یکتا همراه درخواست می‌فرستد، و اگر یک تلاش مجدد شبکه‌ای همان درخواست را دوباره بفرستد، سرویس سفارش آن کلید را تشخیص می‌دهد و همان نتیجهٔ اولیه را برمی‌گرداند، نه اینکه سفارش دومی بسازد." },
+    { "english": "In the data flow for a purchase, the cart service first writes the chosen items to its own store; at checkout, the order service asks the inventory service to reserve each line item by conditionally decrementing available stock; it then calls the payment step to charge the shopper; and only after both succeed does it mark the order confirmed — if the payment step fails, the earlier reservation is released rather than left dangling.", "persian": "در جریان داده برای یک خرید، سرویس سبد خرید ابتدا اقلام انتخاب‌شده را در فروشگاه خودش می‌نویسد؛ در پرداخت نهایی، سرویس سفارش از سرویس موجودی می‌خواهد هر قلم سفارش را با کاهش شرطی موجودی در دسترس رزرو کند؛ سپس مرحلهٔ پرداخت را برای دریافت وجه از خریدار فرا می‌خواند؛ و فقط پس از موفقیت هر دو، سفارش را تأییدشده علامت می‌زند — اگر مرحلهٔ پرداخت شکست بخورد، رزرو قبلی آزاد می‌شود، نه اینکه بلاتکلیف باقی بماند." },
+    { "english": "Scalability follows the read/write split: the catalog and search paths scale horizontally behind caches and a CDN because they are read-heavy and tolerate slight staleness, while cart data is partitioned by shopper id and inventory writes — the true hot path — are sharded by SKU and warehouse so contention on any one product doesn't serialize the whole system.", "persian": "مقیاس‌پذیری از تقسیم خواندن/نوشتن پیروی می‌کند: مسیرهای کاتالوگ و جستجو پشت کش‌ها و یک CDN به‌صورت افقی مقیاس می‌یابند چون سنگین در خواندن هستند و کمی قدیمی بودن داده را تحمل می‌کنند، در حالی که داده‌های سبد خرید بر اساس شناسهٔ خریدار پارتیشن‌بندی می‌شوند و نوشتن‌های موجودی — که مسیر واقعاً پرفشار است — بر اساس شاردینگ (sharding) روی SKU و انبار تقسیم می‌شوند تا ازدحام روی یک محصول کل سیستم را سریال نکند." },
+    { "english": "Reliability comes from multi-zone database replicas so a single data-center failure doesn't take checkout down, combined with an asynchronous order-event queue: once an order is confirmed, downstream work like warehouse notification, invoicing, and confirmation email is handed to the queue, so a slow or temporarily unavailable downstream system never blocks the shopper waiting at checkout.", "persian": "پایداری از کپی‌های پایگاه‌داده در چند منطقهٔ جغرافیایی می‌آید تا خرابی یک مرکز داده به‌تنهایی پرداخت نهایی را از کار نیندازد، همراه با یک صف رویداد سفارش ناهم‌زمان: به محض تأیید سفارش، کارهای پایین‌دستی مثل اطلاع‌رسانی به انبار، صدور فاکتور و ایمیل تأیید به صف سپرده می‌شوند، پس یک سیستم پایین‌دستیِ کند یا موقتاً در دسترس‌نبوده هرگز خریدار منتظر در پرداخت نهایی را متوقف نمی‌کند." },
+    { "english": "A specific security consideration is that the platform should never store raw card data itself; payment details are tokenized by a dedicated payment processor, and the e-commerce system only ever sees an opaque token, which also shrinks the amount of the system that has to meet strict payment-card compliance rules.", "persian": "یک ملاحظهٔ امنیتی مشخص این است که پلتفرم هرگز نباید خودش داده‌های خام کارت را ذخیره کند؛ جزئیات پرداخت توسط یک پردازشگر پرداخت اختصاصی توکنایز (tokenize) می‌شود، و سیستم فروشگاه اینترنتی فقط یک توکن غیرقابل‌رمزگشایی می‌بیند، که این کار بخش کوچک‌تری از سیستم را مشمول قوانین سخت‌گیرانهٔ انطباق کارت پرداخت می‌کند." },
+    { "english": "A real bottleneck shows up when a single product goes viral: thousands of shoppers try to decrement the same inventory row at once, and strict per-request database transactions serialize those requests into a queue that can't keep up — one practical trade-off is to hold a short-lived in-memory reservation counter for that hot SKU and flush it to the database periodically, accepting a small, bounded risk of overselling a handful of units in exchange for far higher throughput, then reconciling any discrepancy with a background job.", "persian": "یک گلوگاه واقعی وقتی ظاهر می‌شود که یک محصول به‌شدت پرطرفدار شود: هزاران خریدار هم‌زمان تلاش می‌کنند همان ردیف موجودی را کاهش دهند، و تراکنش‌های سخت‌گیرانهٔ پایگاه‌داده به‌ازای هر درخواست، این درخواست‌ها را در صفی سریال می‌کنند که نمی‌تواند همگام بماند — یک مصالحهٔ عملی این است که یک شمارندهٔ رزرو در حافظه و کوتاه‌مدت برای آن SKU پرطرفدار نگه داریم و به‌صورت دوره‌ای آن را به پایگاه‌داده منتقل کنیم، و در ازای توان عملیاتی بسیار بالاتر، ریسکی کوچک و محدود از فروش بیش از موجودیِ چند واحد را بپذیریم، سپس هرگونه ناهمخوانی را با یک کار پس‌زمینه جبران کنیم." },
+    { "english": "Consider a realistic failure: the external payment processor becomes slow or briefly unavailable in the middle of checkout. The order is left in a reserved state with a timeout rather than hanging indefinitely; a background job — sometimes called a reaper — releases the inventory reservation once the timeout passes, and the shopper sees a clear 'payment failed, please try again' message instead of an order that silently disappears or double-charges on retry.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: پردازشگر پرداخت بیرونی در میانهٔ پرداخت نهایی کند می‌شود یا کوتاه‌مدت در دسترس نیست. سفارش به‌جای معلق ماندن نامحدود، در یک حالت رزروشده با یک مهلت زمانی باقی می‌ماند؛ یک کار پس‌زمینه — که گاهی ریپر (reaper) نامیده می‌شود — پس از گذشت آن مهلت، رزرو موجودی را آزاد می‌کند، و خریدار به‌جای سفارشی که بی‌صدا ناپدید می‌شود یا در تلاش مجدد دوبار پرداخت می‌شود، پیام روشن «پرداخت ناموفق بود، لطفاً دوباره تلاش کنید» را می‌بیند." },
+    { "english": "Two questions worth asking in an interview setting: how would you prevent two concurrent checkout requests from both reserving the last unit of a hot item, and what would you change about this design if the business later needed guaranteed next-day delivery with warehouse-level stock accuracy rather than the looser, eventually-reconciled model described here?", "persian": "دو سؤال که ارزش پرسیدن در یک مصاحبه را دارند: چگونه جلوی این را می‌گیرید که دو درخواست پرداخت نهاییِ هم‌زمان هر دو آخرین واحد یک کالای پرطرفدار را رزرو کنند، و اگر کسب‌وکار بعداً به تحویل تضمینی روز بعد با دقت موجودیِ در سطح انبار نیاز پیدا کند — نه مدل شل‌تر و بعداً جبران‌شونده‌ای که اینجا توصیف شد — چه چیزی را در این طراحی تغییر می‌دهید؟" }
+  ],
+  "vocabulary": [
+    { "word": "idempotency key", "meaning": "a unique value a client sends with a request so retries are recognized and don't create duplicate side effects", "persian": "کلید ایدمپوتنسی" },
+    { "word": "overselling", "meaning": "selling more units of a product than are actually in stock", "persian": "فروش بیش از موجودی" },
+    { "word": "inverted index", "meaning": "a search data structure mapping words to the documents/items that contain them, enabling fast full-text search", "persian": "ایندکس معکوس" },
+    { "word": "eventual consistency", "meaning": "a guarantee that replicas will converge to the same value given enough time, but may briefly disagree", "persian": "سازگاری نهایی" },
+    { "word": "denormalized", "meaning": "data duplicated or restructured for fast reads, instead of the fully normalized form used for writes", "persian": "غیرنرمال‌شده" },
+    { "word": "sharding", "meaning": "splitting a dataset across multiple databases or partitions, usually by a key, to spread load", "persian": "شاردینگ / تکه‌بندی داده" },
+    { "word": "tokenization (payment)", "meaning": "replacing sensitive card data with a non-sensitive reference token issued by a payment processor", "persian": "توکنایز کردن اطلاعات پرداخت" },
+    { "word": "saga pattern", "meaning": "a way to coordinate a multi-step distributed transaction where each step has a compensating action to undo it on failure", "persian": "الگوی سایا" }
+  ],
+  "exercises": [
+    {
+      "id": "ecom-1",
+      "objectiveId": "ecom-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "Why does the passage say inventory must be tracked close to real time?",
+      "options": [
+        "Because customers like seeing live numbers",
+        "Because selling a unit that no longer exists breaks trust and creates costly refunds",
+        "Because warehouses require it by law",
+        "Because it makes the product page load faster"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"selling a unit that no longer exists — overselling — breaks trust and creates costly refunds and apologies.\"",
+      "explanationPersian": "«فروختن کالایی که دیگر وجود ندارد — یعنی فروش بیش از موجودی (overselling) — اعتماد مشتری را از بین می‌برد و باعث بازپرداخت‌ها و عذرخواهی‌های پرهزینه می‌شود.»"
+    },
+    {
+      "id": "ecom-2",
+      "objectiveId": "ecom-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, which part of the system can tolerate a few seconds of stale data?",
+      "options": ["The payment state", "The inventory count", "The catalog", "The order status field"],
+      "correctIndex": 2,
+      "explanation": "\"the catalog can tolerate a few seconds of staleness, but inventory counts and payment state need much stronger guarantees.\"",
+      "explanationPersian": "«کاتالوگ می‌تواند چند ثانیه قدیمی بودن اطلاعات را تحمل کند، اما تعداد موجودی و وضعیت پرداخت به تضمین‌های بسیار قوی‌تری نیاز دارند.»"
+    },
+    {
+      "id": "ecom-3",
+      "objectiveId": "ecom-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What makes the inventory service able to prevent two shoppers from both claiming the last unit?",
+      "options": [
+        "It uses an inverted index",
+        "It exposes an atomic, conditional decrement",
+        "It caches stock counts on a CDN",
+        "It stores data in a denormalized read model"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the inventory service is the single source of truth for stock counts and exposes an atomic, conditional decrement so two shoppers can't both claim the last unit.\"",
+      "explanationPersian": "«سرویس موجودی تنها منبع معتبر برای تعداد کالاها است و یک عملیات کاهشِ اتمیک و شرطی ارائه می‌دهد تا دو خریدار نتوانند هر دو آخرین واحد را ادعا کنند.»"
+    },
+    {
+      "id": "ecom-4",
+      "objectiveId": "ecom-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "What is the name of the pattern, mentioned in the passage, in which earlier checkout steps are compensated if a later step fails?",
+      "acceptedAnswers": ["saga", "a saga", "saga pattern", "the saga pattern"],
+      "explanation": "\"compensating earlier steps if a later one fails, a pattern sometimes called a saga.\"",
+      "explanationPersian": "«و اگر مرحله‌ای بعداً شکست بخورد، مراحل قبلی را جبران می‌کند؛ الگویی که گاهی سایا (saga) نامیده می‌شود.»"
+    },
+    {
+      "id": "ecom-5",
+      "objectiveId": "ecom-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why must the checkout endpoint be idempotent, based on the passage?",
+      "options": [
+        "So the server can skip input validation",
+        "So a network retry that sends the same request twice doesn't create a duplicate order",
+        "So the catalog service can cache the response",
+        "So the payment processor can skip tokenization"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"if a network retry sends the same request twice, the order service recognizes the key and returns the original result instead of creating a second order.\"",
+      "explanationPersian": "«اگر یک تلاش مجدد شبکه‌ای همان درخواست را دوباره بفرستد، سرویس سفارش آن کلید را تشخیص می‌دهد و همان نتیجهٔ اولیه را برمی‌گرداند، نه اینکه سفارش دومی بسازد.»"
+    },
+    {
+      "id": "ecom-6",
+      "objectiveId": "ecom-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 5,
+      "comprehensionKind": "specific-information",
+      "prompt": "For the hot-SKU bottleneck, what trade-off does the passage describe accepting in exchange for higher throughput?",
+      "acceptedAnswers": [
+        "a small bounded risk of overselling",
+        "risk of overselling a few units",
+        "a small risk of overselling",
+        "bounded risk of overselling a handful of units"
+      ],
+      "explanation": "\"accepting a small, bounded risk of overselling a handful of units in exchange for far higher throughput.\"",
+      "explanationPersian": "«در ازای توان عملیاتی بسیار بالاتر، ریسکی کوچک و محدود از فروش بیش از موجودیِ چند واحد را بپذیریم.»"
+    },
+    {
+      "id": "ecom-7",
+      "objectiveId": "ecom-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "In the failure scenario described, what happens to the shopper's order if the payment processor is briefly unavailable?",
+      "options": [
+        "It is immediately deleted with no message",
+        "It is charged twice automatically",
+        "It stays reserved until a timeout, then the reservation is released and the shopper sees a clear failure message",
+        "It is shipped anyway and reconciled later"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"The order is left in a reserved state with a timeout rather than hanging indefinitely; a background job ... releases the inventory reservation once the timeout passes, and the shopper sees a clear 'payment failed, please try again' message.\"",
+      "explanationPersian": "«سفارش به‌جای معلق ماندن نامحدود، در یک حالت رزروشده با یک مهلت زمانی باقی می‌ماند؛ یک کار پس‌زمینه ... پس از گذشت آن مهلت، رزرو موجودی را آزاد می‌کند، و خریدار پیام روشن «پرداخت ناموفق بود، لطفاً دوباره تلاش کنید» را می‌بیند.»"
+    },
+    {
+      "id": "ecom-8",
+      "objectiveId": "ecom-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why does an asynchronous order-event queue improve reliability, according to the passage?",
+      "acceptedAnswers": [
+        "a slow downstream system never blocks checkout",
+        "so a slow downstream system doesn't block the shopper",
+        "it stops a slow downstream system from blocking the shopper at checkout"
+      ],
+      "explanation": "\"so a slow or temporarily unavailable downstream system never blocks the shopper waiting at checkout.\"",
+      "explanationPersian": "«پس یک سیستم پایین‌دستیِ کند یا موقتاً در دسترس‌نبوده هرگز خریدار منتظر در پرداخت نهایی را متوقف نمی‌کند.»"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "id": "algo-heaps",
+  "track": "technical",
+  "title": "Heaps and Priority Queues",
+  "titlePersian": "هرم‌ها و صف‌های اولویت‌دار",
+  "objectives": [
+    {
+      "id": "heap-structure-obj",
+      "text": "Describe the heap property and the complexity of core heap operations.",
+      "textPersian": "ویژگی هرم و پیچیدگی عملیات اصلی آن را توصیف کنید."
+    },
+    {
+      "id": "pq-usage-obj",
+      "text": "Explain how a priority queue is used, and where a heap-backed one is preferred over alternatives.",
+      "textPersian": "توضیح دهید صف اولویت‌دار چگونه استفاده می‌شود و کجا صف مبتنی بر هرم بر جایگزین‌ها ترجیح دارد."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "heap-invariant",
+      "term": "binary heap",
+      "termPersian": "هرم دودویی (heap)",
+      "facts": [
+        "A binary heap is a complete binary tree that satisfies the heap property: in a min-heap, every parent is less than or equal to its children; in a max-heap, every parent is greater than or equal to its children.",
+        "Because a heap is a complete binary tree, it can be stored compactly in an array, with a node at index i having children at indices 2i+1 and 2i+2.",
+        "Finding the minimum (in a min-heap) or maximum (in a max-heap) is O(1), because it always sits at the root.",
+        "Inserting a value is O(log n): the new element is placed at the next open leaf and then sifted up until the heap property holds.",
+        "Removing the root (extract-min or extract-max) is O(log n): the last element replaces the root and is sifted down to restore the heap property.",
+        "Building a heap from n unsorted elements takes O(n) time overall using the bottom-up heapify algorithm, not O(n log n)."
+      ]
+    },
+    {
+      "id": "priority-queue",
+      "term": "priority queue",
+      "termPersian": "صف اولویت‌دار",
+      "facts": [
+        "A priority queue is an abstract data type that always returns the element with the highest (or lowest) priority first, regardless of insertion order.",
+        "A binary heap is the standard way to implement a priority queue, giving O(log n) insert and O(log n) remove-highest-priority.",
+        "Dijkstra's shortest-path algorithm uses a priority queue, typically a min-heap, to always process the next-closest unvisited node.",
+        "Heapsort uses a heap to sort an array in O(n log n) time in place, but it is not a stable sort.",
+        "A sorted array gives O(1) find-min but O(n) insert, which is why a heap is preferred when both operations happen frequently."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "h1",
+      "english": "it satisfies the heap property",
+      "context": "Confirm that a structure is a valid heap.",
+      "contextPersian": "تأیید اینکه یک ساختار هرم معتبر است.",
+      "meaningSource": "authored",
+      "meanings": ["ویژگی هرم را برآورده می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Every parent is smaller than its children, so it satisfies the heap property.",
+          "persian": "هر والد از فرزندانش کوچک‌تر است، پس ویژگی هرم را برآورده می‌کند."
+        }
+      ],
+      "conceptIds": ["heap-invariant"]
+    },
+    {
+      "id": "h2",
+      "english": "we sift it up until the heap property holds",
+      "context": "Describe how a newly inserted element is restored to a valid position.",
+      "contextPersian": "توصیف نحوهٔ بازگرداندن عنصر تازه‌واردشده به جایگاه معتبر.",
+      "meaningSource": "authored",
+      "meanings": ["آن را بالا می‌بریم تا ویژگی هرم برقرار شود"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "After inserting at the next open leaf, we sift it up until the heap property holds.",
+          "persian": "پس از درج در اولین برگ خالی، آن را بالا می‌بریم تا ویژگی هرم برقرار شود."
+        }
+      ],
+      "conceptIds": ["heap-invariant"]
+    },
+    {
+      "id": "h3",
+      "english": "we sift it down to restore the heap property",
+      "context": "Describe how removal restores a valid heap.",
+      "contextPersian": "توصیف نحوهٔ بازگرداندن هرم معتبر پس از حذف.",
+      "meaningSource": "authored",
+      "meanings": ["آن را پایین می‌بریم تا ویژگی هرم بازگردد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "We move the last element to the root and sift it down to restore the heap property.",
+          "persian": "آخرین عنصر را به ریشه می‌بریم و آن را پایین می‌بریم تا ویژگی هرم بازگردد."
+        }
+      ],
+      "conceptIds": ["heap-invariant"]
+    },
+    {
+      "id": "h4",
+      "english": "the root always holds the minimum",
+      "context": "State what the root of a min-heap guarantees.",
+      "contextPersian": "بیان آنچه ریشهٔ هرم مینیمم تضمین می‌کند.",
+      "meaningSource": "authored",
+      "meanings": ["ریشه همیشه کمینه را نگه می‌دارد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In a min-heap, the root always holds the minimum, so peeking is O(1).",
+          "persian": "در هرم مینیمم، ریشه همیشه کمینه را نگه می‌دارد، پس نگاه کردن به آن O(1) است."
+        }
+      ],
+      "conceptIds": ["heap-invariant"]
+    },
+    {
+      "id": "h5",
+      "english": "building the heap takes linear time",
+      "context": "State the complexity of building a heap from scratch.",
+      "contextPersian": "بیان پیچیدگی ساخت هرم از ابتدا.",
+      "meaningSource": "authored",
+      "meanings": ["ساخت هرم زمان خطی می‌برد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Using bottom-up heapify, building the heap takes linear time, O(n), not O(n log n).",
+          "persian": "با استفاده از هرم‌سازی از پایین به بالا، ساخت هرم زمان خطی، یعنی O(n)، می‌برد نه O(n log n)."
+        }
+      ],
+      "conceptIds": ["heap-invariant"]
+    },
+    {
+      "id": "h6",
+      "english": "that gives us O(log n) insert and remove",
+      "context": "State the general complexity of heap-based priority queue operations.",
+      "contextPersian": "بیان پیچیدگی کلی عملیات صف اولویت‌دار مبتنی بر هرم.",
+      "meaningSource": "authored",
+      "meanings": ["آن به ما O(log n) برای درج و حذف می‌دهد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Backing the priority queue with a heap, that gives us O(log n) insert and remove.",
+          "persian": "با پشتیبانی صف اولویت‌دار توسط هرم، آن به ما O(log n) برای درج و حذف می‌دهد."
+        }
+      ],
+      "conceptIds": ["priority-queue"]
+    },
+    {
+      "id": "h7",
+      "english": "it always returns the highest-priority element first",
+      "context": "State the defining behavior of a priority queue.",
+      "contextPersian": "بیان رفتار تعریف‌کنندهٔ صف اولویت‌دار.",
+      "meaningSource": "authored",
+      "meanings": ["آن همیشه عنصر با بالاترین اولویت را اول برمی‌گرداند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Regardless of insertion order, it always returns the highest-priority element first.",
+          "persian": "صرف‌نظر از ترتیب درج، آن همیشه عنصر با بالاترین اولویت را اول برمی‌گرداند."
+        }
+      ],
+      "conceptIds": ["priority-queue"]
+    },
+    {
+      "id": "h8",
+      "english": "it's not a stable sort",
+      "context": "Describe a stability limitation of heapsort.",
+      "contextPersian": "توصیف محدودیت پایداری در مرتب‌سازی هرمی.",
+      "meaningSource": "authored",
+      "meanings": ["آن یک مرتب‌سازی پایدار نیست"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Heapsort runs in O(n log n), but it's not a stable sort, so equal elements can be reordered.",
+          "persian": "مرتب‌سازی هرمی در O(n log n) اجرا می‌شود، اما آن یک مرتب‌سازی پایدار نیست، پس عناصر برابر ممکن است ترتیبشان عوض شود."
+        }
+      ],
+      "conceptIds": ["priority-queue"]
+    }
+  ],
+  "check": [
+    {
+      "id": "h-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why does building a heap from n elements take O(n) time, rather than O(n log n), even though each individual insert is O(log n)?",
+      "options": [
+        "Because bottom-up heapify starts from the bottom, where most nodes need little or no sifting, so the total work sums to O(n)",
+        "Because array access is always O(1), regardless of operation",
+        "Because heaps never need to sift down during construction",
+        "Because build time always equals insert time times n, which simplifies to O(n)"
+      ],
+      "correctIndex": 0,
+      "targets": ["building the heap takes linear time"],
+      "objectiveId": "heap-structure-obj",
+      "explanation": "Most nodes in a heap are near the bottom and need almost no sifting; summing the sift cost over all levels gives O(n) total, not O(n log n).",
+      "explanationPersian": "بیشتر گره‌های یک هرم نزدیک پایین هستند و تقریباً نیازی به جابه‌جایی ندارند؛ جمع هزینهٔ جابه‌جایی روی تمام سطوح در کل O(n) می‌شود، نه O(n log n)."
+    },
+    {
+      "id": "h-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What is the time complexity to find the minimum element in a min-heap?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correctIndex": 0,
+      "targets": ["the root always holds the minimum"],
+      "objectiveId": "heap-structure-obj",
+      "explanation": "The minimum of a min-heap always sits at the root, so reading it is a constant-time operation.",
+      "explanationPersian": "کمینهٔ هرم مینیمم همیشه در ریشه است، پس خواندن آن یک عملیات زمان‌ثابت است."
+    },
+    {
+      "id": "h-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "After inserting a new element at the next open leaf, we ",
+      "after": " it up until the heap property holds.",
+      "acceptedAnswers": ["sift", "bubble"],
+      "targets": ["we sift it up until the heap property holds"],
+      "objectiveId": "heap-structure-obj",
+      "explanation": "Sifting up (or bubbling up) repeatedly swaps the new element with its parent until the heap property is restored.",
+      "explanationPersian": "جابه‌جایی به بالا به‌صورت مکرر عنصر جدید را با والدش جابه‌جا می‌کند تا ویژگی هرم بازگردد."
+    },
+    {
+      "id": "h-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which data structure does Dijkstra's shortest-path algorithm typically use to always expand the next-closest node?",
+      "options": ["A stack", "A priority queue, typically a min-heap", "A hash map", "A doubly linked list"],
+      "correctIndex": 1,
+      "targets": ["that gives us O(log n) insert and remove"],
+      "objectiveId": "pq-usage-obj",
+      "explanation": "A min-heap-backed priority queue lets Dijkstra's algorithm always pull the unvisited node with the smallest known distance next.",
+      "explanationPersian": "صف اولویت‌دار مبتنی بر هرم مینیمم به الگوریتم دایکسترا اجازه می‌دهد همیشه گره بازدیدنشده با کمترین فاصلهٔ شناخته‌شده را بعدی انتخاب کند."
+    },
+    {
+      "id": "h-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Heapsort sorts in O(n log n) time, but it's not a ",
+      "after": " sort, so equal elements may be reordered.",
+      "acceptedAnswers": ["stable"],
+      "targets": ["it's not a stable sort"],
+      "objectiveId": "pq-usage-obj",
+      "explanation": "Heapsort's swaps during sift-down can change the relative order of elements that compare as equal.",
+      "explanationPersian": "جابه‌جایی‌های مرتب‌سازی هرمی هنگام جابه‌جایی به پایین می‌تواند ترتیب نسبی عناصر برابر را تغییر دهد."
+    }
+  ],
+  "produce": [
+    {
+      "id": "h-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain the heap property, and why finding the minimum is O(1) while insert and remove are O(log n).",
+      "promptPersian": "با زبان خودتان ویژگی هرم را توضیح دهید و بگویید چرا یافتن کمینه O(1) است در حالی که درج و حذف O(log n) هستند.",
+      "conceptIds": ["heap-invariant"],
+      "targetExpressions": ["it satisfies the heap property", "the root always holds the minimum"]
+    },
+    {
+      "id": "h-p2",
+      "kind": "explain",
+      "prompt": "Explain why building a heap from n unsorted elements is O(n) rather than O(n log n), and compare that to inserting the elements one by one.",
+      "promptPersian": "توضیح دهید چرا ساخت هرم از n عنصر نامرتب O(n) است نه O(n log n)، و آن را با درج یک‌به‌یک عناصر مقایسه کنید.",
+      "conceptIds": ["heap-invariant"],
+      "targetExpressions": ["building the heap takes linear time", "that gives us O(log n) insert and remove"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "h-a1",
+      "kind": "role-play",
+      "prompt": "A teammate wants to use a sorted array as the priority queue for a task scheduler that inserts new tasks constantly. Disagree professionally, explain the insert-cost trade-off, and propose a heap-backed priority queue instead.",
+      "promptPersian": "یک هم‌تیمی می‌خواهد از یک آرایهٔ مرتب‌شده به‌عنوان صف اولویت‌دار برای یک زمان‌بند وظایف استفاده کند که دائماً وظایف جدید درج می‌کند. محترمانه مخالفت کنید، موازنهٔ هزینهٔ درج را توضیح دهید و در عوض یک صف اولویت‌دار مبتنی بر هرم پیشنهاد دهید.",
+      "conceptIds": ["heap-invariant", "priority-queue"],
+      "targetExpressions": ["that gives us O(log n) insert and remove", "it always returns the highest-priority element first"]
+    }
+  ]
+}

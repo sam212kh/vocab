@@ -1,0 +1,380 @@
+{
+  "id": "algo-arrays-strings",
+  "track": "technical",
+  "title": "Arrays and Strings",
+  "titlePersian": "آرایه‌ها و رشته‌ها",
+  "objectives": [
+    {
+      "id": "arr-explain",
+      "text": "Explain how arrays are stored in memory and why index access is fast.",
+      "textPersian": "توضیح دهید آرایه‌ها چگونه در حافظه ذخیره می‌شوند و چرا دسترسی با اندیس سریع است."
+    },
+    {
+      "id": "arr-tradeoff",
+      "text": "Describe the cost of inserting into and resizing an array, and reason about string immutability.",
+      "textPersian": "هزینهٔ درج در آرایه و تغییر اندازهٔ آن را توصیف کنید و دربارهٔ تغییرناپذیری رشته استدلال کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "array-memory",
+      "term": "Array memory layout",
+      "termPersian": "چیدمان حافظهٔ آرایه",
+      "facts": [
+        "An array stores its elements in one contiguous block of memory, so the address of any element can be computed from the start address and the index.",
+        "Reading or writing element at index i takes O(1) time, because the address is computed directly instead of being searched for.",
+        "Inserting or removing an element at the start or middle of an array takes O(n) time in the worst case, because every following element must shift to keep the block contiguous.",
+        "Appending to the end of an array is O(1) on average, but if the underlying storage is full, the array must be resized, which is an O(n) operation that happens occasionally.",
+        "A fixed-size array has a capacity set when it is created; many languages provide a dynamic array (such as a list or vector) that grows this capacity automatically when needed."
+      ]
+    },
+    {
+      "id": "string-immutability",
+      "term": "String immutability",
+      "termPersian": "تغییرناپذیری رشته",
+      "facts": [
+        "In many languages, including Python, Java, and JavaScript, strings are immutable: once created, their contents cannot be changed in place.",
+        "An operation that appears to modify a string, such as concatenation, actually creates a new string object and leaves the original unchanged.",
+        "Repeatedly concatenating strings in a loop can cost O(n^2) time in total, because each concatenation may copy the growing string so far.",
+        "Building a string from many pieces is commonly done with a mutable buffer (such as a list of parts joined once, or a StringBuilder), which avoids repeated copying.",
+        "Because strings are often implemented as arrays of characters internally, indexing a character by position is typically O(1), same as array indexing."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "as1",
+      "english": "indexing into an array is",
+      "context": "Introduce the cost of accessing an array by position.",
+      "contextPersian": "معرفی هزینهٔ دسترسی به آرایه با موقعیت.",
+      "meaningSource": "authored",
+      "meanings": [
+        "دسترسی با اندیس به آرایه ..."
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Indexing into an array is constant time, since the address is computed directly.",
+          "persian": "دسترسی با اندیس به آرایه زمان ثابت است، چون آدرس مستقیماً محاسبه می‌شود."
+        }
+      ],
+      "conceptIds": [
+        "array-memory"
+      ]
+    },
+    {
+      "id": "as2",
+      "english": "the elements are stored contiguously",
+      "context": "Describe the memory layout that makes array access fast.",
+      "contextPersian": "توصیف چیدمان حافظه‌ای که دسترسی سریع به آرایه را ممکن می‌کند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "عناصر به‌صورت پیوسته ذخیره می‌شوند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Because the elements are stored contiguously, the address of index i can be computed directly.",
+          "persian": "چون عناصر به‌صورت پیوسته ذخیره می‌شوند، آدرس اندیس i می‌تواند مستقیماً محاسبه شود."
+        }
+      ],
+      "conceptIds": [
+        "array-memory"
+      ]
+    },
+    {
+      "id": "as3",
+      "english": "we have to shift everything over",
+      "context": "Explain the cost of inserting into the middle of an array.",
+      "contextPersian": "توضیح هزینهٔ درج در وسط آرایه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "باید همه چیز را جابه‌جا کنیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "If we insert at the front, we have to shift everything over by one position.",
+          "persian": "اگر در ابتدا درج کنیم، باید همه چیز را یک موقعیت جابه‌جا کنیم."
+        }
+      ],
+      "conceptIds": [
+        "array-memory"
+      ]
+    },
+    {
+      "id": "as4",
+      "english": "amortized constant time",
+      "context": "Describe the average-case cost of appending to a dynamic array, including occasional resizes.",
+      "contextPersian": "توصیف هزینهٔ میانگین افزودن به آرایهٔ پویا، شامل تغییر اندازه‌های گاه‌به‌گاه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "زمان ثابت مستهلک‌شده"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Appending to a dynamic array is amortized constant time, even though a resize occasionally costs O(n).",
+          "persian": "افزودن به آرایهٔ پویا زمان ثابت مستهلک‌شده است، هرچند تغییر اندازه گاهی O(n) هزینه دارد."
+        }
+      ],
+      "conceptIds": [
+        "array-memory"
+      ]
+    },
+    {
+      "id": "as5",
+      "english": "strings are immutable here",
+      "context": "State that a language does not allow modifying a string's contents in place.",
+      "contextPersian": "بیان اینکه یک زبان اجازهٔ تغییر مستقیم محتوای رشته را نمی‌دهد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "رشته‌ها اینجا تغییرناپذیرند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Strings are immutable here, so every concatenation creates a new object.",
+          "persian": "رشته‌ها اینجا تغییرناپذیرند، پس هر الحاقی یک شیء جدید می‌سازد."
+        }
+      ],
+      "conceptIds": [
+        "string-immutability"
+      ]
+    },
+    {
+      "id": "as6",
+      "english": "that creates a new copy under the hood",
+      "context": "Point out a hidden cost in an operation that looks free.",
+      "contextPersian": "اشاره به هزینهٔ پنهان در عملیاتی که ظاهراً رایگان به‌نظر می‌رسد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در پشت صحنه یک کپی جدید می‌سازد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Concatenating in a loop looks cheap, but that creates a new copy under the hood each time.",
+          "persian": "الحاق در یک حلقه ارزان به‌نظر می‌رسد، اما هر بار در پشت صحنه یک کپی جدید می‌سازد."
+        }
+      ],
+      "conceptIds": [
+        "string-immutability"
+      ]
+    },
+    {
+      "id": "as7",
+      "english": "use a buffer instead of concatenating directly",
+      "context": "Recommend a mutable accumulator to avoid repeated string copying.",
+      "contextPersian": "پیشنهاد یک انباشتگر تغییرپذیر برای جلوگیری از کپی مکرر رشته.",
+      "meaningSource": "authored",
+      "meanings": [
+        "به‌جای الحاق مستقیم، از یک بافر استفاده کن"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "For a thousand pieces, use a buffer instead of concatenating directly in the loop.",
+          "persian": "برای هزار قطعه، به‌جای الحاق مستقیم در حلقه، از یک بافر استفاده کن."
+        }
+      ],
+      "conceptIds": [
+        "string-immutability"
+      ]
+    },
+    {
+      "id": "as8",
+      "english": "the worst case is when",
+      "context": "Introduce the specific scenario that triggers an operation's worst-case cost.",
+      "contextPersian": "معرفی سناریوی خاصی که هزینهٔ بدترین حالت یک عملیات را فعال می‌کند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "بدترین حالت زمانی است که"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "The worst case is when we insert at index zero every time, shifting the whole array each call.",
+          "persian": "بدترین حالت زمانی است که هر بار در اندیس صفر درج کنیم و کل آرایه در هر فراخوانی جابه‌جا شود."
+        }
+      ],
+      "conceptIds": [
+        "array-memory"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "as-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why is array[i] considered O(1) instead of something that depends on the array's size?",
+      "options": [
+        "Because the elements are stored contiguously, so the address of index i is computed directly from the start address.",
+        "Because arrays are always small in practice.",
+        "Because the array is searched using binary search internally.",
+        "Because most languages cache the last accessed index."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "the elements are stored contiguously",
+        "indexing into an array is"
+      ],
+      "objectiveId": "arr-explain",
+      "explanation": "Contiguous storage means the address of element i is start + i * element_size, a direct computation, not a search.",
+      "explanationPersian": "ذخیرهٔ پیوسته یعنی آدرس عنصر i برابر است با آدرس شروع به‌علاوهٔ i ضرب‌در اندازهٔ عنصر، یک محاسبهٔ مستقیم، نه جست‌وجو."
+    },
+    {
+      "id": "as-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You need a data structure where you will frequently insert new elements at the front and rarely access by index. Is a plain array the best fit? Why or why not?",
+      "options": [
+        "Not ideal: the worst case is when you insert at the front repeatedly, since every element has to shift, costing O(n) per insert.",
+        "Yes, because array insertion is always O(1) regardless of position.",
+        "Yes, because strings and arrays behave identically for insertion.",
+        "Not ideal, because arrays cannot store more than a fixed number of elements."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "we have to shift everything over",
+        "the worst case is when"
+      ],
+      "objectiveId": "arr-tradeoff",
+      "explanation": "Front-insertion into an array forces every existing element to shift one position, which is O(n); a structure like a linked list avoids this for front inserts.",
+      "explanationPersian": "درج در ابتدای آرایه همهٔ عناصر موجود را یک موقعیت جابه‌جا می‌کند که O(n) است؛ ساختاری مثل لیست پیوندی برای درج در ابتدا این هزینه را ندارد."
+    },
+    {
+      "id": "as-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Appending to a dynamic array is usually O(1), described as ",
+      "after": ", because the occasional O(n) resize is spread across many cheap appends.",
+      "acceptedAnswers": [
+        "amortized constant time"
+      ],
+      "targets": [
+        "amortized constant time"
+      ],
+      "objectiveId": "arr-tradeoff",
+      "explanation": "Amortized analysis averages the rare expensive resize over all the cheap operations, giving O(1) on average per append.",
+      "explanationPersian": "تحلیل مستهلک‌شده هزینهٔ نادر و گران تغییر اندازه را روی همهٔ عملیات‌های ارزان میانگین می‌گیرد و O(1) به‌طور میانگین برای هر افزودن می‌دهد."
+    },
+    {
+      "id": "as-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Building up a large string with += in a loop looks cheap, but each concatenation ",
+      "after": ", which can cost O(n squared) in total.",
+      "acceptedAnswers": [
+        "creates a new copy under the hood",
+        "creates a new copy"
+      ],
+      "targets": [
+        "that creates a new copy under the hood"
+      ],
+      "objectiveId": "arr-tradeoff",
+      "explanation": "Because strings are immutable, += does not modify in place: it allocates a new string each time, and the cost of the copies adds up.",
+      "explanationPersian": "چون رشته‌ها تغییرناپذیرند، += درجا تغییر ایجاد نمی‌کند: هر بار یک رشتهٔ جدید تخصیص می‌دهد و هزینهٔ کپی‌ها جمع می‌شود."
+    },
+    {
+      "id": "as-c5",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You are joining 10,000 small strings into one large string. What should you do, and what vocabulary would you use to explain it?",
+      "options": [
+        "Use a buffer instead of concatenating directly, to avoid O(n squared) total copying from repeated immutable string creation.",
+        "Concatenate with += in a loop, since strings are mutable in most languages anyway.",
+        "It does not matter, because string operations are always O(1).",
+        "Sort the strings first, since sorting fixes the copying cost."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "use a buffer instead of concatenating directly",
+        "strings are immutable here"
+      ],
+      "objectiveId": "arr-tradeoff",
+      "explanation": "Since strings are immutable, repeated += recreates the string each time; a mutable buffer joined once avoids the repeated copying.",
+      "explanationPersian": "چون رشته‌ها تغییرناپذیرند، += مکرر هر بار رشته را دوباره می‌سازد؛ یک بافر تغییرپذیر که یک‌بار جمع شود از کپی مکرر جلوگیری می‌کند."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Interviewer",
+      "english": "Why is array access by index so fast compared to, say, searching a list?",
+      "persian": "چرا دسترسی به آرایه با اندیس در مقایسه با مثلاً جست‌وجوی یک لیست این‌قدر سریع است؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Because the elements are stored contiguously, indexing into an array is just an address calculation — constant time, no searching involved.",
+      "persian": "چون عناصر به‌صورت پیوسته ذخیره می‌شوند، دسترسی با اندیس به آرایه فقط یک محاسبهٔ آدرس است — زمان ثابت، بدون هیچ جست‌وجویی."
+    },
+    {
+      "speaker": "Interviewer",
+      "english": "And what about inserting at the beginning?",
+      "persian": "و درج در ابتدای آرایه چطور؟"
+    },
+    {
+      "speaker": "You",
+      "english": "That's the worst case: we have to shift everything over by one position, so it's O(n).",
+      "persian": "آن بدترین حالت است: باید همه چیز را یک موقعیت جابه‌جا کنیم، پس O(n) است."
+    }
+  ],
+  "produce": [
+    {
+      "id": "as-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain why array indexing is O(1) and why inserting at the front of an array is O(n). Name the trade-off.",
+      "promptPersian": "با زبان خودتان توضیح دهید چرا دسترسی با اندیس به آرایه O(1) است و چرا درج در ابتدای آرایه O(n) است. موازنه را نام ببرید.",
+      "conceptIds": [
+        "array-memory"
+      ],
+      "targetExpressions": [
+        "the elements are stored contiguously",
+        "we have to shift everything over"
+      ],
+      "frame": "Array indexing is fast because … Inserting at the front is slow because …"
+    },
+    {
+      "id": "as-p2",
+      "kind": "explain",
+      "prompt": "Explain why repeatedly concatenating strings in a loop can be slow, and describe a better approach.",
+      "promptPersian": "توضیح دهید چرا الحاق مکرر رشته‌ها در یک حلقه می‌تواند کند باشد و یک رویکرد بهتر را توصیف کنید.",
+      "conceptIds": [
+        "string-immutability"
+      ],
+      "targetExpressions": [
+        "strings are immutable here",
+        "use a buffer instead of concatenating directly"
+      ]
+    }
+  ],
+  "apply": [
+    {
+      "id": "as-a1",
+      "kind": "role-play",
+      "prompt": "A teammate's code repeatedly inserts at index 0 of a large array inside a hot loop. Raise the concern in a code review: explain the cost in plain terms and suggest an alternative.",
+      "promptPersian": "کد یک هم‌تیمی به‌طور مکرر در اندیس صفر یک آرایهٔ بزرگ داخل یک حلقهٔ پرتکرار درج می‌کند. در یک بازبینی کد نگرانی را مطرح کنید: هزینه را ساده توضیح دهید و یک جایگزین پیشنهاد دهید.",
+      "conceptIds": [
+        "array-memory"
+      ],
+      "targetExpressions": [
+        "the worst case is when",
+        "we have to shift everything over"
+      ]
+    },
+    {
+      "id": "as-a2",
+      "kind": "role-play",
+      "prompt": "In an interview, you are asked to build a large report string from many small pieces. Explain out loud why you would not just use += in a loop, and what you would do instead.",
+      "promptPersian": "در یک مصاحبه، از شما می‌خواهند یک رشتهٔ گزارش بزرگ از قطعات کوچک زیاد بسازید. بلند توضیح دهید چرا از += در یک حلقه استفاده نمی‌کنید و به‌جای آن چه کاری انجام می‌دهید.",
+      "conceptIds": [
+        "string-immutability"
+      ],
+      "targetExpressions": [
+        "that creates a new copy under the hood",
+        "use a buffer instead of concatenating directly"
+      ]
+    }
+  ]
+}

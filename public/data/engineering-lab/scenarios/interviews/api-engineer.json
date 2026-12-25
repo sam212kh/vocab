@@ -1,0 +1,94 @@
+{
+  "id": "interview-api-engineer",
+  "title": "Interview: API Engineer",
+  "titlePersian": "مصاحبه: مهندس API",
+  "role": "interviewer",
+  "learnerRole": "Candidate for an API engineer role",
+  "situation": "A technical interview for an API engineer position, going beyond basic contract design into security and operability. The interviewer asks about authentication and authorization for an endpoint, then follows the candidate's answer wherever it leads: a follow-up, a request to clarify something the candidate said, a disagreement, and finally a trade-off question about observability.",
+  "situationPersian": "یک مصاحبهٔ فنی برای جایگاه مهندس API، فراتر از طراحی پایهٔ قرارداد و به سمت امنیت و قابلیت بهره‌برداری. مصاحبه‌کننده دربارهٔ احراز هویت و اختیاردهی برای یک نقطهٔ پایانی می‌پرسد و سپس پاسخ داوطلب را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه در زمینهٔ observability.",
+  "cefrLevel": "C1",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "api-authn-authz",
+      "term": "authentication vs authorization for APIs",
+      "termPersian": "احراز هویت در برابر اختیاردهی برای API (authentication vs authorization)",
+      "facts": [
+        "Authentication confirms who is making the request — for example, validating an API key, a bearer token, or a signed JWT; authorization then decides what that already-identified caller is allowed to do.",
+        "A request can be correctly authenticated, with a perfectly valid token belonging to a real user, and still be rejected by authorization if that user's role or scope does not permit the specific action requested.",
+        "A scoped token, such as an OAuth access token limited to `orders:read`, lets a client authenticate once but only perform the narrow set of actions it was issued for, which limits the damage if that token leaks.",
+        "Checking authentication and authorization in middleware ahead of the handler keeps individual endpoints from re-deriving 'who is this and are they allowed' each time, but the middleware still needs to know which scope or role each specific endpoint requires.",
+        "The conventional distinction is to return 401 for a missing or invalid credential and 403 for a valid credential that lacks permission; conflating the two makes it harder for a legitimate client to tell 'log in again' from 'you will never be allowed to do this.'"
+      ]
+    },
+    {
+      "id": "api-observability",
+      "term": "structured logging and tracing for a production API",
+      "termPersian": "لاگ ساختاریافته و ردیابی (tracing) برای یک API در محیط عملیاتی",
+      "facts": [
+        "Structured logging emits fields, such as a JSON object with request_id, user_id and status, instead of a free-text sentence, so logs can be filtered and aggregated by field instead of parsed with regular expressions.",
+        "A trace or correlation ID generated at the edge of a request and passed through every downstream call lets every log line and span produced by that one request be grouped together, even across multiple services.",
+        "Distributed tracing additionally records timing per span, such as how long a specific database call inside the request took, which a single aggregated log line usually cannot show.",
+        "Tracing or logging every single request gives complete visibility but costs storage and processing at scale; sampling, such as tracing 1% of requests or always tracing the slow and failed ones, keeps that cost down at the price of missing the detail on most individual requests.",
+        "A log line that carries no request or trace ID to tie it to the rest of that request's calls is far less useful during an incident, because nothing connects it to the surrounding timeline of what else happened."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening question with a clear, structured explanation that keeps authentication and authorization distinct.",
+      "objectivePersian": "به پرسش آغازین با توضیحی روشن و ساختارمند پاسخ دهید که احراز هویت و اختیاردهی را از هم جدا نگه می‌دارد.",
+      "aiOpening": "Here's one to start: a client's request carries a perfectly valid bearer token, but the call still gets rejected with a 403 when they try to refund an order. What's going on, and how do you even tell whether that's an authentication problem or an authorization problem?",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["api-authn-authz"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Keep the two concepts separate in your answer — say what each one is actually checking, not just that 'something failed.'",
+      "hintPersian": "دو مفهوم را در پاسخ خود جدا نگه دارید — بگویید هر کدام واقعاً چه چیزی را بررسی می‌کنند، نه فقط اینکه «یک چیزی خراب است»."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Design the concrete check order for a sensitive endpoint, not just name the two concepts again.",
+      "objectivePersian": "ترتیب مشخص بررسی‌ها برای یک نقطهٔ پایانی حساس را طراحی کنید، نه فقط تکرار نام دو مفهوم.",
+      "aiOpening": "Design it, concretely: a mobile app calls `POST /orders/{id}/refund`. Walk me through exactly what you check, and in what order, before that handler is allowed to run.",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["api-authn-authz"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You mentioned a scoped token limits the blast radius. Be precise — on this exact refund request, what happens if the caller's token only carries the `orders:read` scope?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["api-authn-authz"],
+      "hint": "Being asked to clarify is not being told you are wrong. Say exactly what response the caller gets and why.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. دقیقاً بگویید پاسخ دریافتی تماس‌گیرنده چیست و چرا."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — if the token already proves who the user is, why bother with scopes at all? Just check the user's role inside the handler and skip the extra layer.",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["api-authn-authz"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare tracing every request and sampling, and name the cost of the one you prefer.",
+      "objectivePersian": "ردیابی هر درخواست و نمونه‌برداری (sampling) را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one, different topic. Traffic to this API just tripled. Trace every single request, or sample — and what do you give up either way?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["api-observability"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate distinguished authentication from authorization with a concrete 401-vs-403 test, designed the concrete check order for a refund endpoint, precisely clarified what a narrowly-scoped token would do on that exact request, responded to disagreement about dropping scopes with a reason, and compared full tracing versus sampling including the cost of their own choice under tripled traffic."
+}

@@ -1,0 +1,171 @@
+{
+  "id": "payment-processing",
+  "paragraphs": [
+    { "english": "A payment processing system moves money from a customer's payment instrument to a merchant's account, records every cent correctly, and must never charge the same customer twice for the same purchase, even when networks are unreliable.", "persian": "یک سیستم پردازش پرداخت پول را از ابزار پرداخت مشتری به حساب فروشنده منتقل می‌کند، هر سنت آن را درست ثبت می‌کند، و نباید هرگز یک مشتری را دوبار برای یک خرید واحد شارژ کند، حتی وقتی شبکه‌ها غیرقابل‌اعتماد باشند." },
+    { "english": "Functionally, it must initiate a charge for an order, support full and partial refunds, support multiple payment methods such as cards and digital wallets, and handle chargebacks — where a customer's bank later reverses a settled charge after a dispute — which the ledger must also record as a reversal rather than simply deleting the original entry.", "persian": "از نظر عملکردی، باید یک شارژ برای یک سفارش آغاز کند، از بازپرداخت کامل و جزئی پشتیبانی کند، از چند روش پرداخت مثل کارت و کیف پول دیجیتال پشتیبانی کند، و برگشت‌خورد (chargeback) را مدیریت کند — جایی که بانک مشتری بعداً یک شارژ تسویه‌شده را پس از یک اعتراض برمی‌گرداند — که دفتر حساب باید آن را هم به‌عنوان یک برگشت ثبت کند، نه اینکه ورودی اصلی را صرفاً حذف کند." },
+    { "english": "It must also expose transaction status to the rest of the platform and reconcile its own records against the external processor's reports so that, at the end of each day, the two sides agree down to the last unit of currency.", "persian": "همچنین باید وضعیت تراکنش را به بقیهٔ پلتفرم نشان دهد و سوابق خودش را با گزارش‌های پردازشگر بیرونی تطبیق دهد، به‌طوری‌که در پایان هر روز، دو طرف تا آخرین واحد پول با هم همخوانی داشته باشند." },
+    { "english": "On the non-functional side, correctness dominates every other concern: losing or double-counting money is unacceptable even under partial failure, so the system favors being slow and certain over being fast and ambiguous.", "persian": "از نظر نیازمندی‌های غیرعملکردی، درستی بر هر نگرانی دیگری غالب است: گم‌شدن یا دوبار شمردن پول حتی تحت خرابیِ جزئی غیرقابل‌قبول است، پس سیستم کند و قطعی‌بودن را به سریع و مبهم‌بودن ترجیح می‌دهد." },
+    { "english": "Auditability is close behind: every change to a balance must be traceable to a specific event, because regulators, merchants, and the platform's own finance team all need to answer 'why did this balance change' months after the fact.", "persian": "قابلیت ممیزی بلافاصله پس از آن قرار دارد: هر تغییر در یک موجودی باید به یک رویداد مشخص قابل‌ردیابی باشد، چون نهادهای نظارتی، فروشندگان و تیم مالی خود پلتفرم همگی ممکن است ماه‌ها بعد بپرسند «چرا این موجودی تغییر کرد؟»" },
+    { "english": "Latency still matters at the checkout moment — a shopper is waiting — but a payment call completing in a couple of seconds is acceptable in a way that a multi-second catalog page load is not, because the user already expects payment to involve a brief pause.", "persian": "تأخیر همچنان در لحظهٔ پرداخت نهایی اهمیت دارد — خریدار منتظر است — اما تکمیل یک فراخوانی پرداخت در حدود چند ثانیه به‌گونه‌ای قابل‌قبول است که بارگذاری چندثانیه‌ایِ یک صفحهٔ کاتالوگ نیست، چون کاربر از قبل انتظار یک مکث کوتاه در پرداخت را دارد." },
+    { "english": "A rough capacity sketch: a platform processing on the order of a few million transactions a day implies an average of a few dozen attempts per second, with bursts several times higher during sales — modest numbers by web-scale standards, which is exactly why this domain spends its engineering budget on correctness and auditability rather than raw throughput.", "persian": "یک برآورد تقریبی از ظرفیت: پلتفرمی که چیزی در حدود چند میلیون تراکنش در روز پردازش می‌کند، به‌طور متوسط چیزی در حدود چند ده تلاش در ثانیه را نتیجه می‌دهد، با جهش‌هایی چندین‌برابری در زمان فروش‌های ویژه — اعدادی نسبتاً متوسط در مقیاس وب، و دقیقاً به همین دلیل این حوزه بودجهٔ مهندسی‌اش را روی درستی و قابلیت ممیزی خرج می‌کند، نه صرفاً توان عملیاتی خام." },
+    { "english": "A workable architecture centers on a payment service that orchestrates the flow, a ledger service that is the single source of truth for money movement, an integration layer that talks to an external, PCI-compliant payment processor, and a webhook listener that receives asynchronous status updates from that processor.", "persian": "یک معماری کارآمد حول یک سرویس پرداخت می‌چرخد که جریان را هماهنگ می‌کند، یک سرویس دفتر حساب که تنها منبع معتبر برای جابه‌جایی پول است، یک لایهٔ یکپارچه‌سازی که با یک پردازشگر پرداخت بیرونی و منطبق با PCI صحبت می‌کند، و یک شنوندهٔ وب‌هوک که به‌روزرسانی‌های وضعیت ناهم‌زمان از آن پردازشگر دریافت می‌کند." },
+    { "english": "The standard conceptual flow splits a charge into two steps: authorization, where the processor confirms the payment method is valid and places a hold for the amount, and capture, where the merchant later actually takes the money — often at the moment of shipment rather than at the moment of order placement — so a cancelled order never needs an actual refund, only a released authorization.", "persian": "جریان مفهومی استاندارد یک شارژ را به دو مرحله تقسیم می‌کند: تأیید اعتبار (authorization)، که در آن پردازشگر معتبر بودن روش پرداخت را تأیید می‌کند و مبلغ را به‌صورت موقت نگه می‌دارد، و برداشت (capture)، که در آن فروشنده بعداً پول را واقعاً برمی‌دارد — اغلب در لحظهٔ ارسال کالا، نه در لحظهٔ ثبت سفارش — به‌طوری‌که یک سفارش لغوشده هرگز نیاز به بازپرداخت واقعی ندارد، فقط نیاز به آزادسازی تأیید اعتبار دارد." },
+    { "english": "Idempotency is enforced the same way it is at checkout generally: the client generates a unique idempotency key for each charge attempt, the payment service stores that key together with its result, and if the same key arrives again — because a client retried after a timeout, say — the service returns the stored result instead of charging the customer a second time.", "persian": "ایدمپوتنسی به همان شکلی اعمال می‌شود که عموماً در پرداخت نهایی اعمال می‌شود: کلاینت یک کلید ایدمپوتنسی یکتا برای هر تلاش شارژ می‌سازد، سرویس پرداخت آن کلید را همراه با نتیجه‌اش ذخیره می‌کند، و اگر همان کلید دوباره برسد — مثلاً چون کلاینت پس از یک مهلت زمانی دوباره تلاش کرده — سرویس همان نتیجهٔ ذخیره‌شده را برمی‌گرداند، نه اینکه مشتری را بار دوم شارژ کند." },
+    { "english": "The data model's core is a double-entry ledger: every movement of money is recorded as a matched debit and credit between accounts — for example a customer-liability account and a processor-clearing account — so the sum across all accounts always nets to zero, and any bug that creates or destroys money shows up immediately as a ledger that no longer balances.", "persian": "هستهٔ مدل داده یک دفتر حساب دوطرفه (double-entry ledger) است: هر جابه‌جایی پول به‌صورت یک بدهکار و بستانکار جفت‌شده بین حساب‌ها ثبت می‌شود — مثلاً یک حساب بدهی مشتری و یک حساب تسویهٔ پردازشگر — به‌طوری‌که مجموع روی همهٔ حساب‌ها همیشه صفر می‌شود، و هر باگی که پول بسازد یا نابود کند بلافاصله به‌صورت دفتری که دیگر توازن ندارد نمایان می‌شود." },
+    { "english": "Each transaction also moves through a small set of states — authorized, captured, settled, refunded, failed — with every transition appended to an append-only event log, because in this domain the history of what happened matters as much as the current balance.", "persian": "هر تراکنش هم در مجموعه‌ای کوچک از حالت‌ها حرکت می‌کند — تأییدشده، برداشت‌شده، تسویه‌شده، بازپرداخت‌شده، ناموفق — و هر انتقال به یک لاگ رویدادِ فقط‌افزایشی اضافه می‌شود، چون در این حوزه تاریخچهٔ آنچه اتفاق افتاده به‌اندازهٔ موجودی فعلی اهمیت دارد." },
+    { "english": "A key API decision is that the charge endpoint never accepts raw card data: it takes an idempotency key, an opaque payment token already issued by the processor, and an amount, then returns a transaction id and status; separate capture and refund endpoints always reference that original transaction id rather than accepting a new, independent amount out of context.", "persian": "یک تصمیم کلیدی در طراحی API این است که نقطهٔ پایانی شارژ هرگز داده‌های خام کارت را نمی‌پذیرد: به‌جای آن یک کلید ایدمپوتنسی، یک توکن پرداختِ غیرقابل‌رمزگشایی که از قبل توسط پردازشگر صادر شده، و یک مبلغ می‌گیرد، سپس یک شناسهٔ تراکنش و وضعیت برمی‌گرداند؛ نقاط پایانی جداگانهٔ برداشت و بازپرداخت همیشه به همان شناسهٔ تراکنش اصلی ارجاع می‌دهند، نه اینکه مبلغی جدید و بی‌ربط به زمینه بپذیرند." },
+    { "english": "In the data flow, checkout exchanges the payment token with the processor for an authorization; on success the payment service records a pending-captured transaction; later, often triggered by shipment, the merchant calls capture, the processor actually moves the funds, and a webhook eventually confirms settlement, at which point the ledger entries are finalized.", "persian": "در جریان داده، پرداخت نهایی توکن پرداخت را با پردازشگر مبادله می‌کند تا یک تأیید اعتبار بگیرد؛ در صورت موفقیت، سرویس پرداخت یک تراکنشِ در-انتظار-برداشت ثبت می‌کند؛ بعداً، اغلب با آغاز ارسال کالا، فروشنده برداشت را فرا می‌خواند، پردازشگر واقعاً وجه را منتقل می‌کند، و یک وب‌هوک در نهایت تسویه را تأیید می‌کند، لحظه‌ای که ورودی‌های دفتر حساب نهایی می‌شوند." },
+    { "english": "Scalability comes from sharding ledger writes by account and currency, keeping a read-replica layer for reporting and analytics so heavy dashboard queries never compete with live checkout traffic, and processing webhook callbacks through an async queue that absorbs bursts without making the processor's callback wait on a slow database write.", "persian": "مقیاس‌پذیری از شاردینگِ نوشتن‌های دفتر حساب بر اساس حساب و ارز می‌آید، نگه‌داشتن یک لایهٔ کپیِ فقط‌خواندنی برای گزارش‌گیری و تحلیل تا کوئری‌های سنگین داشبورد هرگز با ترافیک زندهٔ پرداخت نهایی رقابت نکنند، و پردازش فراخوانی‌های وب‌هوک از طریق یک صف ناهم‌زمان که جهش‌ها را بدون منتظر گذاشتنِ فراخوانیِ پردازشگر پشت یک نوشتنِ کند پایگاه‌داده جذب می‌کند." },
+    { "english": "Reliability leans on a recurring reconciliation job that compares the platform's internal ledger totals against the processor's own settlement reports; a mismatch is flagged for manual review rather than being silently 'fixed' by an automated process, because an automated fix to a money discrepancy is itself a risk the business cannot take blindly.", "persian": "پایداری به یک کار تطبیقِ تکرارشونده تکیه دارد که مجموع‌های دفتر حساب داخلی پلتفرم را با گزارش‌های تسویهٔ خود پردازشگر مقایسه می‌کند؛ یک ناهمخوانی برای بازبینی دستی علامت‌گذاری می‌شود، نه اینکه به‌صورت خودکار بی‌صدا «اصلاح» شود، چون اصلاح خودکار یک ناهمخوانی مالی خودش ریسکی است که کسب‌وکار نمی‌تواند کورکورانه بپذیرد." },
+    { "english": "A specific security consideration is PCI scope reduction: because raw card data is handed directly to the processor and the platform only ever stores an opaque token, the portion of the system that must meet the strict PCI DSS card-data compliance requirements shrinks to almost nothing — a small, carefully isolated piece of code that briefly touches the card form, rather than the entire backend.", "persian": "یک ملاحظهٔ امنیتی مشخص، کاهش محدودهٔ PCI است: چون داده‌های خام کارت مستقیماً به پردازشگر داده می‌شود و پلتفرم همیشه فقط یک توکن غیرقابل‌رمزگشایی ذخیره می‌کند، بخشی از سیستم که باید الزامات سخت‌گیرانهٔ انطباق PCI DSS برای داده‌های کارت را رعایت کند، تقریباً به هیچ کاهش می‌یابد — یک تکه کد کوچک و با دقت جداشده که لحظه‌ای کوتاه با فرم کارت سروکار دارد، نه کل بک‌اند." },
+    { "english": "A real bottleneck shows up on a single, very high-volume merchant account: fully serializable ledger transactions guarantee correctness but serialize writes against that one account under heavy concurrency; a practical trade-off is to keep per-account balance updates strongly consistent — because that's where correctness is non-negotiable — while letting cross-account aggregate reporting lag slightly behind and catch up asynchronously, trading a little reporting freshness for sustained write throughput on the hot account.", "persian": "یک گلوگاه واقعی روی یک حساب فروشندهٔ با حجم بسیار بالا ظاهر می‌شود: تراکنش‌های کاملاً سریال‌پذیرِ دفتر حساب درستی را تضمین می‌کنند اما نوشتن‌ها را روی همان یک حساب تحت هم‌روندیِ سنگین سریال می‌کنند؛ یک مصالحهٔ عملی این است که به‌روزرسانیِ موجودیِ هر حساب را قویاً سازگار نگه داریم — چون آنجا درستی غیرقابل‌مذاکره است — در حالی که اجازه می‌دهیم گزارش‌دهیِ تجمیعیِ بین‌حسابی کمی عقب بیفتد و به‌صورت ناهم‌زمان خودش را برساند، و در ازای توان عملیاتیِ نوشتنِ پایدار روی حساب پرترافیک، کمی تازگیِ گزارش را بدهیم." },
+    { "english": "Consider a realistic failure: the processor actually captures the money, but the webhook confirming that capture is delayed or lost in transit. The payment service does not assume success or failure from silence alone — it actively polls the processor for the authoritative status before giving up, and a transaction still stuck in 'pending capture' after a reasonable timeout triggers an alert for manual reconciliation instead of being automatically marked either way.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: پردازشگر واقعاً پول را برمی‌دارد، اما وب‌هوکی که آن برداشت را تأیید می‌کند در مسیر تأخیر می‌افتد یا گم می‌شود. سرویس پرداخت از سکوت به‌تنهایی موفقیت یا شکست را فرض نمی‌کند — بلکه فعالانه وضعیت معتبر را از پردازشگر استعلام می‌کند پیش از آنکه دست بکشد، و تراکنشی که پس از یک مهلت معقول همچنان در «در-انتظار-برداشت» مانده، به‌جای علامت‌گذاری خودکار به هر طرف، یک هشدار برای تطبیق دستی ایجاد می‌کند." },
+    { "english": "Two follow-up questions worth exploring: how would you design the reconciliation job so it scales to millions of daily transactions without becoming a bottleneck itself, and how would this design need to change to support multi-currency transactions where capture involves a foreign-exchange conversion between authorization and settlement?", "persian": "دو سؤال تکمیلی که ارزش بررسی دارند: چگونه کار تطبیق را طراحی می‌کنید که تا میلیون‌ها تراکنش روزانه مقیاس یابد بدون اینکه خودش به یک گلوگاه تبدیل شود، و اگر قرار باشد از تراکنش‌های چندارزی پشتیبانی شود — جایی که برداشت شامل تبدیل ارز خارجی بین تأیید اعتبار و تسویه است — این طراحی چگونه باید تغییر کند؟" }
+  ],
+  "vocabulary": [
+    { "word": "authorization (payment)", "meaning": "a processor's confirmation that a payment method is valid, with funds held but not yet taken", "persian": "تأیید اعتبار" },
+    { "word": "capture", "meaning": "the step where a merchant actually takes previously authorized funds", "persian": "برداشت (مرحلهٔ دریافت واقعی وجه)" },
+    { "word": "idempotency key", "meaning": "a unique client-generated value that lets a retried request be recognized instead of causing a duplicate charge", "persian": "کلید ایدمپوتنسی" },
+    { "word": "double-entry ledger", "meaning": "a bookkeeping method where every transaction is recorded as a matched debit and credit, so all accounts always net to zero", "persian": "دفتر حساب دوطرفه" },
+    { "word": "settlement", "meaning": "the point at which money actually clears between the processor and the merchant's bank", "persian": "تسویه" },
+    { "word": "reconciliation", "meaning": "comparing two independent records of the same money movement to confirm they agree", "persian": "تطبیق حساب‌ها" },
+    { "word": "chargeback", "meaning": "a reversal of a settled charge initiated by the customer's bank after a dispute", "persian": "برگشت‌خورد" },
+    { "word": "PCI scope", "meaning": "the portion of a system that must comply with strict payment-card-data security rules", "persian": "محدودهٔ انطباق PCI" }
+  ],
+  "exercises": [
+    {
+      "id": "pay-1",
+      "objectiveId": "pay-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is identified as the single most important non-functional requirement for a payment system?",
+      "options": [
+        "Raw throughput",
+        "Correctness, even at the cost of speed",
+        "Minimizing the number of services",
+        "Supporting the most payment methods possible"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"correctness dominates every other concern ... the system favors being slow and certain over being fast and ambiguous.\"",
+      "explanationPersian": "«درستی بر هر نگرانی دیگری غالب است ... سیستم کند و قطعی‌بودن را به سریع و مبهم‌بودن ترجیح می‌دهد.»"
+    },
+    {
+      "id": "pay-2",
+      "objectiveId": "pay-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "What word does the passage use for a bank reversing a settled charge after a customer dispute?",
+      "acceptedAnswers": ["chargeback", "a chargeback"],
+      "explanation": "\"handle chargebacks — where a customer's bank later reverses a settled charge after a dispute.\"",
+      "explanationPersian": "«برگشت‌خورد (chargeback) را مدیریت کند — جایی که بانک مشتری بعداً یک شارژ تسویه‌شده را پس از یک اعتراض برمی‌گرداند.»"
+    },
+    {
+      "id": "pay-3",
+      "objectiveId": "pay-flow",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why does splitting a charge into authorization and capture mean a cancelled order never needs an actual refund?",
+      "options": [
+        "Because the processor automatically cancels all pending orders",
+        "Because the merchant hasn't actually taken the money yet, so the authorization can simply be released",
+        "Because refunds are illegal before shipment",
+        "Because capture happens before authorization"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a cancelled order never needs an actual refund, only a released authorization.\"",
+      "explanationPersian": "«یک سفارش لغوشده هرگز نیاز به بازپرداخت واقعی ندارد، فقط نیاز به آزادسازی تأیید اعتبار دارد.»"
+    },
+    {
+      "id": "pay-4",
+      "objectiveId": "pay-flow",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does a bug that creates or destroys money show up immediately in a double-entry ledger?",
+      "options": [
+        "Because the ledger is encrypted",
+        "Because every movement is a matched debit and credit, so the sum across all accounts should always net to zero",
+        "Because the processor checks the ledger every second",
+        "Because double-entry ledgers don't allow refunds"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the sum across all accounts always nets to zero, and any bug that creates or destroys money shows up immediately as a ledger that no longer balances.\"",
+      "explanationPersian": "«مجموع روی همهٔ حساب‌ها همیشه صفر می‌شود، و هر باگی که پول بسازد یا نابود کند بلافاصله به‌صورت دفتری که دیگر توازن ندارد نمایان می‌شود.»"
+    },
+    {
+      "id": "pay-5",
+      "objectiveId": "pay-security",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "Why does using a tokenizing payment processor reduce PCI scope?",
+      "options": [
+        "Because the processor is located in a different country",
+        "Because raw card data never touches the platform's own storage; only an opaque token does",
+        "Because PCI rules don't apply to online stores",
+        "Because tokens are stored unencrypted for speed"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"raw card data is handed directly to the processor and the platform only ever stores an opaque token, the portion of the system that must meet the strict PCI DSS card-data compliance requirements shrinks to almost nothing.\"",
+      "explanationPersian": "«داده‌های خام کارت مستقیماً به پردازشگر داده می‌شود و پلتفرم همیشه فقط یک توکن غیرقابل‌رمزگشایی ذخیره می‌کند، بخشی از سیستم که باید الزامات سخت‌گیرانهٔ انطباق PCI DSS را رعایت کند، تقریباً به هیچ کاهش می‌یابد.»"
+    },
+    {
+      "id": "pay-6",
+      "objectiveId": "pay-security",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Besides an idempotency key and an amount, what does the charge endpoint accept instead of raw card data?",
+      "acceptedAnswers": ["an opaque payment token", "a payment token", "opaque token", "a token issued by the processor"],
+      "explanation": "\"it takes an idempotency key, an opaque payment token already issued by the processor, and an amount.\"",
+      "explanationPersian": "«به‌جای آن یک کلید ایدمپوتنسی، یک توکن پرداختِ غیرقابل‌رمزگشایی که از قبل توسط پردازشگر صادر شده، و یک مبلغ می‌گیرد.»"
+    },
+    {
+      "id": "pay-7",
+      "objectiveId": "pay-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "When a settlement webhook is lost, why doesn't the payment service simply assume the transaction failed?",
+      "options": [
+        "It actively polls the processor for the authoritative status rather than guessing from silence",
+        "It always assumes success to avoid delays",
+        "It deletes the transaction automatically",
+        "It asks the customer to confirm by email"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"The payment service does not assume success or failure from silence alone — it actively polls the processor for the authoritative status before giving up.\"",
+      "explanationPersian": "«سرویس پرداخت از سکوت به‌تنهایی موفقیت یا شکست را فرض نمی‌کند — بلکه فعالانه وضعیت معتبر را از پردازشگر استعلام می‌کند پیش از آنکه دست بکشد.»"
+    },
+    {
+      "id": "pay-8",
+      "objectiveId": "pay-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what happens to a reconciliation mismatch between the ledger and the processor's report — is it auto-fixed or flagged?",
+      "acceptedAnswers": ["flagged for manual review", "it is flagged for manual review", "flagged, not auto-fixed"],
+      "explanation": "\"a mismatch is flagged for manual review rather than being silently 'fixed' by an automated process.\"",
+      "explanationPersian": "«یک ناهمخوانی برای بازبینی دستی علامت‌گذاری می‌شود، نه اینکه به‌صورت خودکار بی‌صدا «اصلاح» شود.»"
+    }
+  ]
+}

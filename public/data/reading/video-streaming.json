@@ -1,0 +1,190 @@
+{
+  "id": "video-streaming",
+  "title": "System Design: Video Streaming",
+  "paragraphs": [
+    { "english": "A large-scale video streaming platform has to solve two very different problems at once: ingesting and processing video that creators upload, and delivering that video smoothly to viewers on wildly different devices and network conditions anywhere in the world. The two halves of the system — the upload/processing pipeline and the delivery/playback pipeline — are usually designed almost independently, joined only by the video files and metadata that pass between them.", "persian": "یک پلتفرم استریم ویدیوی بزرگ‌مقیاس باید همزمان دو مسئلهٔ بسیار متفاوت را حل کند: دریافت و پردازش ویدیویی که سازندگان محتوا آپلود می‌کنند، و تحویل روان آن ویدیو به بینندگانی با دستگاه‌ها و شرایط شبکهٔ کاملاً متفاوت در هر نقطهٔ جهان. این دو نیمهٔ سیستم — خط لولهٔ آپلود/پردازش و خط لولهٔ تحویل/پخش — معمولاً تقریباً مستقل از هم طراحی می‌شوند و فقط با فایل‌های ویدیو و متادیتایی که بین‌شان رد و بدل می‌شود به هم وصل‌اند." },
+    { "english": "The design brief on the delivery side is the more interview-relevant half: given a video file already processed and stored, serve it to millions of concurrent viewers with a startup time of a second or two, with the player automatically adapting its quality to each viewer's current bandwidth, and without any single data center's bandwidth becoming the bottleneck for viewers on the other side of the planet.", "persian": "خلاصهٔ طراحی در سمت تحویل، نیمهٔ مرتبط‌تر با مصاحبه است: با فرض ویدیویی که از قبل پردازش و ذخیره شده، آن را به میلیون‌ها بینندهٔ همزمان با زمان شروع پخش یک یا دو ثانیه تحویل بده، به‌طوری‌که پخش‌کننده کیفیت را به‌صورت خودکار با پهنای‌باند فعلی هر بیننده تطبیق دهد، و بدون اینکه پهنای‌باند هیچ دیتاسنتر منفردی برای بینندگان آن‌سوی کرهٔ زمین به گلوگاه تبدیل شود." },
+    { "english": "Functionally, the platform must accept an uploaded video in essentially any common format and resolution, transcode it into multiple quality levels (bitrates and resolutions) and multiple delivery formats, generate a short preview or thumbnail, and expose a manifest that lists the available quality levels so a player can choose and switch between them during playback.", "persian": "از نظر تابعی، پلتفرم باید ویدیوی آپلودشده را تقریباً در هر فرمت و رزولوشن رایجی بپذیرد، آن را به چند سطح کیفیت (نرخ بیت و رزولوشن) و چند فرمت تحویل رمزگذاری دوباره (transcode) کند، یک پیش‌نمایش یا thumbnail کوتاه تولید کند، و یک manifest ارائه دهد که سطح‌های کیفیت موجود را فهرست می‌کند تا پخش‌کننده بتواند هنگام پخش بین آن‌ها انتخاب و جابه‌جا شود." },
+    { "english": "It must also support seeking to an arbitrary point in the video without re-downloading everything before it, must let the viewer resume close to where they left off, and — for live streaming specifically — must keep end-to-end glass-to-glass latency (camera to viewer screen) low enough that the experience still feels live rather than noticeably delayed.", "persian": "همچنین باید از پرش (seek) به یک نقطهٔ دلخواه در ویدیو بدون دانلود دوبارهٔ همهٔ بخش‌های پیش از آن پشتیبانی کند، باید به بیننده اجازه دهد از نزدیک همان جایی که رها کرده ادامه دهد، و — به‌طور خاص برای استریم زنده (live) — باید latency سرتاسری از دوربین تا صفحهٔ بیننده (glass-to-glass) را به‌اندازه‌ای پایین نگه دارد که تجربه هنوز زنده احساس شود، نه محسوسی با تأخیر." },
+    { "english": "Non-functionally, startup time and rebuffering ratio (the fraction of playback time spent waiting rather than playing) are the metrics viewers actually feel, and they matter more to engagement than almost anything else in the system; the platform also has to handle enormous skew in access patterns, since a tiny fraction of videos — the ones currently trending — account for a hugely disproportionate share of all views at any given moment.", "persian": "از نظر غیرتابعی، زمان شروع پخش و نسبت rebuffering (بخشی از زمان پخش که در انتظار سپری می‌شود، نه در حال پخش) معیارهایی هستند که بیننده واقعاً حس می‌کند، و بیش از تقریباً هر چیز دیگری در سیستم بر engagement اثر می‌گذارند؛ پلتفرم همچنین باید انحراف بسیار زیاد در الگوی دسترسی را مدیریت کند، چون بخش بسیار کوچکی از ویدیوها — همان‌هایی که در حال حاضر ترند هستند — در هر لحظه سهم نامتناسب بزرگی از کل بازدیدها را به خود اختصاص می‌دهند." },
+    { "english": "A rough capacity sketch for storage and bandwidth: a one-hour video transcoded into five quality levels, at roughly 0.5 to 8 Mbps depending on the level, stores on the order of a few gigabytes across all renditions combined; if that video is watched a million times at an average bitrate of 3 Mbps, the total egress is on the order of a petabyte of data transferred — which makes it obvious why serving video straight from a central origin store, rather than from edge caches close to viewers, would be both slow and enormously expensive. These numbers are illustrative order-of-magnitude figures, not a specific platform's real statistics.", "persian": "یک برآورد تقریبی از ذخیره‌سازی و پهنای‌باند: یک ویدیوی یک‌ساعته که به پنج سطح کیفیت تبدیل شده، با نرخ بیتی تقریباً بین ۰.۵ تا ۸ مگابیت بر ثانیه بسته به سطح، در کل renditionها چیزی در حد چند گیگابایت ذخیره می‌کند؛ اگر آن ویدیو یک میلیون بار با نرخ بیت متوسط ۳ مگابیت بر ثانیه دیده شود، کل ترافیک خروجی (egress) چیزی در حد یک پتابایت داده است — که به‌روشنی نشان می‌دهد چرا پخش مستقیم ویدیو از یک انبار مرکزی (origin)، به‌جای کش‌های لبه (edge) نزدیک به بیننده‌ها، هم کند و هم بسیار پرهزینه خواهد بود. این اعداد نمایشی و در حد مرتبهٔ بزرگی هستند، نه آمار واقعی یک پلتفرم خاص." },
+    { "english": "The architecture splits cleanly into an upload-and-processing pipeline and a delivery pipeline. On the processing side, an upload service receives the raw file and stores it in an object store, a transcoding service (often a fleet of workers pulling jobs from a queue) produces the multiple bitrate/resolution renditions and splits each into small segments of a few seconds, and a packaging step writes a manifest file describing every available rendition and where its segments live.", "persian": "معماری به‌روشنی به یک خط لولهٔ آپلود-و-پردازش و یک خط لولهٔ تحویل تقسیم می‌شود. در سمت پردازش، یک سرویس آپلود فایل خام را دریافت می‌کند و آن را در یک انبار شیء (object store) ذخیره می‌کند، یک سرویس transcoding (اغلب گروهی از workerها که jobها را از یک صف می‌گیرند) renditionهای متعدد با نرخ بیت/رزولوشن مختلف تولید می‌کند و هرکدام را به بخش‌های کوچک چندثانیه‌ای تقسیم می‌کند، و یک مرحلهٔ بسته‌بندی (packaging) یک فایل manifest می‌نویسد که همهٔ renditionهای موجود و محل بخش‌های آن‌ها را توصیف می‌کند." },
+    { "english": "On the delivery side, a content delivery network (CDN) of edge servers geographically close to viewers caches video segments and serves them directly, an origin store behind the CDN holds the authoritative copy of every segment for CDN cache misses, and the video player itself runs an adaptive bitrate (ABR) algorithm that continuously picks which quality level to request next based on measured download speed and buffer health.", "persian": "در سمت تحویل، یک شبکهٔ تحویل محتوا (CDN) از سرورهای لبه که از نظر جغرافیایی به بینندگان نزدیک‌اند، بخش‌های ویدیو را کش کرده و مستقیماً تحویل می‌دهد، یک انبار origin پشت CDN نسخهٔ معتبر هر بخش را برای مواقع miss خوردن کش CDN نگه می‌دارد، و خودِ پخش‌کننده یک الگوریتم نرخ‌بیت تطبیقی (ABR) اجرا می‌کند که به‌طور پیوسته بر اساس سرعت دانلود اندازه‌گیری‌شده و سلامت بافر، تصمیم می‌گیرد سطح کیفیت بعدی را از کدام رنج درخواست کند." },
+    { "english": "The data model centers on the manifest: for adaptive streaming protocols such as HLS or DASH, the manifest is a plain-text index listing each available rendition's bitrate and resolution, plus the URL pattern for fetching each short segment of that rendition; the segments themselves are the actual video data, pre-encoded once and reused by every viewer, which is what makes this whole approach cacheable in the first place.", "persian": "مدل داده حول manifest می‌چرخد: در پروتکل‌های استریم تطبیقی مثل HLS یا DASH، manifest یک فهرست متنی ساده است که نرخ بیت و رزولوشن هر rendition موجود را فهرست می‌کند، به‌همراه الگوی URL برای واکشی هر بخش کوتاه از آن rendition؛ خودِ بخش‌ها (segmentها) داده‌های واقعی ویدیو هستند که یک‌بار از پیش رمزگذاری شده‌اند و توسط هر بیننده دوباره استفاده می‌شوند، همین است که اصلاً این رویکرد را قابل‌کش کردن می‌کند." },
+    { "english": "On the API surface, the key decision is that the player — not a central server — drives playback: the player periodically requests the manifest, downloads segments ahead of the current playback position to build a buffer, and independently decides when to step up or down in quality, which keeps the server side completely stateless per viewer and lets a plain HTTP CDN serve the whole thing without any custom streaming protocol or persistent connection.", "persian": "در سطح API، تصمیم کلیدی این است که پخش‌کننده — نه یک سرور مرکزی — پخش را هدایت می‌کند: پخش‌کننده به‌طور دوره‌ای manifest را درخواست می‌کند، بخش‌ها را جلوتر از موقعیت فعلی پخش دانلود می‌کند تا یک بافر بسازد، و مستقل تصمیم می‌گیرد چه زمانی کیفیت را بالا یا پایین ببرد، که سمت سرور را به‌ازای هر بیننده کاملاً بدون‌حالت (stateless) نگه می‌دارد و اجازه می‌دهد یک CDN معمولی مبتنی بر HTTP کل کار را بدون هیچ پروتکل استریم سفارشی یا اتصال پایدار انجام دهد." },
+    { "english": "A typical playback data flow: the player fetches the manifest once at the start, picks an initial quality level (often a conservative, low one to minimize startup time), requests the first few segments, and begins playing once enough buffer has accumulated; every few seconds it re-measures throughput, re-evaluates buffer health, and requests the next segment at whatever quality level its ABR algorithm currently judges sustainable — smoothly stepping down in a busy coffee shop and stepping back up once the network improves.", "persian": "یک جریان دادهٔ پخش معمولی: پخش‌کننده در ابتدا یک‌بار manifest را واکشی می‌کند، یک سطح کیفیت اولیه را انتخاب می‌کند (اغلب یک سطح محافظه‌کارانه و پایین برای کمینه‌کردن زمان شروع)، چند بخش اول را درخواست می‌کند، و پس از جمع شدن بافر کافی پخش را شروع می‌کند؛ هر چند ثانیه یک‌بار throughput را دوباره اندازه می‌گیرد، سلامت بافر را دوباره ارزیابی می‌کند، و بخش بعدی را با هر سطح کیفیتی که الگوریتم ABR آن را فعلاً پایدار می‌داند درخواست می‌کند — به‌نرمی در یک کافی‌شاپ شلوغ کیفیت را پایین می‌آورد و وقتی شبکه بهتر می‌شود دوباره بالا می‌برد." },
+    { "english": "Scalability on the delivery side rests almost entirely on edge caching: a multi-tier CDN with points of presence spread across many cities means the vast majority of segment requests are answered by a nearby edge node and never reach the origin at all, and because video segments are immutable once produced, they are some of the easiest content on the internet to cache aggressively with a very long time-to-live, unlike data that changes on every write.", "persian": "مقیاس‌پذیری در سمت تحویل تقریباً کاملاً بر کش لبه (edge caching) استوار است: یک CDN چندلایه با نقاط حضور (point of presence) پخش‌شده در شهرهای زیاد به این معناست که اکثریت قریب‌به‌اتفاق درخواست‌های بخش توسط یک گرهٔ لبهٔ نزدیک پاسخ داده می‌شوند و اصلاً به origin نمی‌رسند، و چون بخش‌های ویدیو پس از تولید تغییرناپذیرند (immutable)، جزو ساده‌ترین محتواها در اینترنت برای کش کردن تهاجمی با یک TTL بسیار بلند هستند، برخلاف داده‌ای که در هر نوشتن تغییر می‌کند." },
+    { "english": "The transcoding pipeline scales by being embarrassingly parallel: splitting a single video into independent segments means every segment of every rendition can be encoded on a different worker at the same time, so processing a two-hour video does not need to take anywhere near two hours — a cluster of workers can turn it around in minutes — which is also exactly what lets a platform absorb a sudden spike of uploads without a growing backlog, as long as the worker pool autoscales with queue depth.", "persian": "خط لولهٔ transcoding با این ویژگی مقیاس می‌گیرد که به‌طرز شرم‌آوری موازی است (embarrassingly parallel): تقسیم یک ویدیوی واحد به بخش‌های مستقل یعنی هر بخش از هر rendition می‌تواند هم‌زمان روی یک worker متفاوت رمزگذاری شود، پس پردازش یک ویدیوی دوساعته لازم نیست چیزی نزدیک به دو ساعت طول بکشد — یک خوشه از workerها می‌تواند آن را در چند دقیقه تمام کند — همین هم دقیقاً چیزی است که به پلتفرم اجازه می‌دهد یک جهش ناگهانی در آپلودها را بدون انباشته‌شدن صف جذب کند، به شرطی که استخر workerها با عمق صف autoscale شود." },
+    { "english": "Reliability for live streaming is harder than for on-demand video, because there is no pre-processed file to fall back to: the ingest pipeline typically runs redundant encoders in parallel so that if one fails mid-broadcast, a standby can take over within a segment or two, and the CDN itself is deployed with enough redundancy that the loss of one edge region simply routes viewers to the next-nearest region rather than interrupting the stream.", "persian": "پایداری برای استریم زنده سخت‌تر از ویدیوی درخواستی (on-demand) است، چون هیچ فایل از‌پیش‌پردازش‌شده‌ای برای رجوع وجود ندارد: خط لولهٔ ingest معمولاً چند انکودر افزونه را به‌صورت موازی اجرا می‌کند تا اگر یکی در میانهٔ پخش از کار بیفتد، یک استندبای بتواند در عرض یکی‌دو بخش جایگزین شود، و خودِ CDN با افزونگی کافی مستقر می‌شود که از دست رفتن یک منطقهٔ لبه، بینندگان را صرفاً به نزدیک‌ترین منطقهٔ بعدی هدایت می‌کند، نه اینکه استریم را قطع کند." },
+    { "english": "On security, the dominant concern is content protection: because the raw video segments are just HTTP-cacheable files, platforms that license premium content typically add digital rights management (DRM) that encrypts segments and requires a player to fetch a short-lived decryption license tied to the viewer's authenticated session, and additionally use signed, time-limited URLs for segment requests so a link cannot simply be copied and replayed by someone who never authenticated.", "persian": "در زمینهٔ امنیت، نگرانی غالب حفاظت از محتوا است: چون بخش‌های خام ویدیو صرفاً فایل‌های قابل‌کش‌شدن با HTTP هستند، پلتفرم‌هایی که محتوای ممتاز را لایسنس می‌کنند معمولاً مدیریت حقوق دیجیتال (DRM) اضافه می‌کنند که بخش‌ها را رمزنگاری می‌کند و از پخش‌کننده می‌خواهد یک لایسنس رمزگشایی کوتاه‌مدت وابسته به نشست احرازشدهٔ بیننده دریافت کند، و همچنین از URLهای امضاشده و زمان‌محدود برای درخواست بخش‌ها استفاده می‌کنند تا یک لینک صرفاً نتواند کپی و توسط کسی که هرگز احراز هویت نشده، دوباره پخش شود." },
+    { "english": "The real, non-trivial bottleneck in this whole design is the transcoding cost-versus-quality trade-off: encoding every video into more renditions, at higher bitrates, with a slower and more efficient codec produces a noticeably better viewing experience and lower bandwidth cost per view, but consumes dramatically more compute per upload, and every additional rendition also multiplies the storage and CDN cache footprint for a video that might only ever be watched a handful of times.", "persian": "گلوگاه واقعی و غیربدیهی در کل این طراحی، trade-off هزینهٔ transcoding در برابر کیفیت است: رمزگذاری هر ویدیو به renditionهای بیشتر، با نرخ بیت بالاتر، با یک کدک کندتر اما کاراتر، تجربهٔ تماشای محسوساً بهتر و هزینهٔ پهنای‌باند کمتر به‌ازای هر بازدید تولید می‌کند، اما compute بسیار بیشتری به ازای هر آپلود مصرف می‌کند، و هر rendition اضافی هم ردپای ذخیره‌سازی و کش CDN را برای ویدیویی که شاید فقط چند بار دیده شود چند برابر می‌کند." },
+    { "english": "Most platforms resolve this by tiering effort to predicted popularity: a video is first encoded quickly with a fast, lower-efficiency codec into a modest set of renditions so it is watchable within minutes of upload, and only if it starts attracting real view counts does the platform spend the extra compute to re-encode it with a slower, higher-efficiency codec and a fuller ladder of renditions — accepting that most uploaded videos never justify that second, more expensive pass at all.", "persian": "بیشتر پلتفرم‌ها این مسئله را با متناسب‌کردن تلاش با محبوبیت پیش‌بینی‌شده حل می‌کنند: یک ویدیو ابتدا سریع با یک کدک سریع‌تر اما کم‌کاراتر به مجموعه‌ای متوسط از renditionها رمزگذاری می‌شود تا در عرض چند دقیقه پس از آپلود قابل‌تماشا باشد، و فقط اگر شروع به جذب بازدید واقعی کند، پلتفرم compute اضافی را خرج می‌کند تا آن را با یک کدک کندتر اما کاراتر و یک مجموعهٔ کامل‌تر از renditionها دوباره رمزگذاری کند — با پذیرفتن این‌که بیشتر ویدیوهای آپلودشده اصلاً هرگز توجیه‌کنندهٔ آن مرحلهٔ دوم و گران‌تر نیستند." },
+    { "english": "Consider a concrete failure scenario: during a major live event, the origin region hosting the live encoder loses power. Viewers already watching see their player's buffer drain over the next few seconds and switch to a fallback stream from a standby encoder in a different region, which was running the whole time as a hot spare; viewers who were mid-request for a manifest at the exact moment of failure get a brief error and their player automatically retries, usually recovering within a second or two. The visible impact is a short freeze or quality dip for some viewers, not a platform-wide outage, because no single region's failure can take down the global CDN or the standby encoding path.", "persian": "یک سناریوی خرابی مشخص را در نظر بگیرید: در طول یک رویداد زندهٔ بزرگ، منطقهٔ origin که میزبان انکودر زنده است برق را از دست می‌دهد. بینندگانی که از قبل در حال تماشا هستند می‌بینند بافر پخش‌کننده‌شان در چند ثانیهٔ بعدی خالی می‌شود و به یک استریم جایگزین از یک انکودر استندبای در منطقه‌ای دیگر سوئیچ می‌کنند، انکودری که تمام مدت به‌عنوان یک hot spare در حال اجرا بوده؛ بینندگانی که دقیقاً در لحظهٔ خرابی در حال درخواست manifest بودند یک خطای کوتاه می‌گیرند و پخش‌کننده‌شان به‌طور خودکار دوباره تلاش می‌کند و معمولاً در عرض یکی‌دو ثانیه بازیابی می‌شود. تأثیر قابل‌مشاهده یک یخ‌زدگی کوتاه یا افت کیفیت برای برخی بینندگان است، نه یک قطعی سراسری پلتفرم، چون خرابی هیچ منطقهٔ منفردی نمی‌تواند کل CDN جهانی یا مسیر انکود استندبای را از پا دربیاورد." },
+    { "english": "A few questions worth sitting with: how would you decide, for a given ABR algorithm, whether to optimize primarily for minimizing rebuffering or for maximizing average quality, given that the two goals actively conflict under a fluctuating network? If a CDN edge node in one city is suddenly serving a disproportionate share of traffic because a video unexpectedly goes viral there, what would you actually do — add capacity to that one edge, or reroute some of that traffic to neighboring edges, and what would make you choose one over the other? And for DRM specifically, what happens to a viewer's playback experience the moment the license server that issues decryption licenses becomes unreachable — is that a fail-open or fail-closed decision, and which would you pick?", "persian": "چند سؤال هست که ارزش فکر کردن دارند: برای یک الگوریتم ABR مشخص، چطور تصمیم می‌گیرید که عمدتاً برای کمینه‌کردن rebuffering بهینه کنید یا برای بیشینه‌کردن کیفیت متوسط، با توجه به اینکه این دو هدف زیر یک شبکهٔ نوسانی واقعاً با هم در تضادند؟ اگر یک گرهٔ لبهٔ CDN در یک شهر ناگهان سهم نامتناسبی از ترافیک را پاسخ می‌دهد چون ویدیویی غیرمنتظره در آنجا ویروسی شده، واقعاً چه می‌کنید — به همان یک لبه ظرفیت اضافه می‌کنید، یا بخشی از آن ترافیک را به لبه‌های همسایه هدایت می‌کنید، و چه چیزی باعث می‌شود یکی را به دیگری ترجیح دهید؟ و به‌طور خاص برای DRM، لحظه‌ای که سرور لایسنس که لایسنس‌های رمزگشایی را صادر می‌کند غیرقابل‌دسترس می‌شود، چه اتفاقی برای تجربهٔ پخش بیننده می‌افتد — این یک تصمیم fail-open است یا fail-closed، و کدام را انتخاب می‌کردید؟" }
+  ],
+  "vocabulary": [
+    { "word": "transcode", "meaning": "to convert a video file into different bitrates, resolutions, or formats for delivery", "persian": "رمزگذاری دوباره / ترنسکود" },
+    { "word": "adaptive bitrate (ABR)", "meaning": "a streaming technique where the player continuously switches quality level based on measured network conditions", "persian": "نرخ بیت تطبیقی" },
+    { "word": "manifest", "meaning": "an index file listing a video's available quality renditions and where to fetch their segments", "persian": "مانیفست" },
+    { "word": "rebuffering ratio", "meaning": "the fraction of playback time a viewer spends waiting for data rather than watching video", "persian": "نسبت توقف برای بافر" },
+    { "word": "edge caching", "meaning": "storing copies of content on servers geographically close to viewers so most requests never reach the origin", "persian": "کش لبه" },
+    { "word": "glass-to-glass latency", "meaning": "the total delay from a live event being captured by a camera to appearing on a viewer's screen", "persian": "تأخیر سرتاسری زنده" },
+    { "word": "DRM (digital rights management)", "meaning": "a system of encryption and licensing used to restrict playback of content to authorized viewers", "persian": "مدیریت حقوق دیجیتال" },
+    { "word": "embarrassingly parallel", "meaning": "describing a workload that splits into independent pieces so easily that little coordination is needed to process them simultaneously", "persian": "موازی‌پذیر به‌سادگی" }
+  ],
+  "exercises": [
+    {
+      "id": "vs-1",
+      "objectiveId": "vs-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "According to the passage, what metrics matter most to viewers' actual experience?",
+      "options": [
+        "Storage cost and codec efficiency",
+        "Startup time and rebuffering ratio",
+        "The number of CDN points of presence",
+        "The resolution of the original upload"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"startup time and rebuffering ratio ... are the metrics viewers actually feel, and they matter more to engagement than almost anything else in the system\"",
+      "explanationPersian": "«زمان شروع پخش و نسبت rebuffering ... معیارهایی هستند که بیننده واقعاً حس می‌کند، و بیش از تقریباً هر چیز دیگری در سیستم بر engagement اثر می‌گذارند»"
+    },
+    {
+      "id": "vs-2",
+      "objectiveId": "vs-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the architecture described, who or what decides when to step the video quality up or down during playback?",
+      "options": [
+        "The origin server, on every request",
+        "The CDN edge node",
+        "The player itself, via its ABR algorithm",
+        "The transcoding service, before upload finishes"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"the player — not a central server — drives playback ... and independently decides when to step up or down in quality\"",
+      "explanationPersian": "«پخش‌کننده — نه یک سرور مرکزی — پخش را هدایت می‌کند ... و مستقل تصمیم می‌گیرد چه زمانی کیفیت را بالا یا پایین ببرد»"
+    },
+    {
+      "id": "vs-3",
+      "objectiveId": "vs-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "What does the passage call the data structure that lists a video's available renditions and segment URLs?",
+      "acceptedAnswers": ["manifest", "the manifest", "a manifest"],
+      "explanation": "\"the manifest is a plain-text index listing each available rendition's bitrate and resolution, plus the URL pattern for fetching each short segment\"",
+      "explanationPersian": "«manifest یک فهرست متنی ساده است که نرخ بیت و رزولوشن هر rendition موجود را فهرست می‌کند، به‌همراه الگوی URL برای واکشی هر بخش کوتاه»"
+    },
+    {
+      "id": "vs-4",
+      "objectiveId": "vs-scale",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does the passage say video segments are especially easy to cache aggressively?",
+      "options": [
+        "Because they are small files",
+        "Because they are immutable once produced",
+        "Because the CDN compresses them further",
+        "Because players request them only once per viewer"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"because video segments are immutable once produced, they are some of the easiest content on the internet to cache aggressively with a very long time-to-live\"",
+      "explanationPersian": "«چون بخش‌های ویدیو پس از تولید تغییرناپذیرند، جزو ساده‌ترین محتواها در اینترنت برای کش کردن تهاجمی با یک TTL بسیار بلند هستند»"
+    },
+    {
+      "id": "vs-5",
+      "objectiveId": "vs-scale",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why does the transcoding pipeline not need anywhere near two hours to process a two-hour video?",
+      "options": [
+        "Because the codec automatically shortens the video",
+        "Because splitting the video into independent segments lets many workers encode different segments at the same time",
+        "Because only the first ten minutes are actually transcoded",
+        "Because live streaming skips transcoding entirely"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"splitting a single video into independent segments means every segment of every rendition can be encoded on a different worker at the same time ... a cluster of workers can turn it around in minutes\"",
+      "explanationPersian": "«تقسیم یک ویدیوی واحد به بخش‌های مستقل یعنی هر بخش از هر rendition می‌تواند هم‌زمان روی یک worker متفاوت رمزگذاری شود ... یک خوشه از workerها می‌تواند آن را در چند دقیقه تمام کند»"
+    },
+    {
+      "id": "vs-6",
+      "objectiveId": "vs-tradeoff",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is the core transcoding trade-off described in the passage?",
+      "options": [
+        "Higher-quality, more-rendition encoding improves viewing experience but costs much more compute, storage, and CDN footprint",
+        "Faster codecs always produce better quality than slower codecs",
+        "DRM and transcoding cannot be used in the same pipeline",
+        "Live streams never need to be transcoded at all"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"encoding every video into more renditions, at higher bitrates, with a slower and more efficient codec produces a noticeably better viewing experience ... but consumes dramatically more compute per upload, and every additional rendition also multiplies the storage and CDN cache footprint\"",
+      "explanationPersian": "«رمزگذاری هر ویدیو به renditionهای بیشتر، با نرخ بیت بالاتر، با یک کدک کندتر اما کاراتر، تجربهٔ تماشای محسوساً بهتری تولید می‌کند ... اما compute بسیار بیشتری مصرف می‌کند، و هر rendition اضافی هم ردپای ذخیره‌سازی و کش CDN را چند برابر می‌کند»"
+    },
+    {
+      "id": "vs-7",
+      "objectiveId": "vs-tradeoff",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, when do most platforms spend the extra compute to re-encode a video with a slower, higher-efficiency codec?",
+      "acceptedAnswers": ["only if it starts attracting real view counts", "if it gets real views", "when it becomes popular", "if the video attracts real view counts"],
+      "explanation": "\"only if it starts attracting real view counts does the platform spend the extra compute to re-encode it with a slower, higher-efficiency codec\"",
+      "explanationPersian": "«فقط اگر شروع به جذب بازدید واقعی کند، پلتفرم compute اضافی را خرج می‌کند تا آن را با یک کدک کندتر اما کاراتر دوباره رمزگذاری کند»"
+    },
+    {
+      "id": "vs-8",
+      "objectiveId": "vs-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "In the live-event failure scenario, why don't viewers experience a platform-wide outage when the origin region loses power?",
+      "options": [
+        "Because the CDN caches the entire live event in advance",
+        "Because no single region's failure can take down the global CDN or the standby encoding path",
+        "Because live streaming does not depend on any encoder",
+        "Because viewers are automatically switched to recorded video"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"no single region's failure can take down the global CDN or the standby encoding path\"",
+      "explanationPersian": "«خرابی هیچ منطقهٔ منفردی نمی‌تواند کل CDN جهانی یا مسیر انکود استندبای را از پا دربیاورد»"
+    },
+    {
+      "id": "vs-9",
+      "objectiveId": "vs-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what kind of encoder is kept running the whole time during a live broadcast, ready to take over if the primary fails?",
+      "acceptedAnswers": ["a hot spare", "hot spare", "standby encoder", "a standby encoder"],
+      "explanation": "\"viewers ... switch to a fallback stream from a standby encoder in a different region, which was running the whole time as a hot spare\"",
+      "explanationPersian": "«بینندگان ... به یک استریم جایگزین از یک انکودر استندبای در منطقه‌ای دیگر سوئیچ می‌کنند، انکودری که تمام مدت به‌عنوان یک hot spare در حال اجرا بوده»"
+    }
+  ]
+}

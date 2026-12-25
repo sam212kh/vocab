@@ -1,0 +1,276 @@
+{
+  "id": "algo-binary-trees",
+  "track": "technical",
+  "title": "Binary Trees",
+  "titlePersian": "درخت‌های دودویی",
+  "objectives": [
+    {
+      "id": "bt-structure",
+      "text": "Describe the structure of a binary tree and how its height affects performance.",
+      "textPersian": "ساختار یک درخت دودویی و تأثیر ارتفاع آن بر کارایی را توصیف کنید."
+    },
+    {
+      "id": "bt-traversal",
+      "text": "Explain and compare the common traversal orders of a binary tree.",
+      "textPersian": "ترتیب‌های رایج پیمایش یک درخت دودویی را توضیح دهید و مقایسه کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "binary-tree-basics",
+      "term": "binary tree",
+      "termPersian": "درخت دودویی",
+      "facts": [
+        "A binary tree is a hierarchical data structure where every node has at most two children, usually called left and right.",
+        "The height of a tree is the number of edges on the longest path from the root to a leaf; a single-node tree has height 0.",
+        "A full binary tree is one where every node has either zero or exactly two children, never exactly one.",
+        "A perfect binary tree of height h has exactly 2^(h+1) - 1 nodes, and all leaves sit at the same depth.",
+        "A complete binary tree fills every level except possibly the last, and the last level fills from left to right.",
+        "Visiting every node of a tree with n nodes takes O(n) time, no matter which traversal order is used."
+      ]
+    },
+    {
+      "id": "tree-traversal",
+      "term": "tree traversal",
+      "termPersian": "پیمایش درخت",
+      "facts": [
+        "In-order traversal visits the left subtree, then the current node, then the right subtree.",
+        "Pre-order traversal visits the current node first, then the left subtree, then the right subtree.",
+        "Post-order traversal visits the left subtree, then the right subtree, and visits the current node last.",
+        "Level-order traversal visits nodes breadth-first, level by level, and is usually implemented with a queue rather than recursion.",
+        "A recursive traversal uses O(h) stack space, where h is the height of the tree, because each recursive call adds one frame.",
+        "In a binary search tree specifically, in-order traversal yields the node values in ascending sorted order."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "bt1",
+      "english": "it has at most two children",
+      "context": "Describe the structural rule of a binary tree node.",
+      "contextPersian": "توصیف قاعدهٔ ساختاری یک گره در درخت دودویی.",
+      "meaningSource": "authored",
+      "meanings": ["هر گره حداکثر دو فرزند دارد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In a binary tree, it has at most two children, called left and right.",
+          "persian": "در یک درخت دودویی، هر گره حداکثر دو فرزند دارد که چپ و راست نامیده می‌شوند."
+        }
+      ],
+      "conceptIds": ["binary-tree-basics"]
+    },
+    {
+      "id": "bt2",
+      "english": "the base case is when the node is null",
+      "context": "State the stopping condition of a recursive tree function.",
+      "contextPersian": "بیان شرط توقف یک تابع بازگشتی روی درخت.",
+      "meaningSource": "authored",
+      "meanings": ["حالت پایه زمانی است که گره تهی (null) باشد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In the recursive function, the base case is when the node is null, so we return immediately.",
+          "persian": "در تابع بازگشتی، حالت پایه زمانی است که گره تهی باشد، پس بلافاصله بازمی‌گردیم."
+        }
+      ],
+      "conceptIds": ["binary-tree-basics"]
+    },
+    {
+      "id": "bt3",
+      "english": "that's an in-order traversal",
+      "context": "Name the traversal order you just described.",
+      "contextPersian": "نام‌گذاری ترتیب پیمایشی که توضیح داده شد.",
+      "meaningSource": "authored",
+      "meanings": ["آن یک پیمایش این‌-ترتیب (in-order) است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Left, node, right — that's an in-order traversal.",
+          "persian": "چپ، گره، راست — آن یک پیمایش این‌-ترتیب است."
+        }
+      ],
+      "conceptIds": ["tree-traversal"]
+    },
+    {
+      "id": "bt4",
+      "english": "we recurse on the left subtree first",
+      "context": "Explain the order of recursive calls in a traversal.",
+      "contextPersian": "توضیح ترتیب فراخوانی‌های بازگشتی در یک پیمایش.",
+      "meaningSource": "authored",
+      "meanings": ["ابتدا روی زیردرخت چپ بازگشت می‌زنیم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In pre-order, we recurse on the left subtree first, then the right.",
+          "persian": "در پیش‌ترتیب، ابتدا روی زیردرخت چپ بازگشت می‌زنیم، سپس راست."
+        }
+      ],
+      "conceptIds": ["tree-traversal"]
+    },
+    {
+      "id": "bt5",
+      "english": "in the worst case, the tree is skewed",
+      "context": "Warn that an unbalanced tree degrades performance.",
+      "contextPersian": "هشدار دادن که درخت نامتعادل کارایی را کاهش می‌دهد.",
+      "meaningSource": "authored",
+      "meanings": ["در بدترین حالت، درخت کج (skewed) است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In the worst case, the tree is skewed into a chain, and the height becomes O(n).",
+          "persian": "در بدترین حالت، درخت کج می‌شود و به یک زنجیره تبدیل می‌شود و ارتفاع آن O(n) می‌شود."
+        }
+      ],
+      "conceptIds": ["binary-tree-basics"]
+    },
+    {
+      "id": "bt6",
+      "english": "that takes O(h) stack space",
+      "context": "State the space cost of a recursive traversal.",
+      "contextPersian": "بیان هزینهٔ فضایی یک پیمایش بازگشتی.",
+      "meaningSource": "authored",
+      "meanings": ["آن O(h) فضای پشته لازم دارد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "A recursive traversal takes O(h) stack space, where h is the tree's height.",
+          "persian": "یک پیمایش بازگشتی به‌اندازهٔ O(h) فضای پشته نیاز دارد، که h ارتفاع درخت است."
+        }
+      ],
+      "conceptIds": ["tree-traversal"]
+    },
+    {
+      "id": "bt7",
+      "english": "we visit each node exactly once",
+      "context": "State the cost of a full traversal.",
+      "contextPersian": "بیان هزینهٔ یک پیمایش کامل.",
+      "meaningSource": "authored",
+      "meanings": ["هر گره را دقیقاً یک‌بار بازدید می‌کنیم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Any traversal visits each node exactly once, so it's O(n) overall.",
+          "persian": "هر پیمایشی هر گره را دقیقاً یک‌بار بازدید می‌کند، پس در کل O(n) است."
+        }
+      ],
+      "conceptIds": ["binary-tree-basics"]
+    },
+    {
+      "id": "bt8",
+      "english": "level by level, using a queue",
+      "context": "Describe how breadth-first traversal is implemented.",
+      "contextPersian": "توصیف نحوهٔ پیاده‌سازی پیمایش سطحی.",
+      "meaningSource": "authored",
+      "meanings": ["سطح به سطح، با استفاده از صف"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Level-order traversal goes level by level, using a queue instead of recursion.",
+          "persian": "پیمایش سطحی سطح به سطح پیش می‌رود و به‌جای بازگشت از صف استفاده می‌کند."
+        }
+      ],
+      "conceptIds": ["tree-traversal"]
+    }
+  ],
+  "check": [
+    {
+      "id": "bt-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which traversal visits the current node before either of its children?",
+      "options": ["Pre-order", "In-order", "Post-order", "Level-order"],
+      "correctIndex": 0,
+      "targets": ["we recurse on the left subtree first"],
+      "objectiveId": "bt-traversal",
+      "explanation": "Pre-order visits the node first, then the left subtree, then the right subtree — the node comes first.",
+      "explanationPersian": "در پیش‌ترتیب ابتدا گره، سپس زیردرخت چپ و سپس زیردرخت راست بازدید می‌شود."
+    },
+    {
+      "id": "bt-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What is the worst-case height of a binary tree with n nodes, with no balancing guarantee?",
+      "options": [
+        "O(log n), because trees are always balanced",
+        "O(n), because the tree can degrade into a single skewed chain",
+        "O(1), height does not depend on n",
+        "O(n^2), because of nested traversals"
+      ],
+      "correctIndex": 1,
+      "targets": ["in the worst case, the tree is skewed"],
+      "objectiveId": "bt-structure",
+      "explanation": "Without a balancing guarantee, a binary tree can become a skewed chain (each node with only one child), giving height O(n).",
+      "explanationPersian": "بدون تضمین تعادل، درخت می‌تواند به یک زنجیرهٔ کج تبدیل شود (هر گره فقط یک فرزند)، که ارتفاع آن O(n) می‌شود."
+    },
+    {
+      "id": "bt-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A tree where every level is full except possibly the last, filled left to right, is called a ",
+      "after": " binary tree.",
+      "acceptedAnswers": ["complete"],
+      "targets": ["it has at most two children"],
+      "objectiveId": "bt-structure",
+      "explanation": "A complete binary tree fills every level except possibly the last, which fills from left to right.",
+      "explanationPersian": "درخت کامل تمام سطوح را پر می‌کند جز احتمالاً آخرین سطح، که از چپ به راست پر می‌شود."
+    },
+    {
+      "id": "bt-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A recursive traversal uses O(h) ",
+      "after": " space, where h is the tree's height.",
+      "acceptedAnswers": ["stack"],
+      "targets": ["that takes O(h) stack space"],
+      "objectiveId": "bt-traversal",
+      "explanation": "Each recursive call adds a frame to the call stack, so stack usage grows with the height of the recursion.",
+      "explanationPersian": "هر فراخوانی بازگشتی یک قاب به پشتهٔ فراخوانی اضافه می‌کند، پس مصرف پشته با ارتفاع بازگشت رشد می‌کند."
+    },
+    {
+      "id": "bt-c5",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why does level-order traversal typically use a queue instead of recursion?",
+      "options": [
+        "Because queues are faster at insertion than arrays",
+        "Because it needs first-in-first-out order to visit nodes level by level",
+        "Because recursion cannot access child nodes",
+        "Because arrays are not allowed in traversal"
+      ],
+      "correctIndex": 1,
+      "targets": ["level by level, using a queue"],
+      "objectiveId": "bt-traversal",
+      "explanation": "Visiting level by level requires processing nodes in the order they were discovered, which is exactly what a FIFO queue gives you.",
+      "explanationPersian": "بازدید سطح به سطح نیازمند پردازش گره‌ها به ترتیب کشف شدن آن‌هاست، که دقیقاً همان چیزی است که یک صف FIFO فراهم می‌کند."
+    }
+  ],
+  "produce": [
+    {
+      "id": "bt-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain the difference between in-order, pre-order, and post-order traversal, and give one practical use for each.",
+      "promptPersian": "با زبان خودتان تفاوت پیمایش این‌-ترتیب، پیش‌ترتیب و پس‌ترتیب را توضیح دهید و برای هرکدام یک کاربرد عملی بیان کنید.",
+      "conceptIds": ["tree-traversal"],
+      "targetExpressions": ["that's an in-order traversal", "we recurse on the left subtree first"]
+    },
+    {
+      "id": "bt-p2",
+      "kind": "explain",
+      "prompt": "Explain why a binary tree's height can range from O(log n) to O(n), and why this matters for the time complexity of tree operations.",
+      "promptPersian": "توضیح دهید چرا ارتفاع یک درخت دودویی می‌تواند از O(log n) تا O(n) متغیر باشد و این موضوع چرا برای پیچیدگی زمانی عملیات درخت اهمیت دارد.",
+      "conceptIds": ["binary-tree-basics"],
+      "targetExpressions": ["in the worst case, the tree is skewed", "that takes O(h) stack space"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "bt-a1",
+      "kind": "role-play",
+      "prompt": "A teammate's code recursively processes a very deep, unbalanced binary tree and crashes with a stack overflow on large input. Explain to them why this happens and suggest at least one fix.",
+      "promptPersian": "کد یک هم‌تیمی به‌صورت بازگشتی یک درخت دودویی بسیار عمیق و نامتعادل را پردازش می‌کند و روی ورودی بزرگ با سرریز پشته کرش می‌کند. برای او توضیح دهید چرا این اتفاق می‌افتد و دست‌کم یک راه‌حل پیشنهاد دهید.",
+      "conceptIds": ["binary-tree-basics", "tree-traversal"],
+      "targetExpressions": ["in the worst case, the tree is skewed", "that takes O(h) stack space"]
+    }
+  ]
+}

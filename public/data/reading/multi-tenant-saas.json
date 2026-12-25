@@ -1,0 +1,167 @@
+{
+  "id": "multi-tenant-saas",
+  "paragraphs": [
+    { "english": "A multi-tenant SaaS platform serves many independent customer organizations — tenants — from one shared codebase and one shared piece of infrastructure, and the entire business model depends on one tenant never being able to see, affect, or slow down another tenant, even though they are, under the hood, neighbors.", "persian": "یک پلتفرم SaaS چندمستأجری به سازمان‌های مشتریِ مستقل زیادی — مستأجرها (tenants) — از یک پایگاه کد مشترک و یک زیرساخت مشترک خدمات می‌دهد، و کل مدل کسب‌وکار به این وابسته است که یک مستأجر هرگز نتواند مستأجر دیگری را ببیند، تحت‌تأثیر قرار دهد یا کند کند، هرچند که زیرِ پوسته، همسایهٔ یکدیگرند." },
+    { "english": "Functionally, the platform must onboard a new tenant — provisioning whatever data and configuration that tenant needs — support per-tenant customization such as feature flags and branding, and meter each tenant's usage accurately enough to bill them correctly.", "persian": "از نظر عملکردی، پلتفرم باید یک مستأجر جدید را راه‌اندازی کند — یعنی هر داده و پیکربندیِ موردنیاز آن مستأجر را فراهم کند — از سفارشی‌سازیِ به‌ازای هر مستأجر مثل پرچم‌های ویژگی و برندسازی پشتیبانی کند، و مصرف هر مستأجر را به‌اندازهٔ کافی دقیق اندازه بگیرد تا بتواند درست از او صورتحساب بگیرد." },
+    { "english": "It must also let each tenant store and retrieve its own data scoped correctly, so a support agent for Tenant A can never accidentally — or maliciously — pull up a record belonging to Tenant B.", "persian": "همچنین باید به هر مستأجر اجازه دهد داده‌های خودش را به‌درستی محدوده‌بندی‌شده ذخیره و بازیابی کند، به‌طوری‌که یک کارشناس پشتیبانیِ مستأجر A هرگز نتواند — چه تصادفی، چه عمدی — رکوردی متعلق به مستأجر B را بالا بکشد." },
+    { "english": "On the non-functional side, tenant isolation is the headline requirement, and it has two faces: data isolation, meaning one tenant's data must be unreadable to another, and performance isolation, meaning one tenant's heavy usage — a so-called noisy neighbor — must not degrade response times for everyone else sharing the same infrastructure.", "persian": "از نظر نیازمندی‌های غیرعملکردی، جداسازی مستأجر (tenant isolation) مهم‌ترین نیازمندی است، و دو چهره دارد: جداسازی داده، یعنی داده‌های یک مستأجر باید برای مستأجر دیگر غیرقابل‌خواندن باشد، و جداسازی عملکرد، یعنی مصرف سنگین یک مستأجر — که گاهی همسایهٔ پرسروصدا (noisy neighbor) نامیده می‌شود — نباید زمان پاسخ را برای بقیه‌ای که همان زیرساخت را به اشتراک می‌گذارند، خراب کند." },
+    { "english": "Economics matters too, in a way that is specific to this domain: most tenants are small, so the platform must be cheap to run per tenant on average, which pushes the design toward sharing infrastructure rather than giving every tenant a fully dedicated copy of everything.", "persian": "اقتصاد هم اهمیت دارد، به شکلی که مخصوص این حوزه است: اکثر مستأجرها کوچک‌اند، پس پلتفرم باید به‌طور متوسط اجرای ارزانی به‌ازای هر مستأجر داشته باشد، که طراحی را به‌سمت اشتراک‌گذاری زیرساخت سوق می‌دهد، نه دادن یک کپیِ کاملاً اختصاصی از همه‌چیز به هر مستأجر." },
+    { "english": "A rough capacity sketch: a platform with tenant counts on the order of tens of thousands, where sizes vary enormously — most tenants have a handful of users, while a few have thousands — is a realistic illustrative shape; the skew itself, not just the total count, is what drives most of the architectural decisions described below.", "persian": "یک برآورد تقریبی از ظرفیت: پلتفرمی با تعداد مستأجر در حدود چند ده هزار، که اندازه‌ها در آن به‌شدت متفاوت‌اند — اکثر مستأجرها چند کاربر دارند، در حالی که تعدادی کم هزاران کاربر دارند — یک شکل نمایشی و واقع‌گرایانه است؛ همین نامتعادلی، نه فقط تعداد کل، چیزی است که بیشتر تصمیم‌های معماریِ زیر را هدایت می‌کند." },
+    { "english": "There are three well-established isolation strategies to choose from: a silo model, where each tenant gets fully dedicated infrastructure, giving the strongest isolation but the worst economics for small tenants; a pooled model, where all tenants share the same database tables and the same compute, which is by far the cheapest and most scalable but relies entirely on careful application logic to keep tenants apart; and a bridge model, a middle ground where compute is shared but each tenant gets its own schema or database within that shared cluster.", "persian": "سه راهبرد جاافتادهٔ جداسازی برای انتخاب وجود دارد: مدل سیلو (silo)، که در آن هر مستأجر زیرساخت کاملاً اختصاصی می‌گیرد، که قوی‌ترین جداسازی را می‌دهد اما بدترین اقتصاد را برای مستأجرهای کوچک دارد؛ مدل استخری (pooled)، که در آن همهٔ مستأجرها همان جدول‌های پایگاه‌داده و همان محاسبات را به اشتراک می‌گذارند، که تا حد زیادی ارزان‌ترین و مقیاس‌پذیرترین است اما کاملاً به منطق برنامهٔ دقیق برای جداکردن مستأجرها وابسته است؛ و مدل پل (bridge)، یک میانهٔ راه که در آن محاسبات مشترک است اما هر مستأجر طرحواره یا پایگاه‌دادهٔ خودش را درون همان خوشهٔ مشترک می‌گیرد." },
+    { "english": "This platform proposes the pooled model as the default for most tenants, with the option to migrate a tenant into its own silo once it grows large enough to justify the cost — so the architecture must support both models at once, not just the cheap one.", "persian": "این پلتفرم مدل استخری را به‌عنوان پیش‌فرض برای اکثر مستأجرها پیشنهاد می‌کند، همراه با این گزینه که یک مستأجر وقتی به‌اندازهٔ کافی بزرگ شد که هزینه را توجیه کند، به سیلوی اختصاصیِ خودش منتقل شود — پس معماری باید از هر دو مدل هم‌زمان پشتیبانی کند، نه فقط مدل ارزان." },
+    { "english": "The data model gives every table a tenant_id column, and a central tenant registry — the control plane — holds each tenant's plan, feature flags, and current isolation tier (pooled or siloed); crucially, tenant scoping is never left to application code alone: the database itself enforces a row-level security policy that filters every query by tenant_id, so a single missing WHERE clause in application code cannot leak another tenant's rows.", "persian": "مدل داده به هر جدول یک ستون tenant_id می‌دهد، و یک رجیستریِ مرکزی مستأجر — یعنی سطح کنترل (control plane) — طرح، پرچم‌های ویژگی و لایهٔ جداسازیِ فعلیِ (استخری یا سیلو) هر مستأجر را نگه می‌دارد؛ نکتهٔ کلیدی این است که محدوده‌بندیِ مستأجر هرگز تنها به کد برنامه سپرده نمی‌شود: خودِ پایگاه‌داده یک سیاست امنیت در سطح ردیف اعمال می‌کند که هر پرسمان را بر اساس tenant_id فیلتر می‌کند، پس یک بند WHERE فراموش‌شدهٔ واحد در کد برنامه نمی‌تواند ردیف‌های مستأجر دیگری را افشا کند." },
+    { "english": "A key API decision is that the tenant id is never trusted from a client-supplied parameter alone: a request authenticates at the gateway, the gateway resolves a tenant context from the credential itself — such as a claim embedded in a signed token — and that resolved tenant id, not anything the client typed into a URL or body, is what every downstream query is scoped by.", "persian": "یک تصمیم کلیدی در طراحی API این است که شناسهٔ مستأجر هرگز تنها از یک پارامترِ ارسالیِ کلاینت اعتماد نمی‌شود: یک درخواست در دروازه احراز هویت می‌شود، دروازه یک زمینهٔ مستأجر را از خودِ اعتبارنامه حل می‌کند — مثلاً یک ادعا (claim) جاسازی‌شده در یک توکن امضاشده — و همان شناسهٔ مستأجرِ حل‌شده است، نه هر چیزی که کلاینت در یک URL یا بدنه تایپ کرده، که هر پرسمان پایین‌دستی بر اساس آن محدوده‌بندی می‌شود." },
+    { "english": "In the data flow, a request arrives at the gateway, is authenticated, has its tenant context resolved and attached to the request, is routed to the application layer which includes tenant_id in every query it issues, and finally passes through the database's own row-level security check as a last line of defense before any row is returned.", "persian": "در جریان داده، یک درخواست به دروازه می‌رسد، احراز هویت می‌شود، زمینهٔ مستأجرش حل و به درخواست پیوست می‌شود، به لایهٔ برنامه هدایت می‌شود که tenant_id را در هر پرسمانی که صادر می‌کند می‌گنجاند، و در نهایت از بررسیِ امنیتِ سطحِ ردیفِ خودِ پایگاه‌داده به‌عنوان آخرین خط دفاع، پیش از بازگرداندن هر ردیف، عبور می‌کند." },
+    { "english": "Scalability in the pooled model is attractive precisely because onboarding a new small tenant requires no new infrastructure, just a handful of new rows across existing tables; as the tenant count grows, the shared database itself is sharded by a hash of tenant id, spreading load across many machines while keeping any single tenant's data together on one shard for simple backup and querying.", "persian": "مقیاس‌پذیری در مدل استخری دقیقاً به این دلیل جذاب است که راه‌اندازی یک مستأجر کوچک جدید به هیچ زیرساخت جدیدی نیاز ندارد، فقط چند ردیف جدید در جدول‌های موجود؛ با رشد تعداد مستأجر، خودِ پایگاه‌دادهٔ مشترک بر اساس هش شناسهٔ مستأجر شارد می‌شود، و بار را روی ماشین‌های زیادی پخش می‌کند، در حالی که داده‌های هر مستأجر را برای پشتیبان‌گیری و پرسمان‌گیری ساده، روی یک شارد واحد کنار هم نگه می‌دارد." },
+    { "english": "Reliability requires actively mitigating the noisy-neighbor problem: per-tenant rate limits and resource quotas on shared compute mean one tenant's traffic burst can be throttled back without touching anyone else's request capacity, and a tenant's backup or restore operation must be isolable, so recovering one tenant's data never means restoring — and potentially overwriting — every other tenant sharing that shard.", "persian": "پایداری نیازمند مقابلهٔ فعال با مشکل همسایهٔ پرسروصدا است: محدودیت نرخ و سهمیهٔ منابع به‌ازای هر مستأجر روی محاسبات مشترک یعنی جهش ترافیک یک مستأجر می‌تواند بدون لمس ظرفیت درخواست هر کس دیگری محدود شود، و عملیات پشتیبان‌گیری یا بازیابیِ یک مستأجر باید قابل‌جداسازی باشد، پس بازیابی دادهٔ یک مستأجر هرگز به‌معنای بازیابی — و احتمالاً رونویسیِ — همهٔ مستأجرهای دیگری که آن شارد را به اشتراک می‌گذارند نیست." },
+    { "english": "The specific security consideration that defines this whole architecture is that a bug forgetting to filter a query by tenant_id is the single most dangerous class of bug the platform can ship, because it can leak one company's confidential data directly to a competing company rather than merely crashing a page; the mitigation is defense in depth — application-level scoping plus database-level row-security plus, for the largest tenants, separate encryption keys — combined with an automated test suite that actively tries cross-tenant access on every change and must fail every single time.", "persian": "ملاحظهٔ امنیتیِ مشخصی که کل این معماری را تعریف می‌کند این است که باگی که فراموش می‌کند یک پرسمان را بر اساس tenant_id فیلتر کند، خطرناک‌ترین دستهٔ باگی است که پلتفرم می‌تواند منتشر کند، چون می‌تواند دادهٔ محرمانهٔ یک شرکت را مستقیماً به یک شرکت رقیب افشا کند، نه اینکه فقط یک صفحه را خراب کند؛ راه کاهش این ریسک، دفاع در عمق است — محدوده‌بندی در سطح برنامه به‌علاوهٔ امنیت ردیفی در سطح پایگاه‌داده به‌علاوه، برای بزرگ‌ترین مستأجرها، کلیدهای رمزنگاری جداگانه — همراه با یک مجموعه تستِ خودکار که در هر تغییر فعالانه تلاش می‌کند دسترسی بین‌مستأجری را امتحان کند و باید هر بار شکست بخورد." },
+    { "english": "A real bottleneck appears when one pooled tenant grows far beyond its neighbors: its traffic and data volume start to dominate the shared shard it lives on, degrading performance for every smaller tenant on that same shard; the practical trade-off is to migrate that one oversized tenant into its own dedicated silo, accepting the operational cost of running two isolation models side by side in exchange for protecting the many small tenants left in the pool.", "persian": "یک گلوگاه واقعی وقتی ظاهر می‌شود که یک مستأجرِ استخری بسیار بیشتر از همسایه‌هایش رشد کند: ترافیک و حجم دادهٔ او شروع می‌کند بر شارد مشترکی که روی آن زندگی می‌کند غالب شود، و عملکرد را برای هر مستأجر کوچک‌تر روی همان شارد خراب می‌کند؛ مصالحهٔ عملی این است که همان یک مستأجرِ بیش‌ازحدبزرگ را به سیلوی اختصاصیِ خودش منتقل کنیم، و در ازای محافظت از مستأجرهای کوچک باقی‌مانده در استخر، هزینهٔ عملیاتیِ اجرای دو مدل جداسازی کنار هم را بپذیریم." },
+    { "english": "Consider a realistic failure: the shared database node backing one pooled shard goes down, taking every tenant on that shard offline at once — a much larger 'blast radius' than a single-tenant outage would be. Traffic fails over to a replica of that same shard, and because every row still carries its tenant_id, the post-incident audit can precisely list which tenants were affected and for how long, rather than guessing; a tenant that had already been migrated to its own silo is, by design, untouched by this entire incident.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: گره پایگاه‌دادهٔ مشترکی که پشت یک شارد استخری است از کار می‌افتد، و هر مستأجر روی آن شارد را هم‌زمان آفلاین می‌کند — «شعاع انفجار» بسیار بزرگ‌تری نسبت به قطعیِ یک مستأجر تنها. ترافیک به یک کپیِ همان شارد سوییچ می‌کند، و چون هر ردیف همچنان tenant_id خودش را دارد، ممیزیِ پس از حادثه می‌تواند دقیقاً فهرست کند کدام مستأجرها و برای چه مدتی تحت‌تأثیر بودند، نه اینکه حدس بزند؛ مستأجری که از قبل به سیلوی اختصاصیِ خودش منتقل شده بود، طبق طراحی، از کل این حادثه دست‌نخورده می‌ماند." },
+    { "english": "Two follow-up questions worth exploring: what usage signals, measured from the control plane alone, would tell you a pooled tenant has grown large enough to justify migrating it into a silo, and how would you design the automated cross-tenant test suite so that it keeps testing new endpoints as the product grows, instead of only covering the endpoints that existed when the suite was first written?", "persian": "دو سؤال تکمیلی که ارزش بررسی دارند: چه سیگنال‌های مصرفی، که فقط از سطح کنترل اندازه‌گیری می‌شوند، به شما می‌گویند یک مستأجرِ استخری به‌اندازهٔ کافی بزرگ شده که انتقال به سیلو را توجیه کند، و چگونه مجموعه تستِ خودکارِ بین‌مستأجری را طوری طراحی می‌کنید که با رشد محصول، نقاط پایانیِ جدید را هم بیازماید، نه اینکه فقط نقاط پایانیِ موجود در زمان نوشتن اولیهٔ آن مجموعه را پوشش دهد؟" }
+  ],
+  "vocabulary": [
+    { "word": "tenant isolation", "meaning": "guaranteeing one customer organization's data and performance can't be seen or affected by another's", "persian": "جداسازی مستأجر" },
+    { "word": "noisy neighbor", "meaning": "a tenant whose heavy resource usage degrades performance for other tenants sharing the same infrastructure", "persian": "همسایهٔ پرسروصدا" },
+    { "word": "silo model", "meaning": "a tenant-isolation strategy giving each tenant fully dedicated infrastructure", "persian": "مدل سیلو" },
+    { "word": "pooled model", "meaning": "a tenant-isolation strategy where tenants share the same database tables and compute, distinguished by a tenant id column", "persian": "مدل استخری" },
+    { "word": "row-level security", "meaning": "a database-enforced policy that filters query results by a key such as tenant id, regardless of application code", "persian": "امنیت در سطح ردیف" },
+    { "word": "control plane", "meaning": "the central system that manages tenant metadata, configuration, and routing decisions, as opposed to serving tenant traffic directly", "persian": "سطح کنترل" },
+    { "word": "defense in depth", "meaning": "layering multiple independent security controls so a single failure doesn't cause a full breach", "persian": "دفاع در عمق" },
+    { "word": "blast radius", "meaning": "the scope of impact a single failure or incident can have across tenants or systems", "persian": "شعاع انفجار" }
+  ],
+  "exercises": [
+    {
+      "id": "saas-1",
+      "objectiveId": "saas-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What does the entire multi-tenant SaaS business model depend on, according to the passage?",
+      "options": [
+        "Every tenant having identical configuration",
+        "One tenant never being able to see, affect, or slow down another tenant",
+        "All tenants sharing the exact same branding",
+        "Tenants never growing in size"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the entire business model depends on one tenant never being able to see, affect, or slow down another tenant.\"",
+      "explanationPersian": "«کل مدل کسب‌وکار به این وابسته است که یک مستأجر هرگز نتواند مستأجر دیگری را ببیند، تحت‌تأثیر قرار دهد یا کند کند.»"
+    },
+    {
+      "id": "saas-2",
+      "objectiveId": "saas-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "The passage gives two faces of tenant isolation: data isolation and what other kind?",
+      "acceptedAnswers": ["performance isolation", "performance"],
+      "explanation": "\"it has two faces: data isolation ... and performance isolation, meaning one tenant's heavy usage ... must not degrade response times for everyone else.\"",
+      "explanationPersian": "«دو چهره دارد: جداسازی داده ... و جداسازی عملکرد، یعنی مصرف سنگین یک مستأجر ... نباید زمان پاسخ را برای بقیه خراب کند.»"
+    },
+    {
+      "id": "saas-3",
+      "objectiveId": "saas-isolation",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Which isolation strategy gives the strongest isolation but the worst economics for small tenants?",
+      "options": ["The pooled model", "The bridge model", "The silo model", "The control-plane model"],
+      "correctIndex": 2,
+      "explanation": "\"a silo model, where each tenant gets fully dedicated infrastructure, giving the strongest isolation but the worst economics for small tenants.\"",
+      "explanationPersian": "«مدل سیلو (silo)، که در آن هر مستأجر زیرساخت کاملاً اختصاصی می‌گیرد، که قوی‌ترین جداسازی را می‌دهد اما بدترین اقتصاد را برای مستأجرهای کوچک دارد.»"
+    },
+    {
+      "id": "saas-4",
+      "objectiveId": "saas-isolation",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 5,
+      "comprehensionKind": "inference",
+      "prompt": "Why does the database enforce row-level security instead of relying only on application code to filter by tenant_id?",
+      "options": [
+        "Because application code is always slower",
+        "So a single missing WHERE clause in application code cannot leak another tenant's rows",
+        "Because row-level security removes the need for a tenant_id column",
+        "Because it allows tenants to bypass authentication"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the database itself enforces a row-level security policy that filters every query by tenant_id, so a single missing WHERE clause in application code cannot leak another tenant's rows.\"",
+      "explanationPersian": "«خودِ پایگاه‌داده یک سیاست امنیت در سطح ردیف اعمال می‌کند که هر پرسمان را بر اساس tenant_id فیلتر می‌کند، پس یک بند WHERE فراموش‌شدهٔ واحد در کد برنامه نمی‌تواند ردیف‌های مستأجر دیگری را افشا کند.»"
+    },
+    {
+      "id": "saas-5",
+      "objectiveId": "saas-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Where does the gateway get the tenant id it attaches to a request, according to the passage?",
+      "options": [
+        "From a parameter the client typed into the URL",
+        "From a claim embedded in the signed credential itself",
+        "From the database row-level security policy",
+        "From the control plane's billing records"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the gateway resolves a tenant context from the credential itself — such as a claim embedded in a signed token.\"",
+      "explanationPersian": "«دروازه یک زمینهٔ مستأجر را از خودِ اعتبارنامه حل می‌کند — مثلاً یک ادعا (claim) جاسازی‌شده در یک توکن امضاشده.»"
+    },
+    {
+      "id": "saas-6",
+      "objectiveId": "saas-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the pooled model's scalability approach, what is the shared database sharded by?",
+      "acceptedAnswers": ["a hash of tenant id", "tenant id", "hash of tenant id"],
+      "explanation": "\"the shared database itself is sharded by a hash of tenant id, spreading load across many machines.\"",
+      "explanationPersian": "«خودِ پایگاه‌دادهٔ مشترک بر اساس هش شناسهٔ مستأجر شارد می‌شود، و بار را روی ماشین‌های زیادی پخش می‌کند.»"
+    },
+    {
+      "id": "saas-7",
+      "objectiveId": "saas-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "What trade-off is accepted when an oversized tenant is migrated into its own silo?",
+      "options": [
+        "The tenant loses access to its own data",
+        "The operational cost of running two isolation models side by side, to protect the smaller pooled tenants",
+        "All other tenants must also move to silos",
+        "Row-level security is disabled for everyone"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"accepting the operational cost of running two isolation models side by side in exchange for protecting the many small tenants left in the pool.\"",
+      "explanationPersian": "«در ازای محافظت از مستأجرهای کوچک باقی‌مانده در استخر، هزینهٔ عملیاتیِ اجرای دو مدل جداسازی کنار هم را بپذیریم.»"
+    },
+    {
+      "id": "saas-8",
+      "objectiveId": "saas-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the shard-outage failure scenario, what lets the post-incident audit precisely list which tenants were affected?",
+      "acceptedAnswers": [
+        "every row still carries its tenant_id",
+        "because every row carries a tenant_id",
+        "the tenant_id on every row"
+      ],
+      "explanation": "\"because every row still carries its tenant_id, the post-incident audit can precisely list which tenants were affected and for how long.\"",
+      "explanationPersian": "«چون هر ردیف همچنان tenant_id خودش را دارد، ممیزیِ پس از حادثه می‌تواند دقیقاً فهرست کند کدام مستأجرها و برای چه مدتی تحت‌تأثیر بودند.»"
+    }
+  ]
+}

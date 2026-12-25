@@ -1,0 +1,174 @@
+{
+  "id": "chat-application",
+  "paragraphs": [
+    { "english": "A chat application lets people exchange messages in real time, one-to-one or in groups, and expects a message typed on one device to appear on a friend's screen within a fraction of a second, even when that friend is on a different continent.", "persian": "یک برنامهٔ پیام‌رسان به افراد اجازه می‌دهد پیام‌ها را در زمان واقعی، به‌صورت یک‌به‌یک یا گروهی، مبادله کنند، و انتظار می‌رود پیامی که روی یک دستگاه تایپ می‌شود در کسری از ثانیه روی صفحهٔ دوستی ظاهر شود، حتی وقتی آن دوست در قارهٔ دیگری باشد." },
+    { "english": "Functionally, the system must support direct messages between two users and group conversations with many members, each showing a chronological message history that a user can scroll back through after reinstalling the app on a new phone.", "persian": "از نظر عملکردی، سیستم باید از پیام‌های مستقیم بین دو کاربر و گفتگوهای گروهی با اعضای زیاد پشتیبانی کند، که هرکدام تاریخچهٔ پیام به‌ترتیب زمانی را نشان می‌دهند، چیزی که کاربر می‌تواند حتی پس از نصب دوبارهٔ برنامه روی گوشی جدید به عقب اسکرول کند و ببیند." },
+    { "english": "It must also show presence — whether a contact is online, recently active, or offline — and deliver messages sent while a recipient was offline as soon as that recipient reconnects, rather than silently dropping them.", "persian": "همچنین باید حضور (presence) را نشان دهد — یعنی اینکه آیا یک مخاطب آنلاین، به‌تازگی فعال یا آفلاین بوده — و پیام‌هایی که در زمان آفلاین بودن گیرنده فرستاده شده‌اند را به‌محض وصل‌شدن دوبارهٔ او تحویل دهد، نه اینکه بی‌صدا حذفشان کند." },
+    { "english": "On the non-functional side, end-to-end latency is the headline metric: users notice delays above a few hundred milliseconds, so the delivery path from sender to recipient needs to avoid unnecessary hops.", "persian": "از نظر نیازمندی‌های غیرعملکردی، تأخیر سرتاسری مهم‌ترین معیار است: کاربران تأخیرهای بالاتر از چند صد میلی‌ثانیه را متوجه می‌شوند، پس مسیر تحویل از فرستنده تا گیرنده باید از جهش‌های غیرضروری پرهیز کند." },
+    { "english": "Message ordering matters almost as much as speed: two messages sent close together must appear in a consistent order on every participant's screen, even though they may travel through different servers.", "persian": "ترتیب پیام‌ها تقریباً به‌اندازهٔ سرعت اهمیت دارد: دو پیامی که نزدیک به هم فرستاده می‌شوند باید روی صفحهٔ همهٔ شرکت‌کنندگان به ترتیبی یکسان ظاهر شوند، حتی اگر از سرورهای متفاوتی عبور کرده باشند." },
+    { "english": "A rough capacity sketch: a service with on the order of a hundred million daily active users, each sending perhaps a few dozen messages a day, implies on the order of several billion messages a day overall — a large number in total, but each individual message is tiny, so the real engineering pressure is on connection count and fan-out, not raw message size.", "persian": "یک برآورد تقریبی از ظرفیت: سرویسی با چیزی در حدود صد میلیون کاربر فعال روزانه، که هرکدام شاید چند ده پیام در روز می‌فرستند، در مجموع چیزی در حدود چند میلیارد پیام در روز را نتیجه می‌دهد — عددی بزرگ در کل، اما هر پیام به‌تنهایی بسیار کوچک است، پس فشار واقعی مهندسی روی تعداد اتصال‌ها و پخش به چندین گیرنده (fan-out) است، نه حجم خام پیام." },
+    { "english": "A workable architecture keeps a persistent connection — typically a WebSocket — open between each online client and a layer of connection servers, so the server can push messages to the client instead of the client having to poll.", "persian": "یک معماری کارآمد یک اتصال پایدار — معمولاً یک WebSocket — بین هر کلاینت آنلاین و لایه‌ای از سرورهای اتصال باز نگه می‌دارد، تا سرور بتواند پیام‌ها را به کلاینت فشار (push) دهد، به‌جای اینکه کلاینت مجبور باشد مرتب درخواست بزند (poll)." },
+    { "english": "Behind the connection servers sit a few focused components: a message service that assigns each message a server-side sequence number and persists it, a presence service that tracks which users are currently connected and to which connection server, and a notification service that sends a push notification through the phone's OS when a recipient is offline.", "persian": "پشت سرورهای اتصال چند مؤلفهٔ متمرکز قرار دارند: یک سرویس پیام که به هر پیام یک شمارهٔ ترتیبی سمت سرور اختصاص می‌دهد و آن را ذخیره می‌کند، یک سرویس حضور که دنبال می‌کند کدام کاربران در حال حاضر متصل‌اند و به کدام سرور اتصال وصل‌اند، و یک سرویس اعلان که وقتی گیرنده آفلاین است یک اعلان از طریق سیستم‌عامل گوشی می‌فرستد." },
+    { "english": "The data model centers on a conversation entity — either a two-person thread or a group with a member list — and a message entity keyed by conversation id plus a monotonically increasing sequence number, so clients can ask 'give me everything after sequence N' to catch up after being offline.", "persian": "مدل داده حول یک موجودیت گفتگو می‌چرخد — یا یک رشتهٔ دونفره یا یک گروه با فهرست اعضا — و یک موجودیت پیام که با شناسهٔ گفتگو به‌علاوهٔ یک شمارهٔ ترتیبی یکنواخت‌افزاینده شناسایی می‌شود، تا کلاینت‌ها بتوانند بپرسند «هرچه بعد از شمارهٔ N است را بده» تا پس از آفلاین بودن به‌روز شوند." },
+    { "english": "A key API decision is that the client never trusts its own local clock for ordering: the server assigns the sequence number at the moment it durably accepts the message, and that server-assigned number — not the client's send timestamp — is what every other client uses to order the conversation.", "persian": "یک تصمیم کلیدی در طراحی API این است که کلاینت هرگز برای ترتیب‌دهی به ساعت محلی خودش اعتماد نمی‌کند: سرور در لحظه‌ای که پیام را به‌صورت ماندگار می‌پذیرد، شمارهٔ ترتیبی را اختصاص می‌دهد، و همین شمارهٔ تعیین‌شده توسط سرور — نه برچسب‌زمانِ ارسالِ کلاینت — چیزی است که هر کلاینت دیگر برای ترتیب‌دهی گفتگو از آن استفاده می‌کند." },
+    { "english": "In the data flow for a one-to-one message, the sender's connection server forwards the message to the message service, which persists it and assigns a sequence number; the message service then looks up the recipient's presence and, if the recipient is online, pushes the message directly through that recipient's connection server, acknowledging delivery back to the sender.", "persian": "در جریان داده برای یک پیام یک‌به‌یک، سرور اتصالِ فرستنده پیام را به سرویس پیام می‌فرستد که آن را ذخیره می‌کند و یک شمارهٔ ترتیبی اختصاص می‌دهد؛ سپس سرویس پیام حضور گیرنده را بررسی می‌کند و اگر گیرنده آنلاین باشد، پیام را مستقیماً از طریق سرور اتصالِ آن گیرنده فشار می‌دهد و تحویل را به فرستنده تأیید می‌کند." },
+    { "english": "For a group message, the same write happens once, but delivery fans out to every online member's connection server — a pattern called fan-out-on-write — while offline members instead get a push notification and pull the missed messages on reconnect.", "persian": "برای یک پیام گروهی، همان نوشتن یک‌بار اتفاق می‌افتد، اما تحویل به سرور اتصالِ هر عضو آنلاین پخش می‌شود — الگویی که فن‌اوت در زمان نوشتن (fan-out-on-write) نامیده می‌شود — در حالی که اعضای آفلاین به‌جای آن یک اعلان دریافت می‌کنند و پیام‌های ازدست‌رفته را هنگام اتصال دوباره می‌کشند (pull)." },
+    { "english": "Scalability relies on sharding the message store by conversation id, so all messages for one conversation live together and can be fetched in order with a single range query, while the connection-server layer scales horizontally simply by adding more machines, each holding a slice of the currently-open sockets.", "persian": "مقیاس‌پذیری به شاردینگِ فروشگاه پیام بر اساس شناسهٔ گفتگو تکیه دارد، به‌طوری‌که همهٔ پیام‌های یک گفتگو کنار هم زندگی می‌کنند و می‌توانند با یک کوئری محدودهٔ واحد به‌ترتیب واکشی شوند، در حالی که لایهٔ سرور اتصال به‌سادگی با افزودن ماشین‌های بیشتر به‌صورت افقی مقیاس می‌یابد، که هرکدام بخشی از سوکت‌های فعلاً بازشده را نگه می‌دارند." },
+    { "english": "Reliability depends on at-least-once delivery with client-side deduplication: the message service may retry a push if it doesn't get a quick acknowledgment, so every message carries a client-generated id that the receiving app uses to discard an accidental duplicate rather than showing the same message twice.", "persian": "پایداری به تحویلِ دست‌کم‌یک‌بار (at-least-once) همراه با حذف تکرار در سمت کلاینت وابسته است: سرویس پیام ممکن است اگر تأیید سریعی نگرفت، فشار پیام را دوباره تلاش کند، پس هر پیام یک شناسهٔ تولیدشده توسط کلاینت دارد که برنامهٔ گیرنده از آن برای کنار گذاشتنِ یک تکرار تصادفی استفاده می‌کند، نه نمایش دوبارهٔ همان پیام." },
+    { "english": "A specific security consideration is conversation membership control: every read or write to a conversation must be checked against the member list on the server, because trusting a client-supplied conversation id without that check would let any user read or post into a group they were never added to; some chat products go further and end-to-end encrypt message content so even the server storing the message can't read it.", "persian": "یک ملاحظهٔ امنیتی مشخص، کنترل عضویت در گفتگو است: هر خواندن یا نوشتن در یک گفتگو باید در سمت سرور در برابر فهرست اعضا بررسی شود، چون اعتماد به شناسهٔ گفتگویی که کلاینت فرستاده بدون این بررسی، به هر کاربری اجازه می‌دهد پیام‌های گروهی را بخواند یا در آن پیام بگذارد که هرگز به آن اضافه نشده بود؛ برخی محصولات پیام‌رسان یک قدم جلوتر می‌روند و محتوای پیام را رمزنگاری سرتاسر (end-to-end) می‌کنند تا حتی سروری که پیام را ذخیره می‌کند نتواند آن را بخواند." },
+    { "english": "A real bottleneck appears in very large groups or broadcast-style channels with members numbering in the hundreds of thousands: fanning a single message out to that many connection-server pushes at write time is expensive, so large groups are often switched to fan-out-on-read instead — the message is written once, and each member's client simply pulls the latest messages when it next checks in, trading a little extra read latency for a write path that doesn't collapse under a huge membership list.", "persian": "یک گلوگاه واقعی در گروه‌های بسیار بزرگ یا کانال‌های شبه‌پخشی با اعضایی در حد صدها هزار نفر ظاهر می‌شود: پخش یک پیام واحد به این تعداد فشارِ سرور اتصال در زمان نوشتن بسیار پرهزینه است، پس گروه‌های بزرگ اغلب به‌جای آن به فن‌اوت در زمان خواندن (fan-out-on-read) تغییر می‌کنند — پیام یک‌بار نوشته می‌شود، و کلاینتِ هر عضو به‌سادگی آخرین پیام‌ها را هنگام سرکشیِ بعدی می‌کشد، و در ازای مسیر نوشتنی که زیر فهرست عضویت عظیم فرو نمی‌ریزد، کمی تأخیر اضافهٔ خواندن را می‌پذیرد." },
+    { "english": "Consider a realistic failure: a connection server crashes while holding thousands of open sockets. Clients detect the dropped connection, reconnect to a different, healthy connection server, and send the sequence number of the last message they saw; the message service replays everything after that sequence number for that conversation, so no message is permanently lost even though every client briefly saw a disconnect.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: یک سرور اتصال در حالی که هزاران سوکت باز را نگه داشته، از کار می‌افتد. کلاینت‌ها قطع اتصال را تشخیص می‌دهند، به سرور اتصالِ سالمِ دیگری دوباره وصل می‌شوند، و شمارهٔ ترتیبی آخرین پیامی که دیده‌اند را می‌فرستند؛ سرویس پیام هرچه بعد از آن شماره برای آن گفتگو است را دوباره پخش می‌کند، پس هیچ پیامی برای همیشه گم نمی‌شود، هرچند هر کلاینت لحظه‌ای قطعی را دیده باشد." },
+    { "english": "Two follow-up questions worth exploring: how would you guarantee that a message appears in the same order for every member of a group even when two members are connected to different connection servers, and how would your design change for a feature that shows a 'typing...' indicator, given that indicator doesn't need the same durability guarantees as an actual message?", "persian": "دو سؤال تکمیلی که ارزش بررسی دارند: چگونه تضمین می‌کنید یک پیام برای همهٔ اعضای یک گروه به ترتیبی یکسان ظاهر شود، حتی وقتی دو عضو به سرورهای اتصال متفاوتی وصل‌اند، و اگر قرار باشد نشانگر «در حال تایپ...» اضافه شود — با توجه به اینکه این نشانگر به همان تضمین‌های ماندگاریِ یک پیام واقعی نیاز ندارد — طراحی شما چگونه تغییر می‌کند؟" }
+  ],
+  "vocabulary": [
+    { "word": "presence", "meaning": "real-time status showing whether a user is online, recently active, or offline", "persian": "وضعیت حضور" },
+    { "word": "fan-out", "meaning": "delivering one piece of data to many recipients or destinations", "persian": "پخش به چند گیرنده" },
+    { "word": "sequence number", "meaning": "a server-assigned, monotonically increasing number used to order events consistently", "persian": "شمارهٔ ترتیبی" },
+    { "word": "at-least-once delivery", "meaning": "a delivery guarantee where a message may be delivered more than once but never silently dropped", "persian": "تحویل دست‌کم‌یک‌بار" },
+    { "word": "deduplication", "meaning": "detecting and discarding repeated copies of the same item", "persian": "حذف موارد تکراری" },
+    { "word": "end-to-end encryption", "meaning": "encrypting content so only the sender and recipient can read it, not any intermediate server", "persian": "رمزنگاری سرتاسر" },
+    { "word": "fan-out-on-write", "meaning": "delivering a message to all recipients' queues/connections at the moment it is written", "persian": "فن‌اوت در زمان نوشتن" },
+    { "word": "fan-out-on-read", "meaning": "writing a message once and letting each recipient pull it when they next read, instead of pushing it to everyone immediately", "persian": "فن‌اوت در زمان خواندن" }
+  ],
+  "exercises": [
+    {
+      "id": "chat-1",
+      "objectiveId": "chat-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What should happen to messages sent while a recipient is offline, according to the passage?",
+      "options": [
+        "They should be silently dropped",
+        "They should be delivered as soon as the recipient reconnects",
+        "They should be sent only as an email",
+        "They should be held until the sender comes online again"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"deliver messages sent while a recipient was offline as soon as that recipient reconnects, rather than silently dropping them.\"",
+      "explanationPersian": "«پیام‌هایی که در زمان آفلاین بودن گیرنده فرستاده شده‌اند را به‌محض وصل‌شدن دوبارهٔ او تحویل دهد، نه اینکه بی‌صدا حذفشان کند.»"
+    },
+    {
+      "id": "chat-2",
+      "objectiveId": "chat-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what is the real engineering pressure in a chat system — raw message size, or something else? Name the 'something else'.",
+      "acceptedAnswers": ["connection count and fan-out", "connection count", "fan-out", "connection count and fan out"],
+      "explanation": "\"the real engineering pressure is on connection count and fan-out, not raw message size.\"",
+      "explanationPersian": "«فشار واقعی مهندسی روی تعداد اتصال‌ها و پخش به چندین گیرنده (fan-out) است، نه حجم خام پیام.»"
+    },
+    {
+      "id": "chat-3",
+      "objectiveId": "chat-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why does the architecture use a persistent WebSocket connection instead of the client repeatedly polling?",
+      "options": [
+        "So the server can push messages to the client instead of the client having to poll",
+        "So the client can skip authentication",
+        "So messages never need a sequence number",
+        "So the presence service can be removed"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"so the server can push messages to the client instead of the client having to poll.\"",
+      "explanationPersian": "«تا سرور بتواند پیام‌ها را به کلاینت فشار (push) دهد، به‌جای اینکه کلاینت مجبور باشد مرتب درخواست بزند (poll).»"
+    },
+    {
+      "id": "chat-4",
+      "objectiveId": "chat-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does the server assign the sequence number instead of trusting the client's own send timestamp?",
+      "options": [
+        "Because clients don't have clocks",
+        "Because the server's assigned number, not the client's local clock, is what every client uses to order the conversation consistently",
+        "Because it makes end-to-end encryption easier",
+        "Because it reduces the number of connection servers needed"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the client never trusts its own local clock for ordering ... that server-assigned number — not the client's send timestamp — is what every other client uses to order the conversation.\"",
+      "explanationPersian": "«کلاینت هرگز برای ترتیب‌دهی به ساعت محلی خودش اعتماد نمی‌کند ... همین شمارهٔ تعیین‌شده توسط سرور — نه برچسب‌زمانِ ارسالِ کلاینت — چیزی است که هر کلاینت دیگر برای ترتیب‌دهی گفتگو از آن استفاده می‌کند.»"
+    },
+    {
+      "id": "chat-5",
+      "objectiveId": "chat-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 5,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "What term does the passage use for switching very large groups from pushing a message to every member at write time, to letting each member's client pull messages on its own?",
+      "acceptedAnswers": ["fan-out-on-read", "fan out on read", "fanout-on-read"],
+      "explanation": "\"large groups are often switched to fan-out-on-read instead — the message is written once, and each member's client simply pulls the latest messages when it next checks in.\"",
+      "explanationPersian": "«گروه‌های بزرگ اغلب به‌جای آن به فن‌اوت در زمان خواندن (fan-out-on-read) تغییر می‌کنند — پیام یک‌بار نوشته می‌شود، و کلاینتِ هر عضو به‌سادگی آخرین پیام‌ها را هنگام سرکشیِ بعدی می‌کشد.»"
+    },
+    {
+      "id": "chat-6",
+      "objectiveId": "chat-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "What trade-off does fan-out-on-read accept for very large groups?",
+      "options": [
+        "It drops messages for offline members permanently",
+        "It accepts a little extra read latency so the write path doesn't collapse under a huge membership list",
+        "It removes the need for a message store entirely",
+        "It requires every member to be online at once"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"trading a little extra read latency for a write path that doesn't collapse under a huge membership list.\"",
+      "explanationPersian": "«در ازای مسیر نوشتنی که زیر فهرست عضویت عظیم فرو نمی‌ریزد، کمی تأخیر اضافهٔ خواندن را می‌پذیرد.»"
+    },
+    {
+      "id": "chat-7",
+      "objectiveId": "chat-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "After a connection server crashes, how does a reconnecting client catch up on messages it may have missed?",
+      "options": [
+        "It re-downloads the entire conversation history from scratch every time",
+        "It sends the sequence number of the last message it saw, and the message service replays everything after that number",
+        "It waits for the sender to resend manually",
+        "It relies on the presence service to resend messages"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"clients ... send the sequence number of the last message they saw; the message service replays everything after that sequence number for that conversation.\"",
+      "explanationPersian": "«کلاینت‌ها ... شمارهٔ ترتیبی آخرین پیامی که دیده‌اند را می‌فرستند؛ سرویس پیام هرچه بعد از آن شماره برای آن گفتگو است را دوباره پخش می‌کند.»"
+    },
+    {
+      "id": "chat-8",
+      "objectiveId": "chat-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "The passage says every message carries a client-generated id. What is this id used for on the receiving app?",
+      "acceptedAnswers": [
+        "to discard an accidental duplicate",
+        "to discard duplicates",
+        "deduplication",
+        "to avoid showing the same message twice"
+      ],
+      "explanation": "\"every message carries a client-generated id that the receiving app uses to discard an accidental duplicate rather than showing the same message twice.\"",
+      "explanationPersian": "«هر پیام یک شناسهٔ تولیدشده توسط کلاینت دارد که برنامهٔ گیرنده از آن برای کنار گذاشتنِ یک تکرار تصادفی استفاده می‌کند، نه نمایش دوبارهٔ همان پیام.»"
+    }
+  ]
+}

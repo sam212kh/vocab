@@ -1,0 +1,402 @@
+{
+  "id": "algo-complexity-bigo",
+  "track": "technical",
+  "title": "Complexity Analysis & Big O Notation",
+  "titlePersian": "تحلیل پیچیدگی و نماد O بزرگ",
+  "objectives": [
+    {
+      "id": "bigo-explain",
+      "text": "Explain what Big O notation measures and why it ignores constants.",
+      "textPersian": "توضیح دهید نماد O بزرگ چه چیزی را اندازه می‌گیرد و چرا ثابت‌ها را نادیده می‌گیرد."
+    },
+    {
+      "id": "bigo-compare",
+      "text": "Compare the growth rates of common complexity classes and justify a choice between two approaches.",
+      "textPersian": "نرخ رشد کلاس‌های پیچیدگی رایج را مقایسه کنید و انتخاب میان دو رویکرد را توجیه کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "big-o",
+      "term": "Big O notation",
+      "termPersian": "نماد O بزرگ",
+      "facts": [
+        "Big O describes how an algorithm's running time or memory use grows as the input size n grows, not the exact number of operations.",
+        "Big O describes the worst case by convention unless stated otherwise, though average-case and best-case can also be expressed with it.",
+        "Constant factors and lower-order terms are dropped: O(2n) and O(n + 5) are both written as O(n), because what matters is the growth trend as n gets large.",
+        "Common classes, from fastest to slowest growth, include O(1), O(log n), O(n), O(n log n), O(n^2), and O(2^n).",
+        "An algorithm with better Big O can still be slower on small inputs than one with worse Big O, because Big O hides constant factors that matter when n is small.",
+        "Time complexity and space complexity are both expressed with Big O, describing running time and memory use respectively."
+      ]
+    },
+    {
+      "id": "growth-comparison",
+      "term": "Growth rate comparison",
+      "termPersian": "مقایسهٔ نرخ رشد",
+      "facts": [
+        "O(1), constant time, means the work does not depend on input size, such as accessing an array element by index.",
+        "O(log n), logarithmic time, means the work shrinks by a constant fraction each step, such as binary search halving the search space.",
+        "O(n), linear time, means the work grows proportionally with input size, such as scanning every element of an array once.",
+        "O(n^2), quadratic time, means the work grows with the square of input size, such as comparing every pair of elements with nested loops.",
+        "As n grows large, an O(n log n) algorithm eventually outperforms an O(n^2) algorithm, even if the O(n^2) algorithm has a smaller constant factor."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "bo1",
+      "english": "this runs in constant time",
+      "context": "State that an operation's cost does not depend on input size.",
+      "contextPersian": "بیان اینکه هزینهٔ یک عملیات به اندازهٔ ورودی بستگی ندارد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "این در زمان ثابت اجرا می‌شود"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Looking up a value by its key in a hash map, this runs in constant time on average.",
+          "persian": "جست‌وجوی یک مقدار با کلیدش در هش‌مپ، به‌طور میانگین در زمان ثابت اجرا می‌شود."
+        }
+      ],
+      "conceptIds": [
+        "big-o",
+        "growth-comparison"
+      ]
+    },
+    {
+      "id": "bo2",
+      "english": "in the worst case",
+      "context": "Introduce the upper bound on how bad performance can get.",
+      "contextPersian": "معرفی بدترین حالت ممکن از نظر کارایی.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در بدترین حالت"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In the worst case, this nested loop takes O(n squared) time.",
+          "persian": "در بدترین حالت، این حلقهٔ تودرتو زمان O(n توان دو) می‌برد."
+        }
+      ],
+      "conceptIds": [
+        "big-o"
+      ]
+    },
+    {
+      "id": "bo3",
+      "english": "the running time grows linearly with",
+      "context": "Describe a direct, proportional relationship between input size and time.",
+      "contextPersian": "توصیف رابطهٔ مستقیم و متناسب میان اندازهٔ ورودی و زمان.",
+      "meaningSource": "authored",
+      "meanings": [
+        "زمان اجرا به‌صورت خطی با ... رشد می‌کند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "If we scan the array once, the running time grows linearly with the number of elements.",
+          "persian": "اگر آرایه را یک‌بار پیمایش کنیم، زمان اجرا به‌صورت خطی با تعداد عناصر رشد می‌کند."
+        }
+      ],
+      "conceptIds": [
+        "growth-comparison"
+      ]
+    },
+    {
+      "id": "bo4",
+      "english": "we drop the constant factors",
+      "context": "Explain why Big O ignores constants.",
+      "contextPersian": "توضیح اینکه چرا نماد O بزرگ ثابت‌ها را نادیده می‌گیرد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "ضرایب ثابت را کنار می‌گذاریم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "When we talk about Big O, we drop the constant factors and keep only the dominant term.",
+          "persian": "وقتی دربارهٔ O بزرگ صحبت می‌کنیم، ضرایب ثابت را کنار می‌گذاریم و فقط جملهٔ غالب را نگه می‌داریم."
+        }
+      ],
+      "conceptIds": [
+        "big-o"
+      ]
+    },
+    {
+      "id": "bo5",
+      "english": "that doesn't scale to large inputs",
+      "context": "Warn that an approach breaks down as n grows.",
+      "contextPersian": "هشدار اینکه یک رویکرد با رشد n از کار می‌افتد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "برای ورودی‌های بزرگ مقیاس‌پذیر نیست"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "A nested loop over the whole dataset? That doesn't scale to large inputs.",
+          "persian": "حلقهٔ تودرتو روی کل داده؟ این برای ورودی‌های بزرگ مقیاس‌پذیر نیست."
+        }
+      ],
+      "conceptIds": [
+        "growth-comparison"
+      ]
+    },
+    {
+      "id": "bo6",
+      "english": "we're trading time for space",
+      "context": "Name the classic trade-off between memory use and speed.",
+      "contextPersian": "نام‌گذاری موازنهٔ کلاسیک میان مصرف حافظه و سرعت.",
+      "meaningSource": "authored",
+      "meanings": [
+        "داریم زمان را با فضا معاوضه می‌کنیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "By caching results in a map, we're trading time for space: faster lookups, more memory.",
+          "persian": "با کش کردن نتایج در یک مپ، داریم زمان را با فضا معاوضه می‌کنیم: جست‌وجوی سریع‌تر، حافظهٔ بیشتر."
+        }
+      ],
+      "conceptIds": [
+        "big-o"
+      ]
+    },
+    {
+      "id": "bo7",
+      "english": "the dominant term",
+      "context": "Name the single term that decides the Big O once lower-order terms are dropped.",
+      "contextPersian": "نام‌گذاری همان جمله‌ای که پس از حذف جمله‌های کوچک‌تر، نماد O بزرگ را تعیین می‌کند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "جملهٔ غالب"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In n squared plus n, the dominant term is n squared, so we call it O(n squared).",
+          "persian": "در n توان دو به‌علاوهٔ n، جملهٔ غالب n توان دو است، پس آن را O(n توان دو) می‌نامیم."
+        }
+      ],
+      "conceptIds": [
+        "big-o"
+      ]
+    },
+    {
+      "id": "bo8",
+      "english": "this halves the search space each step",
+      "context": "Describe the mechanism behind logarithmic algorithms.",
+      "contextPersian": "توصیف مکانیزم پشت الگوریتم‌های لگاریتمی.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در هر گام، فضای جست‌وجو را نصف می‌کند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Binary search works because this halves the search space each step, giving O(log n).",
+          "persian": "جست‌وجوی دودویی کار می‌کند چون در هر گام فضای جست‌وجو را نصف می‌کند و O(log n) به دست می‌دهد."
+        }
+      ],
+      "conceptIds": [
+        "growth-comparison"
+      ]
+    },
+    {
+      "id": "bo9",
+      "english": "eventually that outweighs the smaller constant",
+      "context": "Explain why asymptotically better complexity wins for large enough n, even with a bigger constant factor.",
+      "contextPersian": "توضیح اینکه چرا پیچیدگی مجانبی بهتر برای n به اندازهٔ کافی بزرگ برنده می‌شود، حتی با ضریب ثابت بزرگ‌تر.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در نهایت این بر ثابت کوچک‌تر غلبه می‌کند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "O(n log n) has a bigger constant here, but for a million items eventually that outweighs the smaller constant of O(n squared).",
+          "persian": "O(n log n) اینجا ثابت بزرگ‌تری دارد، اما برای یک میلیون عنصر در نهایت این بر ثابت کوچک‌تر O(n توان دو) غلبه می‌کند."
+        }
+      ],
+      "conceptIds": [
+        "growth-comparison"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "bo-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You replace two separate passes over an array (O(n) each) with a single combined pass. What do you say about the result?",
+      "options": [
+        "It still runs in O(n): we just dropped the constant factor of 2.",
+        "It now runs in O(n squared).",
+        "It now runs in O(log n).",
+        "It no longer has a Big O, because there is only one loop."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "we drop the constant factors"
+      ],
+      "objectiveId": "bigo-explain",
+      "explanation": "2n and n are both O(n): Big O drops constant multipliers like 2, keeping only the growth trend.",
+      "explanationPersian": "2n و n هر دو O(n) هستند: نماد O بزرگ ضرایب ثابتی مثل ۲ را کنار می‌گذارد و فقط روند رشد را نگه می‌دارد."
+    },
+    {
+      "id": "bo-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You need to search for one value in a sorted array of a million items, and you must pick one algorithm: linear scan or binary search. Which do you choose, and why?",
+      "options": [
+        "Binary search, because it halves the search space each step, giving O(log n) instead of O(n).",
+        "Linear scan, because it is simpler to implement.",
+        "Both are the same once the array is sorted.",
+        "Binary search, because it uses less memory than linear scan."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "this halves the search space each step",
+        "in the worst case"
+      ],
+      "objectiveId": "bigo-compare",
+      "explanation": "Sorted input lets binary search eliminate half the remaining items each step: O(log n) worst case versus O(n) for scanning every item.",
+      "explanationPersian": "ورودی مرتب به جست‌وجوی دودویی اجازه می‌دهد نیمی از عناصر باقی‌مانده را در هر گام حذف کند: بدترین حالت O(log n) در برابر O(n) برای بررسی تک‌تک عناصر."
+    },
+    {
+      "id": "bo-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A single array lookup by index ",
+      "after": " because it doesn't depend on the array's size.",
+      "acceptedAnswers": [
+        "runs in constant time",
+        "is constant time"
+      ],
+      "targets": [
+        "this runs in constant time"
+      ],
+      "objectiveId": "bigo-explain",
+      "explanation": "Indexing an array is O(1): the cost is the same whether the array has 10 or 10 million elements.",
+      "explanationPersian": "دسترسی به آرایه با اندیس O(1) است: هزینه آن چه آرایه ۱۰ عنصر داشته باشد چه ۱۰ میلیون، یکسان است."
+    },
+    {
+      "id": "bo-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Comparing every pair of elements with two nested loops ",
+      "after": " input: that's O(n squared).",
+      "acceptedAnswers": [
+        "does not scale to large",
+        "doesn't scale to large"
+      ],
+      "targets": [
+        "that doesn't scale to large inputs"
+      ],
+      "objectiveId": "bigo-compare",
+      "explanation": "Nested loops over the same data give O(n squared), which grows far faster than O(n) or O(n log n) as n increases.",
+      "explanationPersian": "دو حلقهٔ تودرتو روی همان داده O(n توان دو) می‌دهد که با افزایش n خیلی سریع‌تر از O(n) یا O(n log n) رشد می‌کند."
+    },
+    {
+      "id": "bo-c5",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "An interviewer says: 'Algorithm A is O(n squared) with a small constant. Algorithm B is O(n log n) with a bigger constant. Which wins for n = 10 and which wins for n = 10 million?'",
+      "options": [
+        "A can win for small n because of its smaller constant; B wins for large n because O(n log n) eventually outweighs the smaller constant of O(n squared).",
+        "A always wins, because Big O comparisons do not apply to small inputs.",
+        "B always wins at every input size, because O(n log n) is asymptotically better.",
+        "Neither comparison is meaningful without knowing the exact hardware."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "eventually that outweighs the smaller constant",
+        "in the worst case"
+      ],
+      "objectiveId": "bigo-compare",
+      "explanation": "For small n, constant factors can dominate, so the asymptotically worse algorithm can still be faster. As n grows, the growth rate (O(n log n) vs O(n squared)) decides, so B eventually wins.",
+      "explanationPersian": "برای n کوچک، ضرایب ثابت می‌توانند غالب باشند، پس الگوریتم با پیچیدگی مجانبی بدتر می‌تواند سریع‌تر باشد. با رشد n، نرخ رشد (O(n log n) در برابر O(n توان دو)) تعیین‌کننده است، پس B در نهایت برنده می‌شود."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Interviewer",
+      "english": "Your solution has two nested loops over the input array. What's the time complexity?",
+      "persian": "راه‌حل شما دو حلقهٔ تودرتو روی آرایهٔ ورودی دارد. پیچیدگی زمانی آن چیست؟"
+    },
+    {
+      "speaker": "You",
+      "english": "In the worst case, this runs in O(n squared), because for each element we scan the rest of the array.",
+      "persian": "در بدترین حالت، این در O(n توان دو) اجرا می‌شود، چون برای هر عنصر، بقیهٔ آرایه را پیمایش می‌کنیم."
+    },
+    {
+      "speaker": "Interviewer",
+      "english": "Can you do better?",
+      "persian": "می‌توانید بهتر هم انجام دهید؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Yes — if we use a hash map to remember values we've seen, each lookup runs in constant time, so the whole thing drops to O(n). We're trading time for space, since the map uses extra memory.",
+      "persian": "بله — اگر از یک هش‌مپ برای به‌خاطرسپاری مقادیر دیده‌شده استفاده کنیم، هر جست‌وجو در زمان ثابت اجرا می‌شود، پس کل کار به O(n) می‌رسد. داریم زمان را با فضا معاوضه می‌کنیم، چون مپ حافظهٔ اضافی مصرف می‌کند."
+    }
+  ],
+  "produce": [
+    {
+      "id": "bo-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain what Big O notation measures, why constant factors are dropped, and what 'worst case' means in this context.",
+      "promptPersian": "با زبان خودتان توضیح دهید نماد O بزرگ چه چیزی را اندازه می‌گیرد، چرا ضرایب ثابت کنار گذاشته می‌شوند و «بدترین حالت» در این زمینه یعنی چه.",
+      "conceptIds": [
+        "big-o"
+      ],
+      "targetExpressions": [
+        "we drop the constant factors",
+        "in the worst case"
+      ],
+      "frame": "Big O measures … It drops constant factors because … Worst case means …"
+    },
+    {
+      "id": "bo-p2",
+      "kind": "explain",
+      "prompt": "Compare O(n), O(log n), and O(n squared). Explain, in your own words, their growth trade-offs and say which one you would prefer as input size grows very large, and why.",
+      "promptPersian": "O(n)، O(log n) و O(n توان دو) را مقایسه کنید. با زبان خودتان موازنهٔ رشد آن‌ها را توضیح دهید و بگویید با بسیار بزرگ شدن اندازهٔ ورودی کدام را ترجیح می‌دهید و چرا.",
+      "conceptIds": [
+        "growth-comparison"
+      ],
+      "targetExpressions": [
+        "the running time grows linearly with",
+        "eventually that outweighs the smaller constant"
+      ]
+    }
+  ],
+  "apply": [
+    {
+      "id": "bo-a1",
+      "kind": "role-play",
+      "prompt": "A teammate claims their O(n squared) solution is 'basically fine' because it works on the test data. Push back professionally: ask what the expected input size in production is, and explain why that doesn't scale.",
+      "promptPersian": "یک هم‌تیمی می‌گوید راه‌حل O(n توان دو) او «اساساً مشکلی ندارد» چون روی دادهٔ تست کار می‌کند. محترمانه مخالفت کنید: بپرسید اندازهٔ ورودی موردانتظار در محیط عملیاتی چقدر است و توضیح دهید چرا این مقیاس‌پذیر نیست.",
+      "conceptIds": [
+        "growth-comparison"
+      ],
+      "targetExpressions": [
+        "that doesn't scale to large inputs",
+        "in the worst case"
+      ]
+    },
+    {
+      "id": "bo-a2",
+      "kind": "role-play",
+      "prompt": "In an interview, you are asked to analyze the complexity of your own solution out loud. Walk through it step by step, naming the dominant term and stating the worst case clearly.",
+      "promptPersian": "در یک مصاحبه، از شما می‌خواهند پیچیدگی راه‌حل خودتان را بلند بیان کنید. آن را گام‌به‌گام مرور کنید، جملهٔ غالب را نام ببرید و بدترین حالت را واضح بیان کنید.",
+      "conceptIds": [
+        "big-o"
+      ],
+      "targetExpressions": [
+        "the dominant term",
+        "in the worst case"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "large-scale-caching",
+  "title": "System Design: Large-scale Caching",
+  "paragraphs": [
+    { "english": "A large-scale cache sits between an application and a slower system of record — usually a database — and holds a copy of frequently read data in memory so that most reads never have to touch the slower store at all. The entire point is to trade a small amount of staleness risk for a large reduction in read latency and database load.", "persian": "یک کش بزرگ‌مقیاس بین برنامه و یک سامانهٔ کندتر که منبع اصلی داده است — معمولاً یک پایگاه‌داده — قرار می‌گیرد و نسخه‌ای از داده‌های پرتکرارِ خوانده‌شده را در حافظه نگه می‌دارد تا بیشتر خواندن‌ها اصلاً به سامانهٔ کندتر نرسند. کل هدف این است که مقداری ریسک کهنگی (staleness) داده را با کاهش بزرگی در latency خواندن و بار پایگاه‌داده معامله کنیم." },
+    { "english": "The design brief: build a caching layer that can serve the overwhelming majority of read traffic for a high-traffic service, stay consistent enough with the underlying database that users don't see obviously wrong data, and keep working — in some degraded form — even when individual cache nodes fail or when the cache is cold after a deploy.", "persian": "خلاصهٔ طراحی: یک لایهٔ کش بساز که بتواند اکثریت قریب‌به‌اتفاق ترافیک خواندن یک سرویس پرترافیک را پاسخ دهد، آن‌قدر با پایگاه‌دادهٔ زیرین سازگار بماند که کاربران داده‌ای آشکارا غلط نبینند، و حتی وقتی گره‌های کش به‌تنهایی از کار می‌افتند یا کش بعد از یک deploy سرد است، به‌شکلی تنزل‌یافته به کار خود ادامه دهد." },
+    { "english": "Functionally, the cache must support simple key-based reads and writes, must let a value expire automatically after a time-to-live (TTL) so stale entries don't live forever, must support explicit invalidation when the underlying data changes, and must let a client distinguish a genuine cache miss from a cached null — otherwise a value that is legitimately 'not found' gets looked up in the database on every single request.", "persian": "از نظر تابعی، کش باید خواندن و نوشتن سادهٔ مبتنی بر کلید را پشتیبانی کند، باید اجازه دهد یک مقدار پس از یک زمان انقضا (time-to-live یا TTL) خودکار منقضی شود تا رکوردهای کهنه برای همیشه زنده نمانند، باید invalidation صریح را هنگام تغییر داده در منبع زیرین پشتیبانی کند، و باید به کلاینت اجازه دهد یک miss واقعی را از یک null کش‌شده تشخیص دهد — وگرنه مقداری که واقعاً «پیدا نشد» است در هر درخواست دوباره از پایگاه‌داده پرس‌وجو می‌شود." },
+    { "english": "It should also support a handful of access patterns beyond plain get/set: atomic increments for counters, a way to fetch many keys in one round trip to amortize network overhead, and ideally some notion of a 'stampede lock' so that when a popular key expires, only one process regenerates it instead of a hundred processes hitting the database at once.", "persian": "همچنین باید چند الگوی دسترسی فراتر از get/set سادهٔ خود را پشتیبانی کند: افزایش اتمیک برای شمارنده‌ها، راهی برای گرفتن چند کلید در یک رفت‌وبرگشت شبکه برای کاهش سربار شبکه، و در حالت ایده‌آل نوعی «قفل ازدحام» (stampede lock) تا وقتی یک کلید پرطرفدار منقضی می‌شود، فقط یک پردازه آن را دوباره بسازد، نه صد پردازه که همزمان به پایگاه‌داده هجوم می‌برند." },
+    { "english": "Non-functionally, a cache read typically needs to return in well under a millisecond on a cache hit, the cache tier as a whole needs to survive the loss of any single node without a full outage, and the cache's hit ratio — the fraction of reads served without going to the database — is the single number that most determines whether the database behind it can survive production traffic at all.", "persian": "از نظر غیرتابعی، یک خواندن کش معمولاً باید در صورت hit بودن، در کمتر از یک میلی‌ثانیه پاسخ بدهد، لایهٔ کش در کل باید با از دست رفتن هر گره منفرد بدون قطعی کامل سرپا بماند، و نسبت hit کش — یعنی بخشی از خواندن‌ها که بدون رفتن به پایگاه‌داده پاسخ داده می‌شوند — تنها عددی است که بیشترین تأثیر را در این دارد که پایگاه‌دادهٔ پشت آن اصلاً می‌تواند ترافیک تولید را تحمل کند یا نه." },
+    { "english": "A rough capacity sketch: a service serving 100,000 reads per second, with a 95% cache hit ratio, still sends 5,000 requests per second to the database — a number the database can usually absorb — whereas the same service at an 80% hit ratio sends 20,000 requests per second, four times as much, which can be the difference between a healthy database and one that is falling over. This is why even a few percentage points of hit-ratio improvement matter so much at scale; these figures are illustrative, not a guarantee for any particular workload.", "persian": "یک برآورد تقریبی از ظرفیت: سرویسی که ۱۰۰٬۰۰۰ خواندن در ثانیه را پاسخ می‌دهد، با نسبت hit ۹۵٪، همچنان ۵٬۰۰۰ درخواست در ثانیه به پایگاه‌داده می‌فرستد — عددی که پایگاه‌داده معمولاً می‌تواند تحمل کند — در حالی‌که همان سرویس با نسبت hit ۸۰٪، ۲۰٬۰۰۰ درخواست در ثانیه می‌فرستد، یعنی چهار برابر، که می‌تواند تفاوت بین یک پایگاه‌دادهٔ سالم و پایگاه‌دادهٔ در حال فروپاشی باشد. به همین دلیل حتی چند درصد بهبود در نسبت hit در مقیاس بزرگ اهمیت زیادی دارد؛ این اعداد نمایشی هستند، نه تضمینی برای یک بار کاری خاص." },
+    { "english": "The architecture is usually a cluster of in-memory key-value nodes — Redis and Memcached are the common building blocks — placed in front of the database, with a client-side or proxy-side layer that decides which node owns which key, so that the cluster's total memory and throughput scale roughly linearly as nodes are added.", "persian": "معماری معمولاً خوشه‌ای از گره‌های کلید-مقدار درون‌حافظه‌ای است — Redis و Memcached رایج‌ترین بلوک‌های سازنده هستند — که جلوی پایگاه‌داده قرار می‌گیرند، همراه با یک لایه در سمت کلاینت یا پراکسی که تصمیم می‌گیرد کدام گره مالک کدام کلید است، طوری‌که حافظهٔ کل و throughput خوشه تقریباً به‌صورت خطی با افزودن گره‌ها رشد کند." },
+    { "english": "The cache nodes themselves are responsible only for storing and expiring key-value pairs in memory and replicating to a standby replica if one is configured; they do not know anything about the application's data model, which is why cache logic — what to cache, for how long, and when to invalidate it — lives entirely in the application or in a caching library, not in the cache server.", "persian": "خود گره‌های کش فقط مسئول ذخیره و منقضی‌کردن جفت‌های کلید-مقدار در حافظه و تکرار آن به یک replica استندبای در صورت پیکربندی هستند؛ آن‌ها هیچ چیزی دربارهٔ مدل دادهٔ برنامه نمی‌دانند، به همین دلیل منطق کش — چه چیزی کش شود، برای چه مدت، و چه زمانی invalidate شود — کاملاً در برنامه یا یک کتابخانهٔ کش قرار دارد، نه در سرور کش." },
+    { "english": "A routing layer — a smart client library, a proxy like a caching-aware load balancer, or a sidecar — is responsible for mapping each key to a node using consistent hashing, so that when a node is added or removed, only a small fraction of keys need to move to a different node instead of the whole keyspace reshuffling.", "persian": "یک لایهٔ مسیریابی — یک کتابخانهٔ کلاینت هوشمند، یک پراکسی مثل یک load balancer آگاه از کش، یا یک sidecar — مسئول نگاشت هر کلید به یک گره با استفاده از هش ثابت (consistent hashing) است، طوری‌که وقتی گره‌ای اضافه یا حذف می‌شود، فقط بخش کوچکی از کلیدها نیاز به جابه‌جایی به گره دیگری دارند، نه کل فضای کلید." },
+    { "english": "The data model is deliberately shallow: keys are strings, often built from a prefix and an identifier such as 'user:1042:profile', and values are usually a serialized blob — JSON or a binary format — small enough to fit comfortably in memory; teams that cache large composite objects often split them into smaller keys so that an update to one field doesn't force re-serializing and rewriting the whole object.", "persian": "مدل داده عمداً کم‌عمق است: کلیدها رشته‌اند، اغلب از یک پیشوند و یک شناسه ساخته می‌شوند مثل «user:1042:profile»، و مقدارها معمولاً یک blob سریالایز‌شده هستند — JSON یا یک فرمت باینری — به‌اندازه‌ای کوچک که به‌راحتی در حافظه جا شود؛ تیم‌هایی که اشیای بزرگ و مرکب را کش می‌کنند اغلب آن‌ها را به کلیدهای کوچک‌تر می‌شکنند تا یک تغییر در یک فیلد، سریالایز و بازنویسی کل شیء را لازم نکند." },
+    { "english": "On the API surface, the most important decision is the caching pattern: cache-aside (the application checks the cache, and on a miss reads the database and writes the result back into the cache itself) gives the application full control and tolerates cache outages gracefully, while write-through or write-behind caching (writes go to the cache first, and the cache itself is responsible for persisting to the database) can simplify application code but makes the cache a write path the application now depends on for correctness.", "persian": "در سطح API، مهم‌ترین تصمیم الگوی کش کردن است: cache-aside (برنامه ابتدا کش را چک می‌کند، و در صورت miss از پایگاه‌داده می‌خواند و نتیجه را خودش در کش می‌نویسد) کنترل کامل را به برنامه می‌دهد و قطعی کش را به‌خوبی تحمل می‌کند، در حالی‌که write-through یا write-behind (نوشتن ابتدا به کش می‌رود، و خود کش مسئول پایدارسازی آن در پایگاه‌داده است) می‌تواند کد برنامه را ساده‌تر کند اما کش را به یک مسیر نوشتن تبدیل می‌کند که برنامه برای درستی به آن وابسته است." },
+    { "english": "A typical read flow under cache-aside: the application computes the key, asks the cache for it, and on a hit returns the value immediately; on a miss, it queries the database, writes the result into the cache with a TTL, and then returns it — meaning the very first request after an expiry pays the full database latency, and every subsequent request within the TTL window is fast.", "persian": "یک جریان خواندن معمولی تحت cache-aside: برنامه کلید را محاسبه می‌کند، آن را از کش می‌خواهد، و در صورت hit بودن، بلافاصله مقدار را برمی‌گرداند؛ در صورت miss بودن، از پایگاه‌داده پرس‌وجو می‌کند، نتیجه را با یک TTL در کش می‌نویسد، و سپس آن را برمی‌گرداند — یعنی اولین درخواست بعد از انقضا هزینهٔ کامل latency پایگاه‌داده را می‌پردازد، و هر درخواست بعدی در بازهٔ TTL سریع است." },
+    { "english": "Scaling the cache tier itself mostly comes down to sharding with consistent hashing: each key is hashed onto a ring, each node owns an arc of the ring, and adding a node only takes over the keys that now fall in its arc, so a cluster can grow from a handful of nodes to hundreds without a disruptive full rehash — though a very 'hot' single key (a celebrity's profile, a trending product) can still overload the one node that owns it, since consistent hashing balances key count, not request rate per key.", "persian": "مقیاس‌پذیری لایهٔ کش خودش عمدتاً به sharding با consistent hashing برمی‌گردد: هر کلید روی یک حلقه هش می‌شود، هر گره یک کمان از حلقه را مالک است، و افزودن یک گره فقط کلیدهایی را می‌گیرد که حالا در کمان آن می‌افتند، پس یک خوشه می‌تواند از چند گره به صدها گره رشد کند بدون یک rehash کامل و مخرب — هرچند یک کلید «داغ» منفرد (پروفایل یک سلبریتی، یک محصول پرطرفدار) همچنان می‌تواند همان یک گرهٔ مالکش را اشباع کند، چون consistent hashing تعداد کلید را متوازن می‌کند، نه نرخ درخواست به ازای هر کلید." },
+    { "english": "The invalidation strategy is the real scalability and correctness challenge: TTL-based expiry is simple and self-healing but means the cache can serve stale data for up to the TTL window after an update, while explicit invalidation on write is fresher but requires every code path that mutates the data to remember to invalidate the right keys — miss one path, and that one corner of the system silently serves stale data indefinitely.", "persian": "استراتژی invalidation، چالش واقعی مقیاس‌پذیری و درستی است: انقضای مبتنی بر TTL ساده و خودترمیم است اما به این معناست که کش می‌تواند تا طول بازهٔ TTL پس از یک به‌روزرسانی، داده‌ای کهنه برگرداند، در حالی‌که invalidation صریح هنگام نوشتن تازه‌تر است اما نیاز دارد هر مسیر کدی که داده را تغییر می‌دهد، کلیدهای درست را invalidate کند — اگر یک مسیر فراموش شود، همان یک گوشهٔ سیستم بی‌سروصدا و برای همیشه داده‌ای کهنه برمی‌گرداند." },
+    { "english": "Reliability is handled with replication within the cache tier itself: each shard can have one or more replicas, so losing a single node loses only that node's replicas, not its data, and a sentinel or cluster-management process promotes a replica to primary and redirects clients — conceptually the same leader-promotion pattern used in replicated databases, just applied to an in-memory store that most teams still treat as disposable.", "persian": "پایداری با تکرار درون خود لایهٔ کش مدیریت می‌شود: هر shard می‌تواند یک یا چند replica داشته باشد، پس از دست رفتن یک گره فقط replicaهای آن گره را از دست می‌دهد، نه دادهٔ اصلی را، و یک فرایند sentinel یا مدیریت خوشه یک replica را به primary ارتقا می‌دهد و کلاینت‌ها را هدایت می‌کند — از نظر مفهومی همان الگوی ارتقای leader که در پایگاه‌داده‌های تکرارشده استفاده می‌شود، فقط روی یک فروشگاه درون‌حافظه‌ای که بیشتر تیم‌ها همچنان آن را یک‌بارمصرف در نظر می‌گیرند." },
+    { "english": "A cold cache deserves explicit handling, because it is a realistic and recurring failure mode, not a rare edge case: every deploy that restarts the cache tier, or every brand-new region, starts with a hit ratio near zero, so teams either pre-warm the cache by replaying recent traffic against it before cutting traffic over, or accept a temporary spike in database load and make sure the database's connection pool and autoscaling can absorb it.", "persian": "یک کش سرد (cold cache) سزاوار رسیدگی صریح است، چون یک حالت خرابی واقعی و تکرارشونده است، نه یک حالت حاشیه‌ای نادر: هر deploy که لایهٔ کش را ری‌استارت می‌کند، یا هر منطقهٔ کاملاً تازه، با نسبت hit نزدیک به صفر شروع می‌شود، پس تیم‌ها یا کش را از پیش با بازپخش ترافیک اخیر روی آن گرم می‌کنند پیش از انتقال ترافیک واقعی، یا یک جهش موقت در بار پایگاه‌داده را می‌پذیرند و مطمئن می‌شوند connection pool و autoscaling پایگاه‌داده می‌تواند آن را جذب کند." },
+    { "english": "On security, the main consideration is that cache values are usually stored unencrypted in memory for speed, so a cache that holds personally identifiable information or session tokens needs network-level isolation (the cache should never be reachable from outside the service's own network segment) and careful key design, since a predictable key pattern can let one tenant in a multi-tenant system guess and read another tenant's cached data if access control is only enforced at the application layer and not also at the cache layer.", "persian": "در زمینهٔ امنیت، نکتهٔ اصلی این است که مقدارهای کش معمولاً برای سرعت، رمزنگاری‌نشده در حافظه نگه داشته می‌شوند، پس کشی که اطلاعات شناسایی‌پذیر شخصی یا توکن‌های نشست را نگه می‌دارد نیاز به ایزوله‌سازی در سطح شبکه دارد (کش هرگز نباید از بیرون بخش شبکهٔ خود سرویس قابل‌دسترس باشد) و طراحی دقیق کلید، چون یک الگوی کلید قابل‌پیش‌بینی می‌تواند به یک مستأجر (tenant) در یک سیستم چندمستأجری اجازه دهد دادهٔ کش‌شدهٔ مستأجر دیگری را حدس بزند و بخواند، اگر کنترل دسترسی فقط در لایهٔ برنامه اعمال شود و نه در لایهٔ کش." },
+    { "english": "The real, non-trivial bottleneck in almost every large cache deployment is the cache stampede — also called the thundering herd problem: when a single popular key expires, every one of the thousands of requests currently asking for it misses at nearly the same instant and all of them fall through to the database simultaneously, which can produce a load spike large enough to take the database down even though the database was handling the equivalent read load just fine when it was cached.", "persian": "گلوگاه واقعی و غیربدیهی در تقریباً هر استقرار بزرگ کش، ازدحام کش (cache stampede) است — که ازدحام رمه (thundering herd) هم نامیده می‌شود: وقتی یک کلید پرطرفدار منقضی می‌شود، هر یک از هزاران درخواستی که در آن لحظه آن را می‌خواهند تقریباً هم‌زمان miss می‌خورند و همهٔ آن‌ها همزمان به پایگاه‌داده سرازیر می‌شوند، چیزی که می‌تواند جهشی در بار ایجاد کند بزرگ‌تر از آنچه پایگاه‌داده تحمل کند، با اینکه پایگاه‌داده همان بار خواندن را وقتی کش‌شده بود بدون مشکل مدیریت می‌کرد." },
+    { "english": "The standard mitigations trade a small amount of complexity for protection against the stampede: a lock (often itself implemented as a short-lived cache key) ensures only one process regenerates a given key while the rest wait briefly or serve the slightly stale previous value; probabilistic early expiration recomputes a value slightly before its real TTL, with a randomized chance that increases as expiry approaches, so recomputation spreads out across time instead of happening all at once; and request coalescing merges many simultaneous identical database queries on the application side into a single in-flight query that all the waiting callers share.", "persian": "راهکارهای استاندارد مقداری پیچیدگی را در ازای محافظت در برابر ازدحام کش معامله می‌کنند: یک قفل (که اغلب خودش به‌شکل یک کلید کش کوتاه‌مدت پیاده‌سازی می‌شود) تضمین می‌کند فقط یک پردازه یک کلید مشخص را دوباره بسازد، در حالی‌که بقیه کمی منتظر می‌مانند یا مقدار کمی کهنهٔ قبلی را دریافت می‌کنند؛ انقضای زودهنگام احتمالی (probabilistic early expiration) مقدار را کمی پیش از TTL واقعی‌اش دوباره محاسبه می‌کند، با یک شانس تصادفی که هرچه به زمان انقضا نزدیک‌تر می‌شویم بیشتر می‌شود، تا بازمحاسبه در طول زمان پخش شود نه یک‌جا؛ و ادغام درخواست‌ها (request coalescing) در سمت برنامه، چند پرس‌وجوی همزمان و یکسان به پایگاه‌داده را در یک پرس‌وجوی در حال اجرای واحد ادغام می‌کند که همهٔ تماس‌گیرنده‌های منتظر در آن سهیم می‌شوند." },
+    { "english": "Consider a concrete failure scenario: a marketing push drives a sudden surge of traffic to one product page right as that product's cached data expires. Without any stampede protection, several thousand requests miss within the same fifty milliseconds, all issue the same expensive database query, and the database's connection pool exhausts, causing unrelated requests elsewhere in the system to start failing too, since they share the same database. With a regeneration lock in place, the first request to miss acquires the lock and queries the database while every other request briefly serves the stale-but-still-reasonable previous value instead of failing — the system degrades to serving slightly old data for a second or two rather than cascading into an outage.", "persian": "یک سناریوی خرابی مشخص را در نظر بگیرید: یک کمپین بازاریابی موج ناگهانی از ترافیک را دقیقاً هم‌زمان با انقضای دادهٔ کش‌شدهٔ یک صفحهٔ محصول به سمت آن صفحه می‌فرستد. بدون هیچ محافظتی در برابر ازدحام، چند هزار درخواست در همان پنجاه میلی‌ثانیه miss می‌خورند، همگی همان پرس‌وجوی پرهزینه را به پایگاه‌داده می‌فرستند، و connection pool پایگاه‌داده تمام می‌شود و باعث می‌شود درخواست‌های بی‌ربط در جای دیگر سیستم هم شروع به شکست بخورند، چون همان پایگاه‌داده را به اشتراک می‌گذارند. با وجود یک قفل بازسازی، اولین درخواستی که miss می‌خورد قفل را می‌گیرد و از پایگاه‌داده می‌پرسد، در حالی‌که هر درخواست دیگر به‌جای شکست خوردن، به‌طور موقت مقدار قبلیِ کمی‌کهنه‌اما-هنوز-معقول را دریافت می‌کند — سیستم به‌جای سقوط در یک قطعی زنجیره‌ای، به ارائهٔ داده‌ای کمی قدیمی برای یکی‌دو ثانیه تنزل پیدا می‌کند." },
+    { "english": "A few questions worth sitting with: how would you decide, for a specific field in your data model, whether it belongs behind a short TTL, a long TTL with explicit invalidation, or no cache at all? If two requests both regenerate the same key at nearly the same moment because the stampede lock itself expired mid-regeneration, what inconsistency could that create, and how would you detect it in production rather than in a postmortem? And in a multi-region deployment, would you replicate the cache across regions at all, given that a stale cache is usually far less dangerous than a stale primary database, or would you simply let each region warm its own cache independently?", "persian": "چند سؤال هست که ارزش فکر کردن دارند: برای یک فیلد مشخص در مدل دادهٔ خود، چطور تصمیم می‌گیرید که آن فیلد پشت یک TTL کوتاه باشد، یک TTL بلند با invalidation صریح، یا اصلاً کش نشود؟ اگر دو درخواست تقریباً هم‌زمان همان کلید را دوباره بسازند چون خودِ قفل ازدحام در میانهٔ بازسازی منقضی شده، این چه ناسازگاری‌ای می‌تواند ایجاد کند، و چطور آن را در تولید تشخیص می‌دهید نه در یک گزارش پس از حادثه؟ و در یک استقرار چندمنطقه‌ای، آیا اصلاً کش را بین مناطق تکرار می‌کردید، با توجه به اینکه یک کش کهنه معمولاً بسیار کم‌خطرتر از یک پایگاه‌دادهٔ اصلی کهنه است، یا اجازه می‌دادید هر منطقه کش خودش را مستقل گرم کند؟" }
+  ],
+  "vocabulary": [
+    { "word": "cache hit ratio", "meaning": "the fraction of reads a cache answers directly, without the request reaching the underlying database", "persian": "نسبت هیت کش" },
+    { "word": "TTL (time-to-live)", "meaning": "the duration after which a cached value is treated as expired and must be refetched or recomputed", "persian": "زمان زنده‌ماندن" },
+    { "word": "cache-aside", "meaning": "a caching pattern where the application itself checks the cache, falls back to the database on a miss, and writes the result back into the cache", "persian": "الگوی کش در کنار (cache-aside)" },
+    { "word": "consistent hashing", "meaning": "a hashing scheme that maps keys to nodes on a ring so that adding or removing a node only moves a small fraction of keys", "persian": "هش ثابت" },
+    { "word": "cache stampede", "meaning": "a surge of simultaneous requests that all miss the cache for the same expired key and hit the database at once", "persian": "ازدحام کش" },
+    { "word": "thundering herd", "meaning": "another name for the cache-stampede problem: many waiting processes all waking up and competing for the same resource at once", "persian": "ازدحام رمه" },
+    { "word": "request coalescing", "meaning": "merging multiple simultaneous identical requests into a single underlying request that all callers share the result of", "persian": "ادغام درخواست‌ها" },
+    { "word": "cold cache", "meaning": "a cache that has just started and holds little or no data yet, so its hit ratio starts near zero", "persian": "کش سرد" }
+  ],
+  "exercises": [
+    {
+      "id": "lc-1",
+      "objectiveId": "lc-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "According to the passage, what is the single number that most determines whether the database behind a cache can survive production traffic?",
+      "options": [
+        "The number of cache nodes",
+        "The cache's hit ratio",
+        "The size of each cached value",
+        "The TTL of the longest-lived key"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the cache's hit ratio ... is the single number that most determines whether the database behind it can survive production traffic at all.\"",
+      "explanationPersian": "«نسبت hit کش ... تنها عددی است که بیشترین تأثیر را در این دارد که پایگاه‌دادهٔ پشت آن اصلاً می‌تواند ترافیک تولید را تحمل کند یا نه.»"
+    },
+    {
+      "id": "lc-2",
+      "objectiveId": "lc-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Based on the capacity sketch, how many requests per second hit the database at a 95% hit ratio versus an 80% hit ratio, for a service serving 100,000 reads/sec?",
+      "options": [
+        "5,000 vs 20,000 — four times as much at 80%",
+        "95,000 vs 80,000",
+        "The two ratios produce the same database load",
+        "500 vs 2,000"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"a 95% cache hit ratio, still sends 5,000 requests per second to the database ... the same service at an 80% hit ratio sends 20,000 requests per second, four times as much\"",
+      "explanationPersian": "«با نسبت hit ۹۵٪، همچنان ۵٬۰۰۰ درخواست در ثانیه به پایگاه‌داده می‌فرستد ... همان سرویس با نسبت hit ۸۰٪، ۲۰٬۰۰۰ درخواست در ثانیه می‌فرستد، یعنی چهار برابر»"
+    },
+    {
+      "id": "lc-3",
+      "objectiveId": "lc-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does consistent hashing allow the cache cluster to avoid when a node is added or removed?",
+      "options": [
+        "Any need for a routing layer",
+        "A disruptive full rehash of the entire keyspace",
+        "The need for replication",
+        "The need to set any TTLs"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"adding a node only takes over the keys that now fall in its arc, so a cluster can grow ... without a disruptive full rehash\"",
+      "explanationPersian": "«افزودن یک گره فقط کلیدهایی را می‌گیرد که حالا در کمان آن می‌افتند، پس یک خوشه می‌تواند رشد کند ... بدون یک rehash کامل و مخرب»"
+    },
+    {
+      "id": "lc-4",
+      "objectiveId": "lc-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "The passage says consistent hashing balances key count, not request rate per key. What kind of key can still overload a single node as a result?",
+      "acceptedAnswers": ["a hot key", "hot key", "a very hot single key"],
+      "explanation": "\"a very 'hot' single key (a celebrity's profile, a trending product) can still overload the one node that owns it\"",
+      "explanationPersian": "«یک کلید «داغ» منفرد (پروفایل یک سلبریتی، یک محصول پرطرفدار) همچنان می‌تواند همان یک گرهٔ مالکش را اشباع کند»"
+    },
+    {
+      "id": "lc-5",
+      "objectiveId": "lc-invalidation",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What is the main risk of relying only on TTL-based expiry rather than explicit invalidation?",
+      "options": [
+        "It requires every code path that mutates data to remember to invalidate keys",
+        "The cache can serve stale data for up to the TTL window after an update",
+        "It makes the cache slower on every read",
+        "It prevents the cache from ever expiring data"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"TTL-based expiry is simple and self-healing but means the cache can serve stale data for up to the TTL window after an update\"",
+      "explanationPersian": "«انقضای مبتنی بر TTL ساده و خودترمیم است اما به این معناست که کش می‌تواند تا طول بازهٔ TTL پس از یک به‌روزرسانی، داده‌ای کهنه برگرداند»"
+    },
+    {
+      "id": "lc-6",
+      "objectiveId": "lc-stampede",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is a cache stampede, as described in the passage?",
+      "options": [
+        "A gradual increase in cache memory usage over time",
+        "Thousands of requests missing a single expired popular key at nearly the same instant and all hitting the database simultaneously",
+        "A cache node that permanently refuses new writes",
+        "The normal process of a client choosing which shard owns a key"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"when a single popular key expires, every one of the thousands of requests currently asking for it misses at nearly the same instant and all of them fall through to the database simultaneously\"",
+      "explanationPersian": "«وقتی یک کلید پرطرفدار منقضی می‌شود، هر یک از هزاران درخواستی که در آن لحظه آن را می‌خواهند تقریباً هم‌زمان miss می‌خورند و همهٔ آن‌ها همزمان به پایگاه‌داده سرازیر می‌شوند»"
+    },
+    {
+      "id": "lc-7",
+      "objectiveId": "lc-stampede",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "What does the passage call the mitigation where only one process regenerates an expired key while others briefly wait or get the old value?",
+      "acceptedAnswers": ["a lock", "regeneration lock", "a regeneration lock", "lock"],
+      "explanation": "\"a lock (often itself implemented as a short-lived cache key) ensures only one process regenerates a given key while the rest wait briefly or serve the slightly stale previous value\"",
+      "explanationPersian": "«یک قفل ... تضمین می‌کند فقط یک پردازه یک کلید مشخص را دوباره بسازد، در حالی‌که بقیه کمی منتظر می‌مانند یا مقدار کمی کهنهٔ قبلی را دریافت می‌کنند»"
+    },
+    {
+      "id": "lc-8",
+      "objectiveId": "lc-stampede",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "In the marketing-push failure scenario, what specifically causes unrelated requests elsewhere in the system to start failing?",
+      "options": [
+        "The cache cluster runs out of memory",
+        "The database's connection pool exhausts because it is shared across the system",
+        "The CDN blocks all traffic to the region",
+        "The stampede lock becomes permanently stuck"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the database's connection pool exhausts, causing unrelated requests elsewhere in the system to start failing too, since they share the same database\"",
+      "explanationPersian": "«connection pool پایگاه‌داده تمام می‌شود و باعث می‌شود درخواست‌های بی‌ربط در جای دیگر سیستم هم شروع به شکست بخورند، چون همان پایگاه‌داده را به اشتراک می‌گذارند»"
+    },
+    {
+      "id": "lc-9",
+      "objectiveId": "lc-invalidation",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what should happen at the cache layer, not only the application layer, to prevent one tenant from guessing another tenant's cached data in a multi-tenant system?",
+      "acceptedAnswers": ["access control", "enforcing access control", "access control at the cache layer"],
+      "explanation": "\"a predictable key pattern can let one tenant ... guess and read another tenant's cached data if access control is only enforced at the application layer and not also at the cache layer.\"",
+      "explanationPersian": "«یک الگوی کلید قابل‌پیش‌بینی می‌تواند به یک مستأجر اجازه دهد دادهٔ کش‌شدهٔ مستأجر دیگری را حدس بزند و بخواند، اگر کنترل دسترسی فقط در لایهٔ برنامه اعمال شود و نه در لایهٔ کش.»"
+    }
+  ]
+}

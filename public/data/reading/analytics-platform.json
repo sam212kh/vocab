@@ -1,0 +1,174 @@
+{
+  "id": "analytics-platform",
+  "paragraphs": [
+    { "english": "An analytics platform collects a continuous stream of events from a product — page views, clicks, purchases — and turns them into dashboards and reports that let a business see what's happening and make decisions, without ever being the reason the product itself slows down.", "persian": "یک پلتفرم تحلیل داده جریانی پیوسته از رویدادها را از یک محصول جمع‌آوری می‌کند — بازدید صفحه، کلیک، خرید — و آن‌ها را به داشبورد و گزارش‌هایی تبدیل می‌کند که به کسب‌وکار اجازه می‌دهد ببیند چه اتفاقی در حال رخ‌دادن است و تصمیم بگیرد، بدون آنکه هرگز خودش دلیل کندشدن محصول اصلی باشد." },
+    { "english": "Functionally, the system must ingest a high-volume event stream from many producers at once, and serve two different kinds of views over that data: a near-real-time dashboard that updates within seconds or minutes, and historical reports that are exact, even if they are only computed once a day.", "persian": "از نظر عملکردی، سیستم باید یک جریان رویدادِ پرحجم را هم‌زمان از تولیدکننده‌های زیادی دریافت کند، و دو نوع نمای متفاوت روی آن داده ارائه دهد: یک داشبورد تقریباً بلادرنگ که در عرض چند ثانیه یا چند دقیقه به‌روز می‌شود، و گزارش‌های تاریخی که دقیق‌اند، حتی اگر فقط یک‌بار در روز محاسبه شوند." },
+    { "english": "It must also let analysts slice the same data by different dimensions — by country, by device, by product category — without having to wait for a new report to be custom-built every time someone asks a new question.", "persian": "همچنین باید به تحلیلگران اجازه دهد همان داده را از زاویه‌های مختلف — بر اساس کشور، دستگاه، دستهٔ محصول — ببرند، بدون اینکه هر بار که کسی سؤال جدیدی می‌پرسد، منتظر ساخت یک گزارش سفارشی جدید بمانند." },
+    { "english": "On the non-functional side, the single most important guarantee is that the analytics pipeline must never be able to slow down or block the product that is emitting events: a spike in analytics traffic, or an outage inside analytics itself, should be invisible to the user clicking a button on the actual product.", "persian": "از نظر نیازمندی‌های غیرعملکردی، مهم‌ترین تضمین این است که خط لولهٔ تحلیل داده هرگز نباید بتواند محصولی که رویدادها را تولید می‌کند کند کند یا مسدود کند: یک جهش در ترافیک تحلیل داده، یا یک قطعی درون خودِ تحلیل داده، باید برای کاربری که روی یک دکمه در محصول اصلی کلیک می‌کند نامرئی باشد." },
+    { "english": "Latency expectations differ by use case rather than being one fixed number: a live dashboard can tolerate numbers that are a minute or two stale, while a monthly revenue report has essentially no excuse to be inexact, because by the time it's read, there has been plenty of time to get it exactly right.", "persian": "انتظارات تأخیر بر اساس مورد استفاده متفاوت است، نه یک عدد ثابت: یک داشبورد زنده می‌تواند اعدادی را تحمل کند که یکی دو دقیقه قدیمی‌اند، در حالی که یک گزارش درآمد ماهانه اساساً هیچ بهانه‌ای برای دقیق‌نبودن ندارد، چون تا زمانی که خوانده می‌شود، فرصت کافی برای کاملاً درست‌کردنش وجود داشته است." },
+    { "english": "A rough capacity sketch: a mid-size product might emit on the order of tens of thousands of events per second at peak, which over a day adds up to billions of events — illustrative numbers meant to convey scale, not a precise target, but large enough that storing every raw event forever and still querying it quickly requires real architectural choices.", "persian": "یک برآورد تقریبی از ظرفیت: یک محصول با اندازهٔ متوسط ممکن است در اوج چیزی در حدود چند ده هزار رویداد در ثانیه تولید کند، که در طول یک روز به میلیاردها رویداد می‌رسد — اعدادی نمایشی برای رساندن حس مقیاس، نه یک هدف دقیق، اما به‌اندازهٔ کافی بزرگ که ذخیرهٔ هر رویداد خام برای همیشه و همچنان پرسمان‌گیری سریع از آن، به انتخاب‌های معماری واقعی نیاز دارد." },
+    { "english": "A workable architecture starts with an ingestion gateway that accepts events and immediately writes them to a durable, append-only event log — this log is the single source of truth, and nothing downstream is trusted more than it is.", "persian": "یک معماری کارآمد با یک دروازهٔ دریافت آغاز می‌شود که رویدادها را می‌پذیرد و بلافاصله آن‌ها را در یک لاگ رویدادِ ماندگار و فقط‌افزایشی می‌نویسد — این لاگ تنها منبع معتبر است، و هیچ‌چیز پایین‌دستی بیشتر از آن قابل‌اعتماد نیست." },
+    { "english": "Two consumers read from that same log for different purposes: a stream-processing layer that maintains rolling, approximate aggregates for the live dashboard by updating counters incrementally as events arrive, and a batch-processing layer that periodically rescans the entire raw log to compute exact aggregates from scratch, correcting any drift the streaming layer accumulated.", "persian": "دو مصرف‌کننده از همان لاگ برای هدف‌های متفاوت می‌خوانند: یک لایهٔ پردازش جریانی که با به‌روزرسانیِ افزایشیِ شمارنده‌ها به‌محض رسیدن رویدادها، تجمیع‌های تقریبی و در-حال-چرخش را برای داشبورد زنده نگه می‌دارد، و یک لایهٔ پردازش دسته‌ای که به‌صورت دوره‌ای کل لاگ خام را دوباره می‌خواند تا تجمیع‌های دقیق را از صفر محاسبه کند، و هر انحرافی را که لایهٔ جریانی انباشته، اصلاح کند." },
+    { "english": "The data model keeps the raw event log as the permanent, immutable record of everything that happened, with each event carrying a type, a timestamp from the producer, and a server-assigned receipt timestamp used to handle events that arrive late; on top of that sit aggregated rollup tables keyed by dimension and time bucket, which is what dashboards and reports actually query instead of scanning raw events.", "persian": "مدل داده لاگ رویداد خام را به‌عنوان رکورد دائمی و تغییرناپذیرِ هر چیزی که اتفاق افتاده نگه می‌دارد، در حالی که هر رویداد یک نوع، یک برچسب‌زمان از تولیدکننده، و یک برچسب‌زمانِ دریافتِ تعیین‌شده توسط سرور برای مدیریت رویدادهایی که دیر می‌رسند دارد؛ روی آن، جدول‌های تجمیع‌شده‌ای قرار دارند که با بُعد و بازهٔ زمانی شناسایی می‌شوند، که همان چیزی است که داشبورد و گزارش واقعاً پرسمان می‌گیرند، نه پیمایش رویدادهای خام." },
+    { "english": "A key API decision is that the query layer is explicit about freshness: a near-real-time endpoint always returns results tagged with how stale they might be, while a historical endpoint only ever returns numbers that have already been through the exact batch recomputation, so a caller can't accidentally treat an approximate number as a final one.", "persian": "یک تصمیم کلیدی در طراحی API این است که لایهٔ پرسمان دربارهٔ تازگیِ داده صریح است: یک نقطهٔ پایانیِ تقریباً بلادرنگ همیشه نتایجی برمی‌گرداند که با میزان احتمالیِ قدیمی‌بودنشان برچسب خورده‌اند، در حالی که یک نقطهٔ پایانیِ تاریخی فقط اعدادی برمی‌گرداند که از قبل از محاسبهٔ دقیقِ دسته‌ای عبور کرده‌اند، پس فراخواننده نمی‌تواند به‌طور تصادفی یک عدد تقریبی را به‌عنوان عددی نهایی تلقی کند." },
+    { "english": "In the data flow, an event leaves the product, lands in the durable log, and from there is read independently by the stream processor, which updates its rolling counters within seconds, and by the batch job, which — much later, often overnight — rescans the same raw events and overwrites the rolling numbers with an exact total, a pattern sometimes described as keeping a fast, approximate speed layer alongside a slower, exact batch layer.", "persian": "در جریان داده، یک رویداد از محصول خارج می‌شود، در لاگ ماندگار فرود می‌آید، و از آنجا به‌صورت مستقل هم توسط پردازشگر جریانی خوانده می‌شود که شمارنده‌های در-حال-چرخشش را در عرض چند ثانیه به‌روز می‌کند، و هم توسط کار دسته‌ای که — بسیار بعدتر، اغلب شبانه — همان رویدادهای خام را دوباره می‌خواند و اعداد در-حال-چرخش را با یک مجموع دقیق جایگزین می‌کند؛ الگویی که گاهی به‌عنوان نگه‌داشتن یک لایهٔ سریع و تقریبی در کنار یک لایهٔ کندتر و دقیقِ دسته‌ای توصیف می‌شود." },
+    { "english": "Scalability depends on partitioning the event log by a key such as user id or event type, so consumers can process many partitions in parallel instead of reading one giant, unsplit stream; the stream processor scales out by assigning different partitions to different workers, and the batch layer scales by running a distributed job that scans the whole log in parallel chunks.", "persian": "مقیاس‌پذیری به پارتیشن‌بندیِ لاگ رویداد بر اساس کلیدی مثل شناسهٔ کاربر یا نوع رویداد وابسته است، تا مصرف‌کننده‌ها بتوانند پارتیشن‌های زیادی را به‌صورت موازی پردازش کنند، به‌جای خواندن یک جریان غول‌پیکر و تقسیم‌نشده؛ پردازشگر جریانی با اختصاص پارتیشن‌های متفاوت به کارگرهای متفاوت مقیاس می‌یابد، و لایهٔ دسته‌ای با اجرای یک کار توزیع‌شده که کل لاگ را در تکه‌های موازی می‌خواند مقیاس می‌یابد." },
+    { "english": "Reliability leans heavily on backpressure handling: if the stream processor temporarily falls behind, the durable log simply buffers the backlog rather than forcing the ingestion gateway to reject incoming events, which means producers never notice that analytics is struggling, and consumers catch up at their own pace once they recover.", "persian": "پایداری به‌شدت به مدیریت فشار بازگشتی (backpressure) تکیه دارد: اگر پردازشگر جریانی موقتاً عقب بیفتد، لاگ ماندگار به‌سادگی انباشته را بافر می‌کند، به‌جای اینکه دروازهٔ دریافت را مجبور کند رویدادهای ورودی را رد کند، که یعنی تولیدکننده‌ها هرگز متوجه نمی‌شوند تحلیل داده دچار مشکل است، و مصرف‌کننده‌ها پس از بهبود، با سرعت خودشان خودشان را می‌رسانند." },
+    { "english": "Processing is at-least-once rather than exactly-once at the transport level, so every event carries a unique event id and the stream processor's aggregation logic is written to be idempotent — adding the same event id twice should not increase a counter twice — otherwise a retried delivery would quietly inflate every number it touched.", "persian": "پردازش در سطح انتقال، دست‌کم‌یک‌بار است، نه دقیقاً‌یک‌بار، پس هر رویداد یک شناسهٔ یکتا دارد و منطق تجمیعِ پردازشگر جریانی طوری نوشته شده که ایدمپوتنت باشد — افزودن همان شناسهٔ رویداد دوبار نباید یک شمارنده را دوبار افزایش دهد — وگرنه یک تحویل تکرارشده بی‌صدا هر عددی را که لمس کرده بود متورم می‌کرد." },
+    { "english": "A specific security consideration is that raw events often carry personally identifiable information by accident — an email address embedded in a page URL, say — so the ingestion gateway applies a scrubbing step that strips or hashes known PII fields before anything reaches the durable log, and access to any remaining row-level data is restricted to a small group, while dashboards expose only aggregated numbers to everyone else.", "persian": "یک ملاحظهٔ امنیتی مشخص این است که رویدادهای خام اغلب به‌طور اتفاقی اطلاعات قابل‌شناسایی شخصی (PII) حمل می‌کنند — مثلاً یک آدرس ایمیل که در URL یک صفحه جاسازی شده — پس دروازهٔ دریافت یک مرحلهٔ پاک‌سازی اعمال می‌کند که فیلدهای شناخته‌شدهٔ PII را پیش از رسیدن هر چیزی به لاگ ماندگار حذف یا هش می‌کند، و دسترسی به هر دادهٔ سطح‌ردیفِ باقی‌مانده به یک گروه کوچک محدود می‌شود، در حالی که داشبوردها فقط اعداد تجمیع‌شده را به بقیه نشان می‌دهند." },
+    { "english": "A real bottleneck appears as partition skew: if one event type or one key — a single page that suddenly goes viral — generates a disproportionate share of traffic, its partition becomes far hotter than the others and can't be processed fast enough even while the rest of the system is idle; a practical trade-off is to further split just the hot key into several sub-partitions, accepting the extra complexity of merging those sub-partitions back together at query time in exchange for even load.", "persian": "یک گلوگاه واقعی به‌صورت نامتعادلیِ پارتیشن ظاهر می‌شود: اگر یک نوع رویداد یا یک کلید — مثلاً یک صفحهٔ واحد که ناگهان بسیار پرطرفدار می‌شود — سهم نامتناسبی از ترافیک تولید کند، پارتیشنِ آن بسیار داغ‌تر از بقیه می‌شود و نمی‌تواند حتی در حالی که بقیهٔ سیستم بیکار است، به‌اندازهٔ کافی سریع پردازش شود؛ یک مصالحهٔ عملی این است که فقط همان کلید داغ را به چند زیرپارتیشن بیشتر تقسیم کنیم، و در ازای بار یکنواخت، پیچیدگیِ اضافیِ ادغام دوبارهٔ آن زیرپارتیشن‌ها در زمان پرسمان را بپذیریم." },
+    { "english": "Consider a realistic failure: the stream processor crashes and stays down for twenty minutes. The live dashboard's numbers simply stop advancing and the UI marks them as stale rather than quietly showing wrong data as if it were current; once a replacement worker starts, it resumes from its last committed position in the log and catches up, while the batch layer — reading the same durable log on its own schedule — is completely unaffected and still produces a correct report the next morning regardless of the outage.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: پردازشگر جریانی از کار می‌افتد و بیست دقیقه خاموش می‌ماند. اعداد داشبورد زنده به‌سادگی پیشرفت را متوقف می‌کنند و رابط کاربری آن‌ها را به‌جای نمایش بی‌صدای دادهٔ غلط به‌عنوان داده‌ای جاری، به‌عنوان قدیمی علامت می‌زند؛ به‌محض شروع یک کارگر جایگزین، او از آخرین موقعیتِ ثبت‌شده‌اش در لاگ ادامه می‌دهد و خودش را می‌رساند، در حالی که لایهٔ دسته‌ای — که همان لاگ ماندگار را طبق برنامهٔ خودش می‌خواند — کاملاً تحت‌تأثیر قرار نمی‌گیرد و صرف‌نظر از آن قطعی، صبح روز بعد همچنان یک گزارش درست تولید می‌کند." },
+    { "english": "Two follow-up questions worth exploring: how would you detect that an upstream retry accidentally double-wrote some events into the log before idempotent aggregation could catch them, and how would this design need to change for a fraud-detection use case that needs an alert within a second or two, far tighter than a dashboard's minute-level staleness is built to deliver?", "persian": "دو سؤال تکمیلی که ارزش بررسی دارند: چگونه تشخیص می‌دهید که یک تلاش مجدد بالادستی به‌طور تصادفی برخی رویدادها را دوبار در لاگ نوشته، پیش از آنکه تجمیعِ ایدمپوتنت بتواند آن‌ها را بگیرد، و اگر لازم باشد از یک مورد استفادهٔ تشخیص تقلب پشتیبانی شود که به هشداری در عرض یک یا دو ثانیه نیاز دارد — بسیار سخت‌گیرانه‌تر از قدیمی‌بودنِ در-حد-دقیقه‌ای که داشبورد برایش ساخته شده — این طراحی چگونه باید تغییر کند؟" }
+  ],
+  "vocabulary": [
+    { "word": "event log (append-only)", "meaning": "an immutable, ordered record of events, treated as the durable source of truth for downstream processing", "persian": "لاگ رویداد فقط‌افزایشی" },
+    { "word": "backpressure", "meaning": "a mechanism where a slow consumer causes upstream buffering instead of forcing the producer to fail or drop data", "persian": "فشار بازگشتی" },
+    { "word": "idempotent aggregation", "meaning": "aggregation logic designed so processing the same event twice doesn't change the result a second time", "persian": "تجمیع ایدمپوتنت" },
+    { "word": "at-least-once processing", "meaning": "a guarantee that every event is processed, but possibly more than once, requiring deduplication to stay correct", "persian": "پردازش دست‌کم‌یک‌بار" },
+    { "word": "partition skew", "meaning": "an imbalance where one partition receives disproportionately more load than the others", "persian": "نامتعادلی پارتیشن" },
+    { "word": "PII scrubbing", "meaning": "removing or hashing personally identifiable information before it is stored or processed further", "persian": "پاک‌سازی اطلاعات شخصی قابل‌شناسایی" },
+    { "word": "rollup table", "meaning": "a precomputed, aggregated table keyed by dimension and time, queried instead of scanning raw events", "persian": "جدول تجمیع‌شده" },
+    { "word": "speed layer / batch layer", "meaning": "a design pairing a fast approximate real-time layer with a slower exact batch layer that later corrects it", "persian": "لایهٔ سریع / لایهٔ دسته‌ای" }
+  ],
+  "exercises": [
+    {
+      "id": "ana-1",
+      "objectiveId": "analytics-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is described as the single most important non-functional guarantee for an analytics platform?",
+      "options": [
+        "That dashboards always show exact numbers",
+        "That the analytics pipeline can never slow down or block the product emitting events",
+        "That every report is computed once a day",
+        "That all data is deleted after a year"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the single most important guarantee is that the analytics pipeline must never be able to slow down or block the product that is emitting events.\"",
+      "explanationPersian": "«مهم‌ترین تضمین این است که خط لولهٔ تحلیل داده هرگز نباید بتواند محصولی که رویدادها را تولید می‌کند کند کند یا مسدود کند.»"
+    },
+    {
+      "id": "ana-2",
+      "objectiveId": "analytics-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why does the passage say a monthly revenue report has 'essentially no excuse to be inexact'?",
+      "options": [
+        "Because it uses a different database than the dashboard",
+        "Because by the time it is read, there has been plenty of time to get it exactly right",
+        "Because it only contains a single number",
+        "Because revenue reports don't use the event log"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"because by the time it's read, there has been plenty of time to get it exactly right.\"",
+      "explanationPersian": "«چون تا زمانی که خوانده می‌شود، فرصت کافی برای کاملاً درست‌کردنش وجود داشته است.»"
+    },
+    {
+      "id": "ana-3",
+      "objectiveId": "analytics-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does the batch-processing layer do that corrects the stream-processing layer?",
+      "options": [
+        "It deletes old events from the log",
+        "It periodically rescans the entire raw log to compute exact aggregates from scratch, correcting drift",
+        "It writes new events directly into the dashboard",
+        "It replaces the durable event log with a faster one"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a batch-processing layer that periodically rescans the entire raw log to compute exact aggregates from scratch, correcting any drift the streaming layer accumulated.\"",
+      "explanationPersian": "«یک لایهٔ پردازش دسته‌ای که به‌صورت دوره‌ای کل لاگ خام را دوباره می‌خواند تا تجمیع‌های دقیق را از صفر محاسبه کند، و هر انحرافی را که لایهٔ جریانی انباشته، اصلاح کند.»"
+    },
+    {
+      "id": "ana-4",
+      "objectiveId": "analytics-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "What must every event carry so the stream processor's aggregation can stay idempotent under at-least-once delivery?",
+      "acceptedAnswers": ["a unique event id", "a unique id", "an event id", "unique event id"],
+      "explanation": "\"every event carries a unique event id and the stream processor's aggregation logic is written to be idempotent.\"",
+      "explanationPersian": "«هر رویداد یک شناسهٔ یکتا دارد و منطق تجمیعِ پردازشگر جریانی طوری نوشته شده که ایدمپوتنت باشد.»"
+    },
+    {
+      "id": "ana-5",
+      "objectiveId": "analytics-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does the near-real-time query endpoint always tag its results with how stale they might be?",
+      "options": [
+        "So the dashboard can delete old results automatically",
+        "So a caller can't accidentally treat an approximate number as a final one",
+        "So the batch layer can skip recomputation",
+        "So producers know when to stop sending events"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"so a caller can't accidentally treat an approximate number as a final one.\"",
+      "explanationPersian": "«پس فراخواننده نمی‌تواند به‌طور تصادفی یک عدد تقریبی را به‌عنوان عددی نهایی تلقی کند.»"
+    },
+    {
+      "id": "ana-6",
+      "objectiveId": "analytics-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What security step does the ingestion gateway apply to raw events before they reach the durable log?",
+      "acceptedAnswers": [
+        "a scrubbing step that strips or hashes PII",
+        "pii scrubbing",
+        "it strips or hashes known pii fields",
+        "scrubbing"
+      ],
+      "explanation": "\"the ingestion gateway applies a scrubbing step that strips or hashes known PII fields before anything reaches the durable log.\"",
+      "explanationPersian": "«دروازهٔ دریافت یک مرحلهٔ پاک‌سازی اعمال می‌کند که فیلدهای شناخته‌شدهٔ PII را پیش از رسیدن هر چیزی به لاگ ماندگار حذف یا هش می‌کند.»"
+    },
+    {
+      "id": "ana-7",
+      "objectiveId": "analytics-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "In the stream-processor failure scenario, why is the batch layer unaffected by the outage?",
+      "options": [
+        "Because it shares the same crashed worker",
+        "Because it reads the same durable log on its own schedule, independent of the stream processor",
+        "Because it does not use the event log at all",
+        "Because the dashboard automatically fixes it"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the batch layer — reading the same durable log on its own schedule — is completely unaffected and still produces a correct report the next morning regardless of the outage.\"",
+      "explanationPersian": "«لایهٔ دسته‌ای — که همان لاگ ماندگار را طبق برنامهٔ خودش می‌خواند — کاملاً تحت‌تأثیر قرار نمی‌گیرد و صرف‌نظر از آن قطعی، صبح روز بعد همچنان یک گزارش درست تولید می‌کند.»"
+    },
+    {
+      "id": "ana-8",
+      "objectiveId": "analytics-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "When the stream processor falls behind, what does the durable log do instead of forcing the ingestion gateway to reject events?",
+      "acceptedAnswers": ["it buffers the backlog", "buffer the backlog", "it simply buffers the backlog"],
+      "explanation": "\"the durable log simply buffers the backlog rather than forcing the ingestion gateway to reject incoming events.\"",
+      "explanationPersian": "«لاگ ماندگار به‌سادگی انباشته را بافر می‌کند، به‌جای اینکه دروازهٔ دریافت را مجبور کند رویدادهای ورودی را رد کند.»"
+    }
+  ]
+}

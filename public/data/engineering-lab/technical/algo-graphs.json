@@ -1,0 +1,270 @@
+{
+  "id": "algo-graphs",
+  "track": "technical",
+  "title": "Graphs: Representation and Traversal Basics",
+  "titlePersian": "گراف‌ها: نمایش و مبانی پیمایش",
+  "objectives": [
+    {
+      "id": "graph-rep-obj",
+      "text": "Choose between adjacency list and adjacency matrix based on graph density and required operations.",
+      "textPersian": "بر اساس تراکم گراف و عملیات موردنیاز بین لیست مجاورت و ماتریس مجاورت انتخاب کنید."
+    },
+    {
+      "id": "graph-conn-obj",
+      "text": "Explain connected components and how traversal relates to them.",
+      "textPersian": "مؤلفه‌های همبند و رابطهٔ پیمایش با آن‌ها را توضیح دهید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "graph-representation",
+      "term": "graph representation",
+      "termPersian": "نمایش گراف",
+      "facts": [
+        "A graph consists of vertices (nodes) and edges (connections between nodes), which can be directed or undirected.",
+        "An adjacency list stores, for each vertex, a list of its neighbors; it uses O(V + E) space, which is efficient for sparse graphs.",
+        "An adjacency matrix stores a V by V grid of booleans or weights; it uses O(V^2) space but gives O(1) edge-existence checks.",
+        "A weighted graph attaches a cost or distance to each edge; an unweighted graph treats every edge as having equal cost.",
+        "A tree is a special case of a graph: it is connected and acyclic, with exactly V - 1 edges for V vertices.",
+        "A cycle is a path that starts and ends at the same vertex without repeating any edge; detecting cycles differs for directed versus undirected graphs."
+      ]
+    },
+    {
+      "id": "graph-connectivity",
+      "term": "connected component",
+      "termPersian": "مؤلفهٔ همبند",
+      "facts": [
+        "A connected component is a maximal set of vertices in an undirected graph where every pair is reachable from each other.",
+        "A directed graph is strongly connected if every vertex can reach every other vertex by following edge directions.",
+        "A graph with V vertices and no edges has V connected components, one per isolated vertex.",
+        "Traversal from a single starting vertex only visits that vertex's connected component; disconnected parts of the graph need a new traversal to reach.",
+        "Checking whether a graph is connected, or counting its components, can be done with one traversal pass per unvisited vertex, in O(V + E) total time."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "g1",
+      "english": "it's represented as an adjacency list",
+      "context": "State how a graph's edges are stored.",
+      "contextPersian": "بیان نحوهٔ ذخیرهٔ یال‌های یک گراف.",
+      "meaningSource": "authored",
+      "meanings": ["به‌صورت لیست مجاورت نمایش داده می‌شود"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "For this sparse graph, it's represented as an adjacency list to save space.",
+          "persian": "برای این گراف تنک، آن به‌صورت لیست مجاورت نمایش داده می‌شود تا در فضا صرفه‌جویی شود."
+        }
+      ],
+      "conceptIds": ["graph-representation"]
+    },
+    {
+      "id": "g2",
+      "english": "that's O(V plus E) space",
+      "context": "State the space complexity of adjacency-list storage.",
+      "contextPersian": "بیان پیچیدگی فضایی ذخیرهٔ لیست مجاورت.",
+      "meaningSource": "authored",
+      "meanings": ["آن O(V به‌علاوه E) فضا می‌برد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "An adjacency list needs one entry per edge and per vertex, so that's O(V plus E) space.",
+          "persian": "لیست مجاورت به یک ورودی به‌ازای هر یال و هر رأس نیاز دارد، پس آن O(V به‌علاوه E) فضا می‌برد."
+        }
+      ],
+      "conceptIds": ["graph-representation"]
+    },
+    {
+      "id": "g3",
+      "english": "the graph is sparse, so",
+      "context": "Justify a representation choice based on edge density.",
+      "contextPersian": "توجیه انتخاب نمایش بر اساس تراکم یال‌ها.",
+      "meaningSource": "authored",
+      "meanings": ["گراف تُنک است، پس"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "The graph is sparse, so an adjacency matrix would waste most of its space on zeros.",
+          "persian": "گراف تُنک است، پس یک ماتریس مجاورت بیشتر فضایش را روی صفرها هدر می‌دهد."
+        }
+      ],
+      "conceptIds": ["graph-representation"]
+    },
+    {
+      "id": "g4",
+      "english": "it's a directed, weighted graph",
+      "context": "Describe the type of a graph before explaining an algorithm on it.",
+      "contextPersian": "توصیف نوع گراف پیش از توضیح الگوریتمی روی آن.",
+      "meaningSource": "authored",
+      "meanings": ["آن یک گراف جهت‌دار و وزن‌دار است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "For flight routes with prices, it's a directed, weighted graph.",
+          "persian": "برای مسیرهای پروازی با قیمت، آن یک گراف جهت‌دار و وزن‌دار است."
+        }
+      ],
+      "conceptIds": ["graph-representation"]
+    },
+    {
+      "id": "g5",
+      "english": "that would create a cycle",
+      "context": "Warn that adding an edge introduces a cycle.",
+      "contextPersian": "هشدار دادن که افزودن یک یال، یک دور ایجاد می‌کند.",
+      "meaningSource": "authored",
+      "meanings": ["آن یک دور ایجاد می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "If we add an edge back to the root here, that would create a cycle.",
+          "persian": "اگر اینجا یک یال به سمت ریشه اضافه کنیم، آن یک دور ایجاد می‌کند."
+        }
+      ],
+      "conceptIds": ["graph-representation"]
+    },
+    {
+      "id": "g6",
+      "english": "it's not reachable from the starting vertex",
+      "context": "Explain why a node was never visited during traversal.",
+      "contextPersian": "توضیح اینکه چرا یک گره در طول پیمایش هرگز بازدید نشد.",
+      "meaningSource": "authored",
+      "meanings": ["از رأس آغازین قابل‌دسترسی نیست"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "The traversal never visited node 9 because it's not reachable from the starting vertex.",
+          "persian": "پیمایش هرگز گره ۹ را بازدید نکرد چون آن از رأس آغازین قابل‌دسترسی نیست."
+        }
+      ],
+      "conceptIds": ["graph-connectivity"]
+    },
+    {
+      "id": "g7",
+      "english": "we run one traversal per connected component",
+      "context": "Describe how to cover a disconnected graph.",
+      "contextPersian": "توصیف نحوهٔ پوشش یک گراف ناهمبند.",
+      "meaningSource": "authored",
+      "meanings": ["به‌ازای هر مؤلفهٔ همبند یک پیمایش اجرا می‌کنیم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Since the graph is disconnected, we run one traversal per connected component.",
+          "persian": "چون گراف ناهمبند است، به‌ازای هر مؤلفهٔ همبند یک پیمایش اجرا می‌کنیم."
+        }
+      ],
+      "conceptIds": ["graph-connectivity"]
+    },
+    {
+      "id": "g8",
+      "english": "an adjacency matrix gives O(1) lookups but O(V squared) space",
+      "context": "Summarize the core trade-off of adjacency-matrix storage.",
+      "contextPersian": "خلاصه‌سازی موازنهٔ اصلی ذخیرهٔ ماتریس مجاورت.",
+      "meaningSource": "authored",
+      "meanings": ["ماتریس مجاورت جستجوی O(1) اما فضای O(V به توان ۲) می‌دهد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "For a dense graph, an adjacency matrix gives O(1) lookups but O(V squared) space, which is still worth it.",
+          "persian": "برای یک گراف متراکم، ماتریس مجاورت جستجوی O(1) اما فضای O(V به توان ۲) می‌دهد که همچنان ارزشش را دارد."
+        }
+      ],
+      "conceptIds": ["graph-representation"]
+    }
+  ],
+  "check": [
+    {
+      "id": "g-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You need to check, for a graph with millions of vertices where E is much less than V^2 (sparse), whether two specific nodes share an edge. Which representation is more appropriate, and why?",
+      "options": [
+        "Adjacency matrix, because it gives O(1) edge checks",
+        "Adjacency list, because O(V^2) matrix space is wasteful for a sparse graph, even though edge lookup takes longer",
+        "Neither representation works for sparse graphs",
+        "A priority queue, because it tracks edges directly"
+      ],
+      "correctIndex": 1,
+      "targets": ["the graph is sparse, so"],
+      "objectiveId": "graph-rep-obj",
+      "explanation": "For a sparse graph, O(V^2) matrix space is wasted on mostly-absent edges; an adjacency list's O(V + E) space fits the actual edge count.",
+      "explanationPersian": "برای گراف تُنک، فضای O(V^2) ماتریس بیشتر صرف یال‌های غایب می‌شود؛ فضای O(V + E) لیست مجاورت متناسب با تعداد واقعی یال‌هاست."
+    },
+    {
+      "id": "g-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What is the space complexity of an adjacency list representation?",
+      "options": ["O(V^2)", "O(V + E)", "O(E^2)", "O(1)"],
+      "correctIndex": 1,
+      "targets": ["that's O(V plus E) space"],
+      "objectiveId": "graph-rep-obj",
+      "explanation": "An adjacency list stores one list per vertex, with one entry per edge across all lists, giving O(V + E) total space.",
+      "explanationPersian": "لیست مجاورت یک لیست به‌ازای هر رأس ذخیره می‌کند، با یک ورودی به‌ازای هر یال در مجموع لیست‌ها، که فضای کل O(V + E) می‌شود."
+    },
+    {
+      "id": "g-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "An adjacency ",
+      "after": " uses a V by V grid and gives O(1) edge-existence checks.",
+      "acceptedAnswers": ["matrix"],
+      "targets": ["an adjacency matrix gives O(1) lookups but O(V squared) space"],
+      "objectiveId": "graph-rep-obj",
+      "explanation": "An adjacency matrix is a V by V grid of booleans or weights, letting you check any edge directly in constant time.",
+      "explanationPersian": "ماتریس مجاورت یک شبکهٔ V در V از بولی‌ها یا وزن‌هاست که اجازه می‌دهد هر یال را مستقیماً در زمان ثابت بررسی کنید."
+    },
+    {
+      "id": "g-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "A tree with V vertices is a connected, acyclic graph. How many edges does it have?",
+      "options": ["V", "V - 1", "V + 1", "2V"],
+      "correctIndex": 1,
+      "targets": ["that would create a cycle"],
+      "objectiveId": "graph-rep-obj",
+      "explanation": "A tree is exactly the minimal connected graph: V - 1 edges; one more edge than that would create a cycle.",
+      "explanationPersian": "درخت دقیقاً کمینهٔ گراف همبند است: V - 1 یال؛ یک یال بیشتر از آن یک دور ایجاد می‌کند."
+    },
+    {
+      "id": "g-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A directed graph where every vertex can reach every other vertex is called ",
+      "after": " connected.",
+      "acceptedAnswers": ["strongly"],
+      "targets": ["we run one traversal per connected component"],
+      "objectiveId": "graph-conn-obj",
+      "explanation": "Strong connectivity requires a path in both directions between every pair of vertices, following edge direction.",
+      "explanationPersian": "همبندی قوی نیازمند مسیر در هر دو جهت بین هر دو رأس است، با رعایت جهت یال‌ها."
+    }
+  ],
+  "produce": [
+    {
+      "id": "g-p1",
+      "kind": "explain",
+      "prompt": "Explain, in your own words, the difference between an adjacency list and an adjacency matrix, including their space and lookup-time trade-offs, and say when you would pick each.",
+      "promptPersian": "با زبان خودتان تفاوت لیست مجاورت و ماتریس مجاورت را همراه با موازنهٔ فضا و زمان جستجوی آن‌ها توضیح دهید و بگویید هرکدام را چه زمانی انتخاب می‌کنید.",
+      "conceptIds": ["graph-representation"],
+      "targetExpressions": ["the graph is sparse, so", "an adjacency matrix gives O(1) lookups but O(V squared) space"]
+    },
+    {
+      "id": "g-p2",
+      "kind": "explain",
+      "prompt": "Explain what a connected component is, and why a single traversal starting from one vertex might not visit every vertex in the graph.",
+      "promptPersian": "توضیح دهید مؤلفهٔ همبند چیست و چرا یک پیمایش که از یک رأس آغاز می‌شود ممکن است همهٔ رأس‌های گراف را بازدید نکند.",
+      "conceptIds": ["graph-connectivity"],
+      "targetExpressions": ["it's not reachable from the starting vertex", "we run one traversal per connected component"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "g-a1",
+      "kind": "role-play",
+      "prompt": "A teammate wants to represent a huge, sparse social-network graph (millions of users, few connections each) as an adjacency matrix for simplicity. Disagree professionally, explain the space cost, and propose an adjacency list instead.",
+      "promptPersian": "یک هم‌تیمی می‌خواهد یک گراف شبکهٔ اجتماعی بزرگ و تُنک (میلیون‌ها کاربر، ارتباطات کم) را برای سادگی به‌صورت ماتریس مجاورت نمایش دهد. محترمانه مخالفت کنید، هزینهٔ فضایی را توضیح دهید و در عوض لیست مجاورت پیشنهاد دهید.",
+      "conceptIds": ["graph-representation"],
+      "targetExpressions": ["the graph is sparse, so", "an adjacency matrix gives O(1) lookups but O(V squared) space"]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "search-service",
+  "paragraphs": [
+    { "english": "A search service lets users type a free-text query against a large collection of documents — products, articles, support tickets, anything — and get back a short, ranked list of the most relevant results within a fraction of a second.", "persian": "یک سرویس جستجو به کاربران اجازه می‌دهد یک پرسمان متنی آزاد را در برابر مجموعه‌ای بزرگ از اسناد — محصولات، مقالات، تیکت‌های پشتیبانی، هر چیزی — تایپ کنند و در کسری از ثانیه فهرستی کوتاه و رتبه‌بندی‌شده از مرتبط‌ترین نتایج دریافت کنند." },
+    { "english": "Functionally, the system must ingest and index documents that carry both structured fields, like price or category, and unstructured free text, like a title or description, and keep that index current as documents are created, edited, or deleted.", "persian": "از نظر عملکردی، سیستم باید اسنادی را که هم فیلدهای ساختاریافته مثل قیمت یا دسته‌بندی و هم متن غیرساختاریافته مثل عنوان یا توضیحات دارند، دریافت و ایندکس کند، و این ایندکس را هنگام ایجاد، ویرایش یا حذف اسناد به‌روز نگه دارد." },
+    { "english": "It must also support ranked full-text queries combined with structured filters — 'wireless headphones under $50' — and tolerate small typing mistakes, since real users misspell words constantly and a search box that fails on every typo feels broken.", "persian": "همچنین باید از پرسمان‌های متنیِ رتبه‌بندی‌شده همراه با فیلترهای ساختاریافته پشتیبانی کند — مثل «هدفون بی‌سیم زیر ۵۰ دلار» — و اشتباهات تایپی کوچک را تحمل کند، چون کاربران واقعی مدام کلمات را اشتباه می‌نویسند و جعبه‌جستجویی که روی هر غلط تایپی شکست می‌خورد، خراب به‌نظر می‌رسد." },
+    { "english": "On the non-functional side, query latency is the headline number: a search box that takes more than a few hundred milliseconds to respond, even over a corpus of millions of documents, feels sluggish compared to the rest of the page.", "persian": "از نظر نیازمندی‌های غیرعملکردی، تأخیر پرسمان مهم‌ترین عدد است: جعبه‌جستجویی که بیش از چند صد میلی‌ثانیه طول می‌کشد تا پاسخ دهد، حتی روی مجموعه‌ای از میلیون‌ها سند، در مقایسه با بقیهٔ صفحه کند به‌نظر می‌رسد." },
+    { "english": "Availability of the query path matters too, and specifically it must stay independent of indexing: rebuilding or updating the index should never take the search box itself offline, even while a large batch of documents is being reindexed in the background.", "persian": "در دسترس‌بودن مسیر پرسمان هم اهمیت دارد، و به‌طور مشخص باید از ایندکس‌کردن مستقل بماند: بازسازی یا به‌روزرسانی ایندکس هرگز نباید خودِ جعبه‌جستجو را آفلاین کند، حتی در حالی که یک دستهٔ بزرگ از اسناد در پس‌زمینه دوباره ایندکس می‌شوند." },
+    { "english": "Relevance quality is a separate axis from raw speed: a query that returns in ten milliseconds but ranks the wrong documents first is still a bad search experience, so ranking logic deserves its own attention distinct from infrastructure performance.", "persian": "کیفیت مرتبط‌بودن نتایج محوری جدا از سرعت خام است: پرسمانی که در ده میلی‌ثانیه پاسخ می‌دهد اما اسناد اشتباه را اول رتبه‌بندی می‌کند، همچنان یک تجربهٔ جستجوی بد است، پس منطق رتبه‌بندی سزاوار توجهی جدا از عملکرد زیرساخت است." },
+    { "english": "A rough capacity sketch: a corpus on the order of tens of millions of documents, queried at a peak of perhaps a few thousand queries per second, is a realistic illustrative target for a mid-size product — the exact figures matter less than the shape of the problem: reads vastly outnumber writes, and the index must be sharded long before a single machine's memory becomes the limiting factor.", "persian": "یک برآورد تقریبی از ظرفیت: مجموعه‌ای در حدود چند ده میلیون سند، که در اوج شاید چند هزار پرسمان در ثانیه جستجو می‌شود، هدفی نمایشی و واقع‌گرایانه برای یک محصول با اندازهٔ متوسط است — اعداد دقیق کمتر از شکل کلی مسئله اهمیت دارند: خواندن‌ها بسیار بیشتر از نوشتن‌ها هستند، و ایندکس باید خیلی پیش از اینکه حافظهٔ یک ماشین به عامل محدودکننده تبدیل شود، شارد شود." },
+    { "english": "A workable architecture has three focused parts: an ingestion pipeline that normalizes and tokenizes incoming documents, an indexing service that builds and maintains the searchable index, and a query service that parses incoming queries and returns ranked results.", "persian": "یک معماری کارآمد سه بخش متمرکز دارد: یک خط لولهٔ دریافت که اسناد ورودی را نرمال‌سازی و توکنایز می‌کند، یک سرویس ایندکس‌کردن که ایندکس قابل‌جستجو را می‌سازد و نگه می‌دارد، و یک سرویس پرسمان که پرسمان‌های ورودی را تجزیه می‌کند و نتایج رتبه‌بندی‌شده برمی‌گرداند." },
+    { "english": "The ingestion pipeline's job is narrow but important: split text into tokens, normalize case and basic morphology, and attach whatever structured fields will later be used as filters; the indexing service then turns those tokens into an inverted index — a map from each term to the list of documents containing it — while the query service's real work is fanning a parsed query out to the right shards and merging their partial results into one ranked list.", "persian": "کار خط لولهٔ دریافت محدود اما مهم است: متن را به توکن تقسیم کن، حروف بزرگ/کوچک و صرف پایهٔ کلمات را نرمال کن، و هر فیلد ساختاریافته‌ای که بعداً به‌عنوان فیلتر استفاده خواهد شد را ضمیمه کن؛ سپس سرویس ایندکس‌کردن آن توکن‌ها را به یک ایندکس معکوس تبدیل می‌کند — نگاشتی از هر عبارت به فهرست اسنادی که آن را دارند — در حالی که کار واقعی سرویس پرسمان، پخش‌کردن یک پرسمانِ تجزیه‌شده به شاردهای درست و ادغام نتایج جزئی آن‌ها به یک فهرست رتبه‌بندی‌شدهٔ واحد است." },
+    { "english": "The data model has two halves: the inverted index itself, mapping each term to a postings list of document ids (often with term positions, to support phrase queries), and a forward index that maps a document id back to its stored fields, used to render a title, snippet, and price once the ranked ids are known.", "persian": "مدل داده دو نیمه دارد: خودِ ایندکس معکوس، که هر عبارت را به یک فهرست پستی (postings list) از شناسه‌های سند نگاشت می‌کند (اغلب همراه با موقعیت عبارت‌ها، برای پشتیبانی از پرسمان‌های عبارتی)، و یک ایندکس پیشرو که یک شناسهٔ سند را دوباره به فیلدهای ذخیره‌شده‌اش نگاشت می‌کند، که برای نمایش عنوان، خلاصه و قیمت پس از معلوم‌شدن شناسه‌های رتبه‌بندی‌شده استفاده می‌شود." },
+    { "english": "A key API decision is to paginate search results with an opaque cursor rather than a numeric offset, because a 'page 500' request under offset pagination forces the engine to compute and discard the first 4,999 results before returning the 5,000th, which gets dramatically slower the deeper a user pages.", "persian": "یک تصمیم کلیدی در طراحی API این است که نتایج جستجو با یک مکان‌نمای (cursor) غیرقابل‌رمزگشایی صفحه‌بندی شوند، نه با یک آفست عددی، چون درخواست «صفحهٔ ۵۰۰» تحت صفحه‌بندیِ آفستی موتور را مجبور می‌کند ۴٬۹۹۹ نتیجهٔ اول را محاسبه و دور بریزد پیش از برگرداندن نتیجهٔ ۵٬۰۰۰ام، که هرچه کاربر عمیق‌تر صفحه بزند به‌شدت کندتر می‌شود." },
+    { "english": "On the write path, a new or edited document is first written to the primary document store and then placed on an indexing queue; only after an indexing worker tokenizes it and updates the relevant shards of the inverted index does the document actually become findable — which means there is always a short window, the index lag, during which a document exists but search hasn't caught up to it yet.", "persian": "در مسیر نوشتن، یک سند جدید یا ویرایش‌شده ابتدا در فروشگاه اصلی اسناد نوشته می‌شود و سپس در یک صف ایندکس‌کردن قرار می‌گیرد؛ فقط پس از آنکه یک کارگر ایندکس‌کننده آن را توکنایز کند و شاردهای مربوطهٔ ایندکس معکوس را به‌روز کند، سند واقعاً قابل‌یافتن می‌شود — که یعنی همیشه یک بازهٔ زمانی کوتاه، تأخیر ایندکس (index lag)، وجود دارد که در آن سند وجود دارد اما جستجو هنوز به آن نرسیده است." },
+    { "english": "On the read path, the query service parses the incoming query, scatters it to every relevant shard in parallel, gathers each shard's local top results, merges and re-ranks that combined set, applies a live permission check per document, and only then paginates the final list back to the caller.", "persian": "در مسیر خواندن، سرویس پرسمان پرسمان ورودی را تجزیه می‌کند، آن را به‌صورت موازی به هر شارد مرتبط پخش می‌کند (scatter)، نتایج محلیِ برتر هر شارد را جمع می‌کند (gather)، آن مجموعهٔ ترکیبی را ادغام و دوباره رتبه‌بندی می‌کند، یک بررسی زندهٔ مجوز دسترسی برای هر سند اعمال می‌کند، و فقط پس از آن فهرست نهایی را به فراخواننده صفحه‌بندی‌شده برمی‌گرداند." },
+    { "english": "Scalability comes from sharding the inverted index by document id so each shard holds a manageable slice of the corpus, replicating each shard so query fan-out can hit a healthy replica, and partitioning the indexing queue so write throughput scales independently of query throughput.", "persian": "مقیاس‌پذیری از شاردینگِ ایندکس معکوس بر اساس شناسهٔ سند می‌آید تا هر شارد بخشی قابل‌مدیریت از مجموعه را نگه دارد، تکرار هر شارد تا پخش پرسمان بتواند به یک کپیِ سالم برسد، و پارتیشن‌بندی صف ایندکس‌کردن تا توان عملیاتیِ نوشتن مستقل از توان عملیاتیِ پرسمان مقیاس یابد." },
+    { "english": "Reliability relies on a durable write-ahead log of index updates so a shard that crashes mid-update can replay the log and rebuild its state from a recent snapshot instead of reprocessing the entire corpus from scratch; while one shard replica is recovering, queries are simply routed to its healthy siblings.", "persian": "پایداری به یک لاگ پیشاپیشِ ماندگار از به‌روزرسانی‌های ایندکس تکیه دارد، به‌طوری‌که شاردی که در میانهٔ به‌روزرسانی از کار می‌افتد، بتواند لاگ را دوباره پخش کند و وضعیتش را از یک اسنپ‌شات اخیر بازسازی کند، به‌جای پردازش دوبارهٔ کل مجموعه از صفر؛ در حالی که یک کپیِ شارد در حال بازیابی است، پرسمان‌ها به‌سادگی به کپی‌های سالم خواهرش هدایت می‌شوند." },
+    { "english": "A specific security consideration sits exactly at the intersection of index lag and access control: if a document's permissions change — made private, or a user's access revoked — the index itself may not catch up for a short while, so a search result could briefly surface content the index hasn't yet learned to hide; the fix is to never trust the index for the permission decision, and instead apply a live, authoritative permission check against the current access-control data at query time, after retrieval and before the result is returned.", "persian": "یک ملاحظهٔ امنیتی مشخص دقیقاً در تقاطع تأخیر ایندکس و کنترل دسترسی قرار دارد: اگر مجوزهای یک سند تغییر کند — خصوصی شود، یا دسترسی یک کاربر لغو شود — خودِ ایندکس ممکن است برای مدتی کوتاه به‌روز نشده باشد، پس یک نتیجهٔ جستجو ممکن است لحظه‌ای محتوایی را نشان دهد که ایندکس هنوز یاد نگرفته آن را پنهان کند؛ راه‌حل این است که هرگز برای تصمیم مجوز به ایندکس اعتماد نکنیم، و در عوض یک بررسی زنده و معتبر در برابر دادهٔ کنترل دسترسیِ فعلی، در زمان پرسمان، پس از واکشی و پیش از بازگرداندن نتیجه، اعمال کنیم." },
+    { "english": "A real bottleneck is the scatter-gather pattern itself: the query service must wait for every shard it fanned out to before it can merge and rank results, so the overall query latency is set by the single slowest shard, not the average one — a practical trade-off is to apply a per-shard timeout and return results from whichever shards answered in time, accepting a small, bounded chance of missing results from one slow shard in exchange for a predictable overall latency.", "persian": "یک گلوگاه واقعی خودِ الگوی پخش-و-جمع (scatter-gather) است: سرویس پرسمان باید منتظر هر شاردی بماند که به آن پخش کرده، پیش از آنکه بتواند نتایج را ادغام و رتبه‌بندی کند، پس تأخیر کلی پرسمان توسط کندترین شارد تعیین می‌شود، نه شارد میانگین — یک مصالحهٔ عملی این است که یک مهلت زمانی برای هر شارد اعمال شود و نتایج از هر شاردی که به‌موقع پاسخ داده برگردانده شود، و در ازای تأخیر کلیِ قابل‌پیش‌بینی، شانسی کوچک و محدود از ازدست‌دادن نتایج یک شاردِ کند را بپذیریم." },
+    { "english": "Consider a realistic failure: an indexing worker crashes while processing a burst of updates, and the indexing queue backs up for several minutes. Rather than taking search offline, the system keeps serving queries from the last-known-good state of each shard — slightly stale, but available — while a replacement worker drains the backlog, so users see a brief period of extra index lag rather than an outage.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: یک کارگر ایندکس‌کننده در میانهٔ پردازش یک جهش از به‌روزرسانی‌ها از کار می‌افتد، و صف ایندکس‌کردن برای چند دقیقه انباشته می‌شود. به‌جای آفلاین‌کردن جستجو، سیستم به ارائهٔ پرسمان‌ها از آخرین وضعیتِ شناخته‌شدهٔ سالمِ هر شارد ادامه می‌دهد — کمی قدیمی، اما در دسترس — در حالی که یک کارگر جایگزین صف انباشته را تخلیه می‌کند، پس کاربران یک دورهٔ کوتاه تأخیر ایندکس اضافه می‌بینند، نه یک قطعی کامل." },
+    { "english": "Two follow-up questions worth exploring: how would you redesign ranking if some queries need near-perfect recency — a just-published article must be findable within seconds, not minutes — and how would you handle a single extremely common term whose postings list is so large that scanning it dominates query cost, regardless of sharding?", "persian": "دو سؤال تکمیلی که ارزش بررسی دارند: اگر برخی پرسمان‌ها به تازگیِ تقریباً کامل نیاز داشته باشند — یک مقالهٔ تازه‌منتشرشده باید در عرض چند ثانیه، نه چند دقیقه، قابل‌یافتن باشد — رتبه‌بندی را چگونه دوباره طراحی می‌کنید، و اگر یک عبارت بسیار رایج فهرست پستیِ آن‌قدر بزرگی داشته باشد که پیمایش آن، صرف‌نظر از شاردینگ، بر هزینهٔ پرسمان غالب شود، چگونه آن را مدیریت می‌کنید؟" }
+  ],
+  "vocabulary": [
+    { "word": "inverted index", "meaning": "a search data structure mapping each term to the list of documents containing it", "persian": "ایندکس معکوس" },
+    { "word": "postings list", "meaning": "the list of document ids (and often positions) stored for a single term in an inverted index", "persian": "فهرست پستی" },
+    { "word": "index lag", "meaning": "the delay between a document being written and it becoming searchable through the index", "persian": "تأخیر ایندکس" },
+    { "word": "scatter-gather", "meaning": "a query pattern that fans a request out to many shards in parallel, then merges their partial results", "persian": "پخش-و-جمع" },
+    { "word": "cursor-based pagination", "meaning": "paginating with an opaque pointer to a position, instead of a numeric offset that gets expensive at depth", "persian": "صفحه‌بندی مبتنی بر مکان‌نما" },
+    { "word": "tail latency", "meaning": "the response time of the slowest requests, often what determines overall perceived performance in fan-out systems", "persian": "تأخیر دنباله" },
+    { "word": "write-ahead log", "meaning": "a durable, append-only record of changes written before they are applied, used to recover state after a crash", "persian": "لاگ پیشاپیش" },
+    { "word": "access control", "meaning": "the rules and checks that determine which users may view or modify a given piece of data", "persian": "کنترل دسترسی" }
+  ],
+  "exercises": [
+    {
+      "id": "search-1",
+      "objectiveId": "search-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why must a search service tolerate small typing mistakes, according to the passage?",
+      "options": [
+        "Because keyboards are unreliable",
+        "Because real users misspell words constantly, and failing on every typo feels broken",
+        "Because the index can only store correctly spelled words",
+        "Because ranking logic requires perfect spelling"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"real users misspell words constantly and a search box that fails on every typo feels broken.\"",
+      "explanationPersian": "«کاربران واقعی مدام کلمات را اشتباه می‌نویسند و جعبه‌جستجویی که روی هر غلط تایپی شکست می‌خورد، خراب به‌نظر می‌رسد.»"
+    },
+    {
+      "id": "search-2",
+      "objectiveId": "search-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is the passage's main point about relevance quality versus raw speed?",
+      "options": [
+        "Speed matters more than ranking quality in every case",
+        "They are the same thing measured differently",
+        "A fast query that ranks the wrong documents first is still a bad search experience",
+        "Relevance quality cannot be measured"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"a query that returns in ten milliseconds but ranks the wrong documents first is still a bad search experience.\"",
+      "explanationPersian": "«پرسمانی که در ده میلی‌ثانیه پاسخ می‌دهد اما اسناد اشتباه را اول رتبه‌بندی می‌کند، همچنان یک تجربهٔ جستجوی بد است.»"
+    },
+    {
+      "id": "search-3",
+      "objectiveId": "search-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does the forward index store, as opposed to the inverted index?",
+      "options": [
+        "A map from each term to the documents containing it",
+        "A map from a document id back to its stored fields, like title and price",
+        "A list of common misspellings",
+        "The query service's shard assignments"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a forward index that maps a document id back to its stored fields, used to render a title, snippet, and price.\"",
+      "explanationPersian": "«یک ایندکس پیشرو که یک شناسهٔ سند را دوباره به فیلدهای ذخیره‌شده‌اش نگاشت می‌کند ... برای نمایش عنوان، خلاصه و قیمت.»"
+    },
+    {
+      "id": "search-4",
+      "objectiveId": "search-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "Why does the API paginate with an opaque cursor instead of a numeric offset?",
+      "acceptedAnswers": [
+        "offset pagination gets much slower at depth",
+        "a deep page offset forces discarding many results first",
+        "offset pagination becomes dramatically slower the deeper a user pages"
+      ],
+      "explanation": "\"a 'page 500' request under offset pagination forces the engine to compute and discard the first 4,999 results ... which gets dramatically slower the deeper a user pages.\"",
+      "explanationPersian": "«درخواست «صفحهٔ ۵۰۰» تحت صفحه‌بندیِ آفستی موتور را مجبور می‌کند ۴٬۹۹۹ نتیجهٔ اول را محاسبه و دور بریزد ... که هرچه کاربر عمیق‌تر صفحه بزند به‌شدت کندتر می‌شود.»"
+    },
+    {
+      "id": "search-5",
+      "objectiveId": "search-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "What is 'index lag', as described in the passage?",
+      "options": [
+        "The time a user spends typing a query",
+        "The short window during which a document exists but search hasn't caught up to it yet",
+        "The latency of the slowest shard in scatter-gather",
+        "The time needed to rebuild a crashed shard"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"there is always a short window, the index lag, during which a document exists but search hasn't caught up to it yet.\"",
+      "explanationPersian": "«همیشه یک بازهٔ زمانی کوتاه، تأخیر ایندکس (index lag)، وجود دارد که در آن سند وجود دارد اما جستجو هنوز به آن نرسیده است.»"
+    },
+    {
+      "id": "search-6",
+      "objectiveId": "search-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 5,
+      "comprehensionKind": "specific-information",
+      "prompt": "Because index lag could briefly let a search result show content whose permissions just changed, what does the passage say the system must never trust the index for?",
+      "acceptedAnswers": [
+        "the permission decision",
+        "permission decisions",
+        "access control decisions"
+      ],
+      "explanation": "\"the fix is to never trust the index for the permission decision, and instead apply a live, authoritative permission check ... at query time.\"",
+      "explanationPersian": "«راه‌حل این است که هرگز برای تصمیم مجوز به ایندکس اعتماد نکنیم، و در عوض یک بررسی زنده و معتبر ... در زمان پرسمان اعمال کنیم.»"
+    },
+    {
+      "id": "search-7",
+      "objectiveId": "search-scalability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "In the scatter-gather bottleneck, what determines overall query latency?",
+      "options": [
+        "The average shard's response time",
+        "The single slowest shard the query fanned out to",
+        "The size of the forward index only",
+        "The number of replicas per shard"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the overall query latency is set by the single slowest shard, not the average one.\"",
+      "explanationPersian": "«تأخیر کلی پرسمان توسط کندترین شارد تعیین می‌شود، نه شارد میانگین.»"
+    },
+    {
+      "id": "search-8",
+      "objectiveId": "search-scalability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "During the indexing-worker failure scenario, what do users experience instead of an outage?",
+      "options": [
+        "A brief period of extra index lag while results stay slightly stale but available",
+        "Complete loss of search for the day",
+        "Automatic deletion of the backlog",
+        "A switch to offset-based pagination"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"the system keeps serving queries from the last-known-good state of each shard — slightly stale, but available ... users see a brief period of extra index lag rather than an outage.\"",
+      "explanationPersian": "«سیستم به ارائهٔ پرسمان‌ها از آخرین وضعیتِ شناخته‌شدهٔ سالمِ هر شارد ادامه می‌دهد — کمی قدیمی، اما در دسترس ... کاربران یک دورهٔ کوتاه تأخیر ایندکس اضافه می‌بینند، نه یک قطعی کامل.»"
+    }
+  ]
+}

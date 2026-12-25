@@ -1,0 +1,331 @@
+{
+  "id": "algo-advanced-graphs",
+  "track": "technical",
+  "title": "Advanced Graph Problems: Minimum Spanning Tree",
+  "titlePersian": "مسائل پیشرفتهٔ گراف: درخت پوشای کمینه",
+  "objectives": [
+    {
+      "id": "mst-explain",
+      "text": "Explain what a minimum spanning tree guarantees and why it must be acyclic and connected.",
+      "textPersian": "توضیح دهید درخت پوشای کمینه چه چیزی را تضمین می‌کند و چرا باید بدون حلقه و همبند باشد."
+    },
+    {
+      "id": "mst-tradeoff",
+      "text": "Compare Kruskal's and Prim's algorithms and justify which fits a given graph's density.",
+      "textPersian": "الگوریتم کراسکال و پریم را مقایسه کنید و توجیه کنید کدام با تراکم یک گراف خاص سازگار است."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "mst-definition",
+      "term": "minimum spanning tree",
+      "termPersian": "درخت پوشای کمینه",
+      "facts": [
+        "A spanning tree of a connected, undirected graph with V vertices is a subgraph that connects all V vertices using exactly V-1 edges and contains no cycle.",
+        "A minimum spanning tree (MST) is a spanning tree whose total edge weight is the smallest possible among all spanning trees of the graph.",
+        "An MST is only defined for a connected graph; a disconnected graph instead has a minimum spanning forest, one spanning tree per connected component.",
+        "If all edge weights in a graph are distinct, the MST is unique; if some edge weights are equal, the graph can have multiple distinct minimum spanning trees, all with the same total weight.",
+        "The cycle property states that for any cycle in the graph, the maximum-weight edge in that cycle cannot be part of any MST (if weights are distinct), which is the correctness basis for Kruskal's algorithm skipping edges that would form a cycle."
+      ]
+    },
+    {
+      "id": "mst-kruskal-prim",
+      "term": "Kruskal's algorithm vs. Prim's algorithm",
+      "termPersian": "الگوریتم کراسکال در برابر پریم",
+      "facts": [
+        "Kruskal's algorithm sorts all edges by weight ascending and adds each edge to the MST unless it would create a cycle (checked with union-find), running in O(E log E) time, dominated by the sort.",
+        "Prim's algorithm grows a single tree from an arbitrary starting vertex, at each step adding the cheapest edge that connects a vertex already in the tree to one that is not yet in the tree, running in O(E log V) time with a binary heap.",
+        "Kruskal's algorithm is generally preferred for sparse graphs (E close to V), since its cost is dominated by sorting the edge list, which is cheap when there are few edges.",
+        "Prim's algorithm is generally preferred for dense graphs (E close to V^2), especially with an adjacency matrix implementation where it can run in O(V^2) without needing a heap at all.",
+        "Both algorithms are greedy and both are provably correct because of the same underlying cut property: for any partition of vertices into two non-empty sets, the minimum-weight edge crossing that partition belongs to some MST."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "mst1",
+      "english": "A spanning tree needs exactly V minus one edges",
+      "context": "State the edge-count invariant of a spanning tree.",
+      "contextPersian": "بیان ناورداری تعداد یال در یک درخت پوشا.",
+      "meaningSource": "authored",
+      "meanings": [
+        "یک درخت پوشا دقیقاً به V منهای یک یال نیاز دارد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "A spanning tree needs exactly V minus one edges, so if we've added more than that, we've created a cycle somewhere.",
+          "persian": "یک درخت پوشا دقیقاً به V منهای یک یال نیاز دارد، پس اگر بیشتر از آن اضافه کرده‌ایم، جایی یک حلقه ایجاد کرده‌ایم."
+        }
+      ],
+      "conceptIds": ["mst-definition"]
+    },
+    {
+      "id": "mst2",
+      "english": "This only makes sense on a connected graph",
+      "context": "State the precondition for an MST to exist.",
+      "contextPersian": "بیان پیش‌شرط وجود درخت پوشای کمینه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "این فقط روی یک گراف همبند معنا دارد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "This only makes sense on a connected graph — otherwise you get a minimum spanning forest instead.",
+          "persian": "این فقط روی یک گراف همبند معنا دارد — وگرنه به‌جای آن یک جنگل پوشای کمینه به دست می‌آورید."
+        }
+      ],
+      "conceptIds": ["mst-definition"]
+    },
+    {
+      "id": "mst3",
+      "english": "There could be more than one valid minimum spanning tree",
+      "context": "Explain non-uniqueness of the MST with tied weights.",
+      "contextPersian": "توضیح غیریکتا بودن درخت پوشای کمینه هنگام وزن‌های برابر.",
+      "meaningSource": "authored",
+      "meanings": [
+        "ممکن است بیش از یک درخت پوشای کمینهٔ معتبر وجود داشته باشد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Since two edges tie in weight here, there could be more than one valid minimum spanning tree, both with the same total cost.",
+          "persian": "چون دو یال اینجا در وزن برابرند، ممکن است بیش از یک درخت پوشای کمینهٔ معتبر وجود داشته باشد، هر دو با هزینهٔ کل یکسان."
+        }
+      ],
+      "conceptIds": ["mst-definition"]
+    },
+    {
+      "id": "mst4",
+      "english": "We process edges cheapest-first and skip anything that forms a cycle",
+      "context": "Describe Kruskal's algorithm's core rule.",
+      "contextPersian": "توصیف قاعدهٔ اصلی الگوریتم کراسکال.",
+      "meaningSource": "authored",
+      "meanings": [
+        "یال‌ها را از ارزان‌ترین شروع می‌کنیم و هر چیزی که حلقه بسازد را رد می‌کنیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "We process edges cheapest-first and skip anything that forms a cycle, checking that with union-find.",
+          "persian": "یال‌ها را از ارزان‌ترین شروع می‌کنیم و هر چیزی که حلقه بسازد را رد می‌کنیم، و این را با اتحاد-یافتن بررسی می‌کنیم."
+        }
+      ],
+      "conceptIds": ["mst-kruskal-prim"]
+    },
+    {
+      "id": "mst5",
+      "english": "Prim's grows one tree outward from a starting vertex",
+      "context": "Describe Prim's algorithm's core rule.",
+      "contextPersian": "توصیف قاعدهٔ اصلی الگوریتم پریم.",
+      "meaningSource": "authored",
+      "meanings": [
+        "پریم یک درخت را از یک رأس شروع به بیرون گسترش می‌دهد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Prim's grows one tree outward from a starting vertex, always adding the cheapest edge to an outside vertex.",
+          "persian": "پریم یک درخت را از یک رأس شروع به بیرون گسترش می‌دهد، و همیشه ارزان‌ترین یال به یک رأس بیرونی را اضافه می‌کند."
+        }
+      ],
+      "conceptIds": ["mst-kruskal-prim"]
+    },
+    {
+      "id": "mst6",
+      "english": "For a sparse graph I'd reach for Kruskal's first",
+      "context": "Justify choosing Kruskal's algorithm for sparse graphs.",
+      "contextPersian": "توجیه انتخاب الگوریتم کراسکال برای گراف‌های تنک.",
+      "meaningSource": "authored",
+      "meanings": [
+        "برای یک گراف تنک، اول سراغ کراسکال می‌روم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "For a sparse graph I'd reach for Kruskal's first, since sorting a short edge list is cheap.",
+          "persian": "برای یک گراف تنک، اول سراغ کراسکال می‌روم، چون مرتب کردن یک فهرست یال کوتاه ارزان است."
+        }
+      ],
+      "conceptIds": ["mst-kruskal-prim"]
+    },
+    {
+      "id": "mst7",
+      "english": "On a dense graph, Prim's with an adjacency matrix avoids the heap overhead",
+      "context": "Justify choosing Prim's algorithm for dense graphs.",
+      "contextPersian": "توجیه انتخاب الگوریتم پریم برای گراف‌های چگال.",
+      "meaningSource": "authored",
+      "meanings": [
+        "روی یک گراف چگال، پریم با ماتریس مجاورت از سربار heap جلوگیری می‌کند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "On a dense graph, Prim's with an adjacency matrix avoids the heap overhead and still runs in O(V^2).",
+          "persian": "روی یک گراف چگال، پریم با ماتریس مجاورت از سربار heap جلوگیری می‌کند و همچنان در O(V^2) اجرا می‌شود."
+        }
+      ],
+      "conceptIds": ["mst-kruskal-prim"]
+    },
+    {
+      "id": "mst8",
+      "english": "Both rely on the same cut property for correctness",
+      "context": "Explain the shared theoretical basis for both MST algorithms.",
+      "contextPersian": "توضیح مبنای نظری مشترک هر دو الگوریتم درخت پوشای کمینه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "هر دو برای درستی به یک ویژگی برش یکسان تکیه می‌کنند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Even though they look different, both rely on the same cut property for correctness.",
+          "persian": "با وجود اینکه متفاوت به نظر می‌رسند، هر دو برای درستی به یک ویژگی برش یکسان تکیه می‌کنند."
+        }
+      ],
+      "conceptIds": ["mst-kruskal-prim"]
+    }
+  ],
+  "check": [
+    {
+      "id": "mst-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Interview reasoning: why can a connected graph with tied edge weights have more than one valid minimum spanning tree?",
+      "options": [
+        "Because swapping one of the tied-weight edges for another tied-weight edge can produce a different set of V-1 edges with the same total weight and no cycle.",
+        "Because minimum spanning trees are never unique, regardless of weights.",
+        "Because the graph must be disconnected in that case.",
+        "Because Kruskal's and Prim's algorithms always disagree with each other."
+      ],
+      "correctIndex": 0,
+      "targets": ["There could be more than one valid minimum spanning tree"],
+      "objectiveId": "mst-explain",
+      "explanation": "Uniqueness is only guaranteed when all weights are distinct; ties open the door to multiple equal-weight spanning trees.",
+      "explanationPersian": "یکتایی فقط وقتی تضمین می‌شود که همهٔ وزن‌ها متمایز باشند؛ برابری وزن‌ها راه را برای چند درخت پوشای هم‌وزن باز می‌کند."
+    },
+    {
+      "id": "mst-c2",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A spanning tree on a graph with V vertices needs exactly V minus ",
+      "after": " edges and must contain no cycle.",
+      "acceptedAnswers": ["one", "1"],
+      "targets": ["A spanning tree needs exactly V minus one edges"],
+      "objectiveId": "mst-explain",
+      "explanation": "A tree on V vertices always has exactly V-1 edges; more would force a cycle, fewer would leave it disconnected.",
+      "explanationPersian": "یک درخت روی V رأس همیشه دقیقاً V-1 یال دارد؛ بیشتر باعث حلقه می‌شود، کمتر آن را ناهمبند می‌گذارد."
+    },
+    {
+      "id": "mst-c3",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You're given a sparse graph (E close to V) and need its MST. Which algorithm's cost structure fits best, and why?",
+      "options": [
+        "Kruskal's, because its O(E log E) cost is dominated by sorting a short edge list, which is cheap when E is small relative to V^2.",
+        "Prim's with an adjacency matrix, because O(V^2) is always faster than O(E log E).",
+        "Neither; MST algorithms require a dense graph to work correctly.",
+        "BFS, because MST and shortest path are the same problem."
+      ],
+      "correctIndex": 0,
+      "targets": ["For a sparse graph I'd reach for Kruskal's first"],
+      "objectiveId": "mst-tradeoff",
+      "explanation": "Kruskal's cost is tied to the number of edges, so a small edge count keeps both the sort and the union-find checks cheap.",
+      "explanationPersian": "هزینهٔ کراسکال به تعداد یال‌ها وابسته است، پس تعداد یال کم هم مرتب‌سازی و هم بررسی‌های اتحاد-یافتن را ارزان نگه می‌دارد."
+    },
+    {
+      "id": "mst-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why is Prim's algorithm with an adjacency matrix often preferred on dense graphs (E close to V^2)?",
+      "options": [
+        "It can run in O(V^2) total without needing a heap, which is competitive when E is large enough that heap-based approaches gain little.",
+        "Because dense graphs cannot be processed by Kruskal's algorithm at all.",
+        "Because Prim's is always correct and Kruskal's is only an approximation.",
+        "Because adjacency matrices use less memory than edge lists in every case."
+      ],
+      "correctIndex": 0,
+      "targets": ["On a dense graph, Prim's with an adjacency matrix avoids the heap overhead"],
+      "objectiveId": "mst-tradeoff",
+      "explanation": "With many edges, the simple O(V^2) matrix scan for the cheapest crossing edge is competitive, avoiding heap bookkeeping overhead.",
+      "explanationPersian": "با تعداد زیاد یال، پویش سادهٔ O(V^2) ماتریس برای یافتن ارزان‌ترین یال عبوری رقابتی است و از سربار نگهداری heap جلوگیری می‌کند."
+    },
+    {
+      "id": "mst-c5",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What single theoretical property justifies the correctness of both Kruskal's and Prim's algorithms?",
+      "options": [
+        "The cut property: for any partition of the vertices into two non-empty sets, the minimum-weight edge crossing that partition belongs to some MST.",
+        "The fact that both algorithms produce identical edge orderings.",
+        "The triangle inequality on edge weights.",
+        "The requirement that the graph have no negative weights."
+      ],
+      "correctIndex": 0,
+      "targets": ["Both rely on the same cut property for correctness"],
+      "objectiveId": "mst-tradeoff",
+      "explanation": "Both greedy algorithms repeatedly pick a minimum crossing edge for some cut, which the cut property guarantees is always safe to add.",
+      "explanationPersian": "هر دو الگوریتم حریصانه به‌طور مکرر کمینه یال عبوری برای یک برش را انتخاب می‌کنند، که ویژگی برش تضمین می‌کند همیشه افزودنش امن است."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Teammate",
+      "english": "I need to connect all these data centers with minimum total cable cost. What's the right algorithm?",
+      "persian": "باید همهٔ این مراکز داده را با کمینه هزینهٔ کل کابل به هم وصل کنم. الگوریتم درست کدام است؟"
+    },
+    {
+      "speaker": "You",
+      "english": "That's a minimum spanning tree problem. A spanning tree needs exactly V minus one edges, and this only makes sense on a connected graph.",
+      "persian": "آن یک مسئلهٔ درخت پوشای کمینه است. یک درخت پوشا دقیقاً به V منهای یک یال نیاز دارد، و این فقط روی یک گراف همبند معنا دارد."
+    },
+    {
+      "speaker": "Teammate",
+      "english": "We only have a handful of possible links between sites — it's sparse. Which algorithm fits?",
+      "persian": "ما فقط تعداد کمی پیوند ممکن بین سایت‌ها داریم — تنک است. کدام الگوریتم مناسب است؟"
+    },
+    {
+      "speaker": "You",
+      "english": "For a sparse graph I'd reach for Kruskal's first — we process edges cheapest-first and skip anything that forms a cycle.",
+      "persian": "برای یک گراف تنک، اول سراغ کراسکال می‌روم — یال‌ها را از ارزان‌ترین شروع می‌کنیم و هر چیزی که حلقه بسازد را رد می‌کنیم."
+    }
+  ],
+  "produce": [
+    {
+      "id": "mst-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain what a minimum spanning tree is, why it requires V-1 edges and no cycles, and why it is only defined on a connected graph.",
+      "promptPersian": "با زبان خودتان توضیح دهید درخت پوشای کمینه چیست، چرا به V-1 یال و بدون حلقه نیاز دارد، و چرا فقط روی گراف همبند تعریف می‌شود.",
+      "conceptIds": ["mst-definition"],
+      "targetExpressions": ["A spanning tree needs exactly V minus one edges", "This only makes sense on a connected graph"],
+      "frame": "An MST needs … because …"
+    },
+    {
+      "id": "mst-p2",
+      "kind": "explain",
+      "prompt": "Compare Kruskal's and Prim's algorithms for finding an MST: describe how each works, their time complexities, and which graph density favors each.",
+      "promptPersian": "الگوریتم کراسکال و پریم را برای یافتن درخت پوشای کمینه مقایسه کنید: نحوهٔ کار هرکدام، پیچیدگی زمانی آن‌ها، و اینکه کدام تراکم گراف هرکدام را ترجیح می‌دهد.",
+      "conceptIds": ["mst-kruskal-prim"],
+      "targetExpressions": ["For a sparse graph I'd reach for Kruskal's first", "On a dense graph, Prim's with an adjacency matrix avoids the heap overhead"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "mst-a1",
+      "kind": "role-play",
+      "prompt": "A teammate insists 'the minimum spanning tree' is always unique for any graph. Disagree, explain when it isn't, and give a concrete condition under which it is unique.",
+      "promptPersian": "یک هم‌تیمی اصرار دارد «درخت پوشای کمینه» برای هر گرافی همیشه یکتاست. مخالفت کنید، توضیح دهید کِی یکتا نیست، و یک شرط مشخص برای یکتایی آن ارائه دهید.",
+      "conceptIds": ["mst-definition"],
+      "targetExpressions": ["There could be more than one valid minimum spanning tree"]
+    },
+    {
+      "id": "mst-a2",
+      "kind": "role-play",
+      "prompt": "An interviewer gives you a dense graph and asks for its MST. You propose Prim's with an adjacency matrix; they push back with 'isn't Kruskal's always the standard choice?' Defend your pick.",
+      "promptPersian": "یک مصاحبه‌گر یک گراف چگال به شما می‌دهد و درخواست درخت پوشای کمینهٔ آن را می‌کند. شما پریم با ماتریس مجاورت را پیشنهاد می‌دهید؛ آن‌ها با «آیا کراسکال همیشه انتخاب استاندارد نیست؟» مخالفت می‌کنند. از انتخاب خود دفاع کنید.",
+      "conceptIds": ["mst-kruskal-prim"],
+      "targetExpressions": ["On a dense graph, Prim's with an adjacency matrix avoids the heap overhead", "Both rely on the same cut property for correctness"]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "interview-mid-backend",
+  "title": "Interview: Mid-level Backend Engineer",
+  "titlePersian": "مصاحبه: مهندس بک‌اند میان‌رده",
+  "role": "interviewer",
+  "learnerRole": "Candidate for a mid-level backend engineer role",
+  "situation": "A technical interview for a mid-level backend position. The interviewer asks about request-handling design, then follows the candidate's answer wherever it leads: a follow-up, a request to clarify something the candidate said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ فنی برای جایگاه بک‌اند میان‌رده. مصاحبه‌کننده دربارهٔ طراحی پردازش درخواست می‌پرسد و سپس پاسخ داوطلب را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "B2",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "middleware",
+      "term": "middleware pipeline",
+      "termPersian": "خط لولهٔ میان‌افزار (middleware pipeline)",
+      "facts": [
+        "Middleware runs in a defined pipeline order on every matching request, and each piece can inspect or modify the request/response, or stop the pipeline early (short-circuit) before it reaches the controller.",
+        "Order matters: a middleware that checks authentication must run before any middleware or controller code that relies on an authenticated user being present.",
+        "Putting a cross-cutting concern, such as authentication, rate limiting, or request logging, in middleware keeps that logic out of every individual controller that would otherwise need to repeat it.",
+        "A middleware that short-circuits the request, for example rejecting it with a 401, must still produce a valid response itself; it cannot just stop and leave the client hanging.",
+        "Middleware that does expensive work (like a database lookup) on every single request adds that cost to every request, even the ones that did not need it, so expensive checks are usually ordered after cheap ones that can reject the request first."
+      ]
+    },
+    {
+      "id": "async-work",
+      "term": "background jobs and caching",
+      "termPersian": "کارهای پس‌زمینه (background jobs) و کش (caching)",
+      "facts": [
+        "Moving work onto a background queue returns the HTTP response sooner, but the job can then fail after that response was already sent, so queued work needs retries and either a dead-letter queue or alerting, since the caller already moved on.",
+        "A cache stores the result of expensive work so a later request can reuse it instead of recomputing it, trading a risk of returning stale data for speed.",
+        "A queued job and a cached value solve different problems: a job defers work that must still eventually happen exactly once; a cache avoids repeating work that would keep producing the same result.",
+        "Caching the result of an action that has a side effect, like sending an email, is a mistake — caching is for idempotent reads, not for work that should only ever happen once per request.",
+        "An event listener that does slow work in response to something happening, for example generating a PDF receipt after an order is placed, is often itself pushed onto a queue, so firing the event stays fast and the slow work happens a moment later, outside the original request."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Answer the opening question with a clear, structured explanation.",
+      "objectivePersian": "به پرسش آغازین با توضیحی روشن و ساختارمند پاسخ دهید.",
+      "aiOpening": "Let's start with something concrete: what does middleware actually do in a request pipeline, and why would you put authentication checks there instead of inside each controller?",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["middleware"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Say what problem middleware solves (repetition, consistency) before describing the mechanism.",
+      "hintPersian": "پیش از توضیح سازوکار، بگویید میان‌افزار چه مشکلی را حل می‌کند (تکرار، یکنواختی)."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Reason concretely about middleware ordering, not just that 'order matters'.",
+      "objectivePersian": "دربارهٔ ترتیب میان‌افزارها به‌طور مشخص استدلال کنید، نه فقط اینکه «ترتیب مهم است».",
+      "aiOpening": "Concretely — you have an auth-check middleware and a request-logging middleware on the same route. Does the order between them matter, and if so, which goes first and why?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["middleware"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify what you said earlier when asked, without backing away from a correct point.",
+      "objectivePersian": "وقتی پرسیده می‌شود، گفتهٔ پیشین خود را روشن کنید، بی‌آنکه از نکتهٔ درست عقب‌نشینی کنید.",
+      "aiOpening": "You said a middleware can short-circuit the request. Be precise — what exactly happens to the response in that case, and does the controller run at all?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["middleware"],
+      "hint": "Being asked to clarify is not being told you are wrong. Say precisely what happens to the response and the controller.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. دقیقاً بگویید بر سر پاسخ و کنترلر چه می‌آید."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — why not just put the authentication check as the first line of every controller method? One less layer to understand.",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["middleware"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare caching and queuing an expensive operation, and name the cost of the one you prefer.",
+      "objectivePersian": "کش کردن و واگذاری به صف را برای یک عملیات پرهزینه مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one, different topic. An endpoint generates a PDF report that's expensive to build and often requested again with the same parameters. Cache the generated PDF, or push the generation onto a background queue and notify the user when it's ready — what do you give up either way?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["async-work"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate explained what middleware solves and why authentication belongs there, reasoned concretely about middleware ordering, precisely clarified what short-circuiting does to the response and controller, responded to disagreement about collapsing middleware into controllers with a reason, and compared caching versus queuing an expensive operation including the cost of their own choice."
+}

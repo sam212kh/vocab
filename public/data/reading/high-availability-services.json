@@ -1,0 +1,190 @@
+{
+  "id": "high-availability-services",
+  "title": "System Design: High-Availability Services",
+  "paragraphs": [
+    { "english": "A high-availability service is one engineered to stay reachable and correct through the ordinary, expected failures of its own infrastructure — a disk dying, a machine rebooting, a network link flapping — rather than one that merely happens to survive them. Availability is usually expressed as a percentage of time the service is up over a year, and the jump from one '9' to the next is not a small improvement: 99% availability allows roughly 3.65 days of downtime a year, while 99.99% allows only about 52 minutes.", "persian": "یک سرویس با دسترس‌پذیری بالا (high-availability) سرویسی است که طوری مهندسی شده که در برابر خرابی‌های معمول و قابل‌انتظار زیرساخت خودش — از کار افتادن یک دیسک، ری‌استارت یک ماشین، نوسان یک لینک شبکه — در دسترس و درست بماند، نه سرویسی که صرفاً اتفاقی از آن‌ها جان سالم به در می‌برد. دسترس‌پذیری معمولاً به‌صورت درصدی از زمانی که سرویس در طول یک سال سرپاست بیان می‌شود، و پرش از یک «۹» به بعدی بهبود کوچکی نیست: دسترس‌پذیری ۹۹٪ حدود ۳.۶۵ روز قطعی در سال را مجاز می‌داند، در حالی‌که ۹۹.۹۹٪ فقط حدود ۵۲ دقیقه را مجاز می‌داند." },
+    { "english": "The design brief: take a service that already works correctly on a single machine and redesign it so that the failure of any one component — a process, a machine, a rack, an entire data center — does not take the whole service down, while keeping the system's behavior understandable enough that an on-call engineer can reason about what state it is in during an incident.", "persian": "خلاصهٔ طراحی: سرویسی که از قبل به‌درستی روی یک ماشین کار می‌کند را بردار و طوری دوباره طراحی کن که خرابی هر یک مؤلفه — یک پردازه، یک ماشین، یک رک، یک دیتاسنتر کامل — کل سرویس را از پا درنیاورد، در حالی‌که رفتار سیستم به‌اندازهٔ کافی قابل‌فهم بماند که یک مهندس on-call بتواند دربارهٔ وضعیت آن در طول یک حادثه استدلال کند." },
+    { "english": "Functionally, the system must keep serving reads and, ideally, writes during the failure of any single node, must detect a failed node quickly and stop routing traffic to it, must fail over to a healthy replica automatically rather than waiting for a human to notice, and must let an operator safely take a node out of rotation for planned maintenance using the exact same mechanism used for unplanned failure, so that path is exercised constantly rather than only during real incidents.", "persian": "از نظر تابعی، سیستم باید در طول خرابی هر گرهٔ منفرد به ارائهٔ خواندن و در حالت ایده‌آل نوشتن ادامه دهد، باید یک گرهٔ خراب‌شده را سریع تشخیص دهد و ترافیک را به آن نفرستد، باید به‌طور خودکار به یک replica سالم failover کند، نه اینکه منتظر بماند یک انسان متوجه شود، و باید به اپراتور اجازه دهد با همان مکانیزم دقیقی که برای خرابی برنامه‌ریزی‌نشده استفاده می‌شود، یک گره را برای نگهداری برنامه‌ریزی‌شده با خیال راحت از چرخه خارج کند، تا آن مسیر دائماً تمرین شود، نه فقط در طول حوادث واقعی." },
+    { "english": "It should also expose its own health honestly — a node under heavy load but still correct should report degraded, not healthy, so traffic is shed before it fails outright — and should support a controlled, gradual traffic shift during failover rather than an instantaneous all-or-nothing cutover, since an instant cutover can itself overload the newly promoted replica with 100% of traffic before it has warmed up any of its own caches.", "persian": "همچنین باید سلامت خودش را صادقانه نشان دهد — گره‌ای زیر بار سنگین اما هنوز درست باید degraded گزارش شود، نه سالم، تا ترافیک پیش از خرابی کامل تخلیه شود — و باید از یک انتقال ترافیک کنترل‌شده و تدریجی در طول failover پشتیبانی کند، نه یک cutover آنیِ همه‌یا-هیچ، چون یک cutover آنی می‌تواند خودش replica تازه‌ارتقایافته را با ۱۰۰٪ ترافیک پیش از گرم‌شدن کشِ خودش اضافه‌بار کند." },
+    { "english": "Non-functionally, the headline number is availability measured in 9s, but the number that actually matters operationally is the recovery time objective (RTO, how long an outage lasts before service is restored) and the recovery point objective (RPO, how much recently written data can be lost in the worst case) — a system can hit an impressive availability percentage while still having an RPO that means a failover loses the last few seconds of writes, and whether that is acceptable depends entirely on what those writes represent.", "persian": "از نظر غیرتابعی، عدد سرخط دسترس‌پذیری است که با تعداد ۹ها اندازه‌گیری می‌شود، اما عددی که واقعاً از نظر عملیاتی اهمیت دارد هدف زمان بازیابی (RTO — یک قطعی چقدر طول می‌کشد تا سرویس بازیابی شود) و هدف نقطهٔ بازیابی (RPO — در بدترین حالت چقدر از داده‌های اخیراً نوشته‌شده می‌تواند از دست برود) است — یک سیستم می‌تواند درصد دسترس‌پذیری چشمگیری داشته باشد در حالی‌که همچنان RPOای دارد که به این معناست یک failover چند ثانیهٔ آخر نوشته‌ها را از دست می‌دهد، و اینکه این قابل‌قبول است یا نه کاملاً به این بستگی دارد که آن نوشته‌ها چه چیزی را نمایندگی می‌کنند." },
+    { "english": "A rough capacity and risk sketch: if a service's single points of failure each fail independently with a probability of roughly 0.1% in a given month, a design with three independent single points of failure in series has a combined monthly failure probability closer to 0.3%, while eliminating single points of failure by adding redundancy at each layer can push the combined risk down by an order of magnitude or more — the exact numbers depend heavily on real failure data, but the shape of the argument (independent failures in series multiply; redundancy in parallel divides) is what actually drives where a team invests in redundancy first.", "persian": "یک برآورد تقریبی از ظرفیت و ریسک: اگر هر نقطهٔ شکست منفرد یک سرویس به‌طور مستقل با احتمال تقریباً ۰.۱٪ در یک ماه مشخص خراب شود، طراحی‌ای با سه نقطهٔ شکست منفرد مستقل به‌صورت سری احتمال شکست ماهانهٔ ترکیبی‌اش نزدیک به ۰.۳٪ است، در حالی‌که حذف نقاط شکست منفرد با افزودن افزونگی در هر لایه می‌تواند ریسک ترکیبی را یک مرتبهٔ بزرگی یا بیشتر پایین بیاورد — اعداد دقیق به‌شدت به دادهٔ واقعی خرابی بستگی دارند، اما شکل استدلال (خرابی‌های مستقل به‌صورت سری ضرب می‌شوند؛ افزونگی به‌صورت موازی تقسیم می‌کند) چیزی است که واقعاً تعیین می‌کند یک تیم اول کجا روی افزونگی سرمایه‌گذاری کند." },
+    { "english": "The architecture layers redundancy at every level that can independently fail: multiple instances of the service behind a load balancer that health-checks each one, multiple availability zones within a region so a single data center's power or network failure doesn't take out every instance, and — for services that need to survive a whole region going dark — multiple regions with some mechanism for routing traffic away from an unhealthy one.", "persian": "معماری افزونگی را در هر سطحی که می‌تواند مستقل از کار بیفتد لایه‌بندی می‌کند: چند نمونه از سرویس پشت یک load balancer که هرکدام را health-check می‌کند، چند availability zone درون یک region تا خرابی برق یا شبکهٔ یک دیتاسنتر منفرد همهٔ نمونه‌ها را از بین نبرد، و — برای سرویس‌هایی که باید در برابر خاموش شدن کل یک region دوام بیاورند — چند region با نوعی مکانیزم برای هدایت ترافیک دور از regionای ناسالم." },
+    { "english": "A load balancer or service mesh proxy is responsible for health-checking every backend instance on a short interval, immediately stopping traffic to one that fails its check, and spreading traffic across the remaining healthy instances — this is the first and fastest layer of failure detection, and it has to be conservative enough not to flap (removing and re-adding an instance repeatedly) while still being fast enough that a real failure is detected in seconds, not minutes.", "persian": "یک load balancer یا پراکسی service mesh مسئول health-check کردن هر نمونهٔ backend با یک بازهٔ کوتاه، توقف فوری ترافیک به نمونه‌ای که health-checkش شکست می‌خورد، و پخش ترافیک بین نمونه‌های سالم باقی‌مانده است — این اولین و سریع‌ترین لایهٔ تشخیص خرابی است، و باید به‌اندازهٔ کافی محافظه‌کار باشد که flap نکند (حذف و دوباره‌اضافه‌کردن مکرر یک نمونه) و در عین حال آن‌قدر سریع باشد که یک خرابی واقعی در عرض چند ثانیه تشخیص داده شود، نه چند دقیقه." },
+    { "english": "A separate failover controller — sometimes built on the same quorum-based coordination service used for leader election elsewhere in distributed systems — is responsible for the heavier decision of promoting a new primary when a stateful component's primary fails, since that decision has real consequences (writes accepted by the wrong node during a split can conflict) and benefits from a majority-agreement process rather than any single node unilaterally declaring itself in charge.", "persian": "یک کنترل‌کنندهٔ failover جداگانه — که گاهی روی همان سرویس هماهنگ‌سازی مبتنی بر quorum که برای leader election در جاهای دیگر سیستم‌های توزیع‌شده استفاده می‌شود ساخته می‌شود — مسئول تصمیم سنگین‌تر ارتقای یک primary جدید وقتی primary یک مؤلفهٔ دارای‌حالت از کار می‌افتد است، چون آن تصمیم پیامدهای واقعی دارد (نوشته‌های پذیرفته‌شده توسط گرهٔ اشتباه در طول یک split می‌توانند با هم تناقض داشته باشند) و از یک فرایند توافق اکثریت سود می‌برد، نه اینکه هر گرهی یک‌طرفه خودش را مسئول اعلام کند." },
+    { "english": "The data model relevant here is less about business data and more about operational state: every instance continuously reports a health status and a set of liveness signals (can it reach its own dependencies, is its error rate within bounds, is its queue depth normal), and the orchestration layer maintains a current view of which instances are healthy, which are draining, and which have been explicitly removed — this operational state changes far more often than business data does, and it has to be cheap to read very frequently from many places at once.", "persian": "مدل دادهٔ مرتبط اینجا کمتر دربارهٔ دادهٔ کسب‌وکار و بیشتر دربارهٔ وضعیت عملیاتی است: هر نمونه به‌طور پیوسته یک وضعیت سلامت و مجموعه‌ای از سیگنال‌های زنده‌بودن (آیا به وابستگی‌های خودش می‌رسد، آیا نرخ خطایش درون محدوده است، آیا عمق صفش عادی است) گزارش می‌دهد، و لایهٔ ارکستراسیون یک دید فعلی از اینکه کدام نمونه‌ها سالم‌اند، کدام در حال تخلیه‌اند، و کدام صریحاً حذف شده‌اند نگه می‌دارد — این وضعیت عملیاتی بسیار بیشتر از دادهٔ کسب‌وکار تغییر می‌کند، و باید ارزان باشد که از جاهای زیاد همزمان و مکرر خوانده شود." },
+    { "english": "On the API surface, the key decision is what a client does when a call fails or times out: a well-designed client library implements retries with backoff and jitter against a different instance than the one that just failed, a circuit breaker that stops sending traffic to a dependency that is clearly down instead of piling up slow, doomed requests, and a sensible timeout that is long enough to tolerate normal variance but short enough that a caller doesn't sit there consuming a thread or connection waiting for a response that will never come.", "persian": "در سطح API، تصمیم کلیدی این است که کلاینت وقتی یک فراخوانی شکست می‌خورد یا timeout می‌شود چه می‌کند: یک کتابخانهٔ کلاینت خوب‌طراحی‌شده، تلاش دوباره با backoff و jitter روی نمونه‌ای متفاوت از همانی که تازه شکست خورده را پیاده‌سازی می‌کند، یک circuit breaker که ارسال ترافیک به یک وابستگی که آشکارا از کار افتاده را متوقف می‌کند، به‌جای انباشتن درخواست‌های کند و محکوم‌به‌شکست، و یک timeout معقول که به‌اندازهٔ کافی بلند باشد تا تنوع عادی را تحمل کند اما به‌اندازهٔ کافی کوتاه باشد که تماس‌گیرنده یک thread یا اتصال را در انتظار پاسخی که هرگز نمی‌آید اشغال نکند." },
+    { "english": "A typical failover data flow for a stateful primary-replica setup: the controller detects the primary has missed several consecutive heartbeats, confirms with a quorum of other nodes that the primary is genuinely unreachable (rather than just unreachable from the controller's own vantage point, which could be a network partition rather than a real failure), promotes the most up-to-date replica to primary, and updates routing so new writes go to the newly promoted node — clients that were mid-request against the old primary get an error and retry against the new one.", "persian": "یک جریان دادهٔ failover معمولی برای یک پیکربندی primary-replica دارای‌حالت: کنترل‌کننده تشخیص می‌دهد primary چند heartbeat متوالی را از دست داده، با quorumی از گره‌های دیگر تأیید می‌کند که primary واقعاً غیرقابل‌دسترس است (نه فقط از دید خودِ کنترل‌کننده غیرقابل‌دسترس، که می‌تواند یک network partition باشد، نه یک خرابی واقعی)، سالم‌ترین و به‌روزترین replica را به primary ارتقا می‌دهد، و مسیریابی را به‌روز می‌کند تا نوشته‌های جدید به گرهٔ تازه‌ارتقایافته بروند — کلاینت‌هایی که در میانهٔ یک درخواست به primary قدیمی بودند یک خطا می‌گیرند و روی primary جدید دوباره تلاش می‌کنند." },
+    { "english": "Scalability and availability reinforce each other here: spreading load across more instances not only increases capacity but also reduces the blast radius of any single instance's failure, so a service running 20 small instances tolerates losing any one far better than a service running 2 large instances, even at equal total capacity — which is why high-availability designs tend to prefer many smaller, interchangeable units over a few large, specialized ones wherever the workload allows it.", "persian": "مقیاس‌پذیری و دسترس‌پذیری اینجا یکدیگر را تقویت می‌کنند: پخش بار روی نمونه‌های بیشتر نه‌تنها ظرفیت را افزایش می‌دهد بلکه شعاع انفجار (blast radius) خرابی هر نمونهٔ منفرد را هم کاهش می‌دهد، پس سرویسی که ۲۰ نمونهٔ کوچک اجرا می‌کند از دست رفتن هر یکی را بسیار بهتر از سرویسی که ۲ نمونهٔ بزرگ اجرا می‌کند تحمل می‌کند، حتی با ظرفیت کل برابر — به همین دلیل طراحی‌های با دسترس‌پذیری بالا تمایل دارند به‌جای چند واحد بزرگ و تخصصی، واحدهای کوچک‌تر و قابل‌جایگزین بیشتری داشته باشند، هرجا که بار کاری اجازه دهد." },
+    { "english": "Reliability is proven, not assumed: mature teams run deliberate chaos tests — killing a random instance in production during business hours, cutting network connectivity to one availability zone, injecting artificial latency into a dependency — specifically because a failover path that has only ever been tested in a clean staging environment reliably develops bugs that only surface under the actual, messy conditions of a real failure, and the only way to find those bugs before an incident does is to cause the failure deliberately and watch what happens.", "persian": "پایداری اثبات می‌شود، نه فرض. تیم‌های بالغ آزمایش‌های chaos عمدی اجرا می‌کنند — از کار انداختن یک نمونهٔ تصادفی در تولید در ساعات کاری، قطع اتصال شبکهٔ یک availability zone، تزریق latency مصنوعی به یک وابستگی — دقیقاً به این دلیل که یک مسیر failover که فقط در یک محیط staging تمیز آزمایش شده، معمولاً باگ‌هایی دارد که فقط زیر شرایط واقعی و آشفتهٔ یک خرابی واقعی سر برمی‌آورند، و تنها راه پیدا کردن آن باگ‌ها پیش از یک حادثهٔ واقعی، ایجاد عمدی آن خرابی و تماشای آنچه اتفاق می‌افتد است." },
+    { "english": "On security, high availability and strong security pull in slightly different directions and the tension has to be managed deliberately: a system that automatically fails over and retries aggressively to maximize uptime can, if not careful, also retry and fail over during an active attack — such as a resource-exhaustion attack against one instance — in ways that spread the attacker's effect across the whole fleet instead of containing it, so failover logic typically needs its own circuit breakers and rate limits, not just the application's.", "persian": "در زمینهٔ امنیت، دسترس‌پذیری بالا و امنیت قوی کمی در جهت‌های متفاوت می‌کشند و این کشمکش باید عمداً مدیریت شود: سیستمی که به‌طور خودکار failover می‌کند و تهاجمی تلاش دوباره می‌کند تا uptime را بیشینه کند، اگر مراقب نباشد، می‌تواند در طول یک حملهٔ فعال هم — مثل یک حملهٔ تخلیهٔ منابع علیه یک نمونه — failover و تلاش دوباره کند، به شکلی که اثر مهاجم را به‌جای مهار کردن، در کل گروه پخش کند، پس منطق failover معمولاً به circuit breaker و rate limit مخصوص به خودش نیاز دارد، نه فقط همان‌هایی که برنامه دارد." },
+    { "english": "The real, non-trivial bottleneck in high-availability design is split-brain risk: during a network partition, two sides of the split can each independently and correctly conclude that the other side is down, and if both sides then promote their own primary, the system ends up with two nodes that both believe they are the authoritative primary, accepting writes independently — and once that happens, reconciling the two divergent histories after the partition heals can require manual intervention and may mean accepting data loss on one side.", "persian": "گلوگاه واقعی و غیربدیهی در طراحی دسترس‌پذیری بالا، ریسک split-brain است: در طول یک network partition، دو طرف جداشده می‌توانند هرکدام مستقل و به‌درستی نتیجه بگیرند که طرف دیگر از کار افتاده، و اگر هر دو طرف سپس primary خودشان را ارتقا دهند، سیستم با دو گره تمام می‌شود که هر دو باور دارند primary معتبرند و مستقل نوشته می‌پذیرند — و به‌محض اینکه این اتفاق بیفتد، آشتی‌دادن دو تاریخچهٔ واگرا پس از بهبود partition می‌تواند نیاز به مداخلهٔ دستی داشته باشد و ممکن است به معنای پذیرفتن از‌دست‌رفتن داده در یک طرف باشد." },
+    { "english": "The standard mitigation is requiring a quorum — a strict majority of nodes — to agree before any promotion happens: with three nodes split two-and-one by a partition, only the side with two nodes can reach a majority and is allowed to promote a new primary, while the minority side of one node correctly refuses to promote anyone and instead stops accepting writes, choosing unavailability on the minority side over the risk of two simultaneous primaries — a deliberate trade of availability for correctness that is almost always the right call for data that must not silently diverge.", "persian": "راهکار استاندارد این است که قبل از هر ارتقایی، نیاز به یک quorum — یک اکثریت دقیق از گره‌ها — برای توافق وجود داشته باشد: با سه گره که توسط یک partition به دو-و-یک تقسیم شده، فقط طرفی که دو گره دارد می‌تواند به اکثریت برسد و اجازهٔ ارتقای یک primary جدید را دارد، در حالی‌که طرف اقلیت با یک گره به‌درستی از ارتقای هرکسی خودداری می‌کند و در عوض نوشته پذیرفتن را متوقف می‌کند، و در‌دسترس‌نبودن طرف اقلیت را به ریسک دو primary هم‌زمان ترجیح می‌دهد — یک معاملهٔ عمدی دسترس‌پذیری در ازای درستی که تقریباً همیشه برای داده‌ای که نباید بی‌صدا واگرا شود، تصمیم درستی است." },
+    { "english": "Consider a concrete failure scenario: a network partition splits a five-node cluster into a group of three and a group of two for ninety seconds. The group of three forms a quorum, detects the old primary is on the minority side, and promotes a new primary from among themselves; the group of two, unable to form a quorum, correctly stops accepting writes and serves only cached reads, returning an explicit 'unavailable for writes' error rather than silently guessing. When the partition heals, the two-node group discovers a newer primary already exists, demotes itself, and resynchronizes from the new primary — the system loses a brief window of write availability on the minority side rather than losing data or developing two conflicting histories.", "persian": "یک سناریوی خرابی مشخص را در نظر بگیرید: یک network partition یک خوشهٔ پنج‌گرهی را برای نود ثانیه به یک گروه سه‌تایی و یک گروه دوتایی تقسیم می‌کند. گروه سه‌تایی یک quorum تشکیل می‌دهد، تشخیص می‌دهد primary قدیمی در طرف اقلیت است، و یک primary جدید از میان خودشان ارتقا می‌دهد؛ گروه دوتایی، که نمی‌تواند quorum تشکیل دهد، به‌درستی نوشته پذیرفتن را متوقف می‌کند و فقط خواندن‌های کش‌شده را پاسخ می‌دهد، و به‌جای حدس‌زدن بی‌صدا، یک خطای صریح «غیرقابل‌دسترس برای نوشتن» برمی‌گرداند. وقتی partition بهبود می‌یابد، گروه دوتایی کشف می‌کند primary جدیدتری از قبل وجود دارد، خودش را تنزل می‌دهد، و از primary جدید دوباره هم‌گام می‌شود — سیستم به‌جای از دست دادن داده یا ساختن دو تاریخچهٔ متناقض، یک پنجرهٔ کوتاه از در‌دسترس‌بودن نوشتن را در طرف اقلیت از دست می‌دهد." },
+    { "english": "A few questions worth sitting with: for a specific feature in your own system, would you actually choose availability over consistency during a partition, or the reverse — and does your honest answer match what your system currently does, or only what you assumed it does? How would you design a health check that reliably distinguishes 'this instance is slow because it's overloaded and shedding load correctly' from 'this instance is slow because it's about to fail completely'? And if chaos testing in production is judged too risky for your organization to ever approve, what weaker alternative would still catch the failover bugs that only appear under real conditions, and what would it certainly miss?", "persian": "چند سؤال هست که ارزش فکر کردن دارند: برای یک قابلیت مشخص در سیستم خودتان، آیا واقعاً در طول یک partition دسترس‌پذیری را به سازگاری ترجیح می‌دادید، یا برعکس — و آیا پاسخ صادقانهٔ شما با آنچه سیستم فعلی‌تان واقعاً انجام می‌دهد مطابقت دارد، یا فقط با چیزی که فرض کرده بودید؟ چطور یک health check طراحی می‌کردید که به‌طور قابل‌اعتماد «این نمونه کند است چون اضافه‌بار شده و به‌درستی بار را تخلیه می‌کند» را از «این نمونه کند است چون نزدیک است کاملاً از کار بیفتد» تشخیص دهد؟ و اگر chaos testing در تولید برای سازمان شما بیش‌ازحد پرریسک تشخیص داده شود و هرگز تأیید نشود، چه جایگزین ضعیف‌تری همچنان می‌توانست باگ‌های failover که فقط زیر شرایط واقعی ظاهر می‌شوند را بگیرد، و آن جایگزین قطعاً چه چیزی را از دست می‌داد؟" }
+  ],
+  "vocabulary": [
+    { "word": "split-brain", "meaning": "a failure state where two sides of a partitioned cluster each independently believe they are the sole authoritative primary", "persian": "اسپلیت‌برین" },
+    { "word": "quorum", "meaning": "a strict majority of nodes required to agree before a decision such as a primary promotion is allowed to take effect", "persian": "کوورم" },
+    { "word": "failover", "meaning": "the automatic process of switching traffic or responsibility from a failed component to a healthy standby", "persian": "failover" },
+    { "word": "circuit breaker", "meaning": "a client-side mechanism that stops sending requests to a dependency that is clearly failing, instead of piling up doomed requests", "persian": "سوییچ مدار (circuit breaker)" },
+    { "word": "RTO (recovery time objective)", "meaning": "the target maximum duration an outage is allowed to last before service is restored", "persian": "هدف زمان بازیابی" },
+    { "word": "RPO (recovery point objective)", "meaning": "the maximum amount of recently written data that can be lost in the worst case during a failure", "persian": "هدف نقطهٔ بازیابی" },
+    { "word": "blast radius", "meaning": "the scope of impact a single failing component has on the rest of the system", "persian": "شعاع انفجار" },
+    { "word": "chaos testing", "meaning": "deliberately injecting real failures into a production or production-like system to verify recovery mechanisms actually work", "persian": "آزمایش chaos" }
+  ],
+  "exercises": [
+    {
+      "id": "ha-1",
+      "objectiveId": "ha-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, how much downtime per year does 99.99% availability allow, compared to 99%?",
+      "options": [
+        "About 52 minutes versus about 3.65 days",
+        "About 3.65 days versus about 52 minutes",
+        "Exactly the same amount",
+        "About 52 minutes versus about 52 hours"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"99% availability allows roughly 3.65 days of downtime a year, while 99.99% allows only about 52 minutes.\"",
+      "explanationPersian": "«دسترس‌پذیری ۹۹٪ حدود ۳.۶۵ روز قطعی در سال را مجاز می‌داند، در حالی‌که ۹۹.۹۹٪ فقط حدود ۵۲ دقیقه را مجاز می‌داند.»"
+    },
+    {
+      "id": "ha-2",
+      "objectiveId": "ha-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does the passage say a system can have an impressive availability percentage but still have a problematic RPO?",
+      "options": [
+        "Availability and RPO always move together",
+        "Availability measures uptime while RPO measures how much recent data a failover can lose, which are different concerns",
+        "RPO only applies to read-only services",
+        "High availability automatically guarantees zero data loss"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a system can hit an impressive availability percentage while still having an RPO that means a failover loses the last few seconds of writes\"",
+      "explanationPersian": "«یک سیستم می‌تواند درصد دسترس‌پذیری چشمگیری داشته باشد در حالی‌که همچنان RPOای دارد که به این معناست یک failover چند ثانیهٔ آخر نوشته‌ها را از دست می‌دهد»"
+    },
+    {
+      "id": "ha-3",
+      "objectiveId": "ha-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what must a failover controller confirm with a quorum of other nodes before promoting a new primary?",
+      "acceptedAnswers": ["that the primary is genuinely unreachable", "the primary is really unreachable", "that the old primary is actually down"],
+      "explanation": "\"confirms with a quorum of other nodes that the primary is genuinely unreachable (rather than just unreachable from the controller's own vantage point\"",
+      "explanationPersian": "«با quorumی از گره‌های دیگر تأیید می‌کند که primary واقعاً غیرقابل‌دسترس است (نه فقط از دید خودِ کنترل‌کننده)»"
+    },
+    {
+      "id": "ha-4",
+      "objectiveId": "ha-splitbrain",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is split-brain risk, as described in the passage?",
+      "options": [
+        "A load balancer sending traffic to two regions at once on purpose",
+        "Two sides of a network partition each independently promoting their own primary, resulting in two nodes that both accept writes as the authoritative primary",
+        "A single node that refuses all traffic during maintenance",
+        "A client retrying a request too many times"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"if both sides then promote their own primary, the system ends up with two nodes that both believe they are the authoritative primary, accepting writes independently\"",
+      "explanationPersian": "«اگر هر دو طرف سپس primary خودشان را ارتقا دهند، سیستم با دو گره تمام می‌شود که هر دو باور دارند primary معتبرند و مستقل نوشته می‌پذیرند»"
+    },
+    {
+      "id": "ha-5",
+      "objectiveId": "ha-splitbrain",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "In a 5-node cluster split by a partition into a group of three and a group of two, which side promotes a new primary?",
+      "options": [
+        "Both sides promote their own primary",
+        "Only the side with two nodes, because it reaches a majority",
+        "Only the side with three nodes, because it reaches a majority",
+        "Neither side, since no quorum is ever possible"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"with three nodes split two-and-one by a partition, only the side with two nodes can reach a majority and is allowed to promote a new primary\" — note: in the five-node example, the three-node side holds the majority.",
+      "explanationPersian": "«با سه گره که توسط یک partition به دو-و-یک تقسیم شده، فقط طرفی که دو گره دارد می‌تواند به اکثریت برسد» — در مثال پنج‌گرهی، طرف سه‌گرهی اکثریت را دارد."
+    },
+    {
+      "id": "ha-6",
+      "objectiveId": "ha-splitbrain",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does the minority side of a partition do instead of promoting its own primary, according to the passage?",
+      "acceptedAnswers": ["stops accepting writes", "it stops accepting writes", "refuses to accept writes"],
+      "explanation": "\"the minority side of one node correctly refuses to promote anyone and instead stops accepting writes, choosing unavailability on the minority side over the risk of two simultaneous primaries\"",
+      "explanationPersian": "«طرف اقلیت با یک گره به‌درستی از ارتقای هرکسی خودداری می‌کند و در عوض نوشته پذیرفتن را متوقف می‌کند»"
+    },
+    {
+      "id": "ha-7",
+      "objectiveId": "ha-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why do mature teams run chaos tests in production rather than only in staging, according to the passage?",
+      "options": [
+        "Staging environments are always more expensive to run",
+        "A failover path tested only in clean staging reliably develops bugs that only surface under real, messy failure conditions",
+        "Chaos testing is required by most compliance regulations",
+        "Production chaos testing is faster to execute than staging tests"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a failover path that has only ever been tested in a clean staging environment reliably develops bugs that only surface under the actual, messy conditions of a real failure\"",
+      "explanationPersian": "«یک مسیر failover که فقط در یک محیط staging تمیز آزمایش شده، معمولاً باگ‌هایی دارد که فقط زیر شرایط واقعی و آشفتهٔ یک خرابی واقعی سر برمی‌آورند»"
+    },
+    {
+      "id": "ha-8",
+      "objectiveId": "ha-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the five-node partition scenario, what error does the minority group return rather than silently guessing?",
+      "acceptedAnswers": ["unavailable for writes", "an explicit unavailable for writes error", "unavailable for writes error"],
+      "explanation": "\"returning an explicit 'unavailable for writes' error rather than silently guessing\"",
+      "explanationPersian": "«به‌جای حدس‌زدن بی‌صدا، یک خطای صریح «غیرقابل‌دسترس برای نوشتن» برمی‌گرداند»"
+    },
+    {
+      "id": "ha-9",
+      "objectiveId": "ha-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What happens to the two-node group once the network partition heals, according to the scenario?",
+      "options": [
+        "It keeps acting as primary alongside the other group",
+        "It discovers a newer primary already exists, demotes itself, and resynchronizes",
+        "It is permanently removed from the cluster",
+        "It immediately promotes a second primary"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the two-node group discovers a newer primary already exists, demotes itself, and resynchronizes from the new primary\"",
+      "explanationPersian": "«گروه دوتایی کشف می‌کند primary جدیدتری از قبل وجود دارد، خودش را تنزل می‌دهد، و از primary جدید دوباره هم‌گام می‌شود»"
+    }
+  ]
+}

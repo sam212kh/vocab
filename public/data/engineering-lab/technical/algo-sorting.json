@@ -1,0 +1,275 @@
+{
+  "id": "algo-sorting",
+  "track": "technical",
+  "title": "Sorting Algorithms",
+  "titlePersian": "الگوریتم‌های مرتب‌سازی",
+  "objectives": [
+    {
+      "id": "sort-complexity-obj",
+      "text": "State and compare the time and space complexity of common sorting algorithms.",
+      "textPersian": "پیچیدگی زمانی و فضایی الگوریتم‌های رایج مرتب‌سازی را بیان و مقایسه کنید."
+    },
+    {
+      "id": "sort-tradeoff-obj",
+      "text": "Choose between sorting algorithms based on stability, memory, and input characteristics.",
+      "textPersian": "بر اساس پایداری، حافظه و ویژگی‌های ورودی بین الگوریتم‌های مرتب‌سازی انتخاب کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sorting-complexity",
+      "term": "sorting algorithm",
+      "termPersian": "الگوریتم مرتب‌سازی",
+      "facts": [
+        "Comparison-based sorting algorithms, like mergesort, quicksort, and heapsort, cannot do better than O(n log n) in the worst case; this is a proven lower bound.",
+        "Mergesort always runs in O(n log n) time, in the best, average, and worst case, but uses O(n) extra space.",
+        "Quicksort runs in O(n log n) on average, but degrades to O(n^2) in the worst case, for example on already-sorted input with a naive pivot choice.",
+        "Insertion sort runs in O(n^2) in the worst case but close to O(n) on nearly-sorted input, and is efficient for small arrays.",
+        "Non-comparison sorts like counting sort or radix sort can run in O(n) time, but only for inputs with restricted properties, such as a bounded integer range.",
+        "A sort is stable if it preserves the relative order of elements that compare as equal; mergesort and insertion sort are stable, while standard quicksort and heapsort are not."
+      ]
+    },
+    {
+      "id": "sorting-tradeoffs",
+      "term": "sorting trade-off",
+      "termPersian": "موازنهٔ مرتب‌سازی",
+      "facts": [
+        "Quicksort is often faster in practice than mergesort despite the same average complexity, because it sorts in place and has better cache locality.",
+        "Mergesort is preferred when stability is required or when working with linked lists, where its sequential access pattern fits well.",
+        "Choosing a good pivot, such as median-of-three or a random element, in quicksort reduces the chance of hitting its O(n^2) worst case.",
+        "In-place sorting algorithms use O(1) extra memory beyond the input array, which matters when memory is constrained.",
+        "For nearly-sorted or very small arrays, insertion sort can outperform asymptotically faster algorithms because of its low constant-factor overhead."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "s1",
+      "english": "in the worst case, it degrades to O(n squared)",
+      "context": "Warn about a sorting algorithm's worst-case behavior.",
+      "contextPersian": "هشدار دادن دربارهٔ رفتار بدترین حالت یک الگوریتم مرتب‌سازی.",
+      "meaningSource": "authored",
+      "meanings": ["در بدترین حالت، به O(n به توان ۲) تنزل می‌یابد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "With a naive pivot on sorted input, in the worst case, it degrades to O(n squared).",
+          "persian": "با یک محور ساده روی ورودی مرتب‌شده، در بدترین حالت، به O(n به توان ۲) تنزل می‌یابد."
+        }
+      ],
+      "conceptIds": ["sorting-complexity"]
+    },
+    {
+      "id": "s2",
+      "english": "that's a stable sort",
+      "context": "Confirm that a sorting algorithm preserves equal elements' order.",
+      "contextPersian": "تأیید اینکه یک الگوریتم مرتب‌سازی ترتیب عناصر برابر را حفظ می‌کند.",
+      "meaningSource": "authored",
+      "meanings": ["آن یک مرتب‌سازی پایدار است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Mergesort preserves the relative order of equal keys, so that's a stable sort.",
+          "persian": "مرتب‌سازی ادغامی ترتیب نسبی کلیدهای برابر را حفظ می‌کند، پس آن یک مرتب‌سازی پایدار است."
+        }
+      ],
+      "conceptIds": ["sorting-complexity"]
+    },
+    {
+      "id": "s3",
+      "english": "it sorts in place",
+      "context": "Describe an algorithm's memory usage pattern.",
+      "contextPersian": "توصیف الگوی مصرف حافظهٔ یک الگوریتم.",
+      "meaningSource": "authored",
+      "meanings": ["آن در جا مرتب می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Quicksort uses O(1) extra memory because it sorts in place.",
+          "persian": "مرتب‌سازی سریع از O(1) حافظهٔ اضافی استفاده می‌کند چون آن در جا مرتب می‌کند."
+        }
+      ],
+      "conceptIds": ["sorting-tradeoffs"]
+    },
+    {
+      "id": "s4",
+      "english": "on average, this runs in O(n log n)",
+      "context": "State the typical-case complexity of a sorting algorithm.",
+      "contextPersian": "بیان پیچیدگی حالت معمول یک الگوریتم مرتب‌سازی.",
+      "meaningSource": "authored",
+      "meanings": ["به‌طور میانگین، آن در O(n log n) اجرا می‌شود"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "With a reasonable pivot choice, on average, this runs in O(n log n).",
+          "persian": "با انتخاب معقول محور، به‌طور میانگین، آن در O(n log n) اجرا می‌شود."
+        }
+      ],
+      "conceptIds": ["sorting-complexity"]
+    },
+    {
+      "id": "s5",
+      "english": "that's the proven lower bound for comparison sorts",
+      "context": "Cite the theoretical limit for comparison-based sorting.",
+      "contextPersian": "اشاره به حد نظری مرتب‌سازی مبتنی بر مقایسه.",
+      "meaningSource": "authored",
+      "meanings": ["آن حد پایین اثبات‌شده برای مرتب‌سازی‌های مقایسه‌ای است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "No comparison-based algorithm beats O(n log n) in the worst case; that's the proven lower bound for comparison sorts.",
+          "persian": "هیچ الگوریتم مقایسه‌ای در بدترین حالت از O(n log n) بهتر عمل نمی‌کند؛ آن حد پایین اثبات‌شده برای مرتب‌سازی‌های مقایسه‌ای است."
+        }
+      ],
+      "conceptIds": ["sorting-complexity"]
+    },
+    {
+      "id": "s6",
+      "english": "choosing a better pivot avoids the worst case",
+      "context": "Suggest a mitigation for quicksort's worst-case behavior.",
+      "contextPersian": "پیشنهاد راهکاری برای رفتار بدترین حالت مرتب‌سازی سریع.",
+      "meaningSource": "authored",
+      "meanings": ["انتخاب محور بهتر از بدترین حالت جلوگیری می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Using median-of-three, choosing a better pivot avoids the worst case on already-sorted input.",
+          "persian": "با استفاده از میانهٔ سه‌تایی، انتخاب محور بهتر از بدترین حالت روی ورودی ازپیش‌مرتب‌شده جلوگیری می‌کند."
+        }
+      ],
+      "conceptIds": ["sorting-tradeoffs"]
+    },
+    {
+      "id": "s7",
+      "english": "it has better cache locality",
+      "context": "Explain a practical, non-asymptotic performance advantage.",
+      "contextPersian": "توضیح یک مزیت عملکردی عملی که در پیچیدگی مجانبی دیده نمی‌شود.",
+      "meaningSource": "authored",
+      "meanings": ["آن محلیت نهان‌گاه بهتری دارد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Quicksort is often faster in practice because it has better cache locality than mergesort.",
+          "persian": "مرتب‌سازی سریع اغلب در عمل سریع‌تر است چون آن محلیت نهان‌گاه بهتری نسبت به مرتب‌سازی ادغامی دارد."
+        }
+      ],
+      "conceptIds": ["sorting-tradeoffs"]
+    },
+    {
+      "id": "s8",
+      "english": "for small or nearly-sorted input, insertion sort wins",
+      "context": "State when a theoretically slower algorithm is practically preferred.",
+      "contextPersian": "بیان اینکه چه زمانی یک الگوریتم از نظر نظری کندتر، در عمل ترجیح داده می‌شود.",
+      "meaningSource": "authored",
+      "meanings": ["برای ورودی کوچک یا تقریباً مرتب، مرتب‌سازی درجی برنده است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "For small or nearly-sorted input, insertion sort wins because its constant factor is so low.",
+          "persian": "برای ورودی کوچک یا تقریباً مرتب، مرتب‌سازی درجی برنده است چون ضریب ثابت آن بسیار پایین است."
+        }
+      ],
+      "conceptIds": ["sorting-tradeoffs"]
+    }
+  ],
+  "check": [
+    {
+      "id": "s-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Interviewer: 'Quicksort and mergesort are both O(n log n) on average. Why might you still choose mergesort for sorting a linked list?' Which answer is best?",
+      "options": [
+        "Mergesort is always faster in big-O terms",
+        "Mergesort doesn't need random access, which fits a linked list's sequential structure, and it is stable",
+        "Quicksort cannot sort linked lists at all, in any implementation",
+        "Mergesort uses less memory than quicksort in every case"
+      ],
+      "correctIndex": 1,
+      "targets": ["that's a stable sort"],
+      "objectiveId": "sort-tradeoff-obj",
+      "explanation": "Mergesort's merge step only needs sequential access, which matches a linked list, and its stability is useful when equal-key order matters.",
+      "explanationPersian": "گام ادغام در مرتب‌سازی ادغامی فقط به دسترسی ترتیبی نیاز دارد، که با لیست پیوندی هم‌خوانی دارد، و پایداری آن وقتی ترتیب کلیدهای برابر اهمیت دارد مفید است."
+    },
+    {
+      "id": "s-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What is quicksort's worst-case time complexity, and when can it occur?",
+      "options": [
+        "O(n log n); it never degrades",
+        "O(n^2); for example, on sorted input with a poor pivot choice",
+        "O(n); always, regardless of pivot",
+        "O(log n); regardless of pivot choice"
+      ],
+      "correctIndex": 1,
+      "targets": ["in the worst case, it degrades to O(n squared)"],
+      "objectiveId": "sort-complexity-obj",
+      "explanation": "If the pivot is consistently the smallest or largest element, each partition only removes one element, giving O(n^2) total work.",
+      "explanationPersian": "اگر محور همیشه کوچک‌ترین یا بزرگ‌ترین عنصر باشد، هر افراز فقط یک عنصر را حذف می‌کند، که در کل O(n^2) کار می‌شود."
+    },
+    {
+      "id": "s-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A sort that preserves the relative order of equal elements is called ",
+      "after": ".",
+      "acceptedAnswers": ["stable"],
+      "targets": ["that's a stable sort"],
+      "objectiveId": "sort-complexity-obj",
+      "explanation": "Stability means two equal elements keep their original relative order after sorting, which matters for multi-key sorts.",
+      "explanationPersian": "پایداری یعنی دو عنصر برابر پس از مرتب‌سازی ترتیب نسبی اصلی خود را حفظ می‌کنند، که برای مرتب‌سازی چندکلیدی اهمیت دارد."
+    },
+    {
+      "id": "s-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which of these is the proven lower bound for any comparison-based sorting algorithm's worst case?",
+      "options": ["O(n)", "O(log n)", "O(n log n)", "O(n^2)"],
+      "correctIndex": 2,
+      "targets": ["that's the proven lower bound for comparison sorts"],
+      "objectiveId": "sort-complexity-obj",
+      "explanation": "No comparison-based sort can beat O(n log n) worst-case comparisons, a result proven using a decision-tree argument over n! possible orderings.",
+      "explanationPersian": "هیچ مرتب‌سازی مقایسه‌ای نمی‌تواند از O(n log n) مقایسه در بدترین حالت بهتر باشد، نتیجه‌ای که با استدلال درخت تصمیم روی n! ترتیب ممکن اثبات می‌شود."
+    },
+    {
+      "id": "s-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Insertion sort is O(n^2) worst case but close to O(n) on ",
+      "after": " input.",
+      "acceptedAnswers": ["nearly-sorted", "sorted", "nearly sorted"],
+      "targets": ["for small or nearly-sorted input, insertion sort wins"],
+      "objectiveId": "sort-tradeoff-obj",
+      "explanation": "On nearly-sorted input, each element needs very few shifts to reach its correct position, so insertion sort approaches linear time.",
+      "explanationPersian": "روی ورودی تقریباً مرتب، هر عنصر به جابه‌جایی بسیار کمی برای رسیدن به جایگاه درست نیاز دارد، پس مرتب‌سازی درجی به زمان خطی نزدیک می‌شود."
+    }
+  ],
+  "produce": [
+    {
+      "id": "s-p1",
+      "kind": "explain",
+      "prompt": "Compare quicksort and mergesort in your own words: their time and space complexity, stability, and when you would pick one over the other.",
+      "promptPersian": "مرتب‌سازی سریع و ادغامی را با زبان خودتان مقایسه کنید: پیچیدگی زمانی و فضایی، پایداری، و اینکه کدام را چه زمانی انتخاب می‌کنید.",
+      "conceptIds": ["sorting-complexity", "sorting-tradeoffs"],
+      "targetExpressions": ["in the worst case, it degrades to O(n squared)", "it has better cache locality"]
+    },
+    {
+      "id": "s-p2",
+      "kind": "explain",
+      "prompt": "Explain what a 'stable sort' means, in your own words, and give an example of when stability matters.",
+      "promptPersian": "با زبان خودتان توضیح دهید «مرتب‌سازی پایدار» یعنی چه و یک مثال از زمانی که پایداری اهمیت دارد بیان کنید.",
+      "conceptIds": ["sorting-complexity"],
+      "targetExpressions": ["that's a stable sort"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "s-a1",
+      "kind": "role-play",
+      "prompt": "In a code review, a teammate replaces a stable sort used for multi-key sorting — sort by name, then by department, relying on stability to keep the name order within each department — with an unstable in-place quicksort for 'performance'. Disagree professionally and explain the correctness risk.",
+      "promptPersian": "در یک بازبینی کد، یک هم‌تیمی مرتب‌سازی پایداری که برای مرتب‌سازی چندکلیدی استفاده می‌شد — ابتدا بر اساس نام، سپس بخش، با تکیه بر پایداری برای حفظ ترتیب نام درون هر بخش — را با یک مرتب‌سازی سریع ناپایدار و درجا به‌خاطر «کارایی» جایگزین می‌کند. محترمانه مخالفت کنید و ریسک درستی را توضیح دهید.",
+      "conceptIds": ["sorting-complexity"],
+      "targetExpressions": ["that's a stable sort", "it sorts in place"]
+    }
+  ]
+}

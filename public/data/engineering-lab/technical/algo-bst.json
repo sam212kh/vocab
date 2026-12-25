@@ -1,0 +1,280 @@
+{
+  "id": "algo-bst",
+  "track": "technical",
+  "title": "Binary Search Trees",
+  "titlePersian": "درخت‌های جستجوی دودویی",
+  "objectives": [
+    {
+      "id": "bst-invariant-obj",
+      "text": "State the binary search tree invariant and use it to reason about search, insert, and delete.",
+      "textPersian": "ناوردای درخت جستجوی دودویی را بیان کنید و از آن برای استدلال دربارهٔ جستجو، درج و حذف استفاده کنید."
+    },
+    {
+      "id": "bst-balance-obj",
+      "text": "Explain why an unbalanced BST can degrade to O(n), and how self-balancing trees avoid this.",
+      "textPersian": "توضیح دهید چرا درخت جستجوی دودویی نامتعادل می‌تواند به O(n) تنزل یابد و درخت‌های خودمتعادل‌کننده چگونه از آن جلوگیری می‌کنند."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "bst-invariant",
+      "term": "binary search tree",
+      "termPersian": "درخت جستجوی دودویی",
+      "facts": [
+        "In a binary search tree, every node's left subtree contains only values less than the node, and its right subtree contains only values greater.",
+        "Because of this invariant, searching, inserting, and deleting all follow a single path from the root toward a leaf.",
+        "In a balanced binary search tree, search, insert, and delete each run in O(log n) time.",
+        "If the tree becomes a skewed chain — for example by inserting already-sorted data — these operations degrade to O(n) in the worst case.",
+        "Deleting a node with two children is handled by replacing its value with its in-order successor (or predecessor) and then deleting that successor node instead.",
+        "In-order traversal of a binary search tree always produces the keys in ascending sorted order."
+      ]
+    },
+    {
+      "id": "bst-balance",
+      "term": "self-balancing tree",
+      "termPersian": "درخت خودمتعادل‌کننده",
+      "facts": [
+        "A self-balancing binary search tree, such as an AVL tree or a red-black tree, rebalances itself after insertions and deletions.",
+        "Rebalancing keeps the tree's height at O(log n), which guarantees O(log n) operations even in the worst case.",
+        "AVL trees bound the height difference between any node's two subtrees to at most 1, enforced by rotations.",
+        "Red-black trees use node-coloring rules to bound height to roughly 2*log(n+1), a looser but cheaper-to-maintain balance than AVL.",
+        "A rotation is a local, constant-time restructuring operation that changes the tree's shape without violating the BST invariant."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "bst1",
+      "english": "the left subtree must be smaller",
+      "context": "State the BST invariant for the left side.",
+      "contextPersian": "بیان ناوردای درخت جستجوی دودویی برای سمت چپ.",
+      "meaningSource": "authored",
+      "meanings": ["زیردرخت چپ باید کوچک‌تر باشد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In a BST, the left subtree must be smaller than the node, and the right subtree larger.",
+          "persian": "در یک درخت جستجوی دودویی، زیردرخت چپ باید از گره کوچک‌تر و زیردرخت راست بزرگ‌تر باشد."
+        }
+      ],
+      "conceptIds": ["bst-invariant"]
+    },
+    {
+      "id": "bst2",
+      "english": "that violates the BST invariant",
+      "context": "Point out that a proposed tree breaks the ordering rule.",
+      "contextPersian": "اشاره به اینکه یک درخت پیشنهادی قاعدهٔ ترتیب را نقض می‌کند.",
+      "meaningSource": "authored",
+      "meanings": ["آن ناوردای درخت جستجوی دودویی را نقض می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "If a node in the left subtree is larger than its ancestor, that violates the BST invariant.",
+          "persian": "اگر گره‌ای در زیردرخت چپ از جدش بزرگ‌تر باشد، آن ناوردای درخت جستجوی دودویی را نقض می‌کند."
+        }
+      ],
+      "conceptIds": ["bst-invariant"]
+    },
+    {
+      "id": "bst3",
+      "english": "we don't need to search the right subtree because",
+      "context": "Explain why BST search can skip half the tree.",
+      "contextPersian": "توضیح اینکه چرا جستجو در درخت جستجوی دودویی می‌تواند نیمی از درخت را نادیده بگیرد.",
+      "meaningSource": "authored",
+      "meanings": ["نیازی به جستجوی زیردرخت راست نداریم چون"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "The target is smaller than the node, so we don't need to search the right subtree because everything there is even larger.",
+          "persian": "هدف از گره کوچک‌تر است، پس نیازی به جستجوی زیردرخت راست نداریم چون همهٔ مقادیر آنجا حتی بزرگ‌تر هستند."
+        }
+      ],
+      "conceptIds": ["bst-invariant"]
+    },
+    {
+      "id": "bst4",
+      "english": "it degrades to O(n) on sorted input",
+      "context": "Warn that inserting sorted data into a plain BST is a worst case.",
+      "contextPersian": "هشدار دادن که درج دادهٔ مرتب‌شده در درخت جستجوی دودویی ساده بدترین حالت است.",
+      "meaningSource": "authored",
+      "meanings": ["روی ورودی مرتب‌شده به O(n) تنزل می‌یابد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Without rebalancing, a plain BST degrades to O(n) on sorted input, because it becomes a chain.",
+          "persian": "بدون متعادل‌سازی مجدد، یک درخت جستجوی دودویی ساده روی ورودی مرتب‌شده به O(n) تنزل می‌یابد، چون به یک زنجیره تبدیل می‌شود."
+        }
+      ],
+      "conceptIds": ["bst-invariant"]
+    },
+    {
+      "id": "bst5",
+      "english": "we replace it with the in-order successor",
+      "context": "Describe how deletion of a two-child node is handled.",
+      "contextPersian": "توصیف نحوهٔ حذف گره‌ای با دو فرزند.",
+      "meaningSource": "authored",
+      "meanings": ["آن را با جانشین این‌-ترتیب جایگزین می‌کنیم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "To delete a node with two children, we replace it with the in-order successor and then delete that successor.",
+          "persian": "برای حذف گره‌ای با دو فرزند، آن را با جانشین این‌-ترتیب جایگزین می‌کنیم و سپس آن جانشین را حذف می‌کنیم."
+        }
+      ],
+      "conceptIds": ["bst-invariant"]
+    },
+    {
+      "id": "bst6",
+      "english": "that keeps the tree balanced",
+      "context": "Explain the purpose of rotations in a self-balancing tree.",
+      "contextPersian": "توضیح هدف چرخش‌ها در یک درخت خودمتعادل‌کننده.",
+      "meaningSource": "authored",
+      "meanings": ["آن درخت را متعادل نگه می‌دارد"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "After an insert, the AVL tree performs a rotation, and that keeps the tree balanced.",
+          "persian": "پس از یک درج، درخت AVL یک چرخش انجام می‌دهد و آن درخت را متعادل نگه می‌دارد."
+        }
+      ],
+      "conceptIds": ["bst-balance"]
+    },
+    {
+      "id": "bst7",
+      "english": "in the average case, this is O(log n)",
+      "context": "State the typical complexity of a BST operation.",
+      "contextPersian": "بیان پیچیدگی معمول یک عملیات روی درخت جستجوی دودویی.",
+      "meaningSource": "authored",
+      "meanings": ["در حالت میانگین، این O(log n) است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "In the average case, this is O(log n), assuming the tree is reasonably balanced.",
+          "persian": "در حالت میانگین، این O(log n) است، به‌فرض اینکه درخت نسبتاً متعادل باشد."
+        }
+      ],
+      "conceptIds": ["bst-invariant"]
+    },
+    {
+      "id": "bst8",
+      "english": "in the worst case, it's O(n)",
+      "context": "State the worst-case complexity of a BST operation.",
+      "contextPersian": "بیان پیچیدگی بدترین حالت یک عملیات روی درخت جستجوی دودویی.",
+      "meaningSource": "authored",
+      "meanings": ["در بدترین حالت، آن O(n) است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Without a balance guarantee, in the worst case, it's O(n), the same as a linked list.",
+          "persian": "بدون تضمین تعادل، در بدترین حالت، آن O(n) است، درست مثل یک لیست پیوندی."
+        }
+      ],
+      "conceptIds": ["bst-balance"]
+    }
+  ],
+  "check": [
+    {
+      "id": "bst-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You insert 1, 2, 3, 4, 5 in that order into an empty, plain (non-self-balancing) BST. What is the resulting tree's height, and why?",
+      "options": [
+        "O(log n), because BSTs are always balanced",
+        "O(n), because ascending sorted input produces a completely skewed chain",
+        "O(1), height is constant regardless of input",
+        "O(sqrt(n)), because of partial balancing"
+      ],
+      "correctIndex": 1,
+      "targets": ["it degrades to O(n) on sorted input"],
+      "objectiveId": "bst-balance-obj",
+      "explanation": "Each new key is larger than every existing key, so each node becomes the right child of the previous one, producing a chain of height n - 1.",
+      "explanationPersian": "هر کلید جدید از همهٔ کلیدهای موجود بزرگ‌تر است، پس هر گره فرزند راست گره قبلی می‌شود و زنجیره‌ای با ارتفاع n - 1 می‌سازد."
+    },
+    {
+      "id": "bst-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which statement is accurate about a plain (non-self-balancing) BST?",
+      "options": [
+        "Search is always O(log n) regardless of shape",
+        "Search, insert, and delete are O(log n) on average but can be O(n) in the worst case",
+        "Search is O(n) even for a perfectly balanced tree",
+        "Insert is O(1) in all cases"
+      ],
+      "correctIndex": 1,
+      "targets": ["in the average case, this is O(log n)"],
+      "objectiveId": "bst-invariant-obj",
+      "explanation": "The O(log n) figure assumes a roughly balanced shape; the same operations become O(n) if the tree degenerates into a chain.",
+      "explanationPersian": "عدد O(log n) به شرط شکل نسبتاً متعادل درخت است؛ همان عملیات اگر درخت به زنجیره تبدیل شود O(n) می‌شوند."
+    },
+    {
+      "id": "bst-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Deleting a node with two children replaces its value with the in-order ",
+      "after": " and then deletes that node instead.",
+      "acceptedAnswers": ["successor"],
+      "targets": ["we replace it with the in-order successor"],
+      "objectiveId": "bst-invariant-obj",
+      "explanation": "The in-order successor is the smallest value in the right subtree, which keeps the BST invariant valid after removal.",
+      "explanationPersian": "جانشین این‌-ترتیب کوچک‌ترین مقدار در زیردرخت راست است، که پس از حذف ناوردای درخت جستجوی دودویی را معتبر نگه می‌دارد."
+    },
+    {
+      "id": "bst-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why does an AVL tree guarantee O(log n) operations even in the worst case?",
+      "options": [
+        "It never deletes nodes",
+        "It rebalances via rotations to keep the height difference between subtrees bounded, so height stays O(log n)",
+        "It stores nodes in a flat array instead of pointers",
+        "It uses hashing instead of value comparisons"
+      ],
+      "correctIndex": 1,
+      "targets": ["that keeps the tree balanced"],
+      "objectiveId": "bst-balance-obj",
+      "explanation": "AVL rotations bound the height difference between any node's subtrees to at most 1, which keeps overall height O(log n).",
+      "explanationPersian": "چرخش‌های AVL اختلاف ارتفاع زیردرخت‌های هر گره را حداکثر ۱ نگه می‌دارند، که ارتفاع کلی را O(log n) نگه می‌دارد."
+    },
+    {
+      "id": "bst-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "In a binary search tree, every node's left subtree holds only values ",
+      "after": " than the node.",
+      "acceptedAnswers": ["less", "smaller"],
+      "targets": ["the left subtree must be smaller"],
+      "objectiveId": "bst-invariant-obj",
+      "explanation": "The BST invariant requires the left subtree to hold strictly smaller values and the right subtree strictly larger ones.",
+      "explanationPersian": "ناوردای درخت جستجوی دودویی ایجاب می‌کند زیردرخت چپ مقادیر کوچک‌تر و زیردرخت راست مقادیر بزرگ‌تر داشته باشد."
+    }
+  ],
+  "produce": [
+    {
+      "id": "bst-p1",
+      "kind": "explain",
+      "prompt": "Explain the binary search tree invariant in your own words, and describe what can go wrong if you insert already-sorted data into a plain, non-self-balancing BST.",
+      "promptPersian": "ناوردای درخت جستجوی دودویی را با زبان خودتان توضیح دهید و بگویید اگر داده‌های از پیش مرتب‌شده را در یک درخت جستجوی دودویی ساده و غیرخودمتعادل‌کننده درج کنیم چه مشکلی پیش می‌آید.",
+      "conceptIds": ["bst-invariant"],
+      "targetExpressions": ["the left subtree must be smaller", "it degrades to O(n) on sorted input"]
+    },
+    {
+      "id": "bst-p2",
+      "kind": "explain",
+      "prompt": "Compare the worst-case time complexity of search in a plain BST versus a self-balancing BST (like AVL or red-black), and explain why the self-balancing version avoids the worst case.",
+      "promptPersian": "پیچیدگی زمانی بدترین حالت جستجو در یک درخت جستجوی دودویی ساده را با نسخهٔ خودمتعادل‌کننده (مانند AVL یا red-black) مقایسه کنید و توضیح دهید چرا نسخهٔ خودمتعادل‌کننده از بدترین حالت جلوگیری می‌کند.",
+      "conceptIds": ["bst-balance"],
+      "targetExpressions": ["in the worst case, it's O(n)", "that keeps the tree balanced"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "bst-a1",
+      "kind": "role-play",
+      "prompt": "A teammate proposes using a plain BST to store IDs that will always arrive in strictly increasing order. Disagree professionally, explain the risk, and suggest an alternative.",
+      "promptPersian": "یک هم‌تیمی پیشنهاد می‌دهد از یک درخت جستجوی دودویی ساده برای ذخیرهٔ شناسه‌هایی استفاده شود که همیشه به ترتیب اکیداً صعودی می‌رسند. محترمانه مخالفت کنید، ریسک را توضیح دهید و یک جایگزین پیشنهاد دهید.",
+      "conceptIds": ["bst-invariant", "bst-balance"],
+      "targetExpressions": ["it degrades to O(n) on sorted input", "that keeps the tree balanced"]
+    }
+  ]
+}

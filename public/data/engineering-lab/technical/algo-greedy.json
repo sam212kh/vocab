@@ -1,0 +1,343 @@
+{
+  "id": "algo-greedy",
+  "track": "technical",
+  "title": "Greedy Algorithms",
+  "titlePersian": "الگوریتم‌های حریصانه",
+  "objectives": [
+    {
+      "id": "greedy-explain",
+      "text": "Explain the greedy-choice property and why it must be proven, not assumed.",
+      "textPersian": "ویژگی انتخاب حریصانه را توضیح دهید و بگویید چرا باید اثبات شود، نه فرض."
+    },
+    {
+      "id": "greedy-tradeoff",
+      "text": "Identify when a greedy approach fails and name a problem that needs dynamic programming instead.",
+      "textPersian": "تشخیص دهید کِی رویکرد حریصانه شکست می‌خورد و مسئله‌ای را نام ببرید که به‌جای آن به برنامه‌نویسی پویا نیاز دارد."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "greedy-choice-property",
+      "term": "greedy-choice property",
+      "termPersian": "ویژگی انتخاب حریصانه",
+      "facts": [
+        "A greedy algorithm builds a solution by making the locally best choice at each step and never reconsidering it.",
+        "A greedy algorithm is only correct if the problem has the greedy-choice property: a locally optimal choice at each step leads to a globally optimal solution. This must be proven for the specific problem, usually by an exchange argument, not assumed from intuition.",
+        "Activity selection (scheduling the maximum number of non-overlapping intervals) is solved optimally by greedily picking the activity with the earliest finish time; this greedy choice is provable because swapping any optimal solution's first activity for the earliest-finishing one never makes the solution worse.",
+        "Fractional knapsack is solved optimally by greedily taking items in order of value-per-weight; 0/1 knapsack, where items cannot be split, does not have this property and requires dynamic programming instead.",
+        "Dijkstra's shortest path algorithm is a correct greedy algorithm (always expanding the closest unvisited node) only when all edge weights are non-negative; with negative edges, a previously finalized 'shortest' distance can later be improved, breaking the greedy-choice assumption.",
+        "Problems also need optimal substructure for greedy to work: an optimal solution to the whole problem must contain optimal solutions to the remaining subproblem after the greedy choice is fixed."
+      ]
+    },
+    {
+      "id": "greedy-counterexample",
+      "term": "greedy failure and counterexamples",
+      "termPersian": "شکست رویکرد حریصانه و مثال‌های نقض",
+      "facts": [
+        "The coin change problem (minimum number of coins to make an amount) is solved correctly by greedy only for certain denomination systems, such as standard currency (1, 5, 10, 25); with an arbitrary denomination set like {1, 3, 4}, greedy can give a suboptimal answer for amounts like 6 (greedy gives 4+1+1=3 coins, optimal is 3+3=2 coins).",
+        "A single counterexample is sufficient to disprove the greedy-choice property for a problem; you do not need to prove greedy fails in general, only to exhibit one input where the greedy choice leads away from the optimal solution.",
+        "When greedy fails, the usual fallback is dynamic programming, because the problem still has optimal substructure (the optimal solution is built from optimal subproblem solutions), but no single locally best choice is always safe, so all relevant choices must be considered and compared.",
+        "The 0/1 knapsack problem is the standard interview example of greedy failing: taking the highest value-per-weight item first can fill the capacity with a suboptimal combination, because items cannot be split to use remaining capacity exactly, unlike the fractional version."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "gr1",
+      "english": "A greedy choice doesn't work here because",
+      "context": "Explain why a locally optimal pick fails to produce the global optimum.",
+      "contextPersian": "توضیح دادن اینکه چرا یک انتخاب بهینهٔ محلی به بهینهٔ سراسری منجر نمی‌شود.",
+      "meaningSource": "authored",
+      "meanings": [
+        "یک انتخاب حریصانه اینجا کار نمی‌کند چون"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "A greedy choice doesn't work here because picking the highest value-per-weight item first can waste capacity that a different combination would use better.",
+          "persian": "یک انتخاب حریصانه اینجا کار نمی‌کند چون انتخاب اقلام با بیشترین ارزش به ازای وزن ممکن است ظرفیتی را هدر دهد که ترکیب دیگری بهتر از آن استفاده می‌کرد."
+        }
+      ],
+      "conceptIds": ["greedy-counterexample"]
+    },
+    {
+      "id": "gr2",
+      "english": "We need to prove the greedy-choice property first",
+      "context": "Insist on proving correctness before trusting a greedy approach.",
+      "contextPersian": "تأکید بر اثبات درستی پیش از اعتماد به یک رویکرد حریصانه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "باید ابتدا ویژگی انتخاب حریصانه را اثبات کنیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "We need to prove the greedy-choice property first, not just assume it from a couple of examples.",
+          "persian": "باید ابتدا ویژگی انتخاب حریصانه را اثبات کنیم، نه اینکه فقط از چند مثال آن را فرض کنیم."
+        }
+      ],
+      "conceptIds": ["greedy-choice-property"]
+    },
+    {
+      "id": "gr3",
+      "english": "Here's a counterexample that breaks it",
+      "context": "Disprove a greedy approach with a single failing case.",
+      "contextPersian": "رد کردن یک رویکرد حریصانه با یک نمونهٔ ناموفق.",
+      "meaningSource": "authored",
+      "meanings": [
+        "اینجا یک مثال نقض هست که آن را می‌شکند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Here's a counterexample that breaks it: with coins {1,3,4}, greedy picks 4+1+1 for amount 6, but 3+3 is optimal.",
+          "persian": "اینجا یک مثال نقض هست که آن را می‌شکند: با سکه‌های {۱،۳،۴}، حریصانه برای مبلغ ۶ از ۴+۱+۱ استفاده می‌کند، اما ۳+۳ بهینه است."
+        }
+      ],
+      "conceptIds": ["greedy-counterexample"]
+    },
+    {
+      "id": "gr4",
+      "english": "This greedy choice is safe because we can show an exchange argument",
+      "context": "Justify a greedy approach with a formal correctness argument.",
+      "contextPersian": "توجیه یک رویکرد حریصانه با یک استدلال رسمی برای درستی آن.",
+      "meaningSource": "authored",
+      "meanings": [
+        "این انتخاب حریصانه امن است چون می‌توانیم یک استدلال تبادلی نشان دهیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "This greedy choice is safe because we can show an exchange argument: swapping any optimal solution's first pick for the earliest-finishing activity never makes it worse.",
+          "persian": "این انتخاب حریصانه امن است چون می‌توانیم یک استدلال تبادلی نشان دهیم: جابه‌جایی اولین انتخاب هر راه‌حل بهینه با فعالیتی که زودتر تمام می‌شود هرگز آن را بدتر نمی‌کند."
+        }
+      ],
+      "conceptIds": ["greedy-choice-property"]
+    },
+    {
+      "id": "gr5",
+      "english": "It falls apart once we allow negative weights",
+      "context": "Point out that an algorithm's correctness depends on an assumption like non-negative weights.",
+      "contextPersian": "اشاره به اینکه درستی یک الگوریتم به فرضی مانند وزن‌های نامنفی وابسته است.",
+      "meaningSource": "authored",
+      "meanings": [
+        "با مجاز شدن وزن‌های منفی، از هم می‌پاشد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Dijkstra's greedy choice is correct for non-negative weights, but it falls apart once we allow negative weights.",
+          "persian": "انتخاب حریصانهٔ دایکسترا برای وزن‌های نامنفی درست است، اما با مجاز شدن وزن‌های منفی، از هم می‌پاشد."
+        }
+      ],
+      "conceptIds": ["greedy-choice-property"]
+    },
+    {
+      "id": "gr6",
+      "english": "One counterexample is enough to disprove it",
+      "context": "Explain the logical standard for showing greedy fails.",
+      "contextPersian": "توضیح معیار منطقی برای نشان دادن شکست رویکرد حریصانه.",
+      "meaningSource": "authored",
+      "meanings": [
+        "یک مثال نقض برای رد کردن آن کافی است"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "You don't need to show greedy always fails — one counterexample is enough to disprove it.",
+          "persian": "لازم نیست نشان دهید حریصانه همیشه شکست می‌خورد — یک مثال نقض برای رد کردن آن کافی است."
+        }
+      ],
+      "conceptIds": ["greedy-counterexample"]
+    },
+    {
+      "id": "gr7",
+      "english": "When greedy fails, we fall back to DP",
+      "context": "State the standard fallback when a greedy approach is disproven.",
+      "contextPersian": "بیان راه‌حل جایگزین استاندارد وقتی رویکرد حریصانه رد می‌شود.",
+      "meaningSource": "authored",
+      "meanings": [
+        "وقتی حریصانه شکست می‌خورد، به برنامه‌نویسی پویا برمی‌گردیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "When greedy fails, we fall back to DP, since the problem still has optimal substructure, just no safe local choice.",
+          "persian": "وقتی حریصانه شکست می‌خورد، به برنامه‌نویسی پویا برمی‌گردیم، چون مسئله همچنان زیرساختار بهینه دارد، فقط انتخاب محلی امنی ندارد."
+        }
+      ],
+      "conceptIds": ["greedy-counterexample"]
+    },
+    {
+      "id": "gr8",
+      "english": "It's optimal for the fractional version, but not the 0/1 version",
+      "context": "Contrast a greedy-friendly variant with a variant that needs DP.",
+      "contextPersian": "مقایسهٔ نسخه‌ای که با رویکرد حریصانه سازگار است با نسخه‌ای که به برنامه‌نویسی پویا نیاز دارد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "برای نسخهٔ کسری بهینه است، اما برای نسخهٔ ۰/۱ نه"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Taking items by value-per-weight is optimal for the fractional version, but not the 0/1 version, since items can't be split.",
+          "persian": "برداشتن اقلام بر اساس ارزش به ازای وزن برای نسخهٔ کسری بهینه است، اما برای نسخهٔ ۰/۱ نه، چون اقلام را نمی‌توان تقسیم کرد."
+        }
+      ],
+      "conceptIds": ["greedy-counterexample"]
+    }
+  ],
+  "check": [
+    {
+      "id": "gr-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Interview reasoning: why does a greedy approach work for activity selection (max non-overlapping intervals) but fail for 0/1 knapsack?",
+      "options": [
+        "Activity selection's greedy choice (earliest finish time) is provably safe by an exchange argument; 0/1 knapsack's items can't be split, so the locally best ratio can still waste capacity.",
+        "Activity selection is harder, so it needs DP, while knapsack is easy enough for greedy.",
+        "Both problems need greedy; the difference is only implementation detail.",
+        "Knapsack fails because its input is always unsorted."
+      ],
+      "correctIndex": 0,
+      "targets": ["This greedy choice is safe because we can show an exchange argument", "A greedy choice doesn't work here because"],
+      "objectiveId": "greedy-explain",
+      "explanation": "The deciding factor is whether the greedy-choice property can be proven for that specific problem; it can for interval scheduling and cannot for 0/1 knapsack.",
+      "explanationPersian": "عامل تعیین‌کننده این است که آیا ویژگی انتخاب حریصانه برای آن مسئلهٔ خاص قابل اثبات است؛ برای زمان‌بندی بازه‌ها بله، برای کوله‌پشتی ۰/۱ خیر."
+    },
+    {
+      "id": "gr-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "With coin denominations {1, 3, 4}, what does greedy give for amount 6, and is it optimal?",
+      "options": [
+        "Greedy gives 4+1+1 (3 coins); not optimal, since 3+3 (2 coins) is better.",
+        "Greedy gives 3+3 (2 coins); it is optimal.",
+        "Greedy gives 1+1+1+1+1+1 (6 coins); it is optimal.",
+        "Greedy cannot make amount 6 with this denomination set."
+      ],
+      "correctIndex": 0,
+      "targets": ["Here's a counterexample that breaks it"],
+      "objectiveId": "greedy-tradeoff",
+      "explanation": "Greedy picks the largest coin first (4), leaving 2, forced into two 1-coins; it never reconsiders, so it misses the 3+3 solution.",
+      "explanationPersian": "حریصانه ابتدا بزرگ‌ترین سکه (۴) را انتخاب می‌کند، ۲ باقی می‌ماند و مجبور به دو سکهٔ ۱ می‌شود؛ هرگز تجدیدنظر نمی‌کند، پس راه‌حل ۳+۳ را از دست می‌دهد."
+    },
+    {
+      "id": "gr-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Dijkstra's algorithm is a correct greedy algorithm only when all edge weights are ",
+      "after": ".",
+      "acceptedAnswers": ["non-negative", "nonnegative", "positive or zero"],
+      "targets": ["It falls apart once we allow negative weights"],
+      "objectiveId": "greedy-explain",
+      "explanation": "With negative edges, a node already marked 'finalized' could later be reached more cheaply, which breaks the greedy assumption.",
+      "explanationPersian": "با وزن‌های منفی، یک گره که قبلاً «نهایی» علامت‌گذاری شده ممکن است بعداً با هزینهٔ کمتری قابل دسترسی باشد، که فرض حریصانه را می‌شکند."
+    },
+    {
+      "id": "gr-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "How much evidence do you need to disprove the greedy-choice property for a problem?",
+      "options": [
+        "One counterexample where the greedy choice leads away from the optimal solution.",
+        "A mathematical proof that greedy always fails on every input.",
+        "At least three counterexamples.",
+        "Evidence is not possible; greedy failures can only be shown empirically at scale."
+      ],
+      "correctIndex": 0,
+      "targets": ["One counterexample is enough to disprove it"],
+      "objectiveId": "greedy-tradeoff",
+      "explanation": "Disproving a universal claim ('greedy is always optimal here') only requires a single counterexample.",
+      "explanationPersian": "رد یک ادعای همگانی (مانند «حریصانه همیشه اینجا بهینه است») فقط به یک مثال نقض نیاز دارد."
+    },
+    {
+      "id": "gr-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Fractional knapsack is solved optimally by greedy, but 0/1 knapsack is not, because items cannot be ",
+      "after": " in the 0/1 version.",
+      "acceptedAnswers": ["split", "divided", "broken up"],
+      "targets": ["It's optimal for the fractional version, but not the 0/1 version"],
+      "objectiveId": "greedy-tradeoff",
+      "explanation": "The ability to take a fraction of an item is exactly what lets the value-per-weight greedy choice stay optimal.",
+      "explanationPersian": "امکان برداشتن کسری از یک قلم دقیقاً همان چیزی است که اجازه می‌دهد انتخاب حریصانهٔ ارزش به ازای وزن بهینه بماند."
+    },
+    {
+      "id": "gr-c6",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You proved greedy works for activity selection using an exchange argument. What exactly did that argument show?",
+      "options": [
+        "That swapping any optimal solution's first choice for the greedy choice (earliest finish time) never makes the solution worse.",
+        "That the greedy choice runs faster than any alternative.",
+        "That the problem has no optimal substructure.",
+        "That the input must already be sorted by start time."
+      ],
+      "correctIndex": 0,
+      "targets": ["This greedy choice is safe because we can show an exchange argument"],
+      "objectiveId": "greedy-explain",
+      "explanation": "An exchange argument proves correctness by showing an optimal solution can always be transformed to include the greedy choice without losing value.",
+      "explanationPersian": "استدلال تبادلی درستی را با نشان دادن اینکه یک راه‌حل بهینه همیشه می‌تواند بدون از دست دادن ارزش شامل انتخاب حریصانه شود، اثبات می‌کند."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Teammate",
+      "english": "For this knapsack problem, let's just greedily take the highest value-per-weight items first.",
+      "persian": "برای این مسئلهٔ کوله‌پشتی، بیایید فقط به‌صورت حریصانه اقلام با بیشترین ارزش به ازای وزن را اول بردارید."
+    },
+    {
+      "speaker": "You",
+      "english": "A greedy choice doesn't work here because items can't be split — it's optimal for the fractional version, but not the 0/1 version.",
+      "persian": "یک انتخاب حریصانه اینجا کار نمی‌کند چون اقلام را نمی‌توان تقسیم کرد — برای نسخهٔ کسری بهینه است، اما برای نسخهٔ ۰/۱ نه."
+    },
+    {
+      "speaker": "Teammate",
+      "english": "Can you show me a case where it actually breaks?",
+      "persian": "می‌توانید موردی نشان دهید که واقعاً در آن شکست بخورد؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Sure — here's a counterexample that breaks it. When greedy fails, we fall back to DP.",
+      "persian": "حتماً — اینجا یک مثال نقض هست که آن را می‌شکند. وقتی حریصانه شکست می‌خورد، به برنامه‌نویسی پویا برمی‌گردیم."
+    }
+  ],
+  "produce": [
+    {
+      "id": "gr-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain the greedy-choice property and why it must be proven for a specific problem rather than assumed.",
+      "promptPersian": "با زبان خودتان ویژگی انتخاب حریصانه را توضیح دهید و بگویید چرا باید برای یک مسئلهٔ خاص اثبات شود نه اینکه فرض شود.",
+      "conceptIds": ["greedy-choice-property"],
+      "targetExpressions": ["We need to prove the greedy-choice property first", "This greedy choice is safe because we can show an exchange argument"],
+      "frame": "The greedy-choice property means … It needs proof because …"
+    },
+    {
+      "id": "gr-p2",
+      "kind": "explain",
+      "prompt": "Explain why greedy fails for 0/1 knapsack but works for the fractional version. Walk through the coin change counterexample with denominations {1, 3, 4} and amount 6.",
+      "promptPersian": "توضیح دهید چرا رویکرد حریصانه برای کوله‌پشتی ۰/۱ شکست می‌خورد اما برای نسخهٔ کسری کار می‌کند. مثال نقض تغییر سکه را با مخرج‌های {۱، ۳، ۴} و مبلغ ۶ مرور کنید.",
+      "conceptIds": ["greedy-counterexample"],
+      "targetExpressions": ["It's optimal for the fractional version, but not the 0/1 version", "Here's a counterexample that breaks it"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "gr-a1",
+      "kind": "role-play",
+      "prompt": "A teammate proposes a greedy fix for a scheduling bug, confident it will always be optimal. Challenge them: ask for a correctness argument, and if they can't give one, push for a counterexample check or a DP fallback.",
+      "promptPersian": "یک هم‌تیمی یک راه‌حل حریصانه برای یک باگ زمان‌بندی پیشنهاد می‌دهد و مطمئن است همیشه بهینه خواهد بود. به چالش بکشیدش: از او استدلال درستی بخواهید، و اگر نتوانست ارائه دهد، برای بررسی مثال نقض یا بازگشت به برنامه‌نویسی پویا اصرار کنید.",
+      "conceptIds": ["greedy-choice-property"],
+      "targetExpressions": ["We need to prove the greedy-choice property first", "One counterexample is enough to disprove it"]
+    },
+    {
+      "id": "gr-a2",
+      "kind": "role-play",
+      "prompt": "An interviewer asks you to justify using Dijkstra's algorithm on a graph, then asks a follow-up: 'what if some edges represent refunds and are negative?' Defend when your greedy approach is valid and when it breaks.",
+      "promptPersian": "یک مصاحبه‌گر از شما می‌خواهد استفاده از الگوریتم دایکسترا روی یک گراف را توجیه کنید، سپس سؤال تکمیلی می‌پرسد: «اگر برخی یال‌ها بازپرداخت باشند و منفی باشند چه؟» توضیح دهید رویکرد حریصانهٔ شما کِی معتبر است و کِی می‌شکند.",
+      "conceptIds": ["greedy-choice-property"],
+      "targetExpressions": ["It falls apart once we allow negative weights", "We need to prove the greedy-choice property first"]
+    }
+  ]
+}

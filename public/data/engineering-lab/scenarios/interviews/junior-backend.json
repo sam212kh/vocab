@@ -1,0 +1,94 @@
+{
+  "id": "interview-junior-backend",
+  "title": "Interview: Junior Backend Engineer",
+  "titlePersian": "مصاحبه: مهندس بک‌اند جونیور",
+  "role": "interviewer",
+  "learnerRole": "Candidate for an entry-level/junior backend engineer role",
+  "situation": "A technical interview for a junior backend position. The interviewer gives the candidate a short PHP error and its stack trace, then follows the candidate's answer wherever it leads: a follow-up, a request to clarify something the candidate said, a disagreement, and finally a trade-off question.",
+  "situationPersian": "یک مصاحبهٔ فنی برای جایگاه بک‌اند جونیور. مصاحبه‌کننده یک خطای کوتاه PHP و پشتهٔ فراخوانی (stack trace) آن را به داوطلب می‌دهد و سپس پاسخ او را دنبال می‌کند: پرسش تکمیلی، درخواست روشن‌سازی، یک مخالفت، و در پایان یک پرسش دربارهٔ موازنه.",
+  "cefrLevel": "B1-B2",
+  "domainTags": ["technical"],
+  "estimatedDuration": 20,
+  "concepts": [
+    {
+      "id": "stack-traces",
+      "term": "reading a stack trace",
+      "termPersian": "خواندن پشتهٔ فراخوانی (stack trace)",
+      "facts": [
+        "A stack trace lists the chain of function calls that were active when the error happened, usually with the most recent call at the top.",
+        "The top frame's file and line number show where the error was raised, but the actual mistake can be several frames further down the trace, in code that called the failing line with bad input.",
+        "A stack trace shows the order calls happened at the moment of failure, not the order the functions are written in the file.",
+        "Reading the exception's message first, then its type (for example TypeError versus a logic error you threw yourself), narrows down the problem faster than reading every line of the trace in order.",
+        "A regression test that reproduces the exact failing input (for example, passing null where a non-null value is required) fails before a fix is applied and passes after, which is what proves the fix actually works and stops the same bug from coming back unnoticed."
+      ]
+    },
+    {
+      "id": "dependency-injection",
+      "term": "dependency injection (basic concept)",
+      "termPersian": "تزریق وابستگی (dependency injection)",
+      "facts": [
+        "Dependency injection means a class receives the objects it depends on, typically through its constructor, instead of creating them itself with `new` inside its own code.",
+        "A hard-coded `new SomeClass()` inside a method ties that method to one specific implementation, so a test cannot easily swap in a fake version of that dependency.",
+        "Injecting a dependency through the constructor lets a test pass in a fake or stub instead, so the test can check the class's own logic without needing a real database or network call.",
+        "Dependency injection is a general pattern, not something tied to one specific framework; it works the same way whether or not a framework provides a container that wires the dependencies automatically.",
+        "A constructor that needs many injected dependencies is a common warning sign that the class is doing too much and should probably be split into smaller pieces."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "question",
+      "objective": "Read a short stack trace and say where you would start looking, before guessing at a fix.",
+      "objectivePersian": "یک پشتهٔ فراخوانی کوتاه را بخوانید و بگویید از کجا شروع به بررسی می‌کنید، پیش از حدس زدن راه‌حل.",
+      "aiOpening": "Here's a bug report with this error: `Uncaught TypeError: App\\Billing\\Invoice::total(): Argument #1 ($customer) must be of type App\\Customer, null given, called in /app/Billing/InvoiceService.php on line 42`. Walk me through what this tells you and where you'd start.",
+      "expects": ["explain"],
+      "maxTurns": 3,
+      "conceptIds": ["stack-traces"],
+      "audience": "a senior engineer interviewing you, who will notice vagueness but will not help you",
+      "hint": "Say what the error type and the file/line actually tell you, then where the bad `null` probably came from — don't just say 'I'd debug it'.",
+      "hintPersian": "بگویید نوع خطا و فایل/خط واقعاً چه می‌گویند، سپس احتمالاً آن null از کجا آمده — فقط نگویید «دیباگش می‌کنم»."
+    },
+    {
+      "id": "follow-up",
+      "objective": "Give a concrete next step, not a restatement of 'I'd look at line 42'.",
+      "objectivePersian": "یک گام بعدی مشخص ارائه دهید، نه تکرار «خط ۴۲ را نگاه می‌کنم».",
+      "aiOpening": "Okay, you open InvoiceService.php line 42. It calls `$invoice->total($customer)` where `$customer` came from `$this->customerRepo->find($id)`. What specifically do you check next, and what are you expecting to find?",
+      "expects": ["explain", "solution"],
+      "maxTurns": 4,
+      "conceptIds": ["stack-traces"]
+    },
+    {
+      "id": "clarify",
+      "objective": "Clarify, precisely, what a regression test for this bug would check.",
+      "objectivePersian": "به‌طور دقیق روشن کنید یک تست رگرسیون برای این باگ دقیقاً چه چیزی را بررسی می‌کند.",
+      "aiOpening": "You said you'd add a test to catch this. Be precise — what exactly would that test pass in, and what would it assert, so it actually fails before your fix and passes after?",
+      "expects": ["clarify", "explain"],
+      "maxTurns": 4,
+      "conceptIds": ["stack-traces"],
+      "hint": "Being asked to clarify is not being told you are wrong. Name the specific input and the specific assertion, not just 'a test for this function'.",
+      "hintPersian": "درخواست روشن‌سازی به معنای غلط بودن گفتهٔ شما نیست. ورودی مشخص و assertion مشخص را نام ببرید، نه فقط «یک تست برای این تابع»."
+    },
+    {
+      "id": "challenge",
+      "objective": "Hold your ground or change your mind for a stated reason when the interviewer disagrees.",
+      "objectivePersian": "وقتی مصاحبه‌کننده مخالفت می‌کند، با دلیلی روشن بر موضع بمانید یا نظرتان را تغییر دهید.",
+      "aiOpening": "I'd push back — just use `new CustomerRepo()` wherever you need it. Dependency injection sounds like extra ceremony for a junior project. Why bother?",
+      "expects": ["respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["dependency-injection"],
+      "audience": "an interviewer testing whether you fold under disagreement, not whether you agree"
+    },
+    {
+      "id": "tradeoff",
+      "objective": "Compare testing with a fake dependency and testing against a real one, and name the cost of the one you prefer.",
+      "objectivePersian": "تست با یک وابستگی ساختگی و تست با یک وابستگی واقعی را مقایسه کنید و هزینهٔ گزینهٔ ترجیحی خود را نام ببرید.",
+      "aiOpening": "Last one. You're writing a test for a class that saves records through a `Database` object injected into its constructor. Pass in a fake database for the test, or let it hit a real test database — what do you give up either way?",
+      "expects": ["compare", "respond-objection"],
+      "maxTurns": 4,
+      "conceptIds": ["dependency-injection"],
+      "hint": "A recommendation without its cost is not a trade-off. Say what gets worse under your own choice.",
+      "hintPersian": "پیشنهاد بدون هزینه‌اش موازنه نیست. بگویید زیر انتخاب خودتان چه چیزی بدتر می‌شود."
+    }
+  ],
+  "completionCriteria": "The candidate read the stack trace and correctly identified where to start looking rather than guessing, gave a concrete next diagnostic step, precisely clarified what a regression test would check and why that proves the fix works, responded to disagreement about dependency injection with a reason, and compared testing with a fake versus a real dependency including the cost of their own choice."
+}

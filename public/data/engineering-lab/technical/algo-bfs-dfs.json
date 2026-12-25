@@ -1,0 +1,273 @@
+{
+  "id": "algo-bfs-dfs",
+  "track": "technical",
+  "title": "BFS and DFS",
+  "titlePersian": "جستجوی سطحی و عمقی",
+  "objectives": [
+    {
+      "id": "bfs-obj",
+      "text": "Explain how BFS works and why it guarantees shortest paths on unweighted graphs.",
+      "textPersian": "توضیح دهید BFS چگونه کار می‌کند و چرا روی گراف‌های بدون وزن کوتاه‌ترین مسیر را تضمین می‌کند."
+    },
+    {
+      "id": "dfs-obj",
+      "text": "Explain how DFS works, its space advantage, and when it is the right traversal choice.",
+      "textPersian": "توضیح دهید DFS چگونه کار می‌کند، مزیت فضایی آن چیست و چه زمانی انتخاب درست پیمایش است."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "bfs",
+      "term": "breadth-first search",
+      "termPersian": "جستجوی سطحی (BFS)",
+      "facts": [
+        "BFS explores a graph level by level from the start vertex, using a queue to track which vertex to visit next.",
+        "On an unweighted graph, BFS finds the shortest path, in number of edges, from the start vertex to every reachable vertex.",
+        "BFS runs in O(V + E) time and O(V) space, since every vertex and edge is examined at most once and the queue can hold up to V vertices.",
+        "BFS marks vertices as visited when they are enqueued, not when they are dequeued, to avoid enqueuing the same vertex multiple times."
+      ]
+    },
+    {
+      "id": "dfs",
+      "term": "depth-first search",
+      "termPersian": "جستجوی عمقی (DFS)",
+      "facts": [
+        "DFS explores as far as possible along one branch before backtracking, using a stack, either explicit or via recursion.",
+        "DFS also runs in O(V + E) time, but its space usage is O(h), the depth of the recursion, which can be much less than BFS's O(V) on deep, narrow graphs.",
+        "DFS does not guarantee the shortest path on an unweighted graph, because it may reach a vertex via a long path before a shorter one.",
+        "DFS is commonly used for cycle detection, topological sorting of a DAG, and finding connected components.",
+        "Recursive DFS can cause a stack overflow on very deep graphs; an explicit stack avoids this by moving the stack from the call stack to the heap."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "bd1",
+      "english": "we explore level by level",
+      "context": "Describe the order in which BFS visits nodes.",
+      "contextPersian": "توصیف ترتیب بازدید گره‌ها در BFS.",
+      "meaningSource": "authored",
+      "meanings": ["سطح به سطح پیش می‌رویم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Starting from the source, we explore level by level until we reach the target.",
+          "persian": "با شروع از مبدأ، سطح به سطح پیش می‌رویم تا به هدف برسیم."
+        }
+      ],
+      "conceptIds": ["bfs"]
+    },
+    {
+      "id": "bd2",
+      "english": "it guarantees the shortest path in an unweighted graph",
+      "context": "State the key advantage of BFS.",
+      "contextPersian": "بیان مزیت کلیدی BFS.",
+      "meaningSource": "authored",
+      "meanings": ["آن کوتاه‌ترین مسیر را در گراف بدون وزن تضمین می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Because it expands level by level, it guarantees the shortest path in an unweighted graph.",
+          "persian": "چون سطح به سطح گسترش می‌یابد، آن کوتاه‌ترین مسیر را در گراف بدون وزن تضمین می‌کند."
+        }
+      ],
+      "conceptIds": ["bfs"]
+    },
+    {
+      "id": "bd3",
+      "english": "we mark it visited as soon as we enqueue it",
+      "context": "Explain how BFS avoids processing a node twice.",
+      "contextPersian": "توضیح اینکه BFS چگونه از پردازش دوباره یک گره جلوگیری می‌کند.",
+      "meaningSource": "authored",
+      "meanings": ["به‌محض افزودن به صف آن را بازدیدشده علامت می‌زنیم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "To avoid duplicate work, we mark it visited as soon as we enqueue it, not when we dequeue it.",
+          "persian": "برای جلوگیری از کار تکراری، به‌محض افزودن به صف آن را بازدیدشده علامت می‌زنیم، نه هنگام خروج از صف."
+        }
+      ],
+      "conceptIds": ["bfs"]
+    },
+    {
+      "id": "bd4",
+      "english": "we go as deep as possible before backtracking",
+      "context": "Describe the exploration strategy of DFS.",
+      "contextPersian": "توصیف راهبرد پیمایش DFS.",
+      "meaningSource": "authored",
+      "meanings": ["تا جای ممکن عمیق پیش می‌رویم و بعد بازمی‌گردیم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "With DFS, we go as deep as possible before backtracking to try another branch.",
+          "persian": "با DFS، تا جای ممکن عمیق پیش می‌رویم و بعد برای امتحان شاخهٔ دیگر بازمی‌گردیم."
+        }
+      ],
+      "conceptIds": ["dfs"]
+    },
+    {
+      "id": "bd5",
+      "english": "that's where we backtrack",
+      "context": "Point out the moment DFS retreats from a dead end.",
+      "contextPersian": "اشاره به لحظه‌ای که DFS از یک بن‌بست عقب‌نشینی می‌کند.",
+      "meaningSource": "authored",
+      "meanings": ["آنجاست که بازمی‌گردیم (backtrack می‌کنیم)"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Once every neighbor is visited or a dead end is hit, that's where we backtrack.",
+          "persian": "وقتی هر همسایه بازدید شده یا به بن‌بست برسیم، آنجاست که بازمی‌گردیم."
+        }
+      ],
+      "conceptIds": ["dfs"]
+    },
+    {
+      "id": "bd6",
+      "english": "DFS doesn't guarantee the shortest path here",
+      "context": "Warn against using DFS when shortest path is required.",
+      "contextPersian": "هشدار دادن نسبت به استفاده از DFS وقتی کوتاه‌ترین مسیر لازم است.",
+      "meaningSource": "authored",
+      "meanings": ["DFS اینجا کوتاه‌ترین مسیر را تضمین نمی‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "It might find a path, but DFS doesn't guarantee the shortest path here.",
+          "persian": "ممکن است یک مسیر پیدا کند، اما DFS اینجا کوتاه‌ترین مسیر را تضمین نمی‌کند."
+        }
+      ],
+      "conceptIds": ["dfs"]
+    },
+    {
+      "id": "bd7",
+      "english": "we use this for cycle detection",
+      "context": "State a common application of DFS.",
+      "contextPersian": "بیان یک کاربرد رایج DFS.",
+      "meaningSource": "authored",
+      "meanings": ["از این برای تشخیص دور استفاده می‌کنیم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "By tracking the recursion stack, we use this for cycle detection in directed graphs.",
+          "persian": "با پیگیری پشتهٔ بازگشتی، از این برای تشخیص دور در گراف‌های جهت‌دار استفاده می‌کنیم."
+        }
+      ],
+      "conceptIds": ["dfs"]
+    },
+    {
+      "id": "bd8",
+      "english": "both run in O(V plus E) time",
+      "context": "Compare the overall time complexity of BFS and DFS.",
+      "contextPersian": "مقایسهٔ پیچیدگی زمانی کلی BFS و DFS.",
+      "meaningSource": "authored",
+      "meanings": ["هر دو در زمان O(V به‌علاوه E) اجرا می‌شوند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "They differ in traversal order and space, but both run in O(V plus E) time.",
+          "persian": "آن‌ها در ترتیب پیمایش و فضا متفاوت‌اند، اما هر دو در زمان O(V به‌علاوه E) اجرا می‌شوند."
+        }
+      ],
+      "conceptIds": ["bfs", "dfs"]
+    }
+  ],
+  "check": [
+    {
+      "id": "bd-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You need to find the shortest path, in number of edges, between two nodes in an unweighted social graph. Which traversal should you use, and why?",
+      "options": [
+        "DFS, because it explores deeper first",
+        "BFS, because it explores level by level and guarantees the fewest edges to each node",
+        "Either works identically for this purpose",
+        "Neither; traversal cannot find shortest paths"
+      ],
+      "correctIndex": 1,
+      "targets": ["it guarantees the shortest path in an unweighted graph"],
+      "objectiveId": "bfs-obj",
+      "explanation": "BFS visits vertices in order of their distance (in edges) from the source, so the first time it reaches a vertex is via a shortest path.",
+      "explanationPersian": "BFS رأس‌ها را به ترتیب فاصلهٔ آن‌ها (بر حسب یال) از مبدأ بازدید می‌کند، پس اولین باری که به یک رأس می‌رسد از طریق کوتاه‌ترین مسیر است."
+    },
+    {
+      "id": "bd-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What data structure does BFS use to decide which vertex to visit next?",
+      "options": ["A stack", "A queue", "A heap", "A hash set only"],
+      "correctIndex": 1,
+      "targets": ["we explore level by level"],
+      "objectiveId": "bfs-obj",
+      "explanation": "A FIFO queue ensures vertices are processed in the order they were discovered, which produces the level-by-level pattern of BFS.",
+      "explanationPersian": "صف FIFO تضمین می‌کند رأس‌ها به ترتیب کشف‌شدن پردازش شوند، که الگوی سطح‌به‌سطح BFS را می‌سازد."
+    },
+    {
+      "id": "bd-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "DFS explores as deep as possible along one branch before it must ",
+      "after": ".",
+      "acceptedAnswers": ["backtrack"],
+      "targets": ["that's where we backtrack"],
+      "objectiveId": "dfs-obj",
+      "explanation": "When DFS reaches a dead end or an already-visited node, it backtracks to the most recent choice point and tries another branch.",
+      "explanationPersian": "وقتی DFS به بن‌بست یا گرهٔ ازپیش‌بازدیدشده برسد، به آخرین نقطهٔ تصمیم بازمی‌گردد و شاخهٔ دیگر را امتحان می‌کند."
+    },
+    {
+      "id": "bd-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why might DFS use less memory than BFS on a deep, narrow graph?",
+      "options": [
+        "DFS skips vertices to save memory",
+        "DFS's space is O(h), the recursion depth, while BFS's queue can hold up to O(V) vertices at a wide level",
+        "BFS always uses more time, not memory",
+        "DFS doesn't track visited vertices"
+      ],
+      "correctIndex": 1,
+      "targets": ["both run in O(V plus E) time"],
+      "objectiveId": "dfs-obj",
+      "explanation": "DFS's space is bounded by the recursion depth h, while BFS's frontier queue can grow as large as the widest level of the graph, up to O(V).",
+      "explanationPersian": "فضای DFS با عمق بازگشت h محدود می‌شود، در حالی که صف مرزی BFS می‌تواند تا اندازهٔ پهن‌ترین سطح گراف، یعنی O(V)، رشد کند."
+    },
+    {
+      "id": "bd-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Both BFS and DFS run in O(V + ",
+      "after": ") time, since each edge is examined a constant number of times.",
+      "acceptedAnswers": ["E"],
+      "targets": ["both run in O(V plus E) time"],
+      "objectiveId": "dfs-obj",
+      "explanation": "Both traversals visit every vertex once and examine every edge a constant number of times, giving O(V + E) overall.",
+      "explanationPersian": "هر دو پیمایش هر رأس را یک‌بار بازدید می‌کنند و هر یال را تعداد ثابتی بررسی می‌کنند، که در کل O(V + E) می‌شود."
+    }
+  ],
+  "produce": [
+    {
+      "id": "bd-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain the difference between BFS and DFS, their time and space complexity, and give one problem each is better suited for.",
+      "promptPersian": "با زبان خودتان تفاوت BFS و DFS، پیچیدگی زمانی و فضایی آن‌ها را توضیح دهید و برای هرکدام یک مسئله که مناسب‌تر است بیان کنید.",
+      "conceptIds": ["bfs", "dfs"],
+      "targetExpressions": ["we explore level by level", "we go as deep as possible before backtracking"]
+    },
+    {
+      "id": "bd-p2",
+      "kind": "explain",
+      "prompt": "Explain why BFS guarantees the shortest path on an unweighted graph, but DFS does not.",
+      "promptPersian": "توضیح دهید چرا BFS روی گراف بدون وزن کوتاه‌ترین مسیر را تضمین می‌کند، اما DFS این‌طور نیست.",
+      "conceptIds": ["bfs", "dfs"],
+      "targetExpressions": ["it guarantees the shortest path in an unweighted graph", "DFS doesn't guarantee the shortest path here"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "bd-a1",
+      "kind": "role-play",
+      "prompt": "A teammate used DFS to find the shortest path through an unweighted maze and is confused why it sometimes returns a longer path than expected. Explain why, and recommend switching to BFS.",
+      "promptPersian": "یک هم‌تیمی از DFS برای یافتن کوتاه‌ترین مسیر در یک هزارتوی بدون وزن استفاده کرده و گیج است که چرا گاهی مسیری طولانی‌تر از انتظار برمی‌گرداند. دلیل را توضیح دهید و تغییر به BFS را توصیه کنید.",
+      "conceptIds": ["bfs", "dfs"],
+      "targetExpressions": ["DFS doesn't guarantee the shortest path here", "it guarantees the shortest path in an unweighted graph"]
+    }
+  ]
+}

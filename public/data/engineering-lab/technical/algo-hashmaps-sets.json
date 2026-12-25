@@ -1,0 +1,379 @@
+{
+  "id": "algo-hashmaps-sets",
+  "track": "technical",
+  "title": "Hash Maps and Sets",
+  "titlePersian": "هش‌مپ‌ها و مجموعه‌ها",
+  "objectives": [
+    {
+      "id": "hash-explain",
+      "text": "Explain how a hash map achieves average O(1) lookup and what a hash collision is.",
+      "textPersian": "توضیح دهید هش‌مپ چگونه به جست‌وجوی میانگین O(1) می‌رسد و برخورد هش چیست."
+    },
+    {
+      "id": "hash-tradeoff",
+      "text": "Justify choosing a hash map or set over a plain array or list for a lookup-heavy task.",
+      "textPersian": "انتخاب هش‌مپ یا مجموعه به‌جای آرایه یا لیست ساده را برای یک وظیفهٔ جست‌وجومحور توجیه کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "hash-map-basics",
+      "term": "Hash map",
+      "termPersian": "هش‌مپ",
+      "facts": [
+        "A hash map stores key-value pairs and uses a hash function to convert a key into an index into an internal array, called a bucket.",
+        "Average-case lookup, insert, and delete in a hash map are all O(1), because the hash function usually jumps straight to the right bucket instead of scanning.",
+        "A hash collision happens when two different keys hash to the same bucket; common strategies to handle it include chaining (storing a small list per bucket) and open addressing (probing for another slot).",
+        "Worst-case lookup in a hash map is O(n), if many keys collide into the same bucket, though good hash functions and resizing make this rare in practice.",
+        "Keys in a hash map must be hashable and, for most implementations, immutable, because mutating a key after insertion would make it hash to a different bucket than where it was stored."
+      ]
+    },
+    {
+      "id": "set-basics",
+      "term": "Set",
+      "termPersian": "مجموعه (Set)",
+      "facts": [
+        "A set stores unique values with no associated value attached, and is commonly implemented using the same hashing mechanism as a hash map.",
+        "Checking whether a value exists in a set is average O(1), compared to O(n) for checking membership in an unsorted list or array.",
+        "Adding an element that is already in the set has no effect, since sets do not allow duplicates.",
+        "Sets support operations like union, intersection, and difference, which are useful for comparing two collections of items.",
+        "Unlike an array or a list, a set does not preserve insertion order in every implementation, and the iteration order is not guaranteed to be meaningful unless the language specifically documents it."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "hs1",
+      "english": "this gives us average constant-time lookup",
+      "context": "State the typical performance benefit of a hash-based structure.",
+      "contextPersian": "بیان مزیت معمول کارایی یک ساختار مبتنی بر هش.",
+      "meaningSource": "authored",
+      "meanings": [
+        "این به ما جست‌وجوی میانگین با زمان ثابت می‌دهد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "By storing items in a hash map, this gives us average constant-time lookup instead of scanning the whole list.",
+          "persian": "با ذخیرهٔ موارد در هش‌مپ، این به ما جست‌وجوی میانگین با زمان ثابت می‌دهد، به‌جای پیمایش کل لیست."
+        }
+      ],
+      "conceptIds": [
+        "hash-map-basics"
+      ]
+    },
+    {
+      "id": "hs2",
+      "english": "two keys collide",
+      "context": "Describe the situation where two keys map to the same bucket.",
+      "contextPersian": "توصیف وضعیتی که دو کلید به یک باکت می‌رسند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "دو کلید برخورد می‌کنند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "When two keys collide, the hash map has to store both in the same bucket somehow.",
+          "persian": "وقتی دو کلید برخورد می‌کنند، هش‌مپ باید به‌نوعی هر دو را در یک باکت ذخیره کند."
+        }
+      ],
+      "conceptIds": [
+        "hash-map-basics"
+      ]
+    },
+    {
+      "id": "hs3",
+      "english": "we check membership in constant time",
+      "context": "State the benefit of using a set to test whether a value exists.",
+      "contextPersian": "بیان مزیت استفاده از مجموعه برای آزمودن وجود یک مقدار.",
+      "meaningSource": "authored",
+      "meanings": [
+        "عضویت را در زمان ثابت بررسی می‌کنیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "With a set of seen values, we check membership in constant time instead of looping through an array.",
+          "persian": "با یک مجموعه از مقادیر دیده‌شده، عضویت را در زمان ثابت بررسی می‌کنیم، به‌جای حلقه زدن روی آرایه."
+        }
+      ],
+      "conceptIds": [
+        "set-basics"
+      ]
+    },
+    {
+      "id": "hs4",
+      "english": "that degrades to linear time in the worst case",
+      "context": "Warn that a hash-based structure's performance can fall back to O(n).",
+      "contextPersian": "هشدار اینکه کارایی یک ساختار مبتنی بر هش می‌تواند در بدترین حالت به زمان خطی افت کند.",
+      "meaningSource": "authored",
+      "meanings": [
+        "در بدترین حالت به زمان خطی افت می‌کند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "With a bad hash function, lookups can cluster in one bucket, and that degrades to linear time in the worst case.",
+          "persian": "با یک تابع هش بد، جست‌وجوها می‌توانند در یک باکت متمرکز شوند و در بدترین حالت به زمان خطی افت کند."
+        }
+      ],
+      "conceptIds": [
+        "hash-map-basics"
+      ]
+    },
+    {
+      "id": "hs5",
+      "english": "deduplicate the list",
+      "context": "Describe removing duplicate values, a classic use case for sets.",
+      "contextPersian": "توصیف حذف مقادیر تکراری، یک کاربرد کلاسیک برای مجموعه‌ها.",
+      "meaningSource": "authored",
+      "meanings": [
+        "لیست را از موارد تکراری پاک می‌کنیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "The simplest way to deduplicate the list is to pass it through a set.",
+          "persian": "ساده‌ترین راه برای پاک کردن لیست از موارد تکراری، عبور دادن آن از یک مجموعه است."
+        }
+      ],
+      "conceptIds": [
+        "set-basics"
+      ]
+    },
+    {
+      "id": "hs6",
+      "english": "the key needs to be hashable",
+      "context": "State a requirement on what can be used as a hash map key.",
+      "contextPersian": "بیان یک پیش‌نیاز برای چیزی که می‌تواند کلید هش‌مپ باشد.",
+      "meaningSource": "authored",
+      "meanings": [
+        "کلید باید قابل هش شدن باشد"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "You can't use a mutable list as a dictionary key — the key needs to be hashable.",
+          "persian": "نمی‌توانید یک لیست تغییرپذیر را به‌عنوان کلید دیکشنری استفاده کنید — کلید باید قابل هش شدن باشد."
+        }
+      ],
+      "conceptIds": [
+        "hash-map-basics"
+      ]
+    },
+    {
+      "id": "hs7",
+      "english": "trade memory for speed",
+      "context": "Name the trade-off of using an extra hash-based structure to speed up lookups.",
+      "contextPersian": "نام‌گذاری موازنهٔ استفاده از یک ساختار هش اضافی برای تسریع جست‌وجوها.",
+      "meaningSource": "authored",
+      "meanings": [
+        "حافظه را با سرعت معاوضه می‌کنیم"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "We trade memory for speed by caching every seen value in a set.",
+          "persian": "با کش کردن هر مقدار دیده‌شده در یک مجموعه، حافظه را با سرعت معاوضه می‌کنیم."
+        }
+      ],
+      "conceptIds": [
+        "hash-map-basics",
+        "set-basics"
+      ]
+    },
+    {
+      "id": "hs8",
+      "english": "order isn't guaranteed",
+      "context": "Warn that iteration order of a hash-based structure may not be meaningful.",
+      "contextPersian": "هشدار اینکه ترتیب پیمایش یک ساختار مبتنی بر هش معنادار نیست.",
+      "meaningSource": "authored",
+      "meanings": [
+        "ترتیب تضمین‌شده نیست"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Don't rely on insertion order when you iterate the set — order isn't guaranteed.",
+          "persian": "هنگام پیمایش مجموعه به ترتیب درج تکیه نکنید — ترتیب تضمین‌شده نیست."
+        }
+      ],
+      "conceptIds": [
+        "set-basics"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "hs-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why does looking up a key in a hash map typically beat scanning an unsorted array for the same key?",
+      "options": [
+        "Because this gives us average constant-time lookup: the hash function jumps straight to the right bucket instead of checking every element.",
+        "Because hash maps are always sorted internally.",
+        "Because arrays cannot store key-value pairs at all.",
+        "Because hash maps use less memory than arrays."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "this gives us average constant-time lookup"
+      ],
+      "objectiveId": "hash-explain",
+      "explanation": "The hash function computes a bucket index directly from the key, so on average no scanning is needed, unlike a linear scan of an array.",
+      "explanationPersian": "تابع هش مستقیماً از روی کلید اندیس باکت را محاسبه می‌کند، پس به‌طور میانگین نیازی به پیمایش نیست، برخلاف پیمایش خطی آرایه."
+    },
+    {
+      "id": "hs-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What happens when two keys collide in a hash map?",
+      "options": [
+        "The map must handle it, commonly by chaining both into a small list at the same bucket or by probing for another slot.",
+        "The second key silently overwrites the first key's bucket location, losing the entry entirely with no recovery.",
+        "The hash map throws an error and stops working.",
+        "Collisions cannot happen if the map is large enough."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "two keys collide"
+      ],
+      "objectiveId": "hash-explain",
+      "explanation": "Chaining and open addressing are the two standard strategies for resolving a collision, keeping both keys retrievable.",
+      "explanationPersian": "زنجیره‌سازی (chaining) و آدرس‌دهی باز دو راهبرد استاندارد برای حل برخورد هستند که هر دو کلید را قابل بازیابی نگه می‌دارند."
+    },
+    {
+      "id": "hs-c3",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You need to check, millions of times, whether an item has already been processed. Which structure would you pick: an array you scan each time, or a set? Why?",
+      "options": [
+        "A set, because we check membership in constant time on average instead of scanning the whole array each time.",
+        "An array, because sets cannot store more than a few items.",
+        "Either works the same, since both are O(n) for membership checks.",
+        "An array, because order must be preserved for membership checks."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "we check membership in constant time",
+        "trade memory for speed"
+      ],
+      "objectiveId": "hash-tradeoff",
+      "explanation": "A set gives average O(1) membership checks versus O(n) for scanning an unsorted array, which matters enormously at millions of checks.",
+      "explanationPersian": "مجموعه به‌طور میانگین بررسی عضویت O(1) می‌دهد در برابر O(n) برای پیمایش آرایهٔ نامرتب، که در میلیون‌ها بررسی تفاوت بزرگی ایجاد می‌کند."
+    },
+    {
+      "id": "hs-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "With a poorly designed hash function, many keys can end up in the same bucket, and lookups ",
+      "after": " instead of staying O(1).",
+      "acceptedAnswers": [
+        "degrade to linear time in the worst case",
+        "degrades to linear time in the worst case"
+      ],
+      "targets": [
+        "that degrades to linear time in the worst case"
+      ],
+      "objectiveId": "hash-explain",
+      "explanation": "If too many keys collide, the chain or probe sequence at a bucket grows long, making lookup O(n) in the worst case.",
+      "explanationPersian": "اگر کلیدهای زیادی برخورد کنند، زنجیره یا دنبالهٔ پروب در یک باکت طولانی می‌شود و جست‌وجو در بدترین حالت O(n) می‌شود."
+    },
+    {
+      "id": "hs-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Iterating a hash set and expecting items in insertion order is a mistake: ",
+      "after": " in most implementations.",
+      "acceptedAnswers": [
+        "order isn't guaranteed",
+        "order is not guaranteed"
+      ],
+      "targets": [
+        "order isn't guaranteed"
+      ],
+      "objectiveId": "hash-explain",
+      "explanation": "Sets are generally unordered collections backed by hashing, so relying on a particular iteration order is unsafe unless the language documents it.",
+      "explanationPersian": "مجموعه‌ها عموماً کالکشن‌های بدون‌ترتیب مبتنی بر هش هستند، پس تکیه بر یک ترتیب خاص پیمایش ناامن است مگر آنکه زبان آن را مستند کرده باشد."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Interviewer",
+      "english": "Your brute-force solution checks every pair, which is O(n squared). How would you speed it up?",
+      "persian": "راه‌حل brute-force شما هر زوج را بررسی می‌کند که O(n توان دو) است. چطور آن را سریع‌تر می‌کنید؟"
+    },
+    {
+      "speaker": "You",
+      "english": "I'd use a hash set to remember values I've already seen. We check membership in constant time, so the whole pass drops to O(n).",
+      "persian": "از یک هش‌ست برای به‌خاطرسپاری مقادیر دیده‌شده استفاده می‌کنم. عضویت را در زمان ثابت بررسی می‌کنیم، پس کل پیمایش به O(n) می‌رسد."
+    },
+    {
+      "speaker": "Interviewer",
+      "english": "Any downside?",
+      "persian": "عیبی هم دارد؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Yes — we trade memory for speed, since the set stores every value we've seen.",
+      "persian": "بله — حافظه را با سرعت معاوضه می‌کنیم، چون مجموعه هر مقداری را که دیده‌ایم ذخیره می‌کند."
+    }
+  ],
+  "produce": [
+    {
+      "id": "hs-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain how a hash map gets average O(1) lookup, what a collision is, and when the worst case happens.",
+      "promptPersian": "با زبان خودتان توضیح دهید هش‌مپ چگونه به جست‌وجوی میانگین O(1) می‌رسد، برخورد چیست و بدترین حالت کِی رخ می‌دهد.",
+      "conceptIds": [
+        "hash-map-basics"
+      ],
+      "targetExpressions": [
+        "this gives us average constant-time lookup",
+        "two keys collide"
+      ],
+      "frame": "A hash map achieves O(1) lookup by … A collision happens when … The worst case is …"
+    },
+    {
+      "id": "hs-p2",
+      "kind": "explain",
+      "prompt": "Explain why you would choose a set over an array to deduplicate a large list, and name the trade-off involved.",
+      "promptPersian": "توضیح دهید چرا برای حذف موارد تکراری از یک لیست بزرگ مجموعه را به آرایه ترجیح می‌دهید و موازنهٔ مربوطه را نام ببرید.",
+      "conceptIds": [
+        "set-basics"
+      ],
+      "targetExpressions": [
+        "deduplicate the list",
+        "trade memory for speed"
+      ]
+    }
+  ],
+  "apply": [
+    {
+      "id": "hs-a1",
+      "kind": "role-play",
+      "prompt": "A teammate proposes checking for duplicates with a nested loop over an array of 100,000 items. Push back, explain the cost, and propose a set-based alternative.",
+      "promptPersian": "یک هم‌تیمی پیشنهاد می‌دهد موارد تکراری در یک آرایهٔ ۱۰۰٬۰۰۰ تایی را با یک حلقهٔ تودرتو بررسی کنیم. مخالفت کنید، هزینه را توضیح دهید و جایگزینی مبتنی بر مجموعه پیشنهاد دهید.",
+      "conceptIds": [
+        "set-basics"
+      ],
+      "targetExpressions": [
+        "we check membership in constant time",
+        "deduplicate the list"
+      ]
+    },
+    {
+      "id": "hs-a2",
+      "kind": "role-play",
+      "prompt": "In a code review, you notice a mutable object is used as a dictionary key. Raise the concern, explaining what could go wrong.",
+      "promptPersian": "در یک بازبینی کد متوجه می‌شوید یک شیء تغییرپذیر به‌عنوان کلید دیکشنری استفاده شده است. نگرانی را مطرح کنید و توضیح دهید چه مشکلی ممکن است پیش بیاید.",
+      "conceptIds": [
+        "hash-map-basics"
+      ],
+      "targetExpressions": [
+        "the key needs to be hashable"
+      ]
+    }
+  ]
+}

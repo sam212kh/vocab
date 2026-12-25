@@ -1,0 +1,279 @@
+{
+  "id": "algo-recursion-backtracking",
+  "track": "technical",
+  "title": "Recursion and Backtracking",
+  "titlePersian": "بازگشت و بازگشت به عقب",
+  "objectives": [
+    {
+      "id": "recursion-obj",
+      "text": "Explain how recursion works, its space cost, and how memoization improves it.",
+      "textPersian": "توضیح دهید بازگشت چگونه کار می‌کند، هزینهٔ فضایی آن چیست و به‌خاطرسپاری چگونه آن را بهبود می‌دهد."
+    },
+    {
+      "id": "backtracking-obj",
+      "text": "Explain backtracking and how pruning affects practical versus worst-case performance.",
+      "textPersian": "بازگشت به عقب را توضیح دهید و بگویید هرس چگونه بر کارایی عملی در برابر بدترین حالت اثر می‌گذارد."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "recursion-basics",
+      "term": "recursion",
+      "termPersian": "بازگشت (recursion)",
+      "facts": [
+        "A recursive function solves a problem by calling itself on smaller subproblems, and must have at least one base case that stops the recursion.",
+        "Each recursive call adds a frame to the call stack; without a reachable base case, recursion causes a stack overflow.",
+        "Recursion depth directly determines stack space usage: a recursive function with depth d uses O(d) stack space.",
+        "Some recursive algorithms can be rewritten iteratively, trading the clarity of recursion for O(1) stack space instead of O(d).",
+        "Memoization, caching previously computed results, can turn an exponential naive recursion, like naive recursive Fibonacci's O(2^n), into a linear O(n) algorithm."
+      ]
+    },
+    {
+      "id": "backtracking",
+      "term": "backtracking",
+      "termPersian": "بازگشت به عقب (backtracking)",
+      "facts": [
+        "Backtracking builds a solution incrementally and abandons, or prunes, a partial solution as soon as it determines that solution cannot lead to a valid result.",
+        "Backtracking is used for problems like generating permutations, combinations, solving N-Queens, and Sudoku, where the search space is explored as a tree of choices.",
+        "Pruning early, as soon as a constraint is violated, avoids exploring whole subtrees of invalid solutions, which is what makes backtracking faster than brute-force enumeration in practice.",
+        "Backtracking still has exponential worst-case time complexity in general, because the underlying search space is exponential; pruning reduces the typical-case runtime, not the worst-case bound.",
+        "After exploring a branch, backtracking undoes, or un-chooses, the last decision before trying the next option, which is what distinguishes it from a one-way depth-first search."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "r1",
+      "english": "the base case stops the recursion",
+      "context": "State the role of a base case in a recursive function.",
+      "contextPersian": "بیان نقش حالت پایه در یک تابع بازگشتی.",
+      "meaningSource": "authored",
+      "meanings": ["حالت پایه بازگشت را متوقف می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Every recursive function needs a base case; the base case stops the recursion.",
+          "persian": "هر تابع بازگشتی به یک حالت پایه نیاز دارد؛ حالت پایه بازگشت را متوقف می‌کند."
+        }
+      ],
+      "conceptIds": ["recursion-basics"]
+    },
+    {
+      "id": "r2",
+      "english": "without that, we'd get a stack overflow",
+      "context": "Warn about missing or unreachable base cases.",
+      "contextPersian": "هشدار دادن دربارهٔ نبود یا دست‌نیافتنی بودن حالت پایه.",
+      "meaningSource": "authored",
+      "meanings": ["بدون آن، دچار سرریز پشته می‌شویم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "The base case must be reachable from every call; without that, we'd get a stack overflow.",
+          "persian": "حالت پایه باید از هر فراخوانی قابل‌دسترسی باشد؛ بدون آن، دچار سرریز پشته می‌شویم."
+        }
+      ],
+      "conceptIds": ["recursion-basics"]
+    },
+    {
+      "id": "r3",
+      "english": "we can prune this branch because",
+      "context": "Justify eliminating a branch in a backtracking search.",
+      "contextPersian": "توجیه حذف یک شاخه در جستجوی بازگشت به عقب.",
+      "meaningSource": "authored",
+      "meanings": ["می‌توانیم این شاخه را هرس کنیم چون"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Two queens already attack each other, so we can prune this branch because no completion of it can be valid.",
+          "persian": "دو وزیر از پیش به هم حمله می‌کنند، پس می‌توانیم این شاخه را هرس کنیم چون هیچ تکمیلی از آن معتبر نخواهد بود."
+        }
+      ],
+      "conceptIds": ["backtracking"]
+    },
+    {
+      "id": "r4",
+      "english": "we backtrack and try the next option",
+      "context": "Describe retreating from a failed partial solution.",
+      "contextPersian": "توصیف عقب‌نشینی از یک راه‌حل جزئی ناموفق.",
+      "meaningSource": "authored",
+      "meanings": ["بازمی‌گردیم و گزینهٔ بعدی را امتحان می‌کنیم"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Once this placement fails, we backtrack and try the next option.",
+          "persian": "وقتی این قرارگیری ناموفق شود، بازمی‌گردیم و گزینهٔ بعدی را امتحان می‌کنیم."
+        }
+      ],
+      "conceptIds": ["backtracking"]
+    },
+    {
+      "id": "r5",
+      "english": "that turns exponential time into linear time",
+      "context": "Describe the effect of memoization.",
+      "contextPersian": "توصیف اثر به‌خاطرسپاری.",
+      "meaningSource": "authored",
+      "meanings": ["آن زمان نمایی را به زمان خطی تبدیل می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "By caching each subproblem's result, that turns exponential time into linear time.",
+          "persian": "با ذخیرهٔ نتیجهٔ هر زیرمسئله، آن زمان نمایی را به زمان خطی تبدیل می‌کند."
+        }
+      ],
+      "conceptIds": ["recursion-basics"]
+    },
+    {
+      "id": "r6",
+      "english": "it explores the search space as a tree of choices",
+      "context": "Describe how backtracking structures its exploration.",
+      "contextPersian": "توصیف نحوهٔ سازمان‌دهی اکتشاف در بازگشت به عقب.",
+      "meaningSource": "authored",
+      "meanings": ["آن فضای جستجو را به‌صورت درختی از انتخاب‌ها کاوش می‌کند"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "At each step we pick one option, so it explores the search space as a tree of choices.",
+          "persian": "در هر گام یک گزینه را انتخاب می‌کنیم، پس آن فضای جستجو را به‌صورت درختی از انتخاب‌ها کاوش می‌کند."
+        }
+      ],
+      "conceptIds": ["backtracking"]
+    },
+    {
+      "id": "r7",
+      "english": "we undo the last choice before trying another",
+      "context": "Describe how backtracking differs from plain DFS.",
+      "contextPersian": "توصیف تفاوت بازگشت به عقب با DFS ساده.",
+      "meaningSource": "authored",
+      "meanings": ["آخرین انتخاب را واچین می‌کنیم پیش از امتحان دیگری"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Unlike a one-way DFS, we undo the last choice before trying another.",
+          "persian": "برخلاف یک DFS یک‌طرفه، آخرین انتخاب را واچین می‌کنیم پیش از امتحان دیگری."
+        }
+      ],
+      "conceptIds": ["backtracking"]
+    },
+    {
+      "id": "r8",
+      "english": "in the worst case, it's still exponential",
+      "context": "Clarify that pruning does not change the worst-case bound.",
+      "contextPersian": "روشن کردن اینکه هرس کردن حد بدترین حالت را تغییر نمی‌دهد.",
+      "meaningSource": "authored",
+      "meanings": ["در بدترین حالت، هنوز نمایی است"],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Pruning helps in practice, but in the worst case, it's still exponential.",
+          "persian": "هرس کردن در عمل کمک می‌کند، اما در بدترین حالت، هنوز نمایی است."
+        }
+      ],
+      "conceptIds": ["backtracking"]
+    }
+  ],
+  "check": [
+    {
+      "id": "r-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Interviewer: 'Your N-Queens solution checks every full board placement before validating it. How would backtracking improve this?' Which answer is best?",
+      "options": [
+        "Backtracking can't help; the problem is inherently exponential either way",
+        "Backtracking prunes a partial placement as soon as two queens conflict, avoiding full exploration of invalid branches",
+        "Backtracking replaces recursion with iteration, which alone makes it O(1) space",
+        "Backtracking sorts the queens by position before placing them"
+      ],
+      "correctIndex": 1,
+      "targets": ["we can prune this branch because"],
+      "objectiveId": "backtracking-obj",
+      "explanation": "Instead of completing a board and then checking it, backtracking checks constraints as it places each queen, pruning invalid branches immediately.",
+      "explanationPersian": "به‌جای تکمیل تخته و سپس بررسی آن، بازگشت به عقب محدودیت‌ها را هنگام قرار دادن هر وزیر بررسی می‌کند و بلافاصله شاخه‌های نامعتبر را هرس می‌کند."
+    },
+    {
+      "id": "r-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "What happens to naive recursive Fibonacci's time complexity when you add memoization?",
+      "options": [
+        "It stays O(2^n)",
+        "It improves from O(2^n) to O(n)",
+        "It worsens to O(n^2)",
+        "Memoization has no effect on recursive algorithms"
+      ],
+      "correctIndex": 1,
+      "targets": ["that turns exponential time into linear time"],
+      "objectiveId": "recursion-obj",
+      "explanation": "Without memoization, naive Fibonacci recomputes overlapping subproblems exponentially many times; caching each result computes each subproblem once, giving O(n).",
+      "explanationPersian": "بدون به‌خاطرسپاری، فیبوناچی ساده زیرمسئله‌های هم‌پوشان را به‌طور نمایی بارها دوباره محاسبه می‌کند؛ ذخیرهٔ هر نتیجه باعث می‌شود هر زیرمسئله فقط یک‌بار محاسبه شود، که O(n) می‌دهد."
+    },
+    {
+      "id": "r-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "Every recursive function needs at least one ",
+      "after": " case, or it never stops.",
+      "acceptedAnswers": ["base"],
+      "targets": ["the base case stops the recursion"],
+      "objectiveId": "recursion-obj",
+      "explanation": "The base case is the condition under which a recursive function returns directly instead of calling itself again.",
+      "explanationPersian": "حالت پایه شرطی است که در آن یک تابع بازگشتی مستقیماً بازمی‌گردد به‌جای اینکه دوباره خودش را فراخوانی کند."
+    },
+    {
+      "id": "r-c4",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Why does backtracking still have exponential worst-case time complexity despite pruning?",
+      "options": [
+        "Pruning is disabled whenever the worst case is reached",
+        "The underlying search space is exponential; pruning reduces typical-case work, not the worst-case bound",
+        "Backtracking doesn't use recursion, so complexity analysis doesn't apply",
+        "Worst-case analysis only applies to sorting algorithms"
+      ],
+      "correctIndex": 1,
+      "targets": ["in the worst case, it's still exponential"],
+      "objectiveId": "backtracking-obj",
+      "explanation": "Pruning cuts away invalid branches early, which helps in the typical and best case, but a worst-case input can still force exploration of an exponential number of valid-looking partial solutions.",
+      "explanationPersian": "هرس کردن شاخه‌های نامعتبر را زودهنگام حذف می‌کند، که در حالت معمول و بهترین حالت کمک می‌کند، اما یک ورودی بدترین حالت همچنان می‌تواند کاوش تعداد نمایی از راه‌حل‌های جزئی به‌ظاهر معتبر را تحمیل کند."
+    },
+    {
+      "id": "r-c5",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "A recursive function with call depth d uses O(d) ",
+      "after": " space.",
+      "acceptedAnswers": ["stack"],
+      "targets": ["without that, we'd get a stack overflow"],
+      "objectiveId": "recursion-obj",
+      "explanation": "Each nested call adds one frame to the call stack, so the deepest point of the recursion determines total stack usage.",
+      "explanationPersian": "هر فراخوانی تودرتو یک قاب به پشتهٔ فراخوانی اضافه می‌کند، پس عمیق‌ترین نقطهٔ بازگشت مصرف کل پشته را تعیین می‌کند."
+    }
+  ],
+  "produce": [
+    {
+      "id": "r-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain what a base case is, why every recursive function needs one, and what happens if it is missing or unreachable.",
+      "promptPersian": "با زبان خودتان توضیح دهید حالت پایه چیست، چرا هر تابع بازگشتی به آن نیاز دارد و اگر نبود یا دست‌نیافتنی بود چه اتفاقی می‌افتد.",
+      "conceptIds": ["recursion-basics"],
+      "targetExpressions": ["the base case stops the recursion", "without that, we'd get a stack overflow"]
+    },
+    {
+      "id": "r-p2",
+      "kind": "explain",
+      "prompt": "Explain what backtracking is and how pruning makes it faster than brute-force enumeration in practice, while its worst-case time complexity is still exponential.",
+      "promptPersian": "توضیح دهید بازگشت به عقب چیست و چگونه هرس کردن آن را در عمل سریع‌تر از شمارش جبری می‌کند، در حالی که پیچیدگی زمانی بدترین حالت آن همچنان نمایی است.",
+      "conceptIds": ["backtracking"],
+      "targetExpressions": ["we can prune this branch because", "in the worst case, it's still exponential"]
+    }
+  ],
+  "apply": [
+    {
+      "id": "r-a1",
+      "kind": "role-play",
+      "prompt": "In a code review, a teammate's recursive solution works fine on small test cases but crashes with a stack overflow on large input, because it lacks any pruning or memoization. Discuss the diagnosis with them and propose a fix.",
+      "promptPersian": "در یک بازبینی کد، راه‌حل بازگشتی یک هم‌تیمی روی نمونه‌های کوچک خوب کار می‌کند اما روی ورودی بزرگ به‌دلیل نبود هرس یا به‌خاطرسپاری با سرریز پشته کرش می‌کند. تشخیص را با او مطرح کنید و یک راه‌حل پیشنهاد دهید.",
+      "conceptIds": ["recursion-basics", "backtracking"],
+      "targetExpressions": ["without that, we'd get a stack overflow", "that turns exponential time into linear time"]
+    }
+  ]
+}

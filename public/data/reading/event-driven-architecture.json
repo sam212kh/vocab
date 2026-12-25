@@ -1,0 +1,189 @@
+{
+  "id": "event-driven-architecture",
+  "title": "System Design: Event-driven Architecture",
+  "paragraphs": [
+    { "english": "An event-driven architecture organizes a system around things that happened — events, such as 'order placed' or 'inventory adjusted' — rather than around direct requests for services to do something. A service that cares about an event reacts to it whenever it arrives, instead of the service that caused the event having to know, at the moment it happens, who else needs to be told.", "persian": "یک معماری رویدادمحور (event-driven) سیستم را حول چیزهایی که اتفاق افتاده‌اند سازمان می‌دهد — رویدادهایی مثل «سفارش ثبت شد» یا «موجودی تنظیم شد» — نه حول درخواست‌های مستقیم برای انجام کاری توسط سرویس‌ها. سرویسی که به یک رویداد اهمیت می‌دهد، هر وقت آن رویداد برسد به آن واکنش نشان می‌دهد، به‌جای اینکه سرویسی که باعث آن رویداد شده مجبور باشد همان لحظه بداند چه کس دیگری باید باخبر شود." },
+    { "english": "The design brief: build a system where dozens of independent services can each publish events about state changes in their own domain and subscribe to events from other domains, so that new consumers of an existing event can be added later without ever touching the producer's code — and so the system keeps functioning, in a degraded but not broken way, when one consuming service is temporarily down.", "persian": "خلاصهٔ طراحی: سیستمی بساز که در آن ده‌ها سرویس مستقل هرکدام بتوانند رویدادهای تغییر وضعیت در دامنهٔ خودشان را منتشر کنند و در رویدادهای دامنه‌های دیگر مشترک شوند، طوری‌که مصرف‌کنندگان جدید یک رویداد موجود بتوانند بعداً بدون هیچ دست‌کاری در کد تولیدکننده اضافه شوند — و سیستم حتی وقتی یک سرویس مصرف‌کننده موقتاً از کار افتاده، به‌شکلی تنزل‌یافته اما نه کاملاً خراب، به کار خود ادامه دهد." },
+    { "english": "Functionally, the system must let any service publish a well-defined event whenever something notable happens in its own data, must deliver that event to every interested subscriber without the publisher needing to know who they are, must support adding a brand-new subscriber to an old event stream and letting it process history if needed, and must give each consumer a way to track its own progress through the event stream independently of every other consumer.", "persian": "از نظر تابعی، سیستم باید به هر سرویسی اجازه دهد هر وقت چیز قابل‌توجهی در دادهٔ خودش رخ داد، یک رویداد به‌خوبی تعریف‌شده منتشر کند، باید آن رویداد را به هر مشترک علاقه‌مندی بدون نیاز به دانستن تولیدکننده از هویت آن‌ها تحویل دهد، باید اضافه‌کردن یک مشترک کاملاً جدید به یک جریان رویداد قدیمی و امکان پردازش تاریخچه در صورت نیاز را پشتیبانی کند، و باید به هر مصرف‌کننده راهی برای ردیابی پیشرفت خودش در جریان رویداد مستقل از هر مصرف‌کنندهٔ دیگر بدهد." },
+    { "english": "It should also let a consumer that is reacting to an event chain trigger its own follow-up events — a 'payment captured' event triggering a 'fulfillment requested' event, which in turn triggers a 'shipping label created' event — and should expose enough tracing information across that chain that an engineer can reconstruct, after the fact, the full sequence of events that led to a given outcome.", "persian": "همچنین باید به مصرف‌کننده‌ای که به یک زنجیرهٔ رویداد واکنش نشان می‌دهد اجازه دهد رویدادهای پیگیری خودش را راه بیندازد — یک رویداد «پرداخت گرفته شد» که یک رویداد «درخواست تکمیل سفارش» را راه می‌اندازد، که آن خودش یک رویداد «برچسب ارسال ساخته شد» را راه می‌اندازد — و باید اطلاعات ردیابی (tracing) کافی در طول آن زنجیره را در دسترس بگذارد که یک مهندس بتواند بعداً کل توالی رویدادهایی که به یک نتیجهٔ مشخص منجر شده را بازسازی کند." },
+    { "english": "Non-functionally, the system needs to tolerate a burst of events far larger than its steady-state rate — a flash sale, a batch import — without dropping events or falling permanently behind, needs to keep the ordering guarantees it promises (often 'ordered within a key, unordered across keys' rather than a single global order), and needs end-to-end event propagation delay low enough that downstream reactions feel close to real time for the use cases that need it.", "persian": "از نظر غیرتابعی، سیستم باید بتواند جهشی در رویدادها که بسیار بزرگ‌تر از نرخ پایدار آن است را تحمل کند — یک فروش ویژهٔ آنی، یک import دسته‌ای — بدون از دست دادن رویداد یا عقب‌افتادن دائمی، باید ضمانت‌های ترتیبی که وعده داده را حفظ کند (اغلب «مرتب درون یک کلید، نامرتب بین کلیدها» به‌جای یک ترتیب سراسری واحد)، و باید تأخیر انتشار رویداد سرتاسری را به‌اندازه‌ای پایین نگه دارد که واکنش‌های پایین‌دست برای موارد استفاده‌ای که به آن نیاز دارند نزدیک به زمان واقعی احساس شوند." },
+    { "english": "A rough capacity sketch: an e-commerce platform generating, on average, 10 events per order across its order, payment, and fulfillment domains, at a steady 200 orders per second, produces roughly 2,000 events per second in steady state — but a flash sale might multiply order volume by ten for a short window, so the event backbone and every downstream consumer need enough slack to absorb a burst of 20,000 events per second without the consumer-side backlog growing unboundedly. These are illustrative figures meant to size queue depth and consumer concurrency, not a measured production number.", "persian": "یک برآورد تقریبی از ظرفیت: یک پلتفرم تجارت الکترونیک که به‌طور متوسط ۱۰ رویداد به‌ازای هر سفارش در دامنه‌های سفارش، پرداخت و تکمیل سفارش تولید می‌کند، با نرخ پایدار ۲۰۰ سفارش در ثانیه، تقریباً ۲٬۰۰۰ رویداد در ثانیه در حالت پایدار تولید می‌کند — اما یک فروش ویژهٔ آنی ممکن است حجم سفارش را برای یک بازهٔ کوتاه ده برابر کند، پس ستون فقرات رویداد و هر مصرف‌کنندهٔ پایین‌دست باید به‌اندازهٔ کافی فضای مانور داشته باشند که یک جهش ۲۰٬۰۰۰ رویداد در ثانیه را بدون رشد نامحدود صفِ مصرف‌کننده جذب کنند. این‌ها اعداد نمایشی برای تعیین عمق صف و همزمانی مصرف‌کننده هستند، نه یک عدد اندازه‌گیری‌شده از تولید." },
+    { "english": "The architecture centers on an event backbone — a partitioned, append-only log, much like the broker layer used in general messaging systems — with every domain service acting as both a potential publisher and a potential subscriber: a service publishes events about changes in its own data as a side effect of its own writes, and subscribes to events from other domains to trigger its own reactions, with no service ever calling another service's internal API directly for this purpose.", "persian": "معماری حول یک ستون فقرات رویداد (event backbone) می‌چرخد — یک log پارتیشن‌بندی‌شده و فقط‌الحاقی، شبیه لایهٔ broker که در سیستم‌های پیام‌رسانی عمومی استفاده می‌شود — با هر سرویس دامنه که هم به‌عنوان تولیدکنندهٔ بالقوه و هم مصرف‌کنندهٔ بالقوه عمل می‌کند: یک سرویس رویدادهای مربوط به تغییرات در دادهٔ خودش را به‌عنوان یک اثر جانبی نوشته‌های خودش منتشر می‌کند، و در رویدادهای دامنه‌های دیگر مشترک می‌شود تا واکنش‌های خودش را راه بیندازد، بدون اینکه هیچ سرویسی برای این منظور مستقیماً API داخلی سرویس دیگری را صدا بزند." },
+    { "english": "A publishing service is responsible for emitting an event in the same logical operation as the state change it describes — commonly solved with the outbox pattern, where the event is written to a local 'outbox' table in the same database transaction as the business data, and a separate relay process reads the outbox and publishes to the event backbone, which avoids the classic bug of successfully updating the database but failing to publish the event, or the reverse.", "persian": "یک سرویس تولیدکننده مسئول صدور یک رویداد در همان عملیات منطقی تغییر وضعیتی است که توصیف می‌کند — معمولاً با الگوی outbox حل می‌شود، که در آن رویداد در همان تراکنش پایگاه‌دادهٔ دادهٔ کسب‌وکار، در یک جدول «outbox» محلی نوشته می‌شود، و یک پردازهٔ رله جداگانه آن outbox را می‌خواند و به ستون فقرات رویداد منتشر می‌کند، چیزی که از باگ کلاسیک به‌روزرسانی موفق پایگاه‌داده اما شکست در انتشار رویداد، یا برعکس آن، جلوگیری می‌کند." },
+    { "english": "A consuming service is responsible for maintaining its own position in each event stream it reads, applying each event's effect idempotently since redelivery is expected, and — critically — treating events from a domain it does not own as read-only facts about the past rather than as commands it can reinterpret, which keeps responsibility for each piece of business logic owned by exactly one service.", "persian": "یک سرویس مصرف‌کننده مسئول نگه‌داری موقعیت خودش در هر جریان رویدادی است که می‌خواند، اعمال اثر هر رویداد به‌صورت idempotent چون تحویل دوباره انتظار می‌رود، و — به‌طور حیاتی — رفتار با رویدادهای یک دامنه‌ای که مالکش نیست به‌عنوان حقایقی فقط‌خواندنی دربارهٔ گذشته، نه دستوراتی که می‌تواند دوباره تفسیر کند، که مسئولیت هر قطعه از منطق کسب‌وکار را دقیقاً در اختیار یک سرویس نگه می‌دارد." },
+    { "english": "The data model for an event itself is deliberately standardized across the whole system: a type, a unique id, a timestamp, a version number for the event's schema, a partition/correlation key, and a payload describing what changed; many teams additionally propagate a trace id through every event in a causal chain specifically so the full chain can be reconstructed later, which matters more here than in almost any other architecture because causality is otherwise invisible once events are decoupled from their triggers.", "persian": "مدل دادهٔ خودِ رویداد عمداً در کل سیستم استاندارد می‌شود: یک نوع، یک شناسهٔ یکتا، یک برچسب زمانی، یک شمارهٔ نسخه برای schema رویداد، یک کلید پارتیشن/همبستگی (correlation)، و یک payload که توصیف می‌کند چه چیزی تغییر کرده؛ بسیاری از تیم‌ها علاوه بر این یک trace id را در طول هر رویداد در یک زنجیرهٔ علّی (causal) منتشر می‌کنند، دقیقاً به این دلیل که کل زنجیره بعداً قابل‌بازسازی باشد، چیزی که اینجا بیش از تقریباً هر معماری دیگری اهمیت دارد چون علیّت (causality) به‌محض جدا شدن رویدادها از محرک‌هایشان، در غیر این صورت نامرئی می‌شود." },
+    { "english": "On the API surface, the most consequential decision is event versioning and schema evolution: because a publisher cannot know every future consumer, event schemas are usually designed to only add optional fields over time, never remove or repurpose an existing field, and a schema registry enforces this compatibility rule automatically at publish time so an old consumer reading a newer event simply ignores fields it doesn't recognize instead of breaking.", "persian": "در سطح API، مهم‌ترین تصمیم نسخه‌بندی رویداد و تکامل schema است: چون تولیدکننده نمی‌تواند هر مصرف‌کنندهٔ آینده را بشناسد، schemaهای رویداد معمولاً طوری طراحی می‌شوند که در طول زمان فقط فیلدهای اختیاری اضافه شوند، هیچ‌وقت یک فیلد موجود حذف یا دوباره‌تعریف نشود، و یک schema registry این قاعدهٔ سازگاری را به‌طور خودکار در زمان انتشار اعمال می‌کند، طوری‌که یک مصرف‌کنندهٔ قدیمی که یک رویداد جدیدتر را می‌خواند، صرفاً فیلدهایی که نمی‌شناسد را نادیده می‌گیرد، به‌جای اینکه خراب شود." },
+    { "english": "A typical data flow: a service commits a business change and an outbox row in one transaction, the relay process publishes the event to its topic moments later, every subscribed consumer independently reads the event at its own pace, applies its own side effects, and — if that reaction itself constitutes a notable change — publishes its own new event, so a single original action can fan out into a tree of causally related events spread across many services and time.", "persian": "یک جریان دادهٔ معمولی: یک سرویس یک تغییر کسب‌وکار و یک ردیف outbox را در یک تراکنش commit می‌کند، پردازهٔ رله لحظاتی بعد رویداد را در topic خودش منتشر می‌کند، هر مصرف‌کنندهٔ مشترک مستقل با سرعت خودش رویداد را می‌خواند، اثرهای جانبی خودش را اعمال می‌کند، و — اگر آن واکنش خودش یک تغییر قابل‌توجه باشد — رویداد جدید خودش را منتشر می‌کند، پس یک کنش اصلی واحد می‌تواند به یک درخت از رویدادهای به‌هم‌مرتبط علّی پخش‌شده بین سرویس‌ها و زمان‌های مختلف تبدیل شود." },
+    { "english": "Scalability follows the same partitioning logic as general messaging: events sharing a correlation key (such as an order id) are routed to the same partition so that all events about one order stay in their relative order, while events for different orders can be processed fully in parallel across partitions and across consumer-group instances, meaning the number of partitions still caps how much true parallelism any single consumer group can extract from one event type.", "persian": "مقیاس‌پذیری از همان منطق partition‌بندی سیستم‌های پیام‌رسانی عمومی پیروی می‌کند: رویدادهایی که یک کلید همبستگی مشترک دارند (مثل شناسهٔ سفارش) به یک partition یکسان مسیریابی می‌شوند تا همهٔ رویدادهای مربوط به یک سفارش ترتیب نسبی خود را حفظ کنند، در حالی‌که رویدادهای سفارش‌های مختلف می‌توانند کاملاً موازی بین partitionها و بین نمونه‌های consumer group پردازش شوند، یعنی تعداد partitionها همچنان سقفی روی میزان موازی‌سازی واقعی‌ای است که هر consumer group می‌تواند از یک نوع رویداد استخراج کند." },
+    { "english": "Reliability depends on the same replication and redelivery guarantees as the underlying messaging layer, plus one extra discipline specific to event-driven systems: because a consumer can be redeployed, scaled, or restarted at any time and simply resume from its last committed position, teams deliberately test this path by killing a consumer instance mid-processing and confirming that the event it was handling is either fully applied or not applied at all — never left half-done — which is what makes idempotent processing non-negotiable rather than a nice-to-have.", "persian": "پایداری به همان ضمانت‌های تکرار و تحویل دوبارهٔ لایهٔ پیام‌رسانی زیرین وابسته است، به‌علاوهٔ یک انضباط اضافی مخصوص سیستم‌های رویدادمحور: چون یک مصرف‌کننده می‌تواند هر زمان دوباره‌استقرار، مقیاس‌دهی، یا ری‌استارت شود و صرفاً از آخرین موقعیت تأییدشدهٔ خودش ادامه دهد، تیم‌ها عمداً این مسیر را با از کار انداختن یک نمونهٔ مصرف‌کننده در میانهٔ پردازش آزمایش می‌کنند و تأیید می‌کنند که رویدادی که در حال پردازش آن بوده یا کاملاً اعمال شده یا اصلاً اعمال نشده — هرگز نیمه‌تمام رها نشده — که همین است که پردازش idempotent را به یک الزام غیرقابل‌مذاکره تبدیل می‌کند، نه یک امکان خوب‌اما-اختیاری." },
+    { "english": "On security, the dominant consideration is that an event, once published, is effectively broadcast to every current and future subscriber, so a producer must not include a field in an event payload that not every possible subscriber is authorized to see — unlike a point-to-point API call, where the caller and the data's sensitivity can be matched case by case, an event's sensitivity has to be decided once, at publish time, for an audience the producer cannot fully enumerate.", "persian": "در زمینهٔ امنیت، نگرانی غالب این است که یک رویداد، پس از انتشار، عملاً برای هر مشترک فعلی و آیندهٔ آن broadcast می‌شود، پس یک تولیدکننده نباید فیلدی را در payload یک رویداد بگنجاند که همهٔ مشترکان ممکن مجاز به دیدن آن نیستند — برخلاف یک فراخوانی API نقطه‌به‌نقطه، که در آن تماس‌گیرنده و حساسیت داده می‌توانند مورد‌به‌مورد تطبیق داده شوند، حساسیت یک رویداد باید یک‌بار، در زمان انتشار، برای مخاطبانی تصمیم‌گیری شود که تولیدکننده نمی‌تواند به‌طور کامل فهرست کند." },
+    { "english": "The real, non-trivial bottleneck in event-driven systems is event ordering across service boundaries. Within one partition, order is guaranteed; but once a reaction to one event triggers a new event in a different topic, and a third service consumes both the original event and the derived one, nothing in the architecture guarantees it sees them in the order they causally happened — a service can easily observe 'shipping label created' before it observes the 'payment captured' event that logically caused it, simply because the two events traveled through different topics, partitions, and consumer lag.", "persian": "گلوگاه واقعی و غیربدیهی در سیستم‌های رویدادمحور، ترتیب رویداد در سرتاسر مرزهای سرویس است. درون یک partition، ترتیب تضمین‌شده است؛ اما به‌محض اینکه واکنش به یک رویداد، رویداد جدیدی در یک topic دیگر راه بیندازد، و یک سرویس سوم هم رویداد اصلی و هم رویداد مشتق‌شده را مصرف کند، هیچ چیزی در معماری تضمین نمی‌کند که آن‌ها را به همان ترتیبی که از نظر علّی اتفاق افتاده‌اند ببیند — یک سرویس به‌راحتی می‌تواند «برچسب ارسال ساخته شد» را پیش از رویداد «پرداخت گرفته شد» که از نظر منطقی باعثش شده مشاهده کند، صرفاً چون این دو رویداد از topicها، partitionها و lagهای مصرف‌کنندهٔ متفاوتی عبور کرده‌اند." },
+    { "english": "Teams accept this trade-off because enforcing a single global order across every event in the system would require a single serialization point, which destroys the very parallelism that makes the architecture scale; instead, consumers that genuinely need causal ordering carry an explicit causal reference (such as the id of the event that triggered this one) and either wait for the referenced event to arrive or buffer and reorder locally, pushing the cost of ordering only onto the few consumers that actually need it rather than paying for it everywhere.", "persian": "تیم‌ها این trade-off را می‌پذیرند چون اعمال یک ترتیب سراسری واحد روی هر رویداد در سیستم نیازمند یک نقطهٔ سریال‌سازی واحد است، که دقیقاً همان موازی‌سازی‌ای را که این معماری را مقیاس‌پذیر می‌کند از بین می‌برد؛ در عوض، مصرف‌کنندگانی که واقعاً به ترتیب علّی نیاز دارند یک ارجاع علّی صریح حمل می‌کنند (مثل شناسهٔ رویدادی که این یکی را راه انداخته) و یا منتظر رسیدن رویداد ارجاع‌داده‌شده می‌مانند یا محلی بافر و دوباره مرتب می‌کنند، و هزینهٔ ترتیب را فقط روی آن تعداد کم مصرف‌کننده‌ای می‌گذارند که واقعاً به آن نیاز دارند، نه اینکه همه‌جا هزینه‌اش را بپردازند." },
+    { "english": "Consider a concrete failure scenario: a consumer processing 'inventory adjusted' events crashes and is redeployed with a bug that makes it skip committing its offset after a successful write, so on restart it reprocesses the last few thousand events it had already applied. Because inventory adjustments were written idempotently — each adjustment keyed by its own event id in a table that rejects duplicates — the reprocessing is a no-op rather than double-counting stock. A different consumer downstream, watching for a specific inventory-zero event to trigger a reorder, briefly sees a burst of duplicate notifications but suffers no incorrect state, because it too deduplicates by event id before acting.", "persian": "یک سناریوی خرابی مشخص را در نظر بگیرید: مصرف‌کننده‌ای که رویدادهای «موجودی تنظیم شد» را پردازش می‌کند crash می‌کند و با یک باگ دوباره‌استقرار می‌یابد که باعث می‌شود پس از یک نوشتن موفق، commit کردن offset خودش را رد کند، پس در ری‌استارت، چند هزار رویداد آخری که قبلاً اعمال کرده بود را دوباره پردازش می‌کند. چون تنظیمات موجودی به‌صورت idempotent نوشته شده‌اند — هر تنظیم با شناسهٔ رویداد خودش در جدولی که موارد تکراری را رد می‌کند کلید خورده — این پردازش دوباره به‌جای دوبار شمردن موجودی، یک عملیات بی‌اثر است. یک مصرف‌کنندهٔ متفاوت در پایین‌دست، که منتظر یک رویداد مشخص «موجودی صفر شد» برای راه‌انداختن سفارش مجدد است، برای لحظه‌ای موجی از اعلان‌های تکراری می‌بیند اما هیچ وضعیت نادرستی متحمل نمی‌شود، چون آن هم بر اساس شناسهٔ رویداد قبل از عمل کردن، موارد تکراری را حذف می‌کند." },
+    { "english": "A few questions worth sitting with: if a service genuinely needs to know that three specific events have all occurred, in any order, before it acts — not just one — how would you track that completeness without building a second, implicit state machine on top of the event stream? When a schema registry rejects a backward-incompatible change, is that purely a technical gate, or does it also encode an organizational question about who actually owns an event's contract once ten other teams depend on it? And if replaying an entire historical event stream to rebuild a consumer's state from scratch would take six hours, what does that imply about how often you can safely change that consumer's internal logic?", "persian": "چند سؤال هست که ارزش فکر کردن دارند: اگر یک سرویس واقعاً باید بداند که سه رویداد مشخص همگی رخ داده‌اند، به هر ترتیبی، پیش از آنکه عمل کند — نه فقط یکی — چطور آن کامل‌بودن را بدون ساختن یک ماشین‌حالت دوم و ضمنی روی جریان رویداد ردیابی می‌کردید؟ وقتی یک schema registry یک تغییر ناسازگار با نسخه‌های قبلی را رد می‌کند، آیا این فقط یک دروازهٔ فنی است، یا همچنین یک سؤال سازمانی را هم رمزگذاری می‌کند دربارهٔ اینکه واقعاً چه کسی مالک قرارداد یک رویداد است وقتی ده تیم دیگر به آن وابسته‌اند؟ و اگر بازپخش کل جریان رویداد تاریخی برای بازسازی وضعیت یک مصرف‌کننده از صفر شش ساعت طول بکشد، این چه معنایی دارد دربارهٔ اینکه هر چند وقت می‌توانید با خیال راحت منطق داخلی آن مصرف‌کننده را تغییر دهید؟" }
+  ],
+  "vocabulary": [
+    { "word": "outbox pattern", "meaning": "writing an event to a local database table in the same transaction as the business change, then relaying it, so the write and the publish never disagree", "persian": "الگوی outbox" },
+    { "word": "causal ordering", "meaning": "the guarantee that an event which caused another event is observed before the event it caused", "persian": "ترتیب علّی" },
+    { "word": "correlation key", "meaning": "a field (such as an order id) used to route related events to the same partition so they keep their relative order", "persian": "کلید همبستگی" },
+    { "word": "schema evolution", "meaning": "the practice of changing an event's structure over time in ways old consumers can still safely handle", "persian": "تکامل schema" },
+    { "word": "idempotent processing", "meaning": "handling an event so that applying it more than once has the same effect as applying it once", "persian": "پردازش idempotent" },
+    { "word": "fan-out", "meaning": "one event or action triggering many independent downstream reactions or new events", "persian": "پخش‌شدگی (fan-out)" },
+    { "word": "consumer lag", "meaning": "the gap between the most recently published event and the most recent one a given consumer has processed", "persian": "عقب‌ماندگی مصرف‌کننده" }
+  ],
+  "exercises": [
+    {
+      "id": "eda-1",
+      "objectiveId": "eda-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "According to the passage, what key capability must the system support for an existing event stream?",
+      "options": [
+        "Deleting all historical events after 24 hours",
+        "Adding a brand-new subscriber to an old event stream, letting it process history if needed",
+        "Forcing every subscriber to process events synchronously",
+        "Preventing new consumers from ever being added"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"must support adding a brand-new subscriber to an old event stream and letting it process history if needed\"",
+      "explanationPersian": "«باید اضافه‌کردن یک مشترک کاملاً جدید به یک جریان رویداد قدیمی و امکان پردازش تاریخچه در صورت نیاز را پشتیبانی کند»"
+    },
+    {
+      "id": "eda-2",
+      "objectiveId": "eda-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What problem does the outbox pattern specifically solve?",
+      "options": [
+        "Slow database queries",
+        "The classic bug of updating the database successfully but failing to publish the event, or the reverse",
+        "The need for a schema registry",
+        "High CDN costs"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"which avoids the classic bug of successfully updating the database but failing to publish the event, or the reverse\"",
+      "explanationPersian": "«چیزی که از باگ کلاسیک به‌روزرسانی موفق پایگاه‌داده اما شکست در انتشار رویداد، یا برعکس آن، جلوگیری می‌کند»"
+    },
+    {
+      "id": "eda-3",
+      "objectiveId": "eda-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, how should a consuming service treat events from a domain it does not own?",
+      "acceptedAnswers": ["as read-only facts about the past", "read-only facts", "as facts, not commands"],
+      "explanation": "\"treating events from a domain it does not own as read-only facts about the past rather than as commands it can reinterpret\"",
+      "explanationPersian": "«رفتار با رویدادهای یک دامنه‌ای که مالکش نیست به‌عنوان حقایقی فقط‌خواندنی دربارهٔ گذشته، نه دستوراتی که می‌تواند دوباره تفسیر کند»"
+    },
+    {
+      "id": "eda-4",
+      "objectiveId": "eda-ordering",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "A service consumes both a 'payment captured' event and the 'shipping label created' event it causally triggered. Based on the passage, what can happen?",
+      "options": [
+        "The architecture guarantees it always sees them in causal order",
+        "It can observe 'shipping label created' before 'payment captured', since they travel through different topics and partitions",
+        "The two events are automatically merged into one",
+        "The service is blocked from ever consuming both"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a service can easily observe 'shipping label created' before it observes the 'payment captured' event that logically caused it, simply because the two events traveled through different topics, partitions, and consumer lag\"",
+      "explanationPersian": "«یک سرویس به‌راحتی می‌تواند «برچسب ارسال ساخته شد» را پیش از «پرداخت گرفته شد» که باعثش شده مشاهده کند، صرفاً چون این دو رویداد از topicها، partitionها و lagهای متفاوتی عبور کرده‌اند»"
+    },
+    {
+      "id": "eda-5",
+      "objectiveId": "eda-ordering",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why do teams avoid enforcing a single global order across every event in the system?",
+      "options": [
+        "It is technically impossible to implement",
+        "It would require a single serialization point, which destroys the parallelism that makes the architecture scale",
+        "Global ordering is only needed for live streaming systems",
+        "Consumers cannot read ordered events at all"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"enforcing a single global order across every event in the system would require a single serialization point, which destroys the very parallelism that makes the architecture scale\"",
+      "explanationPersian": "«اعمال یک ترتیب سراسری واحد روی هر رویداد در سیستم نیازمند یک نقطهٔ سریال‌سازی واحد است، که دقیقاً همان موازی‌سازی‌ای را که این معماری را مقیاس‌پذیر می‌کند از بین می‌برد»"
+    },
+    {
+      "id": "eda-6",
+      "objectiveId": "eda-ordering",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what do consumers that genuinely need causal ordering carry in order to handle it themselves?",
+      "acceptedAnswers": ["an explicit causal reference", "a causal reference", "the id of the event that triggered this one"],
+      "explanation": "\"consumers that genuinely need causal ordering carry an explicit causal reference (such as the id of the event that triggered this one)\"",
+      "explanationPersian": "«مصرف‌کنندگانی که واقعاً به ترتیب علّی نیاز دارند یک ارجاع علّی صریح حمل می‌کنند (مثل شناسهٔ رویدادی که این یکی را راه انداخته)»"
+    },
+    {
+      "id": "eda-7",
+      "objectiveId": "eda-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the failure scenario, why doesn't reprocessing the last few thousand events cause the inventory count to be wrong?",
+      "options": [
+        "Because the consumer only reprocesses events once a day",
+        "Because inventory adjustments are written idempotently, keyed by event id in a table that rejects duplicates",
+        "Because the events were deleted before reprocessing",
+        "Because inventory is recalculated from scratch every hour"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"inventory adjustments were written idempotently — each adjustment keyed by its own event id in a table that rejects duplicates — the reprocessing is a no-op\"",
+      "explanationPersian": "«تنظیمات موجودی به‌صورت idempotent نوشته شده‌اند — هر تنظیم با شناسهٔ رویداد خودش در جدولی که موارد تکراری را رد می‌کند کلید خورده — این پردازش دوباره یک عملیات بی‌اثر است»"
+    },
+    {
+      "id": "eda-8",
+      "objectiveId": "eda-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "vocabulary-in-context",
+      "prompt": "Why does the passage say teams deliberately kill a consumer instance mid-processing as a test?",
+      "options": [
+        "To measure how fast the consumer restarts",
+        "To confirm an event is either fully applied or not applied at all, never left half-done",
+        "To test the schema registry's rejection logic",
+        "To reduce consumer lag permanently"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"teams deliberately test this path by killing a consumer instance mid-processing and confirming that the event it was handling is either fully applied or not applied at all — never left half-done\"",
+      "explanationPersian": "«تیم‌ها عمداً این مسیر را با از کار انداختن یک نمونهٔ مصرف‌کننده در میانهٔ پردازش آزمایش می‌کنند و تأیید می‌کنند که رویداد یا کاملاً اعمال شده یا اصلاً اعمال نشده — هرگز نیمه‌تمام رها نشده»"
+    },
+    {
+      "id": "eda-9",
+      "objectiveId": "eda-architecture",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, why must a producer avoid including a field in an event payload that not every subscriber is authorized to see?",
+      "acceptedAnswers": ["because an event is broadcast to every current and future subscriber", "because the event is broadcast to all subscribers", "events are broadcast to everyone"],
+      "explanation": "\"an event, once published, is effectively broadcast to every current and future subscriber, so a producer must not include a field in an event payload that not every possible subscriber is authorized to see\"",
+      "explanationPersian": "«یک رویداد، پس از انتشار، عملاً برای هر مشترک فعلی و آیندهٔ آن broadcast می‌شود، پس یک تولیدکننده نباید فیلدی را بگنجاند که همهٔ مشترکان مجاز به دیدن آن نیستند»"
+    }
+  ]
+}

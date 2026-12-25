@@ -1,0 +1,400 @@
+{
+  "id": "algo-stacks-queues",
+  "track": "technical",
+  "title": "Stacks and Queues",
+  "titlePersian": "پشته‌ها و صف‌ها",
+  "objectives": [
+    {
+      "id": "sq-explain",
+      "text": "Explain the LIFO and FIFO orderings and the core operations of a stack and a queue.",
+      "textPersian": "ترتیب‌های LIFO و FIFO و عملیات اصلی پشته و صف را توضیح دهید."
+    },
+    {
+      "id": "sq-tradeoff",
+      "text": "Choose between a stack and a queue for a given scenario and justify the choice with a concrete example.",
+      "textPersian": "میان پشته و صف برای یک سناریوی مشخص انتخاب کنید و انتخاب را با یک مثال مشخص توجیه کنید."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "stack-basics",
+      "term": "Stack",
+      "termPersian": "پشته (Stack)",
+      "facts": [
+        "A stack follows Last-In-First-Out (LIFO) ordering: the most recently added element is the first one removed.",
+        "The two core operations are push, which adds an element to the top, and pop, which removes and returns the top element; both are O(1).",
+        "A stack is commonly implemented using a dynamic array or a linked list, both giving O(1) push and pop at one end.",
+        "The function call stack in most programming languages is a real stack: each function call pushes a new frame, and returning pops it off.",
+        "Classic uses of a stack include undo functionality, matching parentheses or brackets, and depth-first search traversal."
+      ]
+    },
+    {
+      "id": "queue-basics",
+      "term": "Queue",
+      "termPersian": "صف (Queue)",
+      "facts": [
+        "A queue follows First-In-First-Out (FIFO) ordering: the earliest added element is the first one removed.",
+        "The two core operations are enqueue, which adds an element to the back, and dequeue, which removes and returns the element at the front; both are O(1) with a proper implementation.",
+        "A plain array is a poor underlying structure for a queue if dequeue removes from index 0 naively, since that shift costs O(n); a circular buffer or a linked list with head and tail pointers avoids this.",
+        "Classic uses of a queue include task scheduling, breadth-first search traversal, and handling requests in the order they arrive.",
+        "A deque (double-ended queue) generalizes the queue by allowing O(1) insertion and removal at both ends."
+      ]
+    }
+  ],
+  "teach": [
+    {
+      "id": "sq1",
+      "english": "the last one in is the first one out",
+      "context": "Describe LIFO ordering in plain terms.",
+      "contextPersian": "توصیف ترتیب LIFO به زبان ساده.",
+      "meaningSource": "authored",
+      "meanings": [
+        "آخرین ورودی، اولین خروجی است"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "A stack works so that the last one in is the first one out, like a stack of plates.",
+          "persian": "پشته طوری کار می‌کند که آخرین ورودی، اولین خروجی است، مثل یک انبار بشقاب."
+        }
+      ],
+      "conceptIds": [
+        "stack-basics"
+      ]
+    },
+    {
+      "id": "sq2",
+      "english": "push it onto the stack",
+      "context": "Describe adding an element to the top of a stack.",
+      "contextPersian": "توصیف افزودن یک عنصر به بالای پشته.",
+      "meaningSource": "authored",
+      "meanings": [
+        "آن را روی پشته هول بده (push کن)"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Every time we open a new scope, we push it onto the stack.",
+          "persian": "هر بار که یک محدودهٔ جدید باز می‌کنیم، آن را روی پشته هول می‌دهیم."
+        }
+      ],
+      "conceptIds": [
+        "stack-basics"
+      ]
+    },
+    {
+      "id": "sq3",
+      "english": "pop it off",
+      "context": "Describe removing the top element of a stack.",
+      "contextPersian": "توصیف حذف عنصر بالای پشته.",
+      "meaningSource": "authored",
+      "meanings": [
+        "آن را از پشته بیرون بکش (pop کن)"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "When the function returns, we pop it off the call stack.",
+          "persian": "وقتی تابع برمی‌گردد، آن را از پشتهٔ فراخوانی بیرون می‌کشیم."
+        }
+      ],
+      "conceptIds": [
+        "stack-basics"
+      ]
+    },
+    {
+      "id": "sq4",
+      "english": "processed in the order they arrive",
+      "context": "Describe FIFO ordering in plain terms.",
+      "contextPersian": "توصیف ترتیب FIFO به زبان ساده.",
+      "meaningSource": "authored",
+      "meanings": [
+        "به همان ترتیبی که می‌رسند پردازش می‌شوند"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Requests are processed in the order they arrive, so the first one waiting gets handled first.",
+          "persian": "درخواست‌ها به همان ترتیبی که می‌رسند پردازش می‌شوند، پس اولین درخواست منتظر، اول رسیدگی می‌شود."
+        }
+      ],
+      "conceptIds": [
+        "queue-basics"
+      ]
+    },
+    {
+      "id": "sq5",
+      "english": "enqueue it at the back",
+      "context": "Describe adding an element to a queue.",
+      "contextPersian": "توصیف افزودن یک عنصر به صف.",
+      "meaningSource": "authored",
+      "meanings": [
+        "آن را در انتهای صف اضافه کن (enqueue کن)"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "When a new task arrives, we enqueue it at the back of the job queue.",
+          "persian": "وقتی وظیفهٔ جدیدی می‌رسد، آن را در انتهای صف کارها اضافه می‌کنیم."
+        }
+      ],
+      "conceptIds": [
+        "queue-basics"
+      ]
+    },
+    {
+      "id": "sq6",
+      "english": "that would be O(n) per removal",
+      "context": "Point out an inefficient way to implement dequeue with a plain array.",
+      "contextPersian": "اشاره به یک روش ناکارآمد برای پیاده‌سازی dequeue با آرایهٔ ساده.",
+      "meaningSource": "authored",
+      "meanings": [
+        "آن به‌ازای هر حذف O(n) خواهد بود"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "If we dequeue by shifting index 0 out of a plain array, that would be O(n) per removal.",
+          "persian": "اگر dequeue را با جابه‌جایی اندیس صفر از یک آرایهٔ ساده انجام دهیم، آن به‌ازای هر حذف O(n) خواهد بود."
+        }
+      ],
+      "conceptIds": [
+        "queue-basics"
+      ]
+    },
+    {
+      "id": "sq7",
+      "english": "this is a natural fit for",
+      "context": "State that a data structure matches a problem's access pattern well.",
+      "contextPersian": "بیان اینکه یک ساختار داده با الگوی دسترسی یک مسئله خوب جور درمی‌آید.",
+      "meaningSource": "authored",
+      "meanings": [
+        "این برای ... یک تناسب طبیعی است"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Matching nested parentheses — this is a natural fit for a stack.",
+          "persian": "تطبیق پرانتزهای تودرتو — این برای یک پشته یک تناسب طبیعی است."
+        }
+      ],
+      "conceptIds": [
+        "stack-basics",
+        "queue-basics"
+      ]
+    },
+    {
+      "id": "sq8",
+      "english": "breadth-first traversal relies on a queue",
+      "context": "Name the standard pairing between BFS and the queue data structure.",
+      "contextPersian": "نام‌گذاری همراهی استاندارد میان پیمایش BFS و ساختار صف.",
+      "meaningSource": "authored",
+      "meanings": [
+        "پیمایش سطحی (BFS) به صف متکی است"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Breadth-first traversal relies on a queue to visit nodes level by level.",
+          "persian": "پیمایش سطحی (BFS) به صف متکی است تا گره‌ها را سطح به سطح بازدید کند."
+        }
+      ],
+      "conceptIds": [
+        "queue-basics"
+      ]
+    },
+    {
+      "id": "sq9",
+      "english": "depth-first traversal relies on a stack",
+      "context": "Name the standard pairing between DFS and the stack data structure (explicit or via recursion's call stack).",
+      "contextPersian": "نام‌گذاری همراهی استاندارد میان پیمایش DFS و ساختار پشته (صریح یا از طریق پشتهٔ فراخوانی بازگشت).",
+      "meaningSource": "authored",
+      "meanings": [
+        "پیمایش عمقی (DFS) به پشته متکی است"
+      ],
+      "reviewed": true,
+      "examples": [
+        {
+          "english": "Depth-first traversal relies on a stack, whether it's explicit or just the recursive call stack.",
+          "persian": "پیمایش عمقی (DFS) به پشته متکی است، چه به‌صورت صریح، چه صرفاً پشتهٔ فراخوانی بازگشتی."
+        }
+      ],
+      "conceptIds": [
+        "stack-basics"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "sq-c1",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "Which statement correctly describes stack ordering?",
+      "options": [
+        "The last one in is the first one out — the most recently pushed element is popped first.",
+        "The first one in is the first one out, same as a queue.",
+        "Elements are removed in sorted order regardless of insertion.",
+        "Only the element at the bottom can be removed."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "the last one in is the first one out"
+      ],
+      "objectiveId": "sq-explain",
+      "explanation": "LIFO means the most recently added element (the top) is removed first, which is what push/pop operate on.",
+      "explanationPersian": "LIFO یعنی آخرین عنصر اضافه‌شده (بالای پشته) اول حذف می‌شود، که همان چیزی است که push/pop روی آن عمل می‌کنند."
+    },
+    {
+      "id": "sq-c2",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "You are implementing a 'print jobs in the order they were submitted' feature. Which structure fits, and why?",
+      "options": [
+        "A queue, because requests are processed in the order they arrive — FIFO matches submission order.",
+        "A stack, because the last submitted job should print first.",
+        "Either works identically for this case.",
+        "Neither; this requires sorting by timestamp instead."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "processed in the order they arrive",
+        "this is a natural fit for"
+      ],
+      "objectiveId": "sq-tradeoff",
+      "explanation": "Print-in-submission-order is a FIFO requirement, so a queue (enqueue on submit, dequeue to print) is the natural fit.",
+      "explanationPersian": "چاپ به ترتیب ارسال یک نیاز FIFO است، پس صف (enqueue هنگام ارسال، dequeue برای چاپ) تناسب طبیعی دارد."
+    },
+    {
+      "id": "sq-c3",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "If we implement dequeue by removing index 0 from a plain array and shifting the rest, ",
+      "after": " instead of O(1).",
+      "acceptedAnswers": [
+        "that would be O(n) per removal",
+        "that would be O(n) per removal instead of O(1)"
+      ],
+      "targets": [
+        "that would be O(n) per removal"
+      ],
+      "objectiveId": "sq-tradeoff",
+      "explanation": "Removing from the front of a plain array forces every remaining element to shift, which is O(n); a circular buffer or linked list avoids this.",
+      "explanationPersian": "حذف از ابتدای یک آرایهٔ ساده همهٔ عناصر باقی‌مانده را مجبور به جابه‌جایی می‌کند که O(n) است؛ یک بافر دایره‌ای یا لیست پیوندی از این جلوگیری می‌کند."
+    },
+    {
+      "id": "sq-c4",
+      "type": "fill-blank",
+      "skill": "vocabulary",
+      "before": "To visit a tree level by level, ",
+      "after": " to keep track of which nodes to visit next.",
+      "acceptedAnswers": [
+        "breadth-first traversal relies on a queue"
+      ],
+      "targets": [
+        "breadth-first traversal relies on a queue"
+      ],
+      "objectiveId": "sq-explain",
+      "explanation": "BFS visits nodes in the order they were discovered, which is exactly FIFO behavior, so it uses a queue.",
+      "explanationPersian": "BFS گره‌ها را به ترتیب کشف‌شدن بازدید می‌کند، که دقیقاً رفتار FIFO است، پس از صف استفاده می‌کند."
+    },
+    {
+      "id": "sq-c5",
+      "type": "multiple-choice",
+      "skill": "vocabulary",
+      "prompt": "An interviewer asks you to check whether a string's parentheses are balanced, e.g. '([{}])'. Which structure would you reach for, and why?",
+      "options": [
+        "A stack: push each opening bracket, and pop and compare when a closing bracket appears, since the most recent open must match first — this is a natural fit for LIFO.",
+        "A queue, because brackets must be matched in the order they were opened.",
+        "A set, because we only need to check if each bracket type appears an even number of times.",
+        "A linked list, because the string must be traversed in both directions."
+      ],
+      "correctIndex": 0,
+      "targets": [
+        "this is a natural fit for",
+        "push it onto the stack"
+      ],
+      "objectiveId": "sq-tradeoff",
+      "explanation": "Balanced-brackets checking needs the most-recently-opened bracket to close first, which is exactly LIFO, so a stack is the standard solution.",
+      "explanationPersian": "بررسی تعادل پرانتزها نیاز دارد آخرین پرانتز بازشده اول بسته شود، که دقیقاً LIFO است، پس پشته راه‌حل استاندارد است."
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "Interviewer",
+      "english": "How would you check if a string of brackets is balanced?",
+      "persian": "چطور بررسی می‌کنید رشته‌ای از پرانتزها متعادل است یا نه؟"
+    },
+    {
+      "speaker": "You",
+      "english": "I'd push it onto the stack every time I see an opening bracket, and pop it off when I see a closing one, checking they match. The last one in is the first one out, which is exactly what we need here.",
+      "persian": "هر بار که یک پرانتز باز می‌بینم، آن را روی پشته هول می‌دهم و هنگام دیدن پرانتز بسته آن را بیرون می‌کشم و تطابق را بررسی می‌کنم. آخرین ورودی، اولین خروجی است، که دقیقاً همان چیزی است که اینجا نیاز داریم."
+    },
+    {
+      "speaker": "Interviewer",
+      "english": "And if you needed to process tasks in submission order instead?",
+      "persian": "و اگر لازم بود وظایف را به ترتیب ارسال پردازش کنید؟"
+    },
+    {
+      "speaker": "You",
+      "english": "Then I'd use a queue instead — tasks get processed in the order they arrive.",
+      "persian": "در آن صورت به‌جای آن از صف استفاده می‌کردم — وظایف به همان ترتیبی که می‌رسند پردازش می‌شوند."
+    }
+  ],
+  "produce": [
+    {
+      "id": "sq-p1",
+      "kind": "explain",
+      "prompt": "In your own words, explain the difference between LIFO and FIFO ordering, and give one real example of each.",
+      "promptPersian": "با زبان خودتان تفاوت ترتیب LIFO و FIFO را توضیح دهید و برای هرکدام یک مثال واقعی بزنید.",
+      "conceptIds": [
+        "stack-basics",
+        "queue-basics"
+      ],
+      "targetExpressions": [
+        "the last one in is the first one out",
+        "processed in the order they arrive"
+      ],
+      "frame": "A stack is LIFO, meaning … A queue is FIFO, meaning …"
+    },
+    {
+      "id": "sq-p2",
+      "kind": "explain",
+      "prompt": "Explain why implementing dequeue by shifting index 0 out of a plain array is inefficient, and describe a better approach.",
+      "promptPersian": "توضیح دهید چرا پیاده‌سازی dequeue با جابه‌جایی اندیس صفر از یک آرایهٔ ساده ناکارآمد است و یک رویکرد بهتر را توصیف کنید.",
+      "conceptIds": [
+        "queue-basics"
+      ],
+      "targetExpressions": [
+        "that would be O(n) per removal"
+      ]
+    }
+  ],
+  "apply": [
+    {
+      "id": "sq-a1",
+      "kind": "role-play",
+      "prompt": "A teammate implements a job queue using a plain array and shifts index 0 out on every dequeue. Raise the performance concern in a code review and suggest a fix.",
+      "promptPersian": "یک هم‌تیمی یک صف کار را با آرایهٔ ساده پیاده‌سازی کرده و در هر dequeue اندیس صفر را جابه‌جا می‌کند. نگرانی عملکرد را در یک بازبینی کد مطرح کنید و یک راه‌حل پیشنهاد دهید.",
+      "conceptIds": [
+        "queue-basics"
+      ],
+      "targetExpressions": [
+        "that would be O(n) per removal",
+        "enqueue it at the back"
+      ]
+    },
+    {
+      "id": "sq-a2",
+      "kind": "role-play",
+      "prompt": "In an interview, you are asked to design an undo feature for a text editor. Explain out loud which structure you would use and why.",
+      "promptPersian": "در یک مصاحبه، از شما می‌خواهند یک قابلیت واگرد (undo) برای یک ویرایشگر متن طراحی کنید. بلند توضیح دهید از کدام ساختار استفاده می‌کنید و چرا.",
+      "conceptIds": [
+        "stack-basics"
+      ],
+      "targetExpressions": [
+        "this is a natural fit for",
+        "push it onto the stack"
+      ]
+    }
+  ]
+}
