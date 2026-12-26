@@ -17,6 +17,7 @@ import {
     appendLearnerTurn,
     currentStep,
     evidenceForScenarioStep,
+    recordModelAnswer,
     revealHint,
     noAnswerEvidenceForScenarioStep,
     scenarioProgress,
