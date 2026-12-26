@@ -13,6 +13,7 @@ import type {
     LabTechnicalVerdict,
     LabTurn,
 } from '../types/engineeringLab'
+import type { ModelAnswerHelp } from './aiClient'
 
 /**
  * The scenario state machine. PURE: no network, no storage, no Vue. The transport is
@@ -69,6 +70,18 @@ export function revealHint(state: LabScenarioState, stepId: string, kind: Eviden
     if (kind === 'model') return { ...base, modelAnsweredSteps: base.modelAnsweredSteps.includes(stepId) ? base.modelAnsweredSteps : [...base.modelAnsweredSteps, stepId] }
 
     return base
+}
+
+/**
+ * Persists the full model answer for a step onto the state itself, so it survives a page
+ * refresh or a later visit instead of living only in the component's transient guidance ref.
+ * Shares revealHint's 'strongest help seen' bookkeeping, since showing the complete answer
+ * always counts as the 'model' tier of assistance.
+ */
+export function recordModelAnswer(state: LabScenarioState, stepId: string, answer: ModelAnswerHelp): LabScenarioState {
+    const base = revealHint(state, stepId, 'model')
+
+    return { ...base, stepModelAnswers: { ...base.stepModelAnswers, [stepId]: answer } }
 }
 
 /** How much help the learner has had in a step: none, a hint, or the full model answer. */

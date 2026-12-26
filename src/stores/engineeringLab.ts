@@ -5,6 +5,7 @@ import { createVersionedRepository } from '../persistence/versionedStorage'
 
 import type { LabDailyState, LabScenarioState, LabTurn } from '../types/engineeringLab'
 import type { PromptAttemptState } from '../types/promptWorkshop'
+import type { ModelAnswerHelp } from '../services/aiClient'
 
 /**
  * Navigation/resume state ONLY. What the learner knows lives in the evidence ledger;
@@ -66,6 +67,43 @@ function sanitizeTurn(raw: unknown): LabTurn | null {
     }
 }
 
+/** Only the field the UI actually reads is required; everything else defaults away rather than discarding a persisted answer over one missing cosmetic field. */
+function sanitizeModelAnswer(raw: unknown): ModelAnswerHelp | null {
+    if (!raw || typeof raw !== 'object') return null
+
+    const value = raw as Partial<ModelAnswerHelp>
+    const str = (v: unknown) => (typeof v === 'string' ? v : '')
+
+    if (!value.modelAnswer) return null
+
+    return {
+        schemaVersion: 'model-answer-v1',
+        modelAnswer: value.modelAnswer,
+        modelAnswerPersian: str(value.modelAnswerPersian),
+        hint: str(value.hint),
+        hintPersian: str(value.hintPersian),
+        opening: str(value.opening),
+        openingPersian: str(value.openingPersian),
+        vocabulary: Array.isArray(value.vocabulary) ? value.vocabulary : [],
+        patterns: Array.isArray(value.patterns) ? value.patterns : [],
+        grammarNote: str(value.grammarNote),
+        grammarNotePersian: str(value.grammarNotePersian),
+    }
+}
+
+function sanitizeStepModelAnswers(raw: unknown): Record<string, ModelAnswerHelp> | undefined {
+    if (!raw || typeof raw !== 'object') return undefined
+
+    const out: Record<string, ModelAnswerHelp> = {}
+
+    for (const [stepId, value] of Object.entries(raw as Record<string, unknown>)) {
+        const sanitized = sanitizeModelAnswer(value)
+        if (sanitized) out[stepId] = sanitized
+    }
+
+    return Object.keys(out).length ? out : undefined
+}
+
 function sanitizeScenario(raw: unknown): LabScenarioState | null {
     if (!raw || typeof raw !== 'object') return null
 
@@ -74,6 +112,7 @@ function sanitizeScenario(raw: unknown): LabScenarioState | null {
     if (typeof value.scenarioId !== 'string' || !value.scenarioId) return null
 
     const strings = (list: unknown) => (Array.isArray(list) ? list.filter((item): item is string => typeof item === 'string') : [])
+    const stepModelAnswers = sanitizeStepModelAnswers(value.stepModelAnswers)
 
     return {
         scenarioId: value.scenarioId,
@@ -86,6 +125,7 @@ function sanitizeScenario(raw: unknown): LabScenarioState | null {
         /* Absent in state saved before guided help existed: no step had the full model shown. */
         modelAnsweredSteps: strings(value.modelAnsweredSteps),
         metSteps: strings(value.metSteps),
+        ...(stepModelAnswers ? { stepModelAnswers } : {}),
     }
 }
 

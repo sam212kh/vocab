@@ -1,0 +1,176 @@
+{
+  "id": "url-shortener",
+  "paragraphs": [
+    { "english": "A URL shortener takes a long web address and returns a short code that, when visited, redirects the browser to the original address, so the service's two core jobs are creating new short links and resolving existing ones as fast as possible for potentially millions of clicks a day.", "persian": "یک کوتاه‌کنندهٔ URL یک آدرس وب طولانی را می‌گیرد و یک کد کوتاه برمی‌گرداند که وقتی بازدید شود، مرورگر را به آدرس اصلی ریدایرکت می‌کند، پس دو وظیفهٔ اصلی این سرویس عبارت‌اند از ساختن لینک‌های کوتاه جدید و بازیابی سریعِ لینک‌های موجود، آن هم برای شاید میلیون‌ها کلیک در روز." },
+    { "english": "On the functional side, a user submits a long URL and receives a short code, usually six or seven characters; some services also let the user request a custom alias instead of an auto-generated one, as long as that alias isn't already taken.", "persian": "از نظر نیازمندی‌های عملکردی، کاربر یک URL طولانی ارسال می‌کند و یک کد کوتاه، معمولاً شش یا هفت نویسه، دریافت می‌کند؛ برخی سرویس‌ها همچنین اجازه می‌دهند کاربر به‌جای کد خودکار، یک نام مستعار سفارشی (custom alias) درخواست کند، به شرط اینکه آن نام قبلاً گرفته نشده باشد." },
+    { "english": "The service must also redirect any visitor who opens the short link to the original URL, optionally let the creator set an expiration date after which the link stops working, and count each click so the creator can see basic usage analytics.", "persian": "سرویس همچنین باید هر بازدیدکننده‌ای که لینک کوتاه را باز می‌کند به URL اصلی ریدایرکت کند، به‌صورت اختیاری به سازنده اجازه دهد تاریخ انقضایی تعیین کند که پس از آن لینک از کار بیفتد، و هر کلیک را بشمارد تا سازنده بتواند آمار پایهٔ استفاده را ببیند." },
+    { "english": "On the non-functional side, the redirect path must be highly available and extremely low-latency, because short links are shared on social media, in print, and in text messages, where a broken or slow redirect looks like the whole product is down.", "persian": "از نظر نیازمندی‌های غیرعملکردی، مسیر ریدایرکت باید بسیار در دسترس و با تأخیر بسیار پایین باشد، چون لینک‌های کوتاه در شبکه‌های اجتماعی، چاپ و پیامک به اشتراک گذاشته می‌شوند، جایی که یک ریدایرکت خراب یا کند مثل از کار افتادن کل محصول به نظر می‌رسد." },
+    { "english": "Traffic is heavily skewed toward reads: a single short link, once shared widely, might be clicked thousands of times for every one time it was created, so the system should be designed around a read path that can be cached aggressively, with writes treated as the much rarer operation.", "persian": "ترافیک به‌شدت به سمت خواندن متمایل است: یک لینک کوتاه، وقتی به‌طور گسترده به اشتراک گذاشته شود، ممکن است هزاران بار کلیک شود در برابر هر یک بار ساخته‌شدنش، پس سیستم باید حول یک مسیر خواندن طراحی شود که بتوان آن را به‌شدت کش کرد، در حالی که نوشتن به‌عنوان عملیاتی بسیار نادرتر در نظر گرفته می‌شود." },
+    { "english": "A rough capacity sketch: a popular shortener might accept on the order of a few hundred new links per second at peak while serving tens of thousands of redirects per second, and if the service runs for years without deleting old links, the mapping table can grow into the billions of rows, which shapes both the storage format and the encoding scheme.", "persian": "یک برآورد تقریبی از ظرفیت: یک کوتاه‌کنندهٔ پرطرفدار ممکن است در اوج چیزی در حدود چند صد لینک جدید در ثانیه بپذیرد، در حالی که ده‌ها هزار ریدایرکت در ثانیه ارائه می‌دهد، و اگر سرویس سال‌ها بدون حذف لینک‌های قدیمی اجرا شود، جدول نگاشت می‌تواند به میلیاردها ردیف برسد، که این هم فرمت ذخیره‌سازی و هم طرح کدگذاری را شکل می‌دهد." },
+    { "english": "A workable architecture splits the system into a write path and a read path behind a load balancer: a shortening service that allocates codes and writes the mapping, a redirect service that reads the mapping and issues the HTTP redirect, a cache sitting in front of the database to absorb the bulk of reads, and optionally a CDN or edge layer that serves the most popular redirects without ever reaching the origin.", "persian": "یک معماری کارآمد سیستم را پشت یک متعادل‌کنندهٔ بار به یک مسیر نوشتن و یک مسیر خواندن تقسیم می‌کند: سرویس کوتاه‌سازی که کدها را تخصیص می‌دهد و نگاشت را می‌نویسد، سرویس ریدایرکت که نگاشت را می‌خواند و ریدایرکت HTTP را صادر می‌کند، یک کش جلوی پایگاه‌داده که بیشتر خواندن‌ها را جذب می‌کند، و به‌صورت اختیاری یک CDN یا لایهٔ لبه (edge) که پرطرفدارترین ریدایرکت‌ها را بدون رسیدن به سرور اصلی ارائه می‌دهد." },
+    { "english": "The core design decision is how to generate the short code: encoding an auto-incrementing numeric id in base62 is simple and guarantees uniqueness without a lookup, but it leaks the creation order and total link count and creates contention on a single counter; generating a short random code and checking the database for a collision avoids leaking information but costs an extra read on every write and needs a retry loop for the rare collision.", "persian": "تصمیم اصلی طراحی این است که کد کوتاه چگونه تولید شود: کدگذاری یک شناسهٔ عددیِ خودافزاینده با بیس۶۲ ساده است و یکتایی را بدون جستجو تضمین می‌کند، اما ترتیب ساخت و تعداد کل لینک‌ها را لو می‌دهد و روی یک شمارندهٔ واحد ازدحام ایجاد می‌کند؛ تولید یک کد تصادفی کوتاه و بررسی برخورد (collision) در پایگاه‌داده این افشای اطلاعات را ندارد، اما به ازای هر نوشتن یک خواندن اضافه هزینه دارد و برای برخورد نادر نیاز به یک حلقهٔ تلاش مجدد دارد." },
+    { "english": "The data model keeps a single table keyed by the short code, storing the original long URL, the creation timestamp, an optional expiration timestamp, the owner, and a click counter; the click counter is written on every redirect, so it is often kept in a fast counter store or incremented asynchronously rather than on the same row the redirect read just touched.", "persian": "مدل داده یک جدول واحد را نگه می‌دارد که با کد کوتاه کلیددهی شده است و شامل URL طولانیِ اصلی، زمان ساخت، زمان انقضای اختیاری، مالک، و یک شمارندهٔ کلیک است؛ شمارندهٔ کلیک در هر ریدایرکت نوشته می‌شود، پس معمولاً در یک فروشگاه شمارندهٔ سریع نگه داشته می‌شود یا به‌صورت ناهم‌زمان افزایش می‌یابد، نه روی همان ردیفی که ریدایرکت تازه خوانده است." },
+    { "english": "A key API decision is that creating a link with the same long URL and the same requested custom alias should be idempotent, returning the existing code instead of creating a duplicate, and the creation endpoint should be rate-limited per account or per IP so the counter or random-code generator can't be exhausted or abused by a scripted flood of requests.", "persian": "یک تصمیم کلیدی در API این است که ساخت لینکی با همان URL طولانی و همان نام مستعار سفارشی درخواستی باید ایدمپوتنت باشد و کد موجود را برگرداند، نه اینکه یک نسخهٔ تکراری بسازد، و نقطهٔ پایانی ساخت باید به ازای هر حساب یا هر IP نرخ‌محدود (rate-limited) شود تا شمارنده یا تولیدکنندهٔ کد تصادفی با سیل درخواست‌های اسکریپت‌شده تمام یا سوءاستفاده نشود." },
+    { "english": "In the data flow for a redirect, the service first checks the cache for the short code; on a cache hit it issues the HTTP redirect immediately; on a miss it reads the mapping from the database, populates the cache for next time, and then redirects, while the click increment is fired off asynchronously so it never adds latency to the redirect itself.", "persian": "در جریان داده برای یک ریدایرکت، سرویس ابتدا کش را برای کد کوتاه بررسی می‌کند؛ در صورت اصابت کش (cache hit) بلافاصله ریدایرکت HTTP را صادر می‌کند؛ در صورت عدم‌اصابت، نگاشت را از پایگاه‌داده می‌خواند، کش را برای دفعهٔ بعد پر می‌کند و سپس ریدایرکت می‌کند، در حالی که افزایش شمارندهٔ کلیک به‌صورت ناهم‌زمان ارسال می‌شود تا هرگز به تأخیر خود ریدایرکت اضافه نکند." },
+    { "english": "Scalability follows the read/write split: the redirect path scales horizontally behind the cache and CDN because it is overwhelmingly read-heavy, the database is sharded by short code so no single partition holds every row, and code generation is scaled by handing each application server a pre-allocated range of ids or random codes to claim, so servers never contend with each other on a single shared counter.", "persian": "مقیاس‌پذیری از تقسیم خواندن/نوشتن پیروی می‌کند: مسیر ریدایرکت پشت کش و CDN به‌صورت افقی مقیاس می‌یابد چون به‌شدت سنگین در خواندن است، پایگاه‌داده بر اساس کد کوتاه شارد می‌شود تا هیچ پارتیشن واحدی همهٔ ردیف‌ها را نگه ندارد، و تولید کد با دادن یک بازهٔ ازپیش‌تخصیص‌یافته از شناسه‌ها یا کدهای تصادفی به هر سرور برنامه مقیاس می‌یابد، پس سرورها هرگز روی یک شمارندهٔ مشترک واحد با هم رقابت نمی‌کنند." },
+    { "english": "Reliability comes from replicating the mapping database across zones so a single data-center failure doesn't take redirects down, and from treating the cache as disposable: if the cache cluster is lost, the redirect service falls back to reading the database directly, trading some latency for correctness instead of returning broken links.", "persian": "پایداری از کپی‌کردن پایگاه‌دادهٔ نگاشت در چند منطقه می‌آید تا خرابی یک مرکز داده به‌تنهایی ریدایرکت‌ها را از کار نیندازد، و از رفتار با کش به‌عنوان چیزی یک‌بارمصرف: اگر خوشهٔ کش از دست برود، سرویس ریدایرکت به خواندن مستقیم از پایگاه‌داده برمی‌گردد و کمی تأخیر را در ازای درستی معامله می‌کند، به‌جای برگرداندن لینک‌های خراب." },
+    { "english": "A specific security consideration is preventing the service from becoming an open redirect used for phishing: the shortening endpoint should validate and, where practical, scan the destination URL against a blacklist of known-malicious domains, and disable or warn on any short link that is later reported as abusive.", "persian": "یک ملاحظهٔ امنیتی مشخص جلوگیری از تبدیل‌شدن سرویس به یک ریدایرکت باز (open redirect) است که برای فیشینگ استفاده شود: نقطهٔ پایانی کوتاه‌سازی باید URL مقصد را اعتبارسنجی کند و در صورت امکان آن را در برابر فهرست سیاه دامنه‌های شناخته‌شدهٔ مخرب بررسی کند، و هر لینک کوتاهی را که بعداً سوءاستفاده‌آمیز گزارش شود غیرفعال کند یا هشدار دهد." },
+    { "english": "A real bottleneck shows up when a single short link goes viral: a huge share of total traffic suddenly points at one cache key, and if that key expires or the cache node holding it is briefly unavailable, every one of those requests falls through to the database at once — one practical trade-off is to never let hot keys expire under heavy read load and to replicate the hottest keys across multiple cache nodes rather than storing each key in exactly one place.", "persian": "یک گلوگاه واقعی وقتی ظاهر می‌شود که یک لینک کوتاه به‌شدت پرطرفدار شود: سهم بزرگی از کل ترافیک ناگهان به یک کلید کش واحد اشاره می‌کند، و اگر آن کلید منقضی شود یا گرهٔ کشی که آن را نگه داشته موقتاً در دسترس نباشد، همهٔ آن درخواست‌ها یکباره به پایگاه‌داده سرریز می‌شوند — یک مصالحهٔ عملی این است که هرگز اجازه ندهیم کلیدهای داغ (hot keys) تحت بار خواندن سنگین منقضی شوند و پرطرفدارترین کلیدها را در چند گرهٔ کش کپی کنیم، نه اینکه هر کلید را فقط در یک جا ذخیره کنیم." },
+    { "english": "Consider a realistic failure: the database shard holding a very popular link becomes slow under load. Rather than letting every redirect for that link time out, the redirect service holds a short in-memory fallback copy of recently-resolved codes on each server, so already-known links keep redirecting correctly for a brief window even while the shard recovers, and only genuinely new lookups are affected.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: شارد پایگاه‌داده‌ای که یک لینک بسیار پرطرفدار را نگه داشته، تحت بار کند می‌شود. سرویس ریدایرکت به‌جای اینکه اجازه دهد هر ریدایرکتِ آن لینک با تایم‌اوت مواجه شود، یک نسخهٔ جایگزین کوتاه و در حافظه از کدهای تازه‌حل‌شده را روی هر سرور نگه می‌دارد، پس لینک‌های از‌قبل‌شناخته‌شده برای یک بازهٔ کوتاه، حتی در حین بازیابی شارد، درست ریدایرکت می‌شوند، و فقط جستجوهای واقعاً جدید تحت تأثیر قرار می‌گیرند." },
+    { "english": "Two questions worth asking in an interview setting: how would you prevent two concurrent creation requests for the same custom alias from both succeeding, and how would you redesign the encoding scheme if the business later needed every short code to be unguessable rather than merely short?", "persian": "دو سؤال که ارزش پرسیدن در یک مصاحبه را دارند: چگونه جلوی این را می‌گیرید که دو درخواست هم‌زمان ساختِ لینک برای یک نام مستعار یکسان هر دو موفق شوند، و اگر کسب‌وکار بعداً نیاز پیدا کند هر کد کوتاه به‌جای صرفاً کوتاه بودن، غیرقابل‌حدس هم باشد، طرح کدگذاری را چگونه بازطراحی می‌کنید؟" }
+  ],
+  "vocabulary": [
+    { "word": "base62 encoding", "meaning": "representing a number using 62 characters (0-9, a-z, A-Z) to produce compact, URL-safe short codes", "persian": "کدگذاری بیس۶۲" },
+    { "word": "collision (code generation)", "meaning": "when a newly generated random code matches one already in use, requiring a retry with a different code", "persian": "برخورد در تولید کد" },
+    { "word": "idempotent", "meaning": "an operation that produces the same result no matter how many times it is repeated with the same input", "persian": "ایدمپوتنت" },
+    { "word": "cache hit/miss", "meaning": "a cache hit means the requested data was found in the cache; a miss means it wasn't and must be fetched from the source", "persian": "اصابت/عدم‌اصابت کش" },
+    { "word": "open redirect", "meaning": "a vulnerability where a service can be tricked into redirecting users to an attacker-controlled destination", "persian": "ریدایرکت باز" },
+    { "word": "hot key", "meaning": "a single cache or database key that receives a disproportionate share of traffic", "persian": "کلید داغ" },
+    { "word": "range allocation", "meaning": "handing each server a pre-reserved block of ids or codes to assign locally, avoiding contention on one shared counter", "persian": "تخصیص بازه" },
+    { "word": "fallback copy", "meaning": "a secondary, often local, copy of recent data used to keep serving requests when the primary store is unavailable", "persian": "نسخهٔ جایگزین" }
+  ],
+  "exercises": [
+    {
+      "id": "url-1",
+      "objectiveId": "url-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "According to the passage, what are the service's two core jobs?",
+      "options": [
+        "Creating new short links and resolving existing ones as fast as possible",
+        "Tracking analytics and billing customers",
+        "Encrypting URLs and decrypting them on click",
+        "Indexing web pages and ranking search results"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"the service's two core jobs are creating new short links and resolving existing ones as fast as possible for potentially millions of clicks a day.\"",
+      "explanationPersian": "«دو وظیفهٔ اصلی این سرویس عبارت‌اند از ساختن لینک‌های کوتاه جدید و بازیابی سریعِ لینک‌های موجود، آن هم برای شاید میلیون‌ها کلیک در روز.»"
+    },
+    {
+      "id": "url-2",
+      "objectiveId": "url-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Besides receiving an auto-generated code, what can a user optionally request when creating a link?",
+      "acceptedAnswers": ["a custom alias", "custom alias", "a custom alias instead of an auto-generated one"],
+      "explanation": "\"some services also let the user request a custom alias instead of an auto-generated one.\"",
+      "explanationPersian": "«برخی سرویس‌ها همچنین اجازه می‌دهند کاربر به‌جای کد خودکار، یک نام مستعار سفارشی (custom alias) درخواست کند.»"
+    },
+    {
+      "id": "url-3",
+      "objectiveId": "url-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the described architecture, what absorbs the bulk of read traffic before it reaches the database?",
+      "options": [
+        "The load balancer",
+        "The shortening service",
+        "A cache sitting in front of the database",
+        "The click counter"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"a cache sitting in front of the database to absorb the bulk of reads.\"",
+      "explanationPersian": "«یک کش جلوی پایگاه‌داده که بیشتر خواندن‌ها را جذب می‌کند.»"
+    },
+    {
+      "id": "url-4",
+      "objectiveId": "url-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "What is a disadvantage of encoding an auto-incrementing id in base62, according to the passage?",
+      "options": [
+        "It requires an extra database read on every write",
+        "It leaks the creation order and total link count and creates contention on a single counter",
+        "It cannot produce URL-safe characters",
+        "It needs a retry loop for collisions"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"it leaks the creation order and total link count and creates contention on a single counter.\"",
+      "explanationPersian": "«ترتیب ساخت و تعداد کل لینک‌ها را لو می‌دهد و روی یک شمارندهٔ واحد ازدحام ایجاد می‌کند.»"
+    },
+    {
+      "id": "url-5",
+      "objectiveId": "url-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What should happen if a user requests a link with the same long URL and the same custom alias as one that already exists?",
+      "acceptedAnswers": [
+        "it should return the existing code instead of creating a duplicate",
+        "return the existing code",
+        "returns the existing code instead of a duplicate"
+      ],
+      "explanation": "\"creating a link with the same long URL and the same requested custom alias should be idempotent, returning the existing code instead of creating a duplicate.\"",
+      "explanationPersian": "«ساخت لینکی با همان URL طولانی و همان نام مستعار سفارشی درخواستی باید ایدمپوتنت باشد و کد موجود را برگرداند، نه اینکه یک نسخهٔ تکراری بسازد.»"
+    },
+    {
+      "id": "url-6",
+      "objectiveId": "url-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does checking the database for a collision accomplish when generating a random short code?",
+      "options": [
+        "It avoids leaking information about creation order, unlike a counter-based code",
+        "It makes the code shorter",
+        "It removes the need for rate limiting",
+        "It guarantees the code is unguessable"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"generating a short random code and checking the database for a collision avoids leaking information.\"",
+      "explanationPersian": "«تولید یک کد تصادفی کوتاه و بررسی برخورد (collision) در پایگاه‌داده این افشای اطلاعات را ندارد.»"
+    },
+    {
+      "id": "url-7",
+      "objectiveId": "url-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "In the failure scenario described, what does the redirect service do while a database shard recovers?",
+      "options": [
+        "It deletes the affected links",
+        "It holds a short in-memory fallback copy of recently-resolved codes on each server",
+        "It redirects all traffic to a different domain",
+        "It stops counting clicks until recovery"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the redirect service holds a short in-memory fallback copy of recently-resolved codes on each server.\"",
+      "explanationPersian": "«سرویس ریدایرکت یک نسخهٔ جایگزین کوتاه و در حافظه از کدهای تازه‌حل‌شده را روی هر سرور نگه می‌دارد.»"
+    },
+    {
+      "id": "url-8",
+      "objectiveId": "url-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "For hot keys under heavy read load, what trade-off does the passage describe accepting?",
+      "acceptedAnswers": [
+        "never let hot keys expire and replicate them across multiple cache nodes",
+        "replicate hot keys across multiple cache nodes",
+        "not letting hot keys expire under heavy load"
+      ],
+      "explanation": "\"one practical trade-off is to never let hot keys expire under heavy read load and to replicate the hottest keys across multiple cache nodes.\"",
+      "explanationPersian": "«یک مصالحهٔ عملی این است که هرگز اجازه ندهیم کلیدهای داغ (hot keys) تحت بار خواندن سنگین منقضی شوند و پرطرفدارترین کلیدها را در چند گرهٔ کش کپی کنیم.»"
+    }
+  ]
+}

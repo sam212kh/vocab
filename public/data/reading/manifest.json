@@ -525,6 +525,455 @@
         }
       ],
       "file": "./multi-tenant-saas.json"
+    },
+    {
+      "id": "event-driven-architecture",
+      "title": "System Design: Event-driven Architecture",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "eda-requirements",
+          "text": "Identify functional and non-functional requirements of an event-driven architecture",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک معماری رویدادمحور را شناسایی کن"
+        },
+        {
+          "id": "eda-architecture",
+          "text": "Understand the outbox pattern and event-driven service decomposition",
+          "textPersian": "الگوی outbox و تجزیهٔ سرویس در معماری رویدادمحور را بفهم"
+        },
+        {
+          "id": "eda-ordering",
+          "text": "Reason about event ordering guarantees across related event types",
+          "textPersian": "دربارهٔ تضمین‌های ترتیب رویداد میان انواع رویداد مرتبط استدلال کن"
+        },
+        {
+          "id": "eda-reliability",
+          "text": "Understand idempotent reprocessing and failure recovery in event pipelines",
+          "textPersian": "پردازش مجدد ایدمپوتنت و بازیابی از خرابی در خط لولهٔ رویداد را بفهم"
+        }
+      ],
+      "file": "./event-driven-architecture.json"
+    },
+    {
+      "id": "large-scale-caching",
+      "title": "System Design: Large-scale Caching",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "lc-requirements",
+          "text": "Identify functional and non-functional requirements of a large-scale caching layer",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک لایهٔ کش در مقیاس بزرگ را شناسایی کن"
+        },
+        {
+          "id": "lc-architecture",
+          "text": "Understand consistent hashing and cache cluster architecture",
+          "textPersian": "هش سازگار (consistent hashing) و معماری خوشهٔ کش را بفهم"
+        },
+        {
+          "id": "lc-invalidation",
+          "text": "Reason about TTL-based expiry versus explicit cache invalidation",
+          "textPersian": "دربارهٔ انقضای مبتنی بر TTL در مقابل ابطال صریح کش استدلال کن"
+        },
+        {
+          "id": "lc-stampede",
+          "text": "Understand cache stampede risk and mitigation strategies",
+          "textPersian": "ریسک cache stampede و راهبردهای کاهش آن را بفهم"
+        }
+      ],
+      "file": "./large-scale-caching.json"
+    },
+    {
+      "id": "video-streaming",
+      "title": "System Design: Video Streaming",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "vs-requirements",
+          "text": "Identify the metrics that matter most to viewers' actual streaming experience",
+          "textPersian": "معیارهایی که بیشترین اهمیت را برای تجربهٔ واقعی تماشاگران دارند را شناسایی کن"
+        },
+        {
+          "id": "vs-architecture",
+          "text": "Understand adaptive bitrate decisions during playback",
+          "textPersian": "تصمیم‌های bitrate تطبیقی در طول پخش را بفهم"
+        },
+        {
+          "id": "vs-scale",
+          "text": "Reason about why video segments are especially easy to cache aggressively",
+          "textPersian": "دربارهٔ اینکه چرا بخش‌های ویدیو به‌ویژه برای کش تهاجمی مناسب‌اند استدلال کن"
+        },
+        {
+          "id": "vs-tradeoff",
+          "text": "Understand the core transcoding trade-off",
+          "textPersian": "مصالحهٔ اصلی transcoding را بفهم"
+        },
+        {
+          "id": "vs-reliability",
+          "text": "Understand why a live-event origin failure doesn't cause a platform-wide outage",
+          "textPersian": "بفهم چرا خرابی origin یک رویداد زنده باعث قطعی سراسری پلتفرم نمی‌شود"
+        }
+      ],
+      "file": "./video-streaming.json"
+    },
+    {
+      "id": "distributed-messaging",
+      "title": "System Design: Distributed Messaging",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "dm-requirements",
+          "text": "Identify the fundamental benefits of using a message queue over direct calls",
+          "textPersian": "مزایای بنیادین استفاده از صف پیام به‌جای فراخوانی مستقیم را شناسایی کن"
+        },
+        {
+          "id": "dm-architecture",
+          "text": "Understand consumer groups and partition-level read ownership",
+          "textPersian": "گروه‌های مصرف‌کننده و مالکیت خواندن در سطح پارتیشن را بفهم"
+        },
+        {
+          "id": "dm-reliability",
+          "text": "Reason about acknowledgment levels and their reliability trade-offs",
+          "textPersian": "دربارهٔ سطوح تأیید (acknowledgment) و مصالحه‌های پایداری آن‌ها استدلال کن"
+        },
+        {
+          "id": "dm-tradeoff",
+          "text": "Understand what delivery semantics the system provides almost for free",
+          "textPersian": "معناشناسی تحویلی که سیستم تقریباً رایگان فراهم می‌کند را بفهم"
+        }
+      ],
+      "file": "./distributed-messaging.json"
+    },
+    {
+      "id": "distributed-task-scheduling",
+      "title": "System Design: Distributed Task Scheduling",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "dts-requirements",
+          "text": "Identify functional and non-functional requirements of a distributed task scheduler",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک زمان‌بند وظیفهٔ توزیع‌شده را شناسایی کن"
+        },
+        {
+          "id": "dts-architecture",
+          "text": "Understand lease-based dispatch versus permanent locks",
+          "textPersian": "ارسال مبتنی بر lease در مقابل قفل دائمی را بفهم"
+        },
+        {
+          "id": "dts-clockskew",
+          "text": "Reason about clock skew as the real bottleneck in distributed scheduling",
+          "textPersian": "دربارهٔ انحراف ساعت (clock skew) به‌عنوان گلوگاه واقعی زمان‌بندی توزیع‌شده استدلال کن"
+        },
+        {
+          "id": "dts-reliability",
+          "text": "Understand failure handling when a dispatcher crashes mid-job",
+          "textPersian": "مدیریت خرابی وقتی dispatcher در میانهٔ یک job از کار می‌افتد را بفهم"
+        }
+      ],
+      "file": "./distributed-task-scheduling.json"
+    },
+    {
+      "id": "high-availability-services",
+      "title": "System Design: High-Availability Services",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "ha-requirements",
+          "text": "Identify functional and non-functional requirements of a high-availability service",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس با دسترس‌پذیری بالا را شناسایی کن"
+        },
+        {
+          "id": "ha-architecture",
+          "text": "Understand failover controller quorum decisions",
+          "textPersian": "تصمیم‌های quorum کنترل‌کنندهٔ failover را بفهم"
+        },
+        {
+          "id": "ha-splitbrain",
+          "text": "Reason about split-brain risk and quorum-based mitigation",
+          "textPersian": "دربارهٔ ریسک split-brain و کاهش آن با quorum استدلال کن"
+        },
+        {
+          "id": "ha-reliability",
+          "text": "Understand chaos testing and security trade-offs in failover design",
+          "textPersian": "آزمایش chaos و مصالحه‌های امنیتی در طراحی failover را بفهم"
+        }
+      ],
+      "file": "./high-availability-services.json"
+    },
+    {
+      "id": "global-api-infrastructure",
+      "title": "System Design: Global API Infrastructure",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 5,
+      "estimatedReadingTime": 9,
+      "learningObjectives": [
+        {
+          "id": "gai-requirements",
+          "text": "Identify functional and non-functional requirements of global API infrastructure",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی زیرساخت API جهانی را شناسایی کن"
+        },
+        {
+          "id": "gai-architecture",
+          "text": "Understand edge/regional architecture and the API gateway's responsibilities",
+          "textPersian": "معماری edge/منطقه‌ای و مسئولیت‌های API gateway را بفهم"
+        },
+        {
+          "id": "gai-ratelimit",
+          "text": "Reason about enforcing global rate limits consistently without a synchronous global counter",
+          "textPersian": "دربارهٔ اعمال محدودیت‌های نرخ جهانی بدون شمارندهٔ جهانی همزمان استدلال کن"
+        },
+        {
+          "id": "gai-reliability",
+          "text": "Understand regional failure isolation and key-rotation security trade-offs",
+          "textPersian": "ایزوله‌سازی خرابی منطقه‌ای و مصالحه‌های امنیتی چرخش کلید را بفهم"
+        }
+      ],
+      "file": "./global-api-infrastructure.json"
+    },
+    {
+      "id": "url-shortener",
+      "title": "System Design: URL Shortener",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 4,
+      "estimatedReadingTime": 7,
+      "learningObjectives": [
+        {
+          "id": "url-requirements",
+          "text": "Identify functional and non-functional requirements of a URL shortening service",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس کوتاه‌کنندهٔ URL را شناسایی کن"
+        },
+        {
+          "id": "url-architecture",
+          "text": "Understand the write/read service split and short-code generation scheme",
+          "textPersian": "تقسیم سرویس نوشتن/خواندن و طرح تولید کد کوتاه را بفهم"
+        },
+        {
+          "id": "url-consistency",
+          "text": "Reason about collision avoidance and idempotent link creation",
+          "textPersian": "دربارهٔ جلوگیری از برخورد و ساخت ایدمپوتنتِ لینک استدلال کن"
+        },
+        {
+          "id": "url-reliability",
+          "text": "Understand caching, hot-key handling, and fallback behavior during failures",
+          "textPersian": "کش‌کردن، مدیریت کلید داغ و رفتار جایگزین در هنگام خرابی را بفهم"
+        }
+      ],
+      "file": "./url-shortener.json"
+    },
+    {
+      "id": "rate-limiter",
+      "title": "System Design: Rate Limiter",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 4,
+      "estimatedReadingTime": 7,
+      "learningObjectives": [
+        {
+          "id": "ratelimit-requirements",
+          "text": "Identify functional and non-functional requirements of a rate limiting service",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس محدودکنندهٔ نرخ را شناسایی کن"
+        },
+        {
+          "id": "ratelimit-architecture",
+          "text": "Understand rate-limiting algorithms and where the limiter sits in the request path",
+          "textPersian": "الگوریتم‌های محدودیت نرخ و جایگاه محدودکننده در مسیر درخواست را بفهم"
+        },
+        {
+          "id": "ratelimit-consistency",
+          "text": "Reason about distributed counting accuracy across multiple servers",
+          "textPersian": "دربارهٔ دقت شمارش توزیع‌شده در میان چند سرور استدلال کن"
+        },
+        {
+          "id": "ratelimit-reliability",
+          "text": "Understand fail-open versus fail-closed behavior during limiter outages",
+          "textPersian": "رفتار باز شکست‌خوردن در برابر بسته شکست‌خوردن در هنگام خرابی محدودکننده را بفهم"
+        }
+      ],
+      "file": "./rate-limiter.json"
+    },
+    {
+      "id": "notification-service",
+      "title": "System Design: Notification Service",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 4,
+      "estimatedReadingTime": 7,
+      "learningObjectives": [
+        {
+          "id": "notif-requirements",
+          "text": "Identify functional and non-functional requirements of a multi-channel notification service",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس اعلان چندکاناله را شناسایی کن"
+        },
+        {
+          "id": "notif-architecture",
+          "text": "Understand the queue and per-channel worker architecture",
+          "textPersian": "معماری صف و کارگرهای به‌ازای هر کانال را بفهم"
+        },
+        {
+          "id": "notif-consistency",
+          "text": "Reason about deduplication and idempotent delivery",
+          "textPersian": "دربارهٔ حذف تکرار و تحویل ایدمپوتنت استدلال کن"
+        },
+        {
+          "id": "notif-reliability",
+          "text": "Understand retries, dead-letter handling, and circuit breakers per provider",
+          "textPersian": "تلاش مجدد، مدیریت صف پیام‌مرده و مدارشکن به‌ازای هر ارائه‌دهنده را بفهم"
+        }
+      ],
+      "file": "./notification-service.json"
+    },
+    {
+      "id": "file-upload-service",
+      "title": "System Design: File Upload Service",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 4,
+      "estimatedReadingTime": 7,
+      "learningObjectives": [
+        {
+          "id": "upload-requirements",
+          "text": "Identify functional and non-functional requirements of a file upload service",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس بارگذاری فایل را شناسایی کن"
+        },
+        {
+          "id": "upload-architecture",
+          "text": "Understand the direct-to-storage upload architecture",
+          "textPersian": "معماری بارگذاری مستقیم‌به‌ذخیره‌سازی را بفهم"
+        },
+        {
+          "id": "upload-consistency",
+          "text": "Reason about chunk integrity and idempotent upload initiation",
+          "textPersian": "دربارهٔ یکپارچگی تکه و آغاز ایدمپوتنتِ بارگذاری استدلال کن"
+        },
+        {
+          "id": "upload-reliability",
+          "text": "Understand resumable uploads and cleanup of orphaned files",
+          "textPersian": "بارگذاری‌های قابل‌ازسرگیری و پاک‌سازی فایل‌های بی‌صاحب را بفهم"
+        }
+      ],
+      "file": "./file-upload-service.json"
+    },
+    {
+      "id": "background-job-processing",
+      "title": "System Design: Background Job Processing",
+      "kind": "technical",
+      "cefrLevel": "B2",
+      "skillTags": [
+        "reading"
+      ],
+      "domainTags": [
+        "technical"
+      ],
+      "difficulty": 4,
+      "estimatedReadingTime": 7,
+      "learningObjectives": [
+        {
+          "id": "job-requirements",
+          "text": "Identify functional and non-functional requirements of a background job processing system",
+          "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سیستم پردازش کار پس‌زمینه را شناسایی کن"
+        },
+        {
+          "id": "job-architecture",
+          "text": "Understand the scheduler, queue, and worker-pool architecture",
+          "textPersian": "معماری زمان‌بند، صف و استخر کارگر را بفهم"
+        },
+        {
+          "id": "job-consistency",
+          "text": "Reason about at-least-once delivery and idempotent job handlers",
+          "textPersian": "دربارهٔ تحویل حداقل‌یک‌بار و هندلرهای ایدمپوتنتِ کار استدلال کن"
+        },
+        {
+          "id": "job-reliability",
+          "text": "Understand retries, dead-letter queues, and bulkheading between job types",
+          "textPersian": "تلاش مجدد، صف‌های پیام‌مرده و دیوارکشی میان انواع کار را بفهم"
+        }
+      ],
+      "file": "./background-job-processing.json"
     }
   ]
 }

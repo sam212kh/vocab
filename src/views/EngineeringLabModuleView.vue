@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import ExercisePlayer from '../components/exercise/ExercisePlayer.vue'
 import HelpPanel from '../components/help/HelpPanel.vue'
 import { assistanceFor } from '../services/guidedHelp'
+import { clearActiveGlossary, setActiveGlossary } from '../services/activeGlossary'
 import LabExpressionCard from '../components/lab/LabExpressionCard.vue'
 import LabAnswerFeedback from '../components/lab/LabAnswerFeedback.vue'
 import AppIcon from '../components/ui/AppIcon.vue'
@@ -70,6 +71,11 @@ async function load() {
         checkResult.value = null
         checkCorrect.value = 0
         checkAnswered.value = 0
+        setActiveGlossary(
+            lesson.value.teach
+                .filter(expression => expression.meanings?.length)
+                .map(expression => ({ word: expression.english, meaning: (expression.meanings as string[]).join('؛ ') })),
+        )
 
         const resume = lab.state.last?.moduleId === moduleId.value ? lab.state.last.step : 'teach'
 
@@ -83,6 +89,7 @@ async function load() {
 
 onMounted(load)
 watch(moduleId, load)
+onUnmounted(clearActiveGlossary)
 
 function openStep(next: LabStep) {
     step.value = next

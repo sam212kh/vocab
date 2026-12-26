@@ -24,7 +24,8 @@
     "report:cloze": "node scripts/cloze-coverage.mjs",
     "build:objectives": "node scripts/build-objective-index.mjs",
     "build:vocabulary-index": "node scripts/build-vocabulary-index.mjs",
-    "check:content": "node scripts/validate-content.mjs && node scripts/build-objective-index.mjs --check && node scripts/build-vocabulary-index.mjs --check",
+    "build:persian-dictionary": "node scripts/build-persian-dictionary.mjs",
+    "check:content": "node scripts/validate-content.mjs && node scripts/build-objective-index.mjs --check && node scripts/build-vocabulary-index.mjs --check && node scripts/build-persian-dictionary.mjs --check",
     "verify:gateway": "node --env-file-if-exists=.env.ai.local ai-service/verify-gateway.mjs"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-vue": "^6.0.1",
+    "english-persian-dictionary": "^1.1.0",
     "tailwindcss": "^4.1.14",
     "typescript": "^5.9.3",
     "vite": "^7.1.7",

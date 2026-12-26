@@ -1,0 +1,176 @@
+{
+  "id": "background-job-processing",
+  "paragraphs": [
+    { "english": "A background job system runs work asynchronously, outside the request/response cycle that answers a user directly — sending a confirmation email, generating a report, resizing an uploaded image — so the user-facing request can return quickly while the slower work happens afterward on its own schedule.", "persian": "یک سیستم کار پس‌زمینه، کارها را به‌صورت ناهم‌زمان و بیرون از چرخهٔ درخواست/پاسخی که مستقیماً به کاربر جواب می‌دهد اجرا می‌کند — فرستادن یک ایمیل تأییدیه، تولید یک گزارش، تغییر اندازهٔ یک تصویر بارگذاری‌شده — پس درخواست روبه‌کاربر می‌تواند سریع برگردد در حالی که کار کندتر بعداً و طبق برنامهٔ خودش انجام می‌شود." },
+    { "english": "On the functional side, the system must let a producer enqueue a job by naming its type and attaching a payload of data the job needs, support scheduling a job for either immediate or delayed future execution, and let jobs carry a priority so urgent work can jump ahead of routine background cleanup.", "persian": "از نظر نیازمندی‌های عملکردی، سیستم باید اجازه دهد یک تولیدکننده یک کار را با نام‌گذاری نوع آن و پیوست‌کردن یک بار دادهٔ موردنیاز کار به صف بفرستد، از زمان‌بندی یک کار برای اجرای فوری یا آیندهٔ به‌تعویق‌افتاده پشتیبانی کند، و اجازه دهد کارها یک اولویت داشته باشند تا کار فوری بتواند از پاک‌سازی معمول پس‌زمینه جلو بزند." },
+    { "english": "It must also support recurring jobs that run on a schedule like a cron expression — a nightly report, an hourly cleanup — and allow a queued-but-not-yet-started job to be cancelled, for example when the user action that triggered it was itself undone before the job got a chance to run.", "persian": "همچنین باید از کارهای تکرارشونده‌ای پشتیبانی کند که طبق یک برنامه مثل یک عبارت cron اجرا می‌شوند — یک گزارش شبانه، یک پاک‌سازی ساعتی — و اجازه دهد یک کار صف‌شده اما هنوز شروع‌نشده لغو شود، مثلاً وقتی خودِ اقدام کاربری که آن را برانگیخته پیش از اینکه کار فرصت اجرا پیدا کند، واگرد شده باشد." },
+    { "english": "On the non-functional side, the enqueue call itself must be fast and never block the request that triggered it — a user shouldn't wait on a slow report job just to get a confirmation that their click was received — and the system must handle a high volume of very different job types, from brief CPU-light tasks to minutes-long, CPU-heavy ones, without the mix causing interference.", "persian": "از نظر نیازمندی‌های غیرعملکردی، خودِ فراخوانی قرارگرفتن در صف باید سریع باشد و هرگز درخواستی را که آن را برانگیخته مسدود نکند — کاربر نباید منتظر یک کار گزارش‌دهی کند فقط برای اینکه تأیید بگیرد کلیکش دریافت شده — و سیستم باید حجم بالایی از انواع بسیار متفاوت کار را مدیریت کند، از کارهای کوتاه و سبک از نظر CPU تا کارهای چنددقیقه‌ای و سنگین از نظر CPU، بدون اینکه این ترکیب باعث تداخل شود." },
+    { "english": "The worker fleet must be able to scale per job type independently of the others, because a sudden backlog of one slow job type shouldn't starve workers away from an unrelated, fast job type that users are actively waiting on, such as generating a thumbnail right after an upload.", "persian": "ناوگان کارگرها باید بتواند مستقل از دیگران به ازای هر نوع کار مقیاس یابد، چون یک انباشت ناگهانی از یک نوع کارِ کند نباید کارگرها را از یک نوع کارِ سریع و نامرتبط که کاربران فعالانه منتظرش هستند، مثل تولید یک بندانگشتی بلافاصله پس از بارگذاری، گرسنه نگه دارد." },
+    { "english": "A rough capacity sketch: a mid-size product might enqueue a few thousand jobs a second across dozens of job types, with the vast majority completing in well under a second, but a long tail — video transcoding, large report generation — that can run for minutes and needs its own, separately-sized pool of workers so it never crowds out the quick jobs.", "persian": "یک برآورد تقریبی از ظرفیت: محصولی با مقیاس متوسط ممکن است چند هزار کار در ثانیه را در میان ده‌ها نوع کار به صف بفرستد، در حالی که اکثریت قریب‌به‌اتفاق آن‌ها خیلی کمتر از یک ثانیه کامل می‌شوند، اما یک دنبالهٔ بلند — تبدیل ویدیو، تولید گزارش بزرگ — وجود دارد که می‌تواند دقیقه‌ها طول بکشد و به استخر کارگر جداگانه و با اندازهٔ خودش نیاز دارد تا هرگز کارهای سریع را شلوغ نکند." },
+    { "english": "A workable architecture has producers enqueue jobs onto a durable job queue, a scheduler component that holds delayed and recurring jobs and pushes each onto the live queue only once it becomes due, and a pool of workers that continuously pull available jobs from the queue and execute the handler registered for that job's type.", "persian": "یک معماری کارآمد به تولیدکننده‌ها اجازه می‌دهد کارها را به یک صف کار پایدار بفرستند، یک مؤلفهٔ زمان‌بند که کارهای به‌تعویق‌افتاده و تکرارشونده را نگه می‌دارد و هر کدام را فقط وقتی موعدش فرا رسید به صف زنده می‌فرستد، و یک استخر کارگر که به‌طور پیوسته کارهای در‌دسترس را از صف می‌کشد و هندلر ثبت‌شده برای آن نوع کار را اجرا می‌کند." },
+    { "english": "The core reliability mechanism is a visibility timeout, or lease: when a worker picks up a job, that job becomes invisible to other workers for a bounded lease period; if the worker finishes and acknowledges the job within that window, it is marked done, but if the lease expires first — because the worker crashed or hung — the job becomes visible again and another worker picks it up, which is what makes the queue's delivery guarantee at-least-once rather than exactly-once.", "persian": "مکانیزم اصلی پایداری یک مهلت دید (visibility timeout)، یا اجاره، است: وقتی یک کارگر یک کار را برمی‌دارد، آن کار برای یک دورهٔ اجارهٔ محدود برای کارگرهای دیگر نامرئی می‌شود؛ اگر کارگر در آن بازه کار را تمام کند و تأیید کند، به‌عنوان انجام‌شده علامت می‌خورد، اما اگر اجاره ابتدا منقضی شود — چون کارگر کرش کرده یا گیر کرده — کار دوباره مرئی می‌شود و کارگر دیگری آن را برمی‌دارد، که همین چیزی است که تضمین تحویل صف را حداقل‌یک‌بار (at-least-once) می‌کند، نه دقیقاً‌یک‌بار." },
+    { "english": "The data model keeps a job record with an id, its type, the payload, a status field moving through queued, running, succeeded, failed, and dead, an attempt counter, a scheduled-for timestamp for delayed jobs, and a locked-until timestamp set to the current lease's expiry while a worker holds it.", "persian": "مدل داده یک رکورد کار را با یک شناسه، نوع آن، بار داده، یک فیلد وضعیت که در میان صف‌شده، در‌حال‌اجرا، موفق، ناموفق و مرده حرکت می‌کند، یک شمارندهٔ تلاش، یک زمان موعدِ برای کارهای به‌تعویق‌افتاده، و یک زمان قفل‌تا که در حین نگه‌داشتن کار توسط یک کارگر روی انقضای اجارهٔ فعلی تنظیم می‌شود، نگه می‌دارد." },
+    { "english": "A key design decision is that the enqueue endpoint should be idempotent against a client-supplied deduplication key so retrying the enqueue call itself doesn't create two jobs, and, because delivery is at-least-once, every job handler must itself be written to be idempotent: safely repeatable if the same job is executed twice because a lease expired after the real work finished but before it was acknowledged.", "persian": "یک تصمیم کلیدی طراحی این است که نقطهٔ پایانی قراردادن در صف باید در برابر یک کلید حذف تکرار ارائه‌شده از سوی کلاینت ایدمپوتنت باشد تا تلاش مجدد خودِ فراخوانی قرارگرفتن در صف دو کار نسازد، و چون تحویل حداقل‌یک‌بار است، هر هندلر کار باید خودش طوری نوشته شود که ایدمپوتنت باشد: اگر همان کار دوبار اجرا شود چون اجاره‌ای بعد از تمام‌شدن کار واقعی اما پیش از تأییدش منقضی شده، به‌طور ایمن تکرارپذیر باشد." },
+    { "english": "In the data flow, a producer enqueues a job; if it's delayed or recurring, the scheduler holds it and pushes it onto the live queue only once due; a free worker leases the job, setting its status to running and its locked-until timestamp; the worker executes the handler and, on success, acknowledges the job to mark it succeeded, or, on failure, lets it return to the queue after a backoff delay for another attempt.", "persian": "در جریان داده، یک تولیدکننده یک کار را به صف می‌فرستد؛ اگر به‌تعویق‌افتاده یا تکرارشونده باشد، زمان‌بند آن را نگه می‌دارد و فقط پس از موعدرسیدن به صف زنده می‌فرستد؛ یک کارگر آزاد کار را اجاره می‌کند، وضعیت آن را به در‌حال‌اجرا و زمان قفل‌تایش را تنظیم می‌کند؛ کارگر هندلر را اجرا می‌کند و در صورت موفقیت، کار را تأیید می‌کند تا موفق علامت بخورد، یا در صورت شکست، اجازه می‌دهد پس از یک تأخیر عقب‌نشینی برای تلاش دیگری به صف برگردد." },
+    { "english": "Scalability follows from partitioning the queue by job type and priority so each type's worker pool can be scaled up or down on its own, routing CPU-heavy job types like video transcoding to a worker pool built on a different, more powerful machine class than the pool handling brief, IO-bound jobs like sending a single email.", "persian": "مقیاس‌پذیری از پارتیشن‌بندی صف بر اساس نوع کار و اولویت می‌آید تا استخر کارگر هر نوع بتواند مستقل بزرگ یا کوچک شود، و مسیردادن انواع کار سنگین از نظر CPU مثل تبدیل ویدیو به یک استخر کارگر ساخته‌شده روی یک رده ماشین قوی‌تر و متفاوت از استخری که کارهای کوتاه و IO-محور مثل فرستادن یک ایمیل تکی را مدیریت می‌کند." },
+    { "english": "Reliability comes from retrying a failed job with exponential backoff and a little random jitter so many failing jobs don't all retry at the exact same instant, from bounding the number of attempts so a job that can never succeed doesn't retry forever, and from moving a job that exhausts its attempts into a dead-letter queue — sometimes called a poison message — for a human to inspect rather than silently dropping it.", "persian": "پایداری از تلاش مجدد یک کار ناموفق با عقب‌نشینی نمایی و کمی لرزش تصادفی می‌آید تا کارهای ناموفقِ زیاد همگی دقیقاً در یک لحظه تلاش مجدد نکنند، از محدودکردن تعداد تلاش‌ها تا کاری که هرگز نمی‌تواند موفق شود تا ابد تلاش مجدد نکند، و از انتقال کاری که تلاش‌هایش تمام شده به یک صف پیام‌مرده — که گاهی پیام مسموم (poison message) نامیده می‌شود — برای بررسی انسانی، نه اینکه بی‌صدا دور انداخته شود." },
+    { "english": "A practical consequence of at-least-once delivery is that a handler should check whether its intended outcome already happened before repeating a side effect — for instance, a handler that charges a customer should look for an existing charge record tied to the job's idempotency key before charging again, rather than trusting that the job only ever runs once.", "persian": "یک پیامد عملی تحویل حداقل‌یک‌بار این است که یک هندلر باید پیش از تکرار یک اثر جانبی بررسی کند آیا نتیجهٔ موردنظرش قبلاً رخ داده یا نه — برای مثال، هندلری که از مشتری پول می‌گیرد باید پیش از گرفتن دوبارهٔ پول، به‌دنبال یک رکورد شارژ موجود متصل به کلید ایدمپوتنسی آن کار بگردد، نه اینکه اعتماد کند کار فقط یک‌بار اجرا می‌شود." },
+    { "english": "A real bottleneck shows up when one job type starts failing and retrying at a high rate: if every job type shares one worker pool, the retries from that one broken type can consume nearly all worker capacity and starve healthy job types — the practical fix is bulkheading, giving each job type its own dedicated queue and worker pool so one type's failures can never exhaust capacity meant for the others.", "persian": "یک گلوگاه واقعی وقتی ظاهر می‌شود که یک نوع کار شروع به شکست‌خوردن و تلاش مجدد با نرخ بالا می‌کند: اگر همهٔ انواع کار یک استخر کارگر مشترک داشته باشند، تلاش‌های مجددِ آن یک نوع خراب می‌تواند تقریباً تمام ظرفیت کارگر را مصرف کند و انواع کارِ سالم را گرسنه نگه دارد — راه‌حل عملی دیوارکشی (bulkheading) است، یعنی دادن یک صف و استخر کارگر اختصاصی به هر نوع کار تا شکست‌های یک نوع هرگز نتواند ظرفیتِ درنظرگرفته‌شده برای دیگران را تمام کند." },
+    { "english": "Consider a realistic failure: a worker successfully charges a customer but crashes before acknowledging the job. The lease expires, and another worker picks up the same job and runs the handler again; because the handler first checks for an existing charge tied to the job's idempotency key, it finds the earlier charge, skips billing the customer a second time, and simply acknowledges the job as done.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: یک کارگر با موفقیت از یک مشتری پول می‌گیرد اما پیش از تأیید کار کرش می‌کند. اجاره منقضی می‌شود و کارگر دیگری همان کار را برمی‌دارد و هندلر را دوباره اجرا می‌کند؛ چون هندلر ابتدا به‌دنبال یک شارژ موجود متصل به کلید ایدمپوتنسی آن کار می‌گردد، شارژ قبلی را پیدا می‌کند، از شارژکردن دوبارهٔ مشتری صرف‌نظر می‌کند، و فقط کار را به‌عنوان انجام‌شده تأیید می‌کند." },
+    { "english": "Two questions worth asking in an interview setting: how would you guarantee an email-sending job never sends the same email twice even though delivery to a worker is at-least-once, and how would you redesign this system if the business later needed certain job types to run in strict per-user order rather than in parallel across many workers?", "persian": "دو سؤال که ارزش پرسیدن در یک مصاحبه را دارند: چگونه تضمین می‌کنید یک کار فرستادن ایمیل هرگز همان ایمیل را دوبار نفرستد، با وجود اینکه تحویل به یک کارگر حداقل‌یک‌بار است، و اگر کسب‌وکار بعداً نیاز پیدا کند انواع کار مشخصی به‌جای اجرای موازی در میان کارگرهای زیاد، به ترتیب سخت‌گیرانهٔ به‌ازای هر کاربر اجرا شوند، این سیستم را چگونه بازطراحی می‌کنید؟" }
+  ],
+  "vocabulary": [
+    { "word": "visibility timeout (lease)", "meaning": "a bounded period during which a job picked up by a worker is hidden from other workers, until acknowledged or the lease expires", "persian": "مهلت دید (اجاره)" },
+    { "word": "at-least-once delivery", "meaning": "a queue guarantee that a job will be delivered to a worker one or more times, requiring handlers to tolerate duplicates", "persian": "تحویل حداقل‌یک‌بار" },
+    { "word": "dead-letter queue", "meaning": "a holding queue for jobs that exhausted their retry attempts, kept for inspection instead of being silently dropped", "persian": "صف پیام‌مرده" },
+    { "word": "poison message", "meaning": "a job that can never succeed no matter how many times it is retried, usually due to a bug or malformed payload", "persian": "پیام مسموم" },
+    { "word": "bulkheading", "meaning": "isolating resources, such as worker pools, per job type so failures in one type can't exhaust capacity meant for others", "persian": "دیوارکشی" },
+    { "word": "exponential backoff with jitter", "meaning": "a retry strategy that waits progressively longer between attempts and adds randomness to avoid synchronized retries", "persian": "عقب‌نشینی نمایی با لرزش" },
+    { "word": "idempotency key", "meaning": "a unique value attached to an operation so repeating it, intentionally or by accident, doesn't repeat its side effects", "persian": "کلید ایدمپوتنسی" },
+    { "word": "cron schedule", "meaning": "a time-based schedule expression used to run a recurring job automatically at fixed intervals", "persian": "برنامهٔ cron" }
+  ],
+  "exercises": [
+    {
+      "id": "job-1",
+      "objectiveId": "job-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "Why does a background job system run work outside the request/response cycle?",
+      "options": [
+        "So the user-facing request can return quickly while slower work happens afterward",
+        "So the database never needs backups",
+        "So workers never need to retry failed jobs",
+        "So every job can be cancelled instantly"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"so the user-facing request can return quickly while the slower work happens afterward on its own schedule.\"",
+      "explanationPersian": "«پس درخواست روبه‌کاربر می‌تواند سریع برگردد در حالی که کار کندتر بعداً و طبق برنامهٔ خودش انجام می‌شود.»"
+    },
+    {
+      "id": "job-2",
+      "objectiveId": "job-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What feature lets urgent background work jump ahead of routine cleanup, according to the passage?",
+      "acceptedAnswers": ["priority", "job priority", "a priority on jobs"],
+      "explanation": "\"let jobs carry a priority so urgent work can jump ahead of routine background cleanup.\"",
+      "explanationPersian": "«اجازه دهد کارها یک اولویت داشته باشند تا کار فوری بتواند از پاک‌سازی معمول پس‌زمینه جلو بزند.»"
+    },
+    {
+      "id": "job-3",
+      "objectiveId": "job-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does the scheduler component do with delayed and recurring jobs?",
+      "options": [
+        "It executes them directly without a worker",
+        "It holds them and pushes each onto the live queue only once it becomes due",
+        "It deletes them after one failed attempt",
+        "It merges them into a single job"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a scheduler component that holds delayed and recurring jobs and pushes each onto the live queue only once it becomes due.\"",
+      "explanationPersian": "«یک مؤلفهٔ زمان‌بند که کارهای به‌تعویق‌افتاده و تکرارشونده را نگه می‌دارد و هر کدام را فقط وقتی موعدش فرا رسید به صف زنده می‌فرستد.»"
+    },
+    {
+      "id": "job-4",
+      "objectiveId": "job-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does the passage say CPU-heavy job types should run on a different worker pool than IO-bound ones?",
+      "options": [
+        "Because the scheduler cannot handle more than one pool",
+        "So the worker fleet can scale per job type independently and a backlog in one type doesn't starve a fast, unrelated type",
+        "Because recurring jobs are always CPU-heavy",
+        "Because dead-letter queues require separate pools"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a sudden backlog of one slow job type shouldn't starve workers away from an unrelated, fast job type that users are actively waiting on.\"",
+      "explanationPersian": "«یک انباشت ناگهانی از یک نوع کارِ کند نباید کارگرها را از یک نوع کارِ سریع و نامرتبط که کاربران فعالانه منتظرش هستند، گرسنه نگه دارد.»"
+    },
+    {
+      "id": "job-5",
+      "objectiveId": "job-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why must every job handler itself be written to be idempotent, according to the passage?",
+      "acceptedAnswers": [
+        "because delivery is at-least-once and a job can run twice",
+        "because the same job can execute twice if a lease expires after work finished but before it was acknowledged",
+        "delivery is at-least-once"
+      ],
+      "explanation": "\"because delivery is at-least-once, every job handler must itself be written to be idempotent: safely repeatable if the same job is executed twice.\"",
+      "explanationPersian": "«چون تحویل حداقل‌یک‌بار است، هر هندلر کار باید خودش طوری نوشته شود که ایدمپوتنت باشد: اگر همان کار دوبار اجرا شود ... به‌طور ایمن تکرارپذیر باشد.»"
+    },
+    {
+      "id": "job-6",
+      "objectiveId": "job-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 5,
+      "comprehensionKind": "inference",
+      "prompt": "What makes the queue's delivery guarantee at-least-once rather than exactly-once, according to the passage?",
+      "options": [
+        "Jobs always run on the same worker",
+        "If the lease expires before acknowledgment, the job becomes visible again and another worker can pick it up",
+        "Every job is deleted after one attempt",
+        "The scheduler never retries a job"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"if the lease expires first ... the job becomes visible again and another worker picks it up, which is what makes the queue's delivery guarantee at-least-once rather than exactly-once.\"",
+      "explanationPersian": "«اگر اجاره ابتدا منقضی شود ... کار دوباره مرئی می‌شود و کارگر دیگری آن را برمی‌دارد، که همین چیزی است که تضمین تحویل صف را حداقل‌یک‌بار می‌کند، نه دقیقاً‌یک‌بار.»"
+    },
+    {
+      "id": "job-7",
+      "objectiveId": "job-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is bulkheading, as described in the passage?",
+      "options": [
+        "Deleting all failing jobs immediately",
+        "Giving each job type its own dedicated queue and worker pool so one type's failures can't exhaust capacity meant for others",
+        "Running every job type on a single shared worker",
+        "A way to skip the dead-letter queue entirely"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"bulkheading, giving each job type its own dedicated queue and worker pool so one type's failures can never exhaust capacity meant for the others.\"",
+      "explanationPersian": "«دیوارکشی (bulkheading)، یعنی دادن یک صف و استخر کارگر اختصاصی به هر نوع کار تا شکست‌های یک نوع هرگز نتواند ظرفیتِ درنظرگرفته‌شده برای دیگران را تمام کند.»"
+    },
+    {
+      "id": "job-8",
+      "objectiveId": "job-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the failure scenario described, why doesn't the customer get charged twice when the job is redelivered?",
+      "acceptedAnswers": [
+        "the handler checks for an existing charge tied to the idempotency key first",
+        "because the handler finds the earlier charge and skips billing again",
+        "it finds the existing charge record and skips re-charging"
+      ],
+      "explanation": "\"because the handler first checks for an existing charge tied to the job's idempotency key, it finds the earlier charge, skips billing the customer a second time.\"",
+      "explanationPersian": "«چون هندلر ابتدا به‌دنبال یک شارژ موجود متصل به کلید ایدمپوتنسی آن کار می‌گردد، شارژ قبلی را پیدا می‌کند، از شارژکردن دوبارهٔ مشتری صرف‌نظر می‌کند.»"
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import SpeechButton from '../ui/SpeechButton.vue'
 import { loadManifest } from '../../services/vocabulary'
 import { resolveFullHardWords } from '../../services/hardWordsLookup'
 import { resolveVocabularyWord } from '../../services/vocabularyResolver'
+import { lookupActiveGlossary } from '../../services/activeGlossary'
+import { lookupLocalDictionary, warmLocalDictionary } from '../../services/localDictionary'
 import { recordMissingVocabulary } from '../../services/missingVocabulary'
 import { requestAssist } from '../../services/conversationService'
 import { useLocale } from '../../services/locale'
@@ -62,6 +64,23 @@ function cleanSelection(value: string): string {
         .trim()
         .replace(/^[\s"“”‘’.,!?;:()[\]{}]+|[\s"“”‘’.,!?;:()[\]{}]+$/gu, '')
         .replace(/\s+/gu, ' ')
+}
+
+/** Built only when the real corpus has no record — the content item's own
+ *  authored vocabulary, never a guess, so word-lookup still works without AI. */
+function glossaryWord(text: string, meaning: string): Word {
+    return {
+        courseId: 'active-item', lessonId: 'glossary', word: text, meaning,
+        level: 'contextual', pos: '', synonyms: [], examples: [], miniContext: '',
+    }
+}
+
+/** Built from the offline local dictionary — still not AI, still not a guess. */
+function localDictionaryWord(text: string, meanings: string[]): Word {
+    return {
+        courseId: 'active-item', lessonId: 'local-dictionary', word: text, meaning: meanings.join('؛ '),
+        level: 'contextual', pos: '', synonyms: [], examples: [], miniContext: '',
+    }
 }
 
 function selectionFromEditable(target: Node | null): boolean {
@@ -152,7 +171,17 @@ async function inspectSelection(target?: EventTarget | null) {
         word.value = resolved?.word ?? found
         baseForm.value = resolved?.lemma ?? found?.lemma ?? found?.word ?? ''
         contextualMeaning.value = resolved?.contextualMeaning ?? ''
+        if (!word.value) {
+            const glossaryMeaning = lookupActiveGlossary(text)
+            if (glossaryMeaning) word.value = glossaryWord(text, glossaryMeaning)
+        }
+        if (!word.value) {
+            const dictionaryMeanings = await lookupLocalDictionary(text)
+            if (sequence !== lookupSequence) return
+            if (dictionaryMeanings) word.value = localDictionaryWord(text, dictionaryMeanings)
+        }
         loading.value = false
+        if (!word.value) void explainWithAi()
         return
     }
 
@@ -168,6 +197,15 @@ async function inspectSelection(target?: EventTarget | null) {
         baseForm.value = resolved?.lemma ?? found?.lemma ?? found?.word ?? ''
         contextualMeaning.value = resolved?.contextualMeaning ?? ''
         if (!word.value) {
+            const glossaryMeaning = lookupActiveGlossary(text)
+            if (glossaryMeaning) word.value = glossaryWord(text, glossaryMeaning)
+        }
+        if (!word.value) {
+            const dictionaryMeanings = await lookupLocalDictionary(text)
+            if (sequence !== lookupSequence) return
+            if (dictionaryMeanings) word.value = localDictionaryWord(text, dictionaryMeanings)
+        }
+        if (!word.value) {
             recordMissingVocabulary({
                 surfaceForm: text,
                 suggestedLemma: '',
@@ -175,6 +213,7 @@ async function inspectSelection(target?: EventTarget | null) {
                 context: context.value,
                 missingInformation: 'verified dictionary record and Persian meaning',
             })
+            void explainWithAi()
         }
     } catch {
         if (sequence === lookupSequence) word.value = null
@@ -238,6 +277,7 @@ const handleTouchend = (event: TouchEvent) => {
 }
 
 onMounted(() => {
+    warmLocalDictionary()
     document.addEventListener('mouseup', handleMouseup)
     document.addEventListener('touchend', handleTouchend, { passive: true })
     document.addEventListener('pointerdown', handlePointerDown)

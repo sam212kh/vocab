@@ -1,0 +1,180 @@
+{
+  "id": "rate-limiter",
+  "paragraphs": [
+    { "english": "A rate limiter caps how many requests a client can make in a given time window, protecting backend services from overload, abuse, and runaway scripts; it is usually enforced per API key, per IP address, or per authenticated user, and sits in the path of nearly every request the system receives.", "persian": "یک محدودکنندهٔ نرخ (rate limiter) تعیین می‌کند یک کلاینت در یک بازهٔ زمانی مشخص چند درخواست می‌تواند بفرستد، و از سرویس‌های بک‌اند در برابر اضافه‌بار، سوءاستفاده و اسکریپت‌های افسارگسیخته محافظت می‌کند؛ این محدودیت معمولاً به ازای هر کلید API، هر آدرس IP یا هر کاربر احراز‌هویت‌شده اعمال می‌شود و در مسیر تقریباً هر درخواستی که سیستم دریافت می‌کند قرار دارد." },
+    { "english": "On the functional side, the system must define a limit such as one hundred requests per minute for a given key, reject requests beyond that limit with an HTTP 429 status and a Retry-After header, and usually allow some short burst above the steady rate so a brief spike of legitimate traffic isn't punished the same as sustained abuse.", "persian": "از نظر نیازمندی‌های عملکردی، سیستم باید محدودیتی مثل صد درخواست در دقیقه برای یک کلید معین تعریف کند، درخواست‌های فراتر از آن را با وضعیت HTTP ۴۲۹ و هدر Retry-After رد کند، و معمولاً اجازهٔ یک جهش کوتاه بالاتر از نرخ پایدار را بدهد تا یک افزایش ناگهانی کوتاه‌مدت از ترافیک مشروع مثل سوءاستفادهٔ پایدار مجازات نشود." },
+    { "english": "The system must also support different limit tiers — a free-plan key might get sixty requests a minute while a paid-plan key gets six thousand — and must be able to apply more than one scope at once, such as a per-IP limit on an unauthenticated login endpoint stacked with a per-user limit everywhere else.", "persian": "سیستم همچنین باید از ردیف‌های مختلف محدودیت پشتیبانی کند — یک کلید طرح رایگان ممکن است شصت درخواست در دقیقه بگیرد در حالی که کلید طرح پولی شش هزار تا می‌گیرد — و باید بتواند بیش از یک محدوده را هم‌زمان اعمال کند، مثل یک محدودیت به‌ازای IP روی نقطهٔ پایانی ورود بدون احراز‌هویت همراه با یک محدودیت به‌ازای کاربر در همه‌جای دیگر." },
+    { "english": "On the non-functional side, the limiter's own decision must be extremely fast, typically well under a millisecond, because it is evaluated on the critical path of every single request, and the limiter itself must be highly available: if it goes down, it can't be allowed to take the entire API down with it.", "persian": "از نظر نیازمندی‌های غیرعملکردی، تصمیم خود محدودکننده باید بسیار سریع باشد، معمولاً خیلی کمتر از یک میلی‌ثانیه، چون روی مسیر حیاتی هر درخواست ارزیابی می‌شود، و خود محدودکننده باید بسیار در دسترس باشد: اگر از کار بیفتد، نباید اجازه داد کل API را هم با خودش از کار بیندازد." },
+    { "english": "There is also a precision trade-off worth stating explicitly: at very large scale, counting requests with perfect, globally-consistent accuracy across every server is expensive, so most real systems accept a small, bounded amount of over- or under-counting in exchange for a limiter that stays fast and cheap to run.", "persian": "یک مصالحهٔ دقت نیز هست که باید صراحتاً بیان شود: در مقیاس بسیار بزرگ، شمارش درخواست‌ها با دقت کاملاً سازگار در سطح جهانی روی هر سرور پرهزینه است، پس بیشتر سیستم‌های واقعی مقدار کوچک و محدودی از شمارش بیش‌ازحد یا کمترازحد را در ازای محدودکننده‌ای که سریع و ارزان باقی می‌ماند، می‌پذیرند." },
+    { "english": "A rough capacity sketch: a platform serving on the order of one hundred thousand requests per second across all clients might have a long tail of a few million distinct rate-limit keys active at any moment, each needing its own counter checked and updated on every request that key sends.", "persian": "یک برآورد تقریبی از ظرفیت: پلتفرمی که چیزی در حدود صد هزار درخواست در ثانیه را در میان همهٔ کلاینت‌ها ارائه می‌دهد، ممکن است دنباله‌ای بلند از چند میلیون کلید محدودیت نرخِ متمایز را در هر لحظه فعال داشته باشد که هر کدام به شمارندهٔ خودشان نیاز دارند که در هر درخواستی که آن کلید می‌فرستد بررسی و به‌روزرسانی شود." },
+    { "english": "A workable architecture places the limiter at the API gateway, in front of every backend service, so a single check can reject abusive traffic before it ever reaches application code; the gateway calls a fast counting store — typically an in-memory key-value store — to check and update the count for the request's key on every call.", "persian": "یک معماری کارآمد، محدودکننده را در دروازهٔ API، جلوی هر سرویس بک‌اند قرار می‌دهد، تا یک بررسی واحد بتواند ترافیک سوءاستفاده‌آمیز را پیش از رسیدن به کد برنامه رد کند؛ دروازه یک فروشگاه شمارش سریع — معمولاً یک فروشگاه کلید-مقدار در حافظه — را در هر فراخوانی برای بررسی و به‌روزرسانی شمارهٔ کلید آن درخواست صدا می‌زند." },
+    { "english": "The core algorithm decision is how to count: a fixed window resets a counter every minute but lets a client send double the limit by bursting at the boundary between two windows; a sliding-window log is accurate but expensive to store; and a token bucket — where tokens refill at a steady rate and each request consumes one — is the usual compromise, smoothing bursts while staying cheap to evaluate.", "persian": "تصمیم اصلی الگوریتمی این است که چگونه شمارش کنیم: یک پنجرهٔ ثابت (fixed window) هر دقیقه یک شمارنده را بازنشانی می‌کند اما به کلاینت اجازه می‌دهد با یک جهش روی مرز بین دو پنجره، دو برابر محدودیت بفرستد؛ یک لاگ پنجرهٔ لغزان (sliding-window log) دقیق است اما ذخیره‌سازی آن پرهزینه است؛ و یک سطل توکن (token bucket) — جایی که توکن‌ها با نرخی ثابت پر می‌شوند و هر درخواست یک توکن مصرف می‌کند — معمولاً سازشی است که جهش‌ها را هموار می‌کند و همچنان ارزیابی آن ارزان است." },
+    { "english": "The data model, for the token-bucket approach, keeps one small record per key: the number of tokens currently available and the timestamp of the last refill; on each request the limiter computes how many tokens should have been added since that timestamp, caps the total at the bucket's maximum size, and then checks whether at least one token remains to spend.", "persian": "مدل داده، برای رویکرد سطل توکن، یک رکورد کوچک به ازای هر کلید نگه می‌دارد: تعداد توکن‌های موجود در حال حاضر و زمان آخرین پرشدن؛ در هر درخواست، محدودکننده محاسبه می‌کند چند توکن باید از آن زمان اضافه شده باشد، مجموع را به حداکثر اندازهٔ سطل محدود می‌کند، و سپس بررسی می‌کند آیا حداقل یک توکن برای خرج‌کردن باقی مانده است." },
+    { "english": "A key API decision is to always return the limit, the remaining count, and the reset time as response headers on every call, allowed or not, so well-behaved clients can back off proactively instead of discovering the limit only by being rejected, and the 429 response should always include a Retry-After value the client can honor.", "persian": "یک تصمیم کلیدی در API این است که همیشه محدودیت، تعداد باقی‌مانده و زمان بازنشانی را به‌عنوان هدرهای پاسخ در هر فراخوانی، چه مجاز و چه غیرمجاز، برگردانیم، تا کلاینت‌های خوش‌رفتار بتوانند پیش‌دستانه عقب‌نشینی کنند به‌جای اینکه محدودیت را فقط با رد شدن کشف کنند، و پاسخ ۴۲۹ باید همیشه شامل یک مقدار Retry-After باشد که کلاینت می‌تواند به آن احترام بگذارد." },
+    { "english": "In the data flow, a request arrives at the gateway with its key; the gateway performs an atomic read-and-increment against the counting store for that key, so two concurrent requests from the same client can't both read a stale count and both be allowed through; if the increment shows the limit is exceeded, the gateway returns 429 immediately without forwarding the request to any backend service at all.", "persian": "در جریان داده، یک درخواست همراه با کلیدش به دروازه می‌رسد؛ دروازه یک عملیات خواندن-و-افزایش اتمیک روی فروشگاه شمارش برای آن کلید انجام می‌دهد، تا دو درخواست هم‌زمان از یک کلاینت نتوانند هر دو یک شمارهٔ قدیمی را بخوانند و هر دو مجاز شمرده شوند؛ اگر افزایش نشان دهد محدودیت رد شده، دروازه بلافاصله ۴۲۹ برمی‌گرداند بدون اینکه اصلاً درخواست را به هیچ سرویس بک‌اندی بفرستد." },
+    { "english": "Scalability follows from sharding the counting store by key — each gateway instance talks to the shard responsible for a given key rather than one shared store for everything — and, at the very largest scale, from letting each gateway instance keep a local, approximate count that only periodically syncs with the shared store, trading perfect accuracy for a limiter that doesn't itself become a bottleneck.", "persian": "مقیاس‌پذیری از شاردینگ فروشگاه شمارش بر اساس کلید می‌آید — هر نمونهٔ دروازه با شاردی که مسئول یک کلید معین است صحبت می‌کند، نه یک فروشگاه مشترک برای همه چیز — و در بزرگ‌ترین مقیاس‌ها، از اینکه هر نمونهٔ دروازه یک شمارش تقریبی محلی نگه دارد که فقط به‌صورت دوره‌ای با فروشگاه مشترک همگام می‌شود، و دقت کامل را در ازای محدودکننده‌ای که خودش گلوگاه نشود، معامله می‌کند." },
+    { "english": "Reliability depends on a deliberate choice between fail-open and fail-closed: if the counting store becomes unreachable, failing open lets all requests through unlimited, risking an overload the limiter exists to prevent, while failing closed rejects everything, turning a limiter outage into a full outage of the product; most production systems fail open for a short grace period and alert loudly, accepting temporary risk over a hard outage.", "persian": "پایداری به یک انتخاب آگاهانه بین باز شکست‌خوردن (fail-open) و بسته شکست‌خوردن (fail-closed) بستگی دارد: اگر فروشگاه شمارش در دسترس نباشد، باز شکست‌خوردن اجازه می‌دهد همهٔ درخواست‌ها بدون محدودیت عبور کنند و ریسک همان اضافه‌باری را می‌پذیرد که محدودکننده برای جلوگیری از آن وجود دارد، در حالی که بسته شکست‌خوردن همه چیز را رد می‌کند و یک خرابی محدودکننده را به یک خرابی کامل محصول تبدیل می‌کند؛ بیشتر سیستم‌های تولیدی برای یک مهلت کوتاه باز شکست می‌خورند و با صدای بلند هشدار می‌دهند و ریسک موقت را به یک خرابی سخت ترجیح می‌دهند." },
+    { "english": "A specific security consideration is that limiting purely by IP address is weak, because an attacker behind a shared proxy or a botnet can spread requests across many addresses, so sensitive endpoints should also limit by a harder-to-rotate identity such as an account id or a device fingerprint, layered on top of the IP-based limit rather than instead of it.", "persian": "یک ملاحظهٔ امنیتی مشخص این است که محدودکردن صرفاً بر اساس آدرس IP ضعیف است، چون یک مهاجم پشت یک پراکسی مشترک یا یک بات‌نت می‌تواند درخواست‌ها را میان آدرس‌های زیادی پخش کند، پس نقاط پایانی حساس باید همچنین بر اساس یک هویت سخت‌تر برای چرخش، مثل شناسهٔ حساب یا اثر انگشت دستگاه، محدود شوند، که روی محدودیت مبتنی‌بر IP لایه می‌شود، نه به‌جای آن." },
+    { "english": "A real bottleneck shows up when one enormous client — a single misbehaving integration, not a distributed attack — sends a huge share of total traffic under one key: every one of its requests must still hit the counting store for that same hot key, and the practical fix is to let the gateway instance handling that client pre-aggregate a batch of requests locally and flush the increment to the shared store every few milliseconds instead of on every single request.", "persian": "یک گلوگاه واقعی وقتی ظاهر می‌شود که یک کلاینت بسیار بزرگ — یک یکپارچه‌سازی بدرفتار، نه یک حملهٔ توزیع‌شده — سهم بزرگی از کل ترافیک را زیر یک کلید بفرستد: هر کدام از درخواست‌های آن همچنان باید به فروشگاه شمارش برای همان کلید داغ برسد، و راه‌حل عملی این است که نمونهٔ دروازه‌ای که آن کلاینت را مدیریت می‌کند، دسته‌ای از درخواست‌ها را محلی پیش‌تجمیع کند و هر چند میلی‌ثانیه یک‌بار افزایش را به فروشگاه مشترک بریزد، نه در هر تک درخواست." },
+    { "english": "Consider a realistic failure: the counting store's primary node crashes and a replica is promoted after a brief delay. During that gap the gateway can't confirm counts, so under the fail-open policy it allows requests through but tags them with a flag the backend services can use to apply their own cheaper, local safety limits until the counting store is healthy again.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: گرهٔ اصلی فروشگاه شمارش کرش می‌کند و یک کپی پس از یک تأخیر کوتاه ارتقا می‌یابد. در طول آن شکاف، دروازه نمی‌تواند شمارش‌ها را تأیید کند، پس طبق سیاست باز شکست‌خوردن، درخواست‌ها را عبور می‌دهد اما آن‌ها را با یک پرچم برچسب می‌زند که سرویس‌های بک‌اند می‌توانند تا سالم‌شدن دوبارهٔ فروشگاه شمارش، محدودیت‌های ایمنیِ محلی و ارزان‌تر خودشان را اعمال کنند." },
+    { "english": "Two questions worth asking in an interview setting: how would you keep a per-key counter accurate when requests for that key are load-balanced across many gateway instances, and how would you change the design if the business needed a hard, exact cap — such as a one-time signup promotion limited to exactly one thousand uses — rather than the approximate limits described here?", "persian": "دو سؤال که ارزش پرسیدن در یک مصاحبه را دارند: چگونه شمارندهٔ یک کلید را وقتی درخواست‌های آن کلید میان نمونه‌های زیادی از دروازه متعادل‌بار شده‌اند دقیق نگه می‌دارید، و اگر کسب‌وکار به یک سقف سخت و دقیق نیاز داشته باشد — مثل یک تخفیف یک‌بارهٔ ثبت‌نام که دقیقاً به هزار استفاده محدود است — نه محدودیت‌های تقریبی توصیف‌شده در اینجا، طراحی را چگونه تغییر می‌دهید؟" }
+  ],
+  "vocabulary": [
+    { "word": "token bucket", "meaning": "a rate-limiting algorithm where tokens refill at a steady rate and each request consumes one, allowing short bursts while capping sustained rate", "persian": "سطل توکن" },
+    { "word": "fixed window", "meaning": "a rate-limiting approach that resets a counter at fixed time boundaries, simple but exploitable at window edges", "persian": "پنجرهٔ ثابت" },
+    { "word": "fail-open", "meaning": "a failure mode where, if a protective check can't run, the system lets requests through anyway rather than blocking everything", "persian": "باز شکست‌خوردن" },
+    { "word": "fail-closed", "meaning": "a failure mode where, if a protective check can't run, the system blocks all requests rather than letting them through unchecked", "persian": "بسته شکست‌خوردن" },
+    { "word": "Retry-After", "meaning": "an HTTP response header telling the client how long to wait before retrying a rejected request", "persian": "هدر Retry-After" },
+    { "word": "atomic increment", "meaning": "a counter update guaranteed to complete as a single, uninterruptible step even when many clients update it at once", "persian": "افزایش اتمیک" },
+    { "word": "device fingerprint", "meaning": "a set of characteristics used to identify a device or client beyond its IP address, harder for an attacker to rotate", "persian": "اثر انگشت دستگاه" },
+    { "word": "pre-aggregate", "meaning": "to combine many small updates locally into one before sending them to a shared store, reducing load on that store", "persian": "پیش‌تجمیع" }
+  ],
+  "exercises": [
+    {
+      "id": "ratelimit-1",
+      "objectiveId": "ratelimit-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What should a limiter usually allow, according to the passage, beyond the steady rate?",
+      "options": [
+        "Unlimited traffic from paid-plan keys",
+        "Some short burst above the steady rate for legitimate spikes",
+        "Unlimited traffic from unauthenticated clients",
+        "A doubling of the limit every hour"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"usually allow some short burst above the steady rate so a brief spike of legitimate traffic isn't punished the same as sustained abuse.\"",
+      "explanationPersian": "«معمولاً اجازهٔ یک جهش کوتاه بالاتر از نرخ پایدار را بدهد تا یک افزایش ناگهانی کوتاه‌مدت از ترافیک مشروع مثل سوءاستفادهٔ پایدار مجازات نشود.»"
+    },
+    {
+      "id": "ratelimit-2",
+      "objectiveId": "ratelimit-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What is an example the passage gives of applying more than one limit scope at once?",
+      "acceptedAnswers": [
+        "a per-ip limit on login stacked with a per-user limit elsewhere",
+        "per-ip limit on an unauthenticated login endpoint plus a per-user limit",
+        "ip limit on login and user limit everywhere else"
+      ],
+      "explanation": "\"a per-IP limit on an unauthenticated login endpoint stacked with a per-user limit everywhere else.\"",
+      "explanationPersian": "«یک محدودیت به‌ازای IP روی نقطهٔ پایانی ورود بدون احراز‌هویت همراه با یک محدودیت به‌ازای کاربر در همه‌جای دیگر.»"
+    },
+    {
+      "id": "ratelimit-3",
+      "objectiveId": "ratelimit-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "main-idea",
+      "prompt": "Why does the passage say a token bucket is the usual compromise algorithm?",
+      "options": [
+        "It is the cheapest to store of all options",
+        "It smooths bursts while staying cheap to evaluate",
+        "It requires no timestamp tracking",
+        "It never allows any burst at all"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a token bucket ... is the usual compromise, smoothing bursts while staying cheap to evaluate.\"",
+      "explanationPersian": "«سطل توکن معمولاً سازشی است که جهش‌ها را هموار می‌کند و همچنان ارزیابی آن ارزان است.»"
+    },
+    {
+      "id": "ratelimit-4",
+      "objectiveId": "ratelimit-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What weakness of a fixed window does the passage describe?",
+      "options": [
+        "It is too expensive to store",
+        "It lets a client send double the limit by bursting at the boundary between two windows",
+        "It cannot be reset automatically",
+        "It requires a sliding log"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a fixed window resets a counter every minute but lets a client send double the limit by bursting at the boundary between two windows.\"",
+      "explanationPersian": "«یک پنجرهٔ ثابت هر دقیقه یک شمارنده را بازنشانی می‌کند اما به کلاینت اجازه می‌دهد با یک جهش روی مرز بین دو پنجره، دو برابر محدودیت بفرستد.»"
+    },
+    {
+      "id": "ratelimit-5",
+      "objectiveId": "ratelimit-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why does the gateway perform an atomic read-and-increment against the counting store?",
+      "acceptedAnswers": [
+        "so two concurrent requests can't both read a stale count and both be allowed",
+        "to prevent two requests from both being allowed on a stale count",
+        "so concurrent requests don't both pass using an old count"
+      ],
+      "explanation": "\"so two concurrent requests from the same client can't both read a stale count and both be allowed through.\"",
+      "explanationPersian": "«تا دو درخواست هم‌زمان از یک کلاینت نتوانند هر دو یک شمارهٔ قدیمی را بخوانند و هر دو مجاز شمرده شوند.»"
+    },
+    {
+      "id": "ratelimit-6",
+      "objectiveId": "ratelimit-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 5,
+      "comprehensionKind": "inference",
+      "prompt": "What trade-off does letting each gateway instance keep a local, approximate count accept?",
+      "options": [
+        "Perfect accuracy in exchange for higher latency",
+        "Less precise counting in exchange for the limiter not becoming a bottleneck",
+        "No rate limiting at all during syncs",
+        "Higher storage cost for exact logs"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"trading perfect accuracy for a limiter that doesn't itself become a bottleneck.\"",
+      "explanationPersian": "«دقت کامل را در ازای محدودکننده‌ای که خودش گلوگاه نشود، معامله می‌کند.»"
+    },
+    {
+      "id": "ratelimit-7",
+      "objectiveId": "ratelimit-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What do most production systems do when the counting store becomes unreachable, according to the passage?",
+      "options": [
+        "Fail closed and reject everything permanently",
+        "Fail open for a short grace period and alert loudly",
+        "Shut down the entire gateway",
+        "Switch all clients to the free tier"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"most production systems fail open for a short grace period and alert loudly, accepting temporary risk over a hard outage.\"",
+      "explanationPersian": "«بیشتر سیستم‌های تولیدی برای یک مهلت کوتاه باز شکست می‌خورند و با صدای بلند هشدار می‌دهند و ریسک موقت را به یک خرابی سخت ترجیح می‌دهند.»"
+    },
+    {
+      "id": "ratelimit-8",
+      "objectiveId": "ratelimit-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "During the described counting-store failover gap, what does the gateway tag allowed requests with?",
+      "acceptedAnswers": [
+        "a flag backend services can use for their own local safety limits",
+        "a flag for local safety limits",
+        "a flag so backends apply their own cheaper limits"
+      ],
+      "explanation": "\"it allows requests through but tags them with a flag the backend services can use to apply their own cheaper, local safety limits.\"",
+      "explanationPersian": "«درخواست‌ها را عبور می‌دهد اما آن‌ها را با یک پرچم برچسب می‌زند که سرویس‌های بک‌اند می‌توانند محدودیت‌های ایمنیِ محلی و ارزان‌تر خودشان را اعمال کنند.»"
+    }
+  ]
+}

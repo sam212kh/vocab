@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import AppIcon from '../components/ui/AppIcon.vue'
 import HelpPanel from '../components/help/HelpPanel.vue'
-import { assistanceFor } from '../services/guidedHelp'
+import { assistanceFor, buildHelpRequest, requestHelp } from '../services/guidedHelp'
+import { clearActiveGlossary, setActiveGlossary } from '../services/activeGlossary'
 import SpeechButton from '../components/ui/SpeechButton.vue'
 import StateBlock from '../components/ui/StateBlock.vue'
-import { sendLabScenarioTurn } from '../services/aiClient'
+import { requestModelAnswer, sendLabScenarioTurn } from '../services/aiClient'
 import { resolveExplanationLanguage } from '../services/conversationService'
 import { loadScenario, loadScenarioManifest } from '../services/engineeringLabContent'
 import { buildScenarioTurnRequest, requestScenarioTurn } from '../services/labScenarioService'
@@ -33,7 +34,7 @@ import { useLearnerProfileStore } from '../stores/learnerProfile'
 import { useLearningEvidenceStore } from '../stores/learningEvidence'
 import { usePerformanceStore } from '../stores/performance'
 
-import type { LabScenario, LabScenarioState } from '../types/engineeringLab'
+import type { LabScenario, LabScenarioState, LabScenarioStep } from '../types/engineeringLab'
 import type { HelpKind, HelpTask, HelpContext } from '../services/guidedHelp'
 import type { ModelAnswerHelp } from '../services/aiClient'
 
@@ -73,6 +74,11 @@ async function load() {
 
         scenario.value = await loadScenario(entry)
         state.value = lab.scenarioState(scenarioId.value) ?? startScenario(scenario.value)
+        setActiveGlossary(
+            (scenario.value.concepts ?? [])
+                .filter(concept => concept.termPersian)
+                .map(concept => ({ word: concept.term, meaning: concept.termPersian as string })),
+        )
         status.value = 'ready'
         void scrollToEnd()
     } catch {
@@ -82,6 +88,7 @@ async function load() {
 
 onMounted(load)
 watch(scenarioId, load)
+onUnmounted(clearActiveGlossary)
 
 async function scrollToEnd() {
     await nextTick()
@@ -106,21 +113,19 @@ function showHint() {
 /** The help card shown above the composer. The conversation is NOT ended by asking for help. */
 const guidance = ref<{ kind: HelpKind; help: ModelAnswerHelp } | null>(null)
 
-const helpTask = computed<HelpTask | null>(() => {
-    const activeStep = step.value
+function taskForStep(sc: LabScenario, st: LabScenarioStep): HelpTask {
+    return {
+        promptEnglish: st.objective,
+        promptPersian: st.objectivePersian,
+        situation: [
+            `Role-play. You are: ${sc.learnerRole}. The other person is: ${sc.role}. Situation: ${sc.situation}.`,
+            st.audience ? `You are speaking to: ${st.audience}.` : '',
+            st.snippet ? `You are reacting to this code/log:\n${st.snippet}` : '',
+        ].filter(Boolean).join('\n'),
+    }
+}
 
-    return activeStep && scenario.value
-        ? {
-            promptEnglish: activeStep.objective,
-            promptPersian: activeStep.objectivePersian,
-            situation: [
-                `Role-play. You are: ${scenario.value.learnerRole}. The other person is: ${scenario.value.role}. Situation: ${scenario.value.situation}.`,
-                activeStep.audience ? `You are speaking to: ${activeStep.audience}.` : '',
-                activeStep.snippet ? `You are reacting to this code/log:\n${activeStep.snippet}` : '',
-            ].filter(Boolean).join('\n'),
-        }
-        : null
-})
+const helpTask = computed<HelpTask | null>(() => (step.value && scenario.value ? taskForStep(scenario.value, step.value) : null))
 
 const helpContext = computed<HelpContext | null>(() => {
     if (!scenario.value || !state.value) return null
@@ -147,7 +152,9 @@ function onHelped(kind: HelpKind, help: ModelAnswerHelp) {
     if (!state.value || !step.value) return
 
     guidance.value = { kind, help }
-    state.value = revealHint(state.value, step.value.id, assistanceFor(kind))
+    state.value = assistanceFor(kind) === 'model'
+        ? recordModelAnswer(state.value, step.value.id, help)
+        : revealHint(state.value, step.value.id, 'hint')
     lab.saveScenario(state.value)
 
     if (kind === 'hint') return
@@ -252,6 +259,13 @@ async function send() {
 
     if (outcome.stepEnded) {
         notice.value = outcome.stepIncomplete ? t('lab.sc.movedOn') : t('lab.sc.objectiveMet')
+
+        const helpResult = await requestHelp(
+            requestModelAnswer,
+            buildHelpRequest(taskForStep(activeScenario, activeStep), helpSettings.value, helpContext.value),
+        )
+
+        if (helpResult.source === 'help') guidance.value = { kind: 'example', help: helpResult.help }
 
         const learnerTurns = withLearner.turns.filter(turn => turn.role === 'learner' && turn.stepId === activeStep.id)
 

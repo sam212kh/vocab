@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import { loadReadingManifest, loadReadingPassage } from '../services/readingContent'
+import { clearActiveGlossary, setActiveGlossary } from '../services/activeGlossary'
 import { buildReadingLessonPlan } from '../services/readingCurriculum'
 import { loadManifest } from '../services/vocabulary'
 import { resolveFullHardWords } from '../services/hardWordsLookup'
@@ -117,6 +118,11 @@ async function openPassage(manifest: ReadingPassageManifest) {
     try {
         activePassage.value = await loadReadingPassage(manifest)
         activeManifest.value = manifest
+        setActiveGlossary(
+            activePassage.value.vocabulary
+                .filter(item => item.persian)
+                .map(item => ({ word: item.word, meaning: item.persian as string })),
+        )
         contentProgressStore.markOpened('reading', activePassage.value.id)
         phase.value = 'read'
         exerciseIndex.value = 0
@@ -183,7 +189,10 @@ function backToList() {
     phase.value = 'list'
     sessionResults.value = []
     exerciseIndex.value = 0
+    clearActiveGlossary()
 }
+
+onUnmounted(clearActiveGlossary)
 
 onMounted(async () => {
     loading.value = true

@@ -1,7 +1,7 @@
 import type { ContentMetadata, Example } from './vocabulary'
 import type { Exercise } from './exercise'
 import type { EvidenceAssistance } from './evidence'
-import type { LabAnswerEvaluation } from '../services/aiClient'
+import type { LabAnswerEvaluation, ModelAnswerHelp } from '../services/aiClient'
 
 /**
  * Software Engineering & AI Communication Lab — content + derived-state types.
@@ -247,6 +247,8 @@ export interface LabScenarioState {
     hintedSteps: string[]
     /** Steps where the full model answer was shown — the strongest help, so help can be reduced step by step. Subset of hintedSteps. */
     modelAnsweredSteps: string[]
+    /** The model answer shown for each step in modelAnsweredSteps, kept so it survives a refresh instead of only living in component state. Optional — absent on states saved before this existed. */
+    stepModelAnswers?: Record<string, ModelAnswerHelp>
     /** Steps whose objective the learner met unaided. */
     metSteps: string[]
 }

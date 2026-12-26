@@ -55,6 +55,23 @@ const IRREGULAR: Record<string, string> = {
     shook: 'shake', shaken: 'shake', spilt: 'spill', tore: 'tear', torn: 'tear',
     swore: 'swear', sworn: 'swear', overheard: 'overhear',
     undergone: 'undergo', underwent: 'undergo', misled: 'mislead',
+    ran: 'run', ate: 'eat', eaten: 'eat', sang: 'sing', sung: 'sing',
+    drank: 'drink', drunk: 'drink', swam: 'swim', swum: 'swim',
+    drove: 'drive', driven: 'drive', rode: 'ride', ridden: 'ride',
+    wore: 'wear', worn: 'wear', chose: 'choose', chosen: 'choose',
+    grew: 'grow', grown: 'grow', knew: 'know', known: 'know',
+    threw: 'throw', thrown: 'throw', flew: 'fly', flown: 'fly',
+    blew: 'blow', blown: 'blow', drew: 'draw', drawn: 'draw',
+    fell: 'fall', fallen: 'fall', held: 'hold', kept: 'keep',
+    left: 'leave', lost: 'lose', met: 'meet', paid: 'pay',
+    sat: 'sit', sold: 'sell', sent: 'send', spent: 'spend',
+    stood: 'stand', stuck: 'stick', swept: 'sweep', taught: 'teach',
+    understood: 'understand', spoke: 'speak', spoken: 'speak',
+    broke: 'break', broken: 'break', began: 'begin',
+    begun: 'begin', rang: 'ring', rung: 'ring', rose: 'rise', risen: 'rise',
+    mice: 'mouse', men: 'man', women: 'woman', feet: 'foot',
+    teeth: 'tooth', geese: 'goose', lives: 'life',
+    wives: 'wife', knives: 'knife', people: 'person',
 }
 
 export function normalizeLookupForm(value: string): string {
@@ -89,6 +106,11 @@ export function lemmaCandidates(surface: string): string[] {
     if (word.endsWith('er') && word.length > 4) candidates.add(word.slice(0, -2))
     if (word.endsWith('est') && word.length > 5) candidates.add(word.slice(0, -3))
     if (word.endsWith('ses') && word.length > 5) candidates.add(`${word.slice(0, -3)}sis`)
+    if (word.endsWith('ily') && word.length > 5) candidates.add(`${word.slice(0, -3)}y`)
+    if (word.endsWith('ly') && word.length > 4) {
+        candidates.add(word.slice(0, -2))
+        candidates.add(`${word.slice(0, -2)}e`)
+    }
     return [...candidates]
 }
 

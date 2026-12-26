@@ -1,0 +1,180 @@
+{
+  "id": "file-upload-service",
+  "paragraphs": [
+    { "english": "A file upload service lets clients send files — images, documents, videos — that must be stored durably and made available for later retrieval or processing, so its job splits into accepting the upload, storing the bytes safely, and recording enough metadata that the file can be found, validated, and served again afterward.", "persian": "یک سرویس بارگذاری فایل به کلاینت‌ها اجازه می‌دهد فایل‌هایی — تصاویر، اسناد، ویدیوها — بفرستند که باید به‌صورت پایدار ذخیره شوند و بعداً برای بازیابی یا پردازش در دسترس باشند، پس وظیفهٔ آن به پذیرفتن بارگذاری، ذخیرهٔ ایمن بایت‌ها، و ثبت متادیتای کافی برای پیداکردن، اعتبارسنجی و ارائهٔ دوبارهٔ فایل تقسیم می‌شود." },
+    { "english": "On the functional side, the service must accept an upload request, validate the file's declared type and size against limits, generate a unique storage key for it, and, once stored, be able to produce a URL the client or other services can use to download it again later.", "persian": "از نظر نیازمندی‌های عملکردی، سرویس باید یک درخواست بارگذاری را بپذیرد، نوع و اندازهٔ اعلام‌شدهٔ فایل را در برابر محدودیت‌ها اعتبارسنجی کند، یک کلید ذخیره‌سازی یکتا برای آن تولید کند، و پس از ذخیره‌شدن، بتواند یک URL تولید کند که کلاینت یا سرویس‌های دیگر بعداً برای دانلود دوبارهٔ آن استفاده کنند." },
+    { "english": "It must also support resumable, chunked uploads for large files — a video many hundreds of megabytes shouldn't have to restart from zero after one dropped connection — and show the client meaningful upload progress as each chunk completes.", "persian": "همچنین باید از بارگذاری‌های قابل‌ازسرگیری و تکه‌شده برای فایل‌های بزرگ پشتیبانی کند — یک ویدیوی چندصد مگابایتی نباید بعد از یک قطعی اتصال از صفر شروع شود — و پیشرفت معنادار بارگذاری را به کلاینت نشان دهد همان‌طور که هر تکه کامل می‌شود." },
+    { "english": "On the non-functional side, large uploads must never tie up an application server's own CPU or memory streaming bytes through it, and the service must handle a high number of concurrent uploads without degrading, since every one of them can run for minutes on a slow connection.", "persian": "از نظر نیازمندی‌های غیرعملکردی، بارگذاری‌های بزرگ هرگز نباید CPU یا حافظهٔ خود سرور برنامه را درگیر عبوردادن بایت‌ها از آن کنند، و سرویس باید تعداد زیادی بارگذاری هم‌زمان را بدون افت کیفیت مدیریت کند، چون هر کدام می‌تواند روی یک اتصال کند دقیقه‌ها طول بکشد." },
+    { "english": "Durability matters as much as availability here: once the service tells a client an upload succeeded, losing that file afterward is unacceptable, so stored files need strong redundancy, and the download path needs to stay available even while new uploads are flowing in at a high rate.", "persian": "پایداری دادهٔ ذخیره‌شده (durability) اینجا به‌اندازهٔ در دسترس بودن اهمیت دارد: به‌محض اینکه سرویس به کلاینت می‌گوید بارگذاری موفق بوده، از دست دادن آن فایل بعداً غیرقابل‌قبول است، پس فایل‌های ذخیره‌شده به افزونگی قوی نیاز دارند، و مسیر دانلود باید حتی در حالی که بارگذاری‌های جدید با نرخ بالا در حال ورودند، همچنان در دسترس بماند." },
+    { "english": "A rough capacity sketch: a product with millions of active users might see a few hundred uploads a second at peak, averaging a few megabytes each but with a long tail of much larger video files, so total stored data can grow by many terabytes a day, which rules out keeping files on the application servers' own disks.", "persian": "یک برآورد تقریبی از ظرفیت: محصولی با میلیون‌ها کاربر فعال ممکن است در اوج چند صد بارگذاری در ثانیه ببیند، به‌طور متوسط چند مگابایت هر کدام اما با یک دنبالهٔ بلند از فایل‌های ویدیویی بسیار بزرگ‌تر، پس کل دادهٔ ذخیره‌شده می‌تواند روزانه چندین ترابایت رشد کند، که این امکان نگه‌داشتن فایل‌ها روی دیسک‌های خود سرورهای برنامه را منتفی می‌کند." },
+    { "english": "A workable architecture keeps the file's bytes off the application servers entirely: the client first asks the upload service to initiate an upload, the service responds with a pre-signed URL pointing directly at object storage, and the client uploads the actual bytes straight to that storage, so the application tier only ever issues and validates URLs and records metadata, never touching the file content itself.", "persian": "یک معماری کارآمد بایت‌های فایل را کاملاً از سرورهای برنامه دور نگه می‌دارد: کلاینت ابتدا از سرویس بارگذاری می‌خواهد یک بارگذاری را آغاز کند، سرویس با یک URL از‌پیش‌امضاشده (pre-signed) که مستقیماً به ذخیره‌سازی شیء اشاره می‌کند پاسخ می‌دهد، و کلاینت بایت‌های واقعی را مستقیماً به آن ذخیره‌سازی بارگذاری می‌کند، پس لایهٔ برنامه فقط URLها را صادر و اعتبارسنجی می‌کند و متادیتا را ثبت می‌کند، بدون اینکه هرگز خود محتوای فایل را لمس کند." },
+    { "english": "For large files, the upload is split into fixed-size chunks that are each uploaded independently with their own checksum, and once every chunk has arrived the client calls a completion endpoint; the storage layer verifies each chunk's checksum and that no chunk is missing before assembling them into the final file and computing an overall checksum for the whole object.", "persian": "برای فایل‌های بزرگ، بارگذاری به تکه‌های با اندازهٔ ثابت تقسیم می‌شود که هر کدام مستقل با چک‌سام خودشان بارگذاری می‌شوند، و به‌محض رسیدن هر تکه، کلاینت یک نقطهٔ پایانی تکمیل را صدا می‌زند؛ لایهٔ ذخیره‌سازی چک‌سام هر تکه و نبود هیچ تکهٔ گم‌شده‌ای را پیش از سرهم‌کردن آن‌ها در فایل نهایی و محاسبهٔ یک چک‌سام کلی برای کل شیء بررسی می‌کند." },
+    { "english": "The data model keeps a file record keyed by a unique id, holding the owner, the declared content type, the total size, the overall checksum, and a status field that moves through pending, uploading, complete, scanning, and either clean or rejected, so the record's status always reflects exactly how far the file has gotten rather than assuming success.", "persian": "مدل داده یک رکورد فایل را که با یک شناسهٔ یکتا کلیددهی شده نگه می‌دارد، شامل مالک، نوع محتوای اعلام‌شده، اندازهٔ کل، چک‌سام کلی، و یک فیلد وضعیت که در میان در‌انتظار، در‌حال‌بارگذاری، کامل، در‌حال‌اسکن، و یا پاک یا ردشده حرکت می‌کند، پس وضعیت رکورد همیشه دقیقاً نشان می‌دهد فایل تا کجا پیش رفته، نه اینکه موفقیت را فرض کند." },
+    { "english": "A key API decision is that initiating an upload for a file the client has already started — identified by a client-supplied upload id — should be idempotent and return the same chunk URLs rather than starting over, and the completion endpoint must verify every chunk's checksum and presence before marking the record complete, rejecting the file outright if anything fails that check.", "persian": "یک تصمیم کلیدی در API این است که آغاز بارگذاری برای فایلی که کلاینت قبلاً شروع کرده — شناخته‌شده با یک شناسهٔ بارگذاری ارائه‌شده از سوی کلاینت — باید ایدمپوتنت باشد و همان URLهای تکه را برگرداند، نه اینکه از نو شروع کند، و نقطهٔ پایانی تکمیل باید چک‌سام و حضور هر تکه را پیش از علامت‌زدن رکورد به‌عنوان کامل بررسی کند و در صورت شکست آن بررسی، فایل را کاملاً رد کند." },
+    { "english": "In the data flow, the client calls initiate and receives one pre-signed URL per chunk; it uploads each chunk directly to object storage, retrying only the chunks that fail rather than the whole file; once all chunks succeed it calls complete, the service verifies and assembles the file, and only then does it enqueue asynchronous follow-up work — a malware scan, a thumbnail generation job — rather than running any of that inline and delaying the client's response.", "persian": "در جریان داده، کلاینت آغاز را صدا می‌زند و برای هر تکه یک URL از‌پیش‌امضاشده دریافت می‌کند؛ هر تکه را مستقیماً به ذخیره‌سازی شیء بارگذاری می‌کند و فقط تکه‌های ناموفق را دوباره تلاش می‌کند، نه کل فایل را؛ به‌محض موفقیت همهٔ تکه‌ها، تکمیل را صدا می‌زند، سرویس فایل را بررسی و سرهم می‌کند، و فقط در این مرحله کار پیگیری ناهم‌زمان — یک اسکن بدافزار، یک کار تولید بندانگشتی — را به صف می‌فرستد، نه اینکه هر کدام از آن‌ها را درون‌خطی اجرا کند و پاسخ کلاینت را به تأخیر بیندازد." },
+    { "english": "Scalability follows almost for free from the direct-to-storage design: because bytes never pass through the application tier, uploading at high volume is mostly a function of the object storage's own scale rather than the number of app servers, the metadata database is sharded by owner or file id to spread the much smaller load of status updates, and background processing workers for scanning and transcoding scale independently of both.", "persian": "مقیاس‌پذیری تقریباً رایگان از طراحی مستقیم‌به‌ذخیره‌سازی ناشی می‌شود: چون بایت‌ها هرگز از لایهٔ برنامه عبور نمی‌کنند، بارگذاری در حجم بالا بیشتر تابعی از مقیاس خودِ ذخیره‌سازی شیء است تا تعداد سرورهای برنامه، پایگاه‌دادهٔ متادیتا بر اساس مالک یا شناسهٔ فایل شارد می‌شود تا بار بسیار کوچک‌ترِ به‌روزرسانی وضعیت را پخش کند، و کارگرهای پردازش پس‌زمینه برای اسکن و تبدیل، مستقل از هر دو مقیاس می‌یابند." },
+    { "english": "Reliability depends on the chunked protocol allowing a client to resume an interrupted upload by re-querying which chunks the storage layer already has and sending only the missing ones, and on a periodic cleanup job that deletes orphaned incomplete uploads — files stuck in pending for longer than a reasonable timeout because the client disappeared and never called complete.", "persian": "پایداری به این بستگی دارد که پروتکل تکه‌شده به کلاینت اجازه می‌دهد با پرس‌وجوی دوباره از اینکه لایهٔ ذخیره‌سازی کدام تکه‌ها را از قبل دارد، یک بارگذاری قطع‌شده را از سر بگیرد و فقط تکه‌های گم‌شده را بفرستد، و به یک کار پاک‌سازی دوره‌ای که بارگذاری‌های ناقص بی‌صاحب را حذف می‌کند — فایل‌هایی که بیش از یک مهلت معقول در وضعیت در‌انتظار گیر کرده‌اند چون کلاینت ناپدید شده و هرگز تکمیل را صدا نزده." },
+    { "english": "A specific security consideration is that the file's declared content type can't be trusted: the service should sniff the actual file content to confirm its real type, run every uploaded file through a malware scan before marking it clean and making it downloadable, enforce a per-user storage quota, and issue pre-signed URLs with a short expiry so a leaked URL can't be reused indefinitely.", "persian": "یک ملاحظهٔ امنیتی مشخص این است که نوع محتوای اعلام‌شدهٔ فایل قابل‌اعتماد نیست: سرویس باید محتوای واقعی فایل را بو بکشد (sniff) تا نوع واقعی آن را تأیید کند، هر فایل بارگذاری‌شده را پیش از علامت‌زدن به‌عنوان پاک و قابل‌دانلود از یک اسکن بدافزار عبور دهد، یک سهمیهٔ ذخیره‌سازی به‌ازای کاربر اعمال کند، و URLهای از‌پیش‌امضاشده را با انقضای کوتاه صادر کند تا یک URL لو‌رفته نتواند نامحدود دوباره استفاده شود." },
+    { "english": "A real bottleneck shows up when a feature launch causes a huge spike of concurrent large uploads aimed at one storage region: even though the direct-to-storage design already removes the application tier as a bottleneck, a single region's ingest bandwidth can still saturate, so the practical fix is to route uploads to the nearest of several regions and let the object storage layer replicate across them asynchronously rather than serializing everyone through one location.", "persian": "یک گلوگاه واقعی وقتی ظاهر می‌شود که راه‌اندازی یک ویژگی باعث جهش عظیمی از بارگذاری‌های بزرگ هم‌زمان رو به یک منطقهٔ ذخیره‌سازی واحد شود: حتی با اینکه طراحی مستقیم‌به‌ذخیره‌سازی از قبل لایهٔ برنامه را به‌عنوان گلوگاه حذف کرده، پهنای‌باند دریافت یک منطقهٔ واحد همچنان می‌تواند اشباع شود، پس راه‌حل عملی مسیردهی بارگذاری‌ها به نزدیک‌ترین منطقه از میان چند منطقه و اجازه‌دادن به لایهٔ ذخیره‌سازی شیء برای کپی‌کردن ناهم‌زمان میان آن‌هاست، نه سریال‌کردن همه از یک مکان واحد." },
+    { "english": "Consider a realistic failure: a client uploading a large video loses its network connection halfway through. Because each chunk was uploaded and checksummed independently, the client simply queries the service for which chunks already succeeded when it reconnects, and resumes sending only the remaining ones — the user sees the progress bar pick up roughly where it left off rather than restarting from zero.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: کلاینتی که یک ویدیوی بزرگ بارگذاری می‌کند، نیمه‌راه اتصال شبکه‌اش را از دست می‌دهد. چون هر تکه مستقل بارگذاری و چک‌سام شده، کلاینت هنگام اتصال مجدد فقط از سرویس می‌پرسد کدام تکه‌ها قبلاً موفق بوده‌اند، و فقط ارسال تکه‌های باقی‌مانده را از سر می‌گیرد — کاربر می‌بیند نوار پیشرفت تقریباً از همان‌جایی که متوقف شده ادامه می‌یابد، نه اینکه از صفر شروع شود." },
+    { "english": "Two questions worth asking in an interview setting: how would you stop a malicious client from uploading directly to object storage using a leaked or guessed URL without ever going through your validation and quota checks, and how would you redesign this flow if the business later needed every uploaded video transcoded into several resolutions immediately, before the uploader is told the upload is finished?", "persian": "دو سؤال که ارزش پرسیدن در یک مصاحبه را دارند: چگونه جلوی این را می‌گیرید که یک کلاینت مخرب با یک URL لو‌رفته یا حدس‌زده مستقیماً به ذخیره‌سازی شیء بارگذاری کند بدون اینکه هرگز از بررسی‌های اعتبارسنجی و سهمیهٔ شما عبور کند، و اگر کسب‌وکار بعداً نیاز پیدا کند هر ویدیوی بارگذاری‌شده بلافاصله به چند وضوح تبدیل شود، پیش از اینکه به بارگذارکننده گفته شود بارگذاری تمام شده، این جریان را چگونه بازطراحی می‌کنید؟" }
+  ],
+  "vocabulary": [
+    { "word": "pre-signed URL", "meaning": "a temporary, specially-authorized URL that lets a client upload or download directly from object storage without going through the application server", "persian": "URL از‌پیش‌امضاشده" },
+    { "word": "object storage", "meaning": "a storage system designed for durably storing large binary files (objects) accessed by a key, such as Amazon S3", "persian": "ذخیره‌سازی شیء" },
+    { "word": "checksum", "meaning": "a value computed from a file's bytes used to verify the data wasn't corrupted during transfer or storage", "persian": "چک‌سام" },
+    { "word": "chunked upload", "meaning": "splitting a large file into smaller pieces uploaded independently, so a failure only requires resending the failed piece", "persian": "بارگذاری تکه‌شده" },
+    { "word": "durability", "meaning": "the guarantee that stored data will not be lost, typically achieved through redundancy across disks or locations", "persian": "پایداری دادهٔ ذخیره‌شده" },
+    { "word": "content sniffing", "meaning": "inspecting a file's actual bytes to determine its real type, rather than trusting a client-declared type or extension", "persian": "بوکشیدن محتوا" },
+    { "word": "orphaned upload", "meaning": "an incomplete upload left behind because the client never finished or called the completion endpoint", "persian": "بارگذاری بی‌صاحب" },
+    { "word": "transcoding", "meaning": "converting a media file from one format, resolution, or encoding into another after upload", "persian": "تبدیل رسانه" }
+  ],
+  "exercises": [
+    {
+      "id": "upload-1",
+      "objectiveId": "upload-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "According to the passage, into what three parts does the upload service's job split?",
+      "options": [
+        "Accepting the upload, storing the bytes safely, and recording metadata",
+        "Billing, compressing, and encrypting the file",
+        "Authenticating, rendering, and deleting the file",
+        "Scanning, translating, and archiving the file"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"its job splits into accepting the upload, storing the bytes safely, and recording enough metadata that the file can be found, validated, and served again afterward.\"",
+      "explanationPersian": "«وظیفهٔ آن به پذیرفتن بارگذاری، ذخیرهٔ ایمن بایت‌ها، و ثبت متادیتای کافی برای پیداکردن، اعتبارسنجی و ارائهٔ دوبارهٔ فایل تقسیم می‌شود.»"
+    },
+    {
+      "id": "upload-2",
+      "objectiveId": "upload-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why must uploads be resumable and chunked, according to the passage?",
+      "acceptedAnswers": [
+        "so a large file doesn't restart from zero after a dropped connection",
+        "so a video doesn't have to restart from zero after one dropped connection",
+        "to avoid restarting a large upload from scratch"
+      ],
+      "explanation": "\"a video many hundreds of megabytes shouldn't have to restart from zero after one dropped connection.\"",
+      "explanationPersian": "«یک ویدیوی چندصد مگابایتی نباید بعد از یک قطعی اتصال از صفر شروع شود.»"
+    },
+    {
+      "id": "upload-3",
+      "objectiveId": "upload-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the described architecture, where do the actual file bytes go?",
+      "options": [
+        "Through the application servers and then to storage",
+        "Directly from the client to object storage, bypassing the application tier",
+        "Into the metadata database",
+        "Through the malware scanner first"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the client uploads the actual bytes straight to that storage, so the application tier only ever issues and validates URLs and records metadata, never touching the file content itself.\"",
+      "explanationPersian": "«کلاینت بایت‌های واقعی را مستقیماً به آن ذخیره‌سازی بارگذاری می‌کند، پس لایهٔ برنامه فقط URLها را صادر و اعتبارسنجی می‌کند و متادیتا را ثبت می‌کند، بدون اینکه هرگز خود محتوای فایل را لمس کند.»"
+    },
+    {
+      "id": "upload-4",
+      "objectiveId": "upload-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why does background processing like scanning and transcoding scale independently of the upload path, according to the passage?",
+      "options": [
+        "Because it runs on the client's device",
+        "Because bytes never pass through the application tier and workers scale separately from both the storage and the metadata database",
+        "Because it is disabled by default",
+        "Because every file is processed synchronously before the client gets a response"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"background processing workers for scanning and transcoding scale independently of both.\"",
+      "explanationPersian": "«کارگرهای پردازش پس‌زمینه برای اسکن و تبدیل، مستقل از هر دو مقیاس می‌یابند.»"
+    },
+    {
+      "id": "upload-5",
+      "objectiveId": "upload-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does the storage layer verify before assembling chunks into the final file?",
+      "acceptedAnswers": [
+        "each chunk's checksum and that no chunk is missing",
+        "chunk checksums and that none are missing",
+        "that every chunk's checksum matches and none is missing"
+      ],
+      "explanation": "\"the storage layer verifies each chunk's checksum and that no chunk is missing before assembling them into the final file.\"",
+      "explanationPersian": "«لایهٔ ذخیره‌سازی چک‌سام هر تکه و نبود هیچ تکهٔ گم‌شده‌ای را پیش از سرهم‌کردن آن‌ها در فایل نهایی بررسی می‌کند.»"
+    },
+    {
+      "id": "upload-6",
+      "objectiveId": "upload-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What should happen if initiating an upload is called again with the same client-supplied upload id?",
+      "options": [
+        "It should start the file over from scratch",
+        "It should be idempotent and return the same chunk URLs rather than starting over",
+        "It should delete the previous attempt",
+        "It should double the file size limit"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"initiating an upload for a file the client has already started ... should be idempotent and return the same chunk URLs rather than starting over.\"",
+      "explanationPersian": "«آغاز بارگذاری برای فایلی که کلاینت قبلاً شروع کرده ... باید ایدمپوتنت باشد و همان URLهای تکه را برگرداند، نه اینکه از نو شروع کند.»"
+    },
+    {
+      "id": "upload-7",
+      "objectiveId": "upload-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "In the failure scenario described, what happens when a client's connection drops halfway through a large upload?",
+      "options": [
+        "The entire upload must restart from zero",
+        "The client queries which chunks already succeeded and resumes only the remaining ones",
+        "The file is automatically marked as malware",
+        "The service deletes the file immediately"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the client simply queries the service for which chunks already succeeded when it reconnects, and resumes sending only the remaining ones.\"",
+      "explanationPersian": "«کلاینت هنگام اتصال مجدد فقط از سرویس می‌پرسد کدام تکه‌ها قبلاً موفق بوده‌اند، و فقط ارسال تکه‌های باقی‌مانده را از سر می‌گیرد.»"
+    },
+    {
+      "id": "upload-8",
+      "objectiveId": "upload-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does the periodic cleanup job delete, according to the passage?",
+      "acceptedAnswers": [
+        "orphaned incomplete uploads",
+        "files stuck in pending because the client never called complete",
+        "incomplete uploads left behind by disappeared clients"
+      ],
+      "explanation": "\"a periodic cleanup job that deletes orphaned incomplete uploads — files stuck in pending for longer than a reasonable timeout because the client disappeared and never called complete.\"",
+      "explanationPersian": "«یک کار پاک‌سازی دوره‌ای که بارگذاری‌های ناقص بی‌صاحب را حذف می‌کند — فایل‌هایی که بیش از یک مهلت معقول در وضعیت در‌انتظار گیر کرده‌اند چون کلاینت ناپدید شده و هرگز تکمیل را صدا نزده.»"
+    }
+  ]
+}

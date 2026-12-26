@@ -1,0 +1,190 @@
+{
+  "id": "global-api-infrastructure",
+  "title": "System Design: Global API Infrastructure",
+  "paragraphs": [
+    { "english": "Global API infrastructure is the layer of a system that lets clients anywhere in the world call the same API and get a response that is fast, correct, and consistent in behavior, regardless of which physical region actually served the request. The central tension is physical: network latency is bounded below by the speed of light, so a client in Tokyo calling a server in Virginia pays roughly 150-200ms of round-trip latency no matter how well-optimized the server code is — the only way to shrink that number is to move the serving infrastructure physically closer to the client.", "persian": "زیرساخت API جهانی لایه‌ای از یک سیستم است که به کلاینت‌ها در هر نقطه از جهان اجازه می‌دهد همان API را فراخوانی کنند و پاسخی سریع، درست و از نظر رفتار یکدست دریافت کنند، صرف‌نظر از اینکه کدام region فیزیکی واقعاً درخواست را پاسخ داده است. کشمکش اصلی فیزیکی است: تأخیر شبکه از پایین با سرعت نور محدود می‌شود، پس کلاینتی در توکیو که به سروری در ویرجینیا زنگ می‌زند، صرف‌نظر از اینکه کد سرور چقدر خوب بهینه شده باشد، تقریباً ۱۵۰ تا ۲۰۰ میلی‌ثانیه تأخیر رفت‌وبرگشت می‌پردازد — تنها راه کوچک‌کردن آن عدد، نزدیک‌تر کردن فیزیکی زیرساخت سرویس‌دهی به کلاینت است." },
+    { "english": "The design brief: take an API that already works correctly when served from one region, and redesign it so that a client's request is served from whichever healthy region can answer it fastest, a client's experience doesn't change based on where in the world they happen to be, and the failure of one entire region degrades service for clients near it without taking down the API for everyone else.", "persian": "خلاصهٔ طراحی: یک API که از قبل وقتی از یک region سرویس‌دهی می‌شود به‌درستی کار می‌کند را بردار و طوری دوباره طراحی کن که درخواست یک کلاینت از هر regionِ سالمی که بتواند سریع‌ترین پاسخ را بدهد سرویس‌دهی شود، تجربهٔ کلاینت بر اساس اینکه در کدام نقطهٔ جهان قرار دارد تغییر نکند، و خرابی یک region کامل، سرویس را برای کلاینت‌های نزدیک به آن تضعیف کند، بدون اینکه API را برای همهٔ دیگران از کار بیندازد." },
+    { "english": "Functionally, the system must route each incoming request to a region that is both geographically close to the client and currently healthy, must authenticate and authorize the request using the same rules no matter which region handles it, must apply a consistent API contract — the same endpoints, the same error codes, the same response shapes — across every region and every client-visible version, and must enforce per-client rate limits that hold globally, not just within whichever single region happens to receive a given request.", "persian": "از نظر تابعی، سیستم باید هر درخواست ورودی را به regionی هدایت کند که هم از نظر جغرافیایی به کلاینت نزدیک است و هم در حال حاضر سالم است، باید درخواست را با همان قوانین احراز هویت و اختیار کند، صرف‌نظر از اینکه کدام region آن را مدیریت می‌کند، باید یک قرارداد API یکدست — همان endpointها، همان کدهای خطا، همان شکل‌های پاسخ — را در هر region و هر نسخهٔ قابل‌مشاهده برای کلاینت حفظ کند، و باید محدودیت‌های نرخ (rate limit) هر کلاینت را به‌صورت جهانی اعمال کند، نه فقط درون هر regionی که یک درخواست خاص را دریافت می‌کند." },
+    { "english": "It should also support rolling out a new version of the API to one region at a time rather than globally at once, so a bad deploy is caught and rolled back while it is only affecting a fraction of traffic, and should let a client pin to a specific API version for a defined deprecation window so existing integrations keep working while a team migrates traffic to a newer contract at its own pace.", "persian": "همچنین باید از استقرار تدریجی یک نسخهٔ جدید API در یک region در هر بار، به‌جای همه‌جا و یک‌باره، پشتیبانی کند، تا یک استقرار بد پیش از تأثیرگذاری روی همهٔ ترافیک شناسایی و بازگردانده شود، و باید به کلاینت اجازه دهد روی یک نسخهٔ مشخص از API برای یک پنجرهٔ منسوخ‌شدن تعریف‌شده پین شود، تا یکپارچه‌سازی‌های موجود کار کنند، در حالی‌که یک تیم ترافیک را به سمت قراردادی جدیدتر با سرعت خودش مهاجرت می‌دهد." },
+    { "english": "Non-functionally, the headline numbers are tail latency (p99 response time, not just the average, since a slow 1% of requests is what users actually notice) and availability per region, but the number that most shapes the architecture is how strictly the system must enforce its rate limits: a limit that can be exceeded by a small, bounded margin under normal operation is architecturally far cheaper to build than one that must never be exceeded by even a single request, because the second kind requires some form of global, synchronous coordination on every request.", "persian": "از نظر غیرتابعی، اعداد سرخط تأخیر دُم (p99، زمان پاسخ درصد نودونهم، نه فقط میانگین، چون آن ۱٪ کند است که کاربران واقعاً متوجهش می‌شوند) و دسترس‌پذیری هر region هستند، اما عددی که بیشترین اثر را روی معماری دارد این است که سیستم باید محدودیت‌های نرخش را چقدر سخت‌گیرانه اعمال کند: محدودیتی که می‌تواند در عملکرد عادی با حاشیهٔ کوچک و محدودی نقض شود، از نظر معماری بسیار ارزان‌تر از محدودیتی است که هرگز نباید حتی با یک درخواست منفرد نقض شود، چون نوع دوم به نوعی هماهنگی جهانی و همزمان روی هر درخواست نیاز دارد." },
+    { "english": "A rough latency sketch: a request served entirely within the client's nearest region might take 20-40ms round trip; the same request, if it has to hop to a single central region on another continent for a critical check — say, a strict rate-limit decision — can cost an extra 150-250ms on top, often dwarfing the actual processing time; a system handling 50,000 requests per second globally that insists on one synchronous cross-region hop per request is effectively spending most of its latency budget on travel time, not computation.", "persian": "یک برآورد تقریبی از تأخیر: درخواستی که کاملاً درون نزدیک‌ترین regionِ کلاینت سرویس‌دهی شود ممکن است ۲۰ تا ۴۰ میلی‌ثانیه رفت‌وبرگشت طول بکشد؛ همان درخواست، اگر مجبور باشد برای یک بررسی حیاتی — مثلاً یک تصمیم سخت‌گیرانهٔ rate-limit — به یک regionِ مرکزی منفرد در قارهٔ دیگر بپرد، می‌تواند ۱۵۰ تا ۲۵۰ میلی‌ثانیهٔ اضافه هزینه داشته باشد، که اغلب زمان پردازش واقعی را کوچک جلوه می‌دهد؛ سیستمی که ۵۰٬۰۰۰ درخواست در ثانیه در سطح جهانی مدیریت می‌کند و روی یک جهش همزمان بین‌region در هر درخواست اصرار دارد، عملاً بیشتر بودجهٔ تأخیرش را صرف زمان سفر می‌کند، نه محاسبه." },
+    { "english": "The architecture layers itself around a global front door and a set of regional stacks: an anycast or latency-based DNS layer that routes each client to its nearest healthy point of presence (PoP), a set of independent regional deployments that each contain a full API gateway and the backend services needed to answer most requests locally, and a thin layer of cross-region coordination used only for the handful of concerns — like approximate global quotas — that genuinely cannot be resolved with purely local information.", "persian": "معماری خودش را حول یک درگاه ورودی جهانی و مجموعه‌ای از استک‌های منطقه‌ای لایه‌بندی می‌کند: یک لایهٔ DNS مبتنی بر anycast یا latency-based که هر کلاینت را به نزدیک‌ترین point of presence (PoP) سالم هدایت می‌کند، مجموعه‌ای از استقرارهای منطقه‌ایِ مستقل که هرکدام یک API gateway کامل و سرویس‌های backend لازم برای پاسخ‌دادن محلی به اکثر درخواست‌ها را دارند، و یک لایهٔ نازک هماهنگی بین‌region که فقط برای معدودی دغدغه — مثل سهمیه‌های جهانی تقریبی — که واقعاً با اطلاعات کاملاً محلی قابل‌حل نیستند استفاده می‌شود." },
+    { "english": "Within each region, the API gateway is responsible for terminating TLS, validating the request against the published API contract, authenticating the caller — ideally by verifying a signed token locally rather than calling back to a central auth service on every request — applying a local rate-limit check, and routing the validated request to the correct backend service, all before the request ever reaches application code.", "persian": "درون هر region، API gateway مسئول پایان‌دادن TLS، اعتبارسنجی درخواست در برابر قرارداد منتشرشدهٔ API، احراز هویت تماس‌گیرنده — در حالت ایده‌آل با تأیید محلی یک توکن امضاشده، نه فراخوانی یک سرویس احراز هویت مرکزی در هر درخواست — اعمال یک بررسی محلی rate-limit، و هدایت درخواست معتبرشده به سرویس backend درست است، همهٔ این‌ها پیش از رسیدن درخواست به کد برنامه." },
+    { "english": "A separate edge layer, deployed even more widely than the full regional stacks, handles the cheapest and most latency-sensitive work close to the client: TLS termination, static response caching, and absorbing denial-of-service traffic — so a volumetric attack is diffused across many edge locations instead of concentrating on a handful of origin regions, and a cacheable response never has to travel back to a full region at all.", "persian": "یک لایهٔ edge جداگانه، که حتی گسترده‌تر از استک‌های منطقه‌ای کامل مستقر می‌شود، ارزان‌ترین و حساس‌ترین کار از نظر تأخیر را نزدیک به کلاینت انجام می‌دهد: پایان‌دادن TLS، کش کردن پاسخ‌های ایستا، و جذب ترافیک انکار سرویس (DDoS) — پس یک حملهٔ حجمی بین مکان‌های edge بسیار زیاد پخش می‌شود، به‌جای تمرکز روی تعداد اندکی region مبدأ، و یک پاسخ قابل‌کش هرگز مجبور نیست تا یک region کامل برگردد." },
+    { "english": "The data that matters most here is not primarily business data but per-client operational state: how many requests a given client has made in the current rate-limit window, which API version they are pinned to, and which region most recently served them — this state needs to be read on nearly every request, which means it has to live close to where requests are handled, replicated across regions with some deliberate tolerance for staleness rather than kept in one strongly consistent, far-away store.", "persian": "داده‌ای که اینجا بیشترین اهمیت را دارد عمدتاً دادهٔ کسب‌وکار نیست، بلکه وضعیت عملیاتی هر کلاینت است: یک کلاینت مشخص چند درخواست در پنجرهٔ فعلی rate-limit انجام داده، روی کدام نسخهٔ API پین شده، و کدام region اخیراً به او سرویس داده — این وضعیت باید تقریباً در هر درخواست خوانده شود، که یعنی باید نزدیک به جایی که درخواست‌ها مدیریت می‌شوند زندگی کند، با تحمل عمدی برای کهنگی در بین regionها تکثیر شود، نه اینکه در یک مخزن دور و کاملاً سازگار نگه داشته شود." },
+    { "english": "On the API surface, the key decision is how versioning is exposed and enforced: a version identifier in the URL path or a request header lets the gateway route old and new clients to different backend code paths without the client needing to know anything changed, and a published deprecation policy — a fixed window, like twelve months, during which an old version keeps working after a new one ships — lets integrators migrate on a schedule instead of being broken without warning.", "persian": "در سطح API، تصمیم کلیدی این است که نسخه‌بندی چطور نمایش داده و اعمال می‌شود: یک شناسهٔ نسخه در مسیر URL یا یک هدر درخواست به gateway اجازه می‌دهد کلاینت‌های قدیمی و جدید را بدون اینکه کلاینت نیاز داشته باشد چیزی دربارهٔ تغییر بداند، به مسیرهای کد backend متفاوت هدایت کند، و یک سیاست منسوخ‌شدن منتشرشده — یک پنجرهٔ ثابت، مثل دوازده ماه، که طی آن نسخهٔ قدیمی پس از عرضهٔ نسخهٔ جدید همچنان کار می‌کند — به یکپارچه‌سازها اجازه می‌دهد طبق یک برنامه‌زمانی مهاجرت کنند، نه اینکه بدون هشدار از کار بیفتند." },
+    { "english": "A typical request flow: a client's DNS resolution returns the IP of its nearest healthy PoP; the edge layer terminates TLS and checks a local cache, forwarding a cache miss to the nearest healthy region; that region's gateway authenticates the request locally, checks a local approximation of the client's rate-limit budget, and routes it to the right backend service, which answers using data replicated into that region; if the local region is unhealthy, the client is instead routed to the next-nearest healthy region, which answers using its own regionally replicated copy of the relevant data.", "persian": "یک جریان معمولی درخواست: تفکیک DNS کلاینت آدرس IP نزدیک‌ترین PoP سالم را برمی‌گرداند؛ لایهٔ edge پایان TLS را انجام می‌دهد و یک کش محلی را بررسی می‌کند، و در صورت miss شدن کش، درخواست را به نزدیک‌ترین regionِ سالم فوروارد می‌کند؛ gateway آن region درخواست را به‌صورت محلی احراز هویت می‌کند، یک تقریب محلی از بودجهٔ rate-limit کلاینت را بررسی می‌کند، و آن را به سرویس backend درست هدایت می‌کند، که با دادهٔ تکثیرشده در آن region پاسخ می‌دهد؛ اگر region محلی ناسالم باشد، کلاینت در عوض به نزدیک‌ترین regionِ سالم بعدی هدایت می‌شود، که با نسخهٔ تکثیرشدهٔ منطقه‌ای خودش از داده مرتبط پاسخ می‌دهد." },
+    { "english": "Scalability here is mostly about adding regions and scaling each one independently: a new region added closer to a cluster of clients reduces their latency immediately, and because each region can scale its own backend services to its own local traffic, a sudden surge concentrated in one part of the world doesn't need idle spare capacity provisioned everywhere else just in case — though it does mean capacity planning has to be done per region, not just in aggregate.", "persian": "مقیاس‌پذیری اینجا عمدتاً دربارهٔ افزودن region و مقیاس‌دهی مستقل هر کدام است: regionی تازه‌اضافه‌شده و نزدیک‌تر به یک خوشه از کلاینت‌ها، تأخیر آن‌ها را فوراً کاهش می‌دهد، و چون هر region می‌تواند سرویس‌های backend خودش را متناسب با ترافیک محلی خودش مقیاس دهد، یک هجوم ناگهانی متمرکز در یک بخش از جهان نیاز ندارد ظرفیت یدکیِ بی‌کار در همه‌جای دیگر هم به‌احتیاط آماده شده باشد — هرچند این یعنی برنامه‌ریزی ظرفیت باید به‌ازای هر region انجام شود، نه فقط به‌صورت تجمیعی." },
+    { "english": "Reliability is proven through deliberate regional isolation drills: teams simulate an entire region becoming unreachable — cutting it off from the global front door — and verify that traffic reroutes to healthy regions within an acceptable window, that in-flight requests to the isolated region fail cleanly rather than hanging, and that the isolated region's clients experience degraded latency rather than an outright outage, since they are now served by a farther, healthy region instead of their nearest one.", "persian": "پایداری از طریق تمرین‌های عمدی ایزوله‌سازی منطقه‌ای اثبات می‌شود: تیم‌ها شبیه‌سازی می‌کنند که یک region کامل غیرقابل‌دسترس شده — آن را از درگاه ورودی جهانی قطع می‌کنند — و تأیید می‌کنند که ترافیک در یک بازهٔ قابل‌قبول به regionهای سالم مسیر‌دهی مجدد می‌شود، درخواست‌های در حال پرواز به regionِ ایزوله‌شده به‌شکلی تمیز شکست می‌خورند، نه اینکه معلق بمانند، و کلاینت‌های regionِ ایزوله‌شده تأخیر تضعیف‌شده را تجربه می‌کنند، نه یک قطعی تمام‌عیار، چون اکنون توسط یک regionِ سالمِ دورتر، به‌جای نزدیک‌ترین regionشان سرویس‌دهی می‌شوند." },
+    { "english": "On security, authenticating locally in each region — rather than calling back to one central identity service for every request — is what makes low latency possible at global scale, but it requires every region to have a current, trustworthy copy of the keys or certificates needed to verify a signed token, and a compromised or stale key in just one region can let an attacker forge valid-looking requests against that region specifically, so key rotation and revocation have to propagate to every region quickly, not just eventually.", "persian": "در زمینهٔ امنیت، احراز هویت محلی در هر region — به‌جای فراخوانی یک سرویس هویت مرکزی برای هر درخواست — چیزی است که تأخیر پایین در مقیاس جهانی را ممکن می‌سازد، اما نیاز دارد هر region یک کپی فعلی و قابل‌اعتماد از کلیدها یا گواهی‌های لازم برای تأیید یک توکن امضاشده داشته باشد، و یک کلید به‌خطرافتاده یا کهنه در فقط یک region می‌تواند به مهاجم اجازه دهد درخواست‌های به‌ظاهر معتبری مشخصاً علیه آن region جعل کند، پس چرخش و ابطال کلید باید سریع به هر region منتشر شود، نه فقط در نهایت." },
+    { "english": "The real, non-trivial bottleneck in global API infrastructure is enforcing a single client's rate limit consistently when that client's requests can legitimately be answered by several different regions: if each region tracks the client's usage purely locally, a client making requests against three regions at once can receive three times its intended global limit, but making every single request check a strongly consistent, synchronously-updated global counter reintroduces exactly the cross-region round trip the whole architecture was built to avoid.", "persian": "گلوگاه واقعی و غیربدیهی در زیرساخت API جهانی، اعمال یکدست محدودیت نرخ یک کلاینت منفرد وقتی درخواست‌های آن کلاینت می‌توانند به‌طور مشروع توسط چند region مختلف پاسخ داده شوند است: اگر هر region مصرف کلاینت را صرفاً به‌صورت محلی رصد کند، کلاینتی که همزمان به سه region درخواست می‌فرستد می‌تواند سه برابر محدودیت جهانی مورد نظرش دریافت کند، اما وادار کردن هر درخواست منفرد به بررسی یک شمارندهٔ جهانیِ کاملاً سازگار و به‌روزشده‌ی همزمان، دقیقاً همان جهش بین‌regionی را دوباره وارد می‌کند که کل معماری برای اجتناب از آن ساخته شده بود." },
+    { "english": "The standard mitigation is to treat the global limit as an approximate budget rather than an exact one: each region enforces a local share of the limit using a fast local counter, and regions periodically and asynchronously exchange usage counts to true up their local shares — so a client can briefly exceed the intended global limit by a small, bounded margin during the gap between sync intervals, but can never come close to multiplying it by the number of regions, which is a deliberate trade of strict correctness for latency that is almost always the right call for a limit whose purpose is abuse prevention, not exact billing.", "persian": "راهکار استاندارد این است که محدودیت جهانی را به‌جای یک عدد دقیق، به‌عنوان یک بودجهٔ تقریبی در نظر بگیریم: هر region سهم محلی خودش از محدودیت را با یک شمارندهٔ محلیِ سریع اعمال می‌کند، و regionها به‌صورت دوره‌ای و ناهمزمان شمارش مصرف را با هم مبادله می‌کنند تا سهم‌های محلی‌شان را تنظیم کنند — پس یک کلاینت می‌تواند به‌طور کوتاه و با حاشیه‌ای کوچک و محدود، در فاصلهٔ بین بازه‌های همگام‌سازی از محدودیت جهانی موردنظر فراتر رود، اما هرگز نمی‌تواند نزدیک به ضرب‌کردن آن در تعداد regionها شود، که یک معاملهٔ عمدی درستیِ سخت‌گیرانه در ازای تأخیر پایین است و تقریباً همیشه برای محدودیتی که هدفش جلوگیری از سوءاستفاده است، نه صورت‌حساب دقیق، تصمیم درستی است." },
+    { "english": "Consider a concrete scenario: a client is allotted 1,000 requests per minute globally, split as a local share of roughly 250 per region across four regions, with usage counts synced across regions every five seconds. A sudden burst sends 300 requests to one region within a single five-second window — comfortably inside what that region's local share tolerates before the next sync — so the requests succeed locally while the region's counter climbs; the next sync pushes the elevated count to the other three regions, which lower their own local shares slightly to compensate, and the client's five-second-later requests against a different region are throttled sooner than they otherwise would have been. The client never sees a request rejected purely because of coordination lag, and the system never allows anything close to a 4x overage.", "persian": "یک سناریوی مشخص را در نظر بگیرید: به یک کلاینت ۱٬۰۰۰ درخواست در دقیقه به‌صورت جهانی اختصاص داده شده، که به‌صورت یک سهم محلی تقریباً ۲۵۰ درخواست در هر region در چهار region تقسیم شده، و شمارش‌های مصرف هر پنج ثانیه بین regionها همگام می‌شوند. یک هجوم ناگهانی ۳۰۰ درخواست را درون یک پنجرهٔ پنج‌ثانیه‌ای به یک region می‌فرستد — به‌راحتی درون چیزی که سهم محلی آن region پیش از همگام‌سازی بعدی تحمل می‌کند — پس درخواست‌ها به‌صورت محلی موفق می‌شوند در حالی‌که شمارندهٔ آن region بالا می‌رود؛ همگام‌سازی بعدی شمار بالارفته را به سه region دیگر می‌فرستد، که سهم‌های محلی خودشان را کمی برای جبران پایین می‌آورند، و درخواست‌های کلاینت پنج ثانیه بعد علیه regionی دیگر، زودتر از چیزی که در غیر این صورت بود محدود می‌شوند. کلاینت هرگز درخواستی را نمی‌بیند که صرفاً به‌خاطر تأخیر هماهنگی رد شده باشد، و سیستم هرگز اجازهٔ چیزی نزدیک به چهار برابر شدن را نمی‌دهد." },
+    { "english": "A few questions worth sitting with: for an API you maintain, which fields or decisions genuinely need global, strongly consistent enforcement, and which would tolerate the same kind of small, bounded slop as a rate limit, once you looked honestly at what the slop would actually cost? If a region goes dark for an extended period, is its share of every client's rate limit still 'spent' as far as the other regions know, or does it silently reappear once the sync resumes? And how would you explain, to a customer who was blocked by a rate limit while technically under their monthly total, that the limit is enforced per-window and per-share rather than as one simple global number?", "persian": "چند سؤال هست که ارزش فکر کردن دارند: برای APIای که خودتان نگهداری می‌کنید، کدام فیلدها یا تصمیم‌ها واقعاً به اعمالِ جهانی و کاملاً سازگار نیاز دارند، و کدام‌ها همان نوع لقّیِ کوچک و محدود یک rate limit را تحمل می‌کردند، وقتی صادقانه به این نگاه می‌کردید که آن لقّی واقعاً چه هزینه‌ای دارد؟ اگر یک region برای مدتی طولانی خاموش شود، سهم آن از محدودیت نرخ هر کلاینت همچنان از دید regionهای دیگر «خرج‌شده» باقی می‌ماند، یا به‌محض از سرگیری همگام‌سازی بی‌صدا دوباره ظاهر می‌شود؟ و چطور به مشتری‌ای که با وجود اینکه از نظر فنی زیر مجموع ماهانه‌اش بود توسط یک rate limit مسدود شده توضیح می‌دادید که این محدودیت به‌ازای هر پنجره و هر سهم اعمال می‌شود، نه به‌عنوان یک عدد جهانیِ ساده؟" }
+  ],
+  "vocabulary": [
+    { "word": "anycast", "meaning": "a network routing technique where the same IP address is advertised from many locations, and each client is automatically delivered to the nearest one", "persian": "anycast" },
+    { "word": "point of presence (PoP)", "meaning": "a physical or logical location, often at the network edge, where client traffic first enters a provider's infrastructure", "persian": "نقطهٔ حضور (PoP)" },
+    { "word": "tail latency (p99)", "meaning": "the response time experienced by the slowest meaningful fraction of requests, such as the 99th percentile, rather than the average", "persian": "تأخیر دُم (p99)" },
+    { "word": "API gateway", "meaning": "the component within a region responsible for authenticating, validating, rate-limiting, and routing a request to the correct backend service", "persian": "دروازهٔ API (API gateway)" },
+    { "word": "deprecation window", "meaning": "a fixed period during which an old API version keeps working after a newer version ships, giving integrators time to migrate", "persian": "پنجرهٔ منسوخ‌شدن" },
+    { "word": "local share", "meaning": "a region's portion of a client's global rate limit, enforced locally without needing a synchronous cross-region check on every request", "persian": "سهم محلی" },
+    { "word": "key rotation", "meaning": "replacing cryptographic keys or certificates on a schedule, and propagating the change to every region quickly to limit the damage a compromised key can do", "persian": "چرخش کلید (key rotation)" },
+    { "word": "regional isolation drill", "meaning": "a deliberate exercise that cuts one region off from the rest of the system to verify traffic reroutes correctly and failures are contained", "persian": "تمرین ایزوله‌سازی منطقه‌ای" }
+  ],
+  "exercises": [
+    {
+      "id": "gai-1",
+      "objectiveId": "gai-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, roughly how much round-trip latency does a client in Tokyo calling a server in Virginia pay, regardless of server optimization?",
+      "options": [
+        "About 150-200ms",
+        "About 20-40ms",
+        "Exactly 0ms if the server is well optimized",
+        "About 1500-2000ms"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"a client in Tokyo calling a server in Virginia pays roughly 150-200ms of round-trip latency no matter how well-optimized the server code is\"",
+      "explanationPersian": "«کلاینتی در توکیو که به سروری در ویرجینیا زنگ می‌زند، صرف‌نظر از اینکه کد سرور چقدر خوب بهینه شده باشد، تقریباً ۱۵۰ تا ۲۰۰ میلی‌ثانیه تأخیر رفت‌وبرگشت می‌پردازد»"
+    },
+    {
+      "id": "gai-2",
+      "objectiveId": "gai-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, must the per-client rate limits the system enforces hold only within one region, or globally?",
+      "acceptedAnswers": ["globally, not just within one region", "global", "must hold globally"],
+      "explanation": "\"must enforce per-client rate limits that hold globally, not just within whichever single region happens to receive a given request\"",
+      "explanationPersian": "«باید محدودیت‌های نرخ (rate limit) هر کلاینت را به‌صورت جهانی اعمال کند، نه فقط درون هر regionی که یک درخواست خاص را دریافت می‌کند»"
+    },
+    {
+      "id": "gai-3",
+      "objectiveId": "gai-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is the role of the thin cross-region coordination layer described in the architecture?",
+      "options": [
+        "It handles every single request end-to-end",
+        "It is used only for concerns that genuinely cannot be resolved with purely local information, like approximate global quotas",
+        "It replaces the regional API gateways entirely",
+        "It only runs during planned maintenance windows"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a thin layer of cross-region coordination used only for the handful of concerns — like approximate global quotas — that genuinely cannot be resolved with purely local information\"",
+      "explanationPersian": "«یک لایهٔ نازک هماهنگی بین‌region که فقط برای معدودی دغدغه — مثل سهمیه‌های جهانی تقریبی — که واقعاً با اطلاعات کاملاً محلی قابل‌حل نیستند استفاده می‌شود»"
+    },
+    {
+      "id": "gai-4",
+      "objectiveId": "gai-ratelimit",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why can't the system simply have every request check a strongly consistent, synchronous global counter to enforce rate limits exactly?",
+      "options": [
+        "Because global counters are illegal in most jurisdictions",
+        "Because that would reintroduce the cross-region round trip the regional architecture was built to avoid",
+        "Because synchronous counters cannot count above 1,000",
+        "Because clients never exceed their rate limits anyway"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"making every single request check a strongly consistent, synchronously-updated global counter reintroduces exactly the cross-region round trip the whole architecture was built to avoid\"",
+      "explanationPersian": "«وادار کردن هر درخواست منفرد به بررسی یک شمارندهٔ جهانیِ کاملاً سازگار و به‌روزشده‌ی همزمان، دقیقاً همان جهش بین‌regionی را دوباره وارد می‌کند که کل معماری برای اجتناب از آن ساخته شده بود»"
+    },
+    {
+      "id": "gai-5",
+      "objectiveId": "gai-ratelimit",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what could happen to a client's effective global limit if each region tracks usage purely locally and the client hits three regions at once?",
+      "acceptedAnswers": ["receive three times its intended global limit", "three times the limit", "get triple the limit"],
+      "explanation": "\"a client making requests against three regions at once can receive three times its intended global limit\"",
+      "explanationPersian": "«کلاینتی که همزمان به سه region درخواست می‌فرستد می‌تواند سه برابر محدودیت جهانی مورد نظرش دریافت کند»"
+    },
+    {
+      "id": "gai-6",
+      "objectiveId": "gai-ratelimit",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "In the concrete scenario, how often do regions sync usage counts with each other?",
+      "options": [
+        "Every five seconds",
+        "Every five minutes",
+        "Only once a day",
+        "They never sync"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"with usage counts synced across regions every five seconds\"",
+      "explanationPersian": "«شمارش‌های مصرف هر پنج ثانیه بین regionها همگام می‌شوند»"
+    },
+    {
+      "id": "gai-7",
+      "objectiveId": "gai-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What do teams verify during a deliberate regional isolation drill, according to the passage?",
+      "options": [
+        "That the isolated region's data is permanently deleted",
+        "That traffic reroutes to healthy regions within an acceptable window and in-flight requests fail cleanly rather than hanging",
+        "That no clients are ever affected by the drill",
+        "That the isolated region immediately becomes the new primary"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"verify that traffic reroutes to healthy regions within an acceptable window, that in-flight requests to the isolated region fail cleanly rather than hanging\"",
+      "explanationPersian": "«تأیید می‌کنند که ترافیک در یک بازهٔ قابل‌قبول به regionهای سالم مسیر‌دهی مجدد می‌شود، درخواست‌های در حال پرواز به regionِ ایزوله‌شده به‌شکلی تمیز شکست می‌خورند، نه اینکه معلق بمانند»"
+    },
+    {
+      "id": "gai-8",
+      "objectiveId": "gai-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "According to the passage, what do clients of an isolated region experience instead of an outright outage?",
+      "acceptedAnswers": ["degraded latency", "they experience degraded latency", "slower responses, not an outage"],
+      "explanation": "\"the isolated region's clients experience degraded latency rather than an outright outage, since they are now served by a farther, healthy region\"",
+      "explanationPersian": "«کلاینت‌های regionِ ایزوله‌شده تأخیر تضعیف‌شده را تجربه می‌کنند، نه یک قطعی تمام‌عیار، چون اکنون توسط یک regionِ سالمِ دورتر سرویس‌دهی می‌شوند»"
+    },
+    {
+      "id": "gai-9",
+      "objectiveId": "gai-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "C1",
+      "difficulty": 4,
+      "comprehensionKind": "inference",
+      "prompt": "Why must key rotation and revocation propagate to every region quickly rather than eventually, according to the passage?",
+      "options": [
+        "Because keys expire automatically after one hour everywhere",
+        "Because a compromised or stale key in just one region can let an attacker forge valid-looking requests against that region specifically",
+        "Because only one region ever uses cryptographic keys",
+        "Because global propagation is required by the DNS protocol"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"a compromised or stale key in just one region can let an attacker forge valid-looking requests against that region specifically, so key rotation and revocation have to propagate to every region quickly, not just eventually\"",
+      "explanationPersian": "«یک کلید به‌خطرافتاده یا کهنه در فقط یک region می‌تواند به مهاجم اجازه دهد درخواست‌های به‌ظاهر معتبری مشخصاً علیه آن region جعل کند، پس چرخش و ابطال کلید باید سریع به هر region منتشر شود، نه فقط در نهایت»"
+    }
+  ]
+}

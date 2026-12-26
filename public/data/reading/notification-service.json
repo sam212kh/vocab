@@ -1,0 +1,176 @@
+{
+  "id": "notification-service",
+  "paragraphs": [
+    { "english": "A notification service sends messages to users across channels such as push notifications, email, and SMS, usually triggered by an event raised somewhere else in the system — an order shipped, a password changed, a friend request received — so its job is to turn internal events into timely, correctly-formatted messages on whichever channel the user actually sees.", "persian": "یک سرویس اعلان، پیام‌هایی را در کانال‌هایی مثل اعلان فشاری (push)، ایمیل و پیامک برای کاربران می‌فرستد، معمولاً با برانگیخته‌شدن یک رویداد در جای دیگری از سیستم — سفارشی ارسال شده، رمز عبوری تغییر کرده، درخواست دوستی‌ای دریافت شده — پس وظیفهٔ آن تبدیل رویدادهای داخلی به پیام‌هایی به‌موقع و با قالب درست روی هر کانالی است که کاربر واقعاً می‌بیند." },
+    { "english": "On the functional side, the service must accept a notification request naming a template, a channel, and a recipient, render that template with the event's data, and support localization so the same event produces a correctly-translated message for users in different languages, Persian included.", "persian": "از نظر نیازمندی‌های عملکردی، سرویس باید درخواست اعلانی را بپذیرد که یک قالب، یک کانال و یک گیرنده را مشخص می‌کند، آن قالب را با داده‌های رویداد رندر کند، و از بومی‌سازی پشتیبانی کند تا همان رویداد برای کاربران زبان‌های مختلف، از جمله فارسی، پیامی درست‌ترجمه‌شده تولید کند." },
+    { "english": "It must also respect per-user preferences — which channels a user has enabled, quiet hours during which only urgent messages go through, and an option to batch lower-priority notifications into a single daily digest instead of sending each one the moment it happens.", "persian": "همچنین باید به ترجیحات هر کاربر احترام بگذارد — اینکه کدام کانال‌ها را فعال کرده، ساعات سکوتی (quiet hours) که در آن‌ها فقط پیام‌های فوری عبور می‌کنند، و گزینه‌ای برای دسته‌کردن اعلان‌های کم‌اولویت‌تر در یک خلاصهٔ روزانهٔ واحد به‌جای فرستادن هر کدام در لحظهٔ رخ‌دادن." },
+    { "english": "On the non-functional side, acceptable latency differs sharply by channel: a push notification should usually arrive within a second or two, while an email digest can reasonably take minutes, and the service must handle enormous fan-out when a single event — a new feature announcement, a security incident — needs to reach every user at once.", "persian": "از نظر نیازمندی‌های غیرعملکردی، تأخیر قابل‌قبول بسته به کانال به‌شدت فرق می‌کند: یک اعلان فشاری معمولاً باید در عرض یکی دو ثانیه برسد، در حالی که یک خلاصهٔ ایمیلی منطقاً می‌تواند چند دقیقه طول بکشد، و سرویس باید فن‌اوت عظیمی را مدیریت کند وقتی یک رویداد واحد — اعلام یک ویژگی جدید، یک حادثهٔ امنیتی — باید هم‌زمان به هر کاربر برسد." },
+    { "english": "Deliverability itself is only partly under the service's control, because every outbound message ultimately passes through a third-party provider — APNs or FCM for push, an email relay, an SMS gateway — each with its own rate limits and occasional outages, so the service must degrade gracefully per channel instead of treating any one provider's failure as a failure of the whole system.", "persian": "قابلیت تحویل خودش فقط تا حدی در کنترل سرویس است، چون هر پیام خروجی در نهایت از یک ارائه‌دهندهٔ ثالث عبور می‌کند — APNs یا FCM برای اعلان فشاری، یک رله ایمیل، یک دروازهٔ پیامک — که هر کدام محدودیت نرخ و خرابی‌های گاه‌به‌گاه خودشان را دارند، پس سرویس باید به‌ازای هر کانال به‌آرامی تنزل کند، نه اینکه خرابی یک ارائه‌دهنده را خرابی کل سیستم بداند." },
+    { "english": "A rough capacity sketch: a product with tens of millions of users might generate a steady background rate of a few thousand notifications a second from ordinary activity, but a single broadcast event can momentarily demand delivery to every user within minutes, a burst that can be a thousand times the steady rate.", "persian": "یک برآورد تقریبی از ظرفیت: محصولی با ده‌ها میلیون کاربر ممکن است یک نرخ پس‌زمینهٔ پایدار از چند هزار اعلان در ثانیه از فعالیت عادی تولید کند، اما یک رویداد پخش واحد می‌تواند لحظه‌ای نیاز به تحویل به هر کاربر در عرض چند دقیقه داشته باشد، جهشی که می‌تواند هزار برابر نرخ پایدار باشد." },
+    { "english": "A workable architecture starts with an ingestion API that validates and stores an incoming notification request, then hands it to a message queue rather than sending it directly; from the queue, separate worker pools — one per channel — pull requests, render the template, and call the appropriate provider adapter, so a slow or failing provider only backs up its own channel's queue instead of blocking the others.", "persian": "یک معماری کارآمد با یک API دریافت شروع می‌شود که درخواست اعلان ورودی را اعتبارسنجی و ذخیره می‌کند، سپس به‌جای ارسال مستقیم، آن را به یک صف پیام می‌سپارد؛ از صف، استخرهای کارگر جداگانه — یکی برای هر کانال — درخواست‌ها را می‌کشند، قالب را رندر می‌کنند و آداپتور ارائه‌دهندهٔ مناسب را صدا می‌زنند، پس یک ارائه‌دهندهٔ کند یا ناموفق فقط صف کانال خودش را عقب می‌اندازد، نه اینکه دیگران را مسدود کند." },
+    { "english": "A core consistency concern is deduplication: because the queue delivers messages at least once, the same event can reach a worker twice, and without protection a user could receive the same push notification twice for one event, so every notification carries a stable idempotency key and the worker checks a short-lived dedup store before sending, skipping any key it has already processed.", "persian": "یک نگرانی اصلی سازگاری، حذف تکرار (deduplication) است: چون صف پیام‌ها را حداقل یک‌بار (at-least-once) تحویل می‌دهد، همان رویداد می‌تواند دوبار به یک کارگر برسد، و بدون محافظت، یک کاربر می‌تواند برای یک رویداد، همان اعلان فشاری را دوبار دریافت کند، پس هر اعلان یک کلید ایدمپوتنسی پایدار دارد و کارگر پیش از ارسال، یک فروشگاه حذف تکرار کوتاه‌مدت را بررسی می‌کند و هر کلیدی را که قبلاً پردازش کرده نادیده می‌گیرد." },
+    { "english": "The data model keeps a notification record per request holding the recipient, channel, rendered content, idempotency key, and a status field moving through queued, sent, delivered, and failed, with delivered and failed states usually updated later by an asynchronous callback from the provider rather than known at send time.", "persian": "مدل داده یک رکورد اعلان به ازای هر درخواست نگه می‌دارد که شامل گیرنده، کانال، محتوای رندرشده، کلید ایدمپوتنسی، و یک فیلد وضعیت است که در میان ردیف‌های صف‌شده، فرستاده‌شده، تحویل‌داده‌شده و ناموفق حرکت می‌کند، در حالی که حالت‌های تحویل‌داده‌شده و ناموفق معمولاً بعداً با یک بازخوانی ناهم‌زمان از ارائه‌دهنده به‌روزرسانی می‌شوند، نه اینکه در زمان ارسال معلوم باشند." },
+    { "english": "A key API decision is that the submission endpoint accepts a client-supplied idempotency key and returns the same stored result for a repeated submission with that key instead of queuing a second message, and the service exposes a webhook so provider delivery receipts — delivered, bounced, opted out — can update the stored status after the fact.", "persian": "یک تصمیم کلیدی در API این است که نقطهٔ پایانی ثبت، یک کلید ایدمپوتنسیِ ارائه‌شده از سوی کلاینت را می‌پذیرد و برای ثبت تکراری با همان کلید، همان نتیجهٔ ذخیره‌شده را برمی‌گرداند، نه اینکه پیام دومی را به صف بفرستد، و سرویس یک وب‌هوک ارائه می‌دهد تا رسیدهای تحویل ارائه‌دهنده — تحویل‌شده، برگشت‌خورده، انصراف‌داده‌شده — بتوانند وضعیت ذخیره‌شده را پس از وقوع به‌روزرسانی کنند." },
+    { "english": "In the data flow, an upstream service raises an event; the ingestion API looks up the recipient's preferences, decides whether this event should be sent immediately, held for quiet hours, or folded into a digest, writes the notification record, and enqueues it on the chosen channel's queue; a worker then renders the template, calls the provider, and later updates the record when the provider's delivery webhook arrives.", "persian": "در جریان داده، یک سرویس بالادستی یک رویداد را برمی‌انگیزد؛ API دریافت ترجیحات گیرنده را جستجو می‌کند، تصمیم می‌گیرد آیا این رویداد باید فوراً فرستاده شود، برای ساعات سکوت نگه داشته شود یا در یک خلاصه تا شود، رکورد اعلان را می‌نویسد و آن را روی صف کانال انتخاب‌شده قرار می‌دهد؛ سپس یک کارگر قالب را رندر می‌کند، ارائه‌دهنده را صدا می‌زند، و بعداً وقتی وب‌هوک تحویل ارائه‌دهنده می‌رسد، رکورد را به‌روزرسانی می‌کند." },
+    { "english": "Scalability follows from partitioning the queue by channel and provider so each can be scaled independently, caching user preferences aggressively since they are read far more often than they change, and processing a broadcast to millions of users as a background fan-out job that enqueues individual messages gradually rather than all at once, smoothing the burst instead of overwhelming any single provider's rate limit.", "persian": "مقیاس‌پذیری از پارتیشن‌بندی صف بر اساس کانال و ارائه‌دهنده می‌آید تا هر کدام مستقل مقیاس‌پذیر باشد، از کش‌کردن فشردهٔ ترجیحات کاربر چون بسیار بیشتر از تغییرشان خوانده می‌شوند، و از پردازش یک پخش به میلیون‌ها کاربر به‌عنوان یک کار فن‌اوت پس‌زمینه که پیام‌های تکی را به‌تدریج به‌جای یکباره به صف می‌فرستد، و این‌گونه جهش را هموار می‌کند به‌جای غرق‌کردن محدودیت نرخ هر ارائه‌دهنده." },
+    { "english": "Reliability comes from retrying transient provider failures with exponential backoff, moving a message to a dead-letter queue after a bounded number of retries so one stuck message never blocks the channel behind it, and wrapping each provider call in a circuit breaker that stops sending to a provider that is clearly down instead of queuing failures that will only need to be retried later anyway.", "persian": "پایداری از تلاش مجدد خرابی‌های گذرای ارائه‌دهنده با عقب‌نشینی نمایی می‌آید، از انتقال یک پیام به صف پیام‌مرده (dead-letter queue) پس از تعداد محدودی تلاش مجدد تا یک پیام گیرافتاده هرگز کانال پشت سرش را مسدود نکند، و از پیچیدن هر فراخوانی ارائه‌دهنده در یک مدارشکن (circuit breaker) که ارسال به ارائه‌دهنده‌ای که آشکارا از کار افتاده را متوقف می‌کند، به‌جای صف‌کردن خرابی‌هایی که در هر صورت فقط بعداً باید دوباره تلاش شوند." },
+    { "english": "A specific privacy consideration is minimizing personal data carried in the message payload itself — a push notification body shown on a lock screen shouldn't leak sensitive details — and every marketing-category message must include a working unsubscribe mechanism, with the preference store treated as the single source of truth so an opt-out is honored on every channel, not just the one the user unsubscribed from.", "persian": "یک ملاحظهٔ حریم خصوصی مشخص، کمینه‌کردن دادهٔ شخصیِ حمل‌شده در خودِ محتوای پیام است — متن یک اعلان فشاری که روی صفحهٔ قفل نشان داده می‌شود نباید جزئیات حساس را لو بدهد — و هر پیام ردهٔ بازاریابی باید یک مکانیزم انصراف کاربردی داشته باشد، در حالی که فروشگاه ترجیحات به‌عنوان تنها منبع معتبر در نظر گرفته می‌شود تا یک انصراف در هر کانالی رعایت شود، نه فقط کانالی که کاربر از آن انصراف داده." },
+    { "english": "A real bottleneck shows up when a broadcast event targets every user of a large product at once: the fan-out job alone can generate more messages per second than the push provider's rate limit allows, so the practical fix is to drain the broadcast through the same token-bucket-style throttle the provider adapter already uses for ordinary traffic, accepting that a mass announcement finishes over several minutes rather than instantly.", "persian": "یک گلوگاه واقعی وقتی ظاهر می‌شود که یک رویداد پخش، هم‌زمان هر کاربر یک محصول بزرگ را هدف می‌گیرد: خود کار فن‌اوت می‌تواند پیام‌هایی بیشتر از آنچه محدودیت نرخ ارائه‌دهندهٔ اعلان فشاری اجازه می‌دهد در ثانیه تولید کند، پس راه‌حل عملی این است که پخش را از همان تنظیم‌کنندهٔ سبک سطل‌توکنی که آداپتور ارائه‌دهنده از قبل برای ترافیک عادی استفاده می‌کند عبور دهیم، و بپذیریم یک اعلام انبوه در عرض چند دقیقه تمام می‌شود، نه آنی." },
+    { "english": "Consider a realistic failure: the push provider returns errors for ten minutes during an incident on its side. The circuit breaker for that provider opens, so workers stop calling it and instead hold those messages in the dead-letter path with a note to retry later; email and SMS channels are unaffected because their queues and workers are entirely separate, and once the provider recovers, the held push messages are replayed automatically.", "persian": "یک خرابی واقع‌گرایانه را در نظر بگیرید: ارائه‌دهندهٔ اعلان فشاری برای ده دقیقه در طول یک حادثه در سمت خودش خطا برمی‌گرداند. مدارشکن آن ارائه‌دهنده باز می‌شود، پس کارگرها از صدازدنش دست می‌کشند و در عوض آن پیام‌ها را در مسیر پیام‌مرده با یادداشتی برای تلاش مجدد بعدی نگه می‌دارند؛ کانال‌های ایمیل و پیامک تحت تأثیر قرار نمی‌گیرند چون صف‌ها و کارگرهای آن‌ها کاملاً جدا هستند، و به‌محض بازیابی ارائه‌دهنده، پیام‌های فشاریِ نگه‌داشته‌شده به‌صورت خودکار دوباره پخش می‌شوند." },
+    { "english": "Two questions worth asking in an interview setting: how would you guarantee a user never receives a duplicate push notification even if the worker crashes right after calling the provider but before marking the message sent, and how would you redesign quiet hours if the business later needed truly urgent messages — a security alert — to always break through regardless of a user's preferences?", "persian": "دو سؤال که ارزش پرسیدن در یک مصاحبه را دارند: چگونه تضمین می‌کنید کاربر هرگز یک اعلان فشاری تکراری دریافت نکند حتی اگر کارگر درست بعد از صدازدن ارائه‌دهنده ولی پیش از علامت‌زدن پیام به‌عنوان فرستاده‌شده کرش کند، و اگر کسب‌وکار بعداً نیاز داشته باشد پیام‌های واقعاً فوری — یک هشدار امنیتی — همیشه صرف‌نظر از ترجیحات کاربر عبور کنند، ساعات سکوت را چگونه بازطراحی می‌کنید؟" }
+  ],
+  "vocabulary": [
+    { "word": "fan-out", "meaning": "delivering a single event to a large number of recipients or downstream consumers", "persian": "فن‌اوت" },
+    { "word": "quiet hours", "meaning": "a user-configured time window during which only urgent notifications are delivered", "persian": "ساعات سکوت" },
+    { "word": "dead-letter queue", "meaning": "a holding queue for messages that failed processing after repeated retries, kept aside for inspection or later retry", "persian": "صف پیام‌مرده" },
+    { "word": "circuit breaker", "meaning": "a pattern that stops calling a dependency that is clearly failing, instead of retrying it repeatedly, until it recovers", "persian": "مدارشکن" },
+    { "word": "at-least-once delivery", "meaning": "a messaging guarantee that a message will be delivered one or more times, requiring consumers to handle duplicates", "persian": "تحویل حداقل یک‌بار" },
+    { "word": "idempotency key", "meaning": "a unique value attached to a request so retries or duplicates are recognized and not processed twice", "persian": "کلید ایدمپوتنسی" },
+    { "word": "digest", "meaning": "a batched summary of multiple lower-priority notifications sent together instead of individually", "persian": "خلاصهٔ دسته‌ای" },
+    { "word": "exponential backoff", "meaning": "a retry strategy that waits progressively longer between attempts after each failure", "persian": "عقب‌نشینی نمایی" }
+  ],
+  "exercises": [
+    {
+      "id": "notif-1",
+      "objectiveId": "notif-requirements",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "What is the notification service's core job, according to the passage?",
+      "options": [
+        "Storing user passwords securely",
+        "Turning internal events into timely, correctly-formatted messages on the channel the user sees",
+        "Running the third-party provider's infrastructure",
+        "Generating marketing content automatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"its job is to turn internal events into timely, correctly-formatted messages on whichever channel the user actually sees.\"",
+      "explanationPersian": "«وظیفهٔ آن تبدیل رویدادهای داخلی به پیام‌هایی به‌موقع و با قالب درست روی هر کانالی است که کاربر واقعاً می‌بیند.»"
+    },
+    {
+      "id": "notif-2",
+      "objectiveId": "notif-requirements",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What option does the passage mention for handling lower-priority notifications instead of sending each one immediately?",
+      "acceptedAnswers": ["a daily digest", "batch into a digest", "folding into a digest", "digest"],
+      "explanation": "\"an option to batch lower-priority notifications into a single daily digest instead of sending each one the moment it happens.\"",
+      "explanationPersian": "«گزینه‌ای برای دسته‌کردن اعلان‌های کم‌اولویت‌تر در یک خلاصهٔ روزانهٔ واحد به‌جای فرستادن هر کدام در لحظهٔ رخ‌دادن.»"
+    },
+    {
+      "id": "notif-3",
+      "objectiveId": "notif-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why does the architecture use a separate worker pool per channel?",
+      "options": [
+        "So a slow or failing provider only backs up its own channel's queue instead of blocking the others",
+        "So templates never need localization",
+        "To avoid needing a message queue at all",
+        "So every channel shares one rate limit"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"a slow or failing provider only backs up its own channel's queue instead of blocking the others.\"",
+      "explanationPersian": "«یک ارائه‌دهندهٔ کند یا ناموفق فقط صف کانال خودش را عقب می‌اندازد، نه اینکه دیگران را مسدود کند.»"
+    },
+    {
+      "id": "notif-4",
+      "objectiveId": "notif-architecture",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does the ingestion API do before enqueuing a notification, according to the data-flow paragraph?",
+      "options": [
+        "It calls the provider directly",
+        "It looks up the recipient's preferences and decides how the event should be sent",
+        "It deletes the user's account",
+        "It renders the final template"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"the ingestion API looks up the recipient's preferences, decides whether this event should be sent immediately, held for quiet hours, or folded into a digest.\"",
+      "explanationPersian": "«API دریافت ترجیحات گیرنده را جستجو می‌کند، تصمیم می‌گیرد آیا این رویداد باید فوراً فرستاده شود، برای ساعات سکوت نگه داشته شود یا در یک خلاصه تا شود.»"
+    },
+    {
+      "id": "notif-5",
+      "objectiveId": "notif-consistency",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "Why does every notification carry a stable idempotency key, according to the passage?",
+      "acceptedAnswers": [
+        "because the queue delivers at least once and could send duplicates",
+        "to prevent a duplicate notification from being sent twice",
+        "so the worker can skip a key it already processed"
+      ],
+      "explanation": "\"the same event can reach a worker twice ... so every notification carries a stable idempotency key and the worker checks a short-lived dedup store before sending.\"",
+      "explanationPersian": "«همان رویداد می‌تواند دوبار به یک کارگر برسد ... پس هر اعلان یک کلید ایدمپوتنسی پایدار دارد و کارگر پیش از ارسال، یک فروشگاه حذف تکرار کوتاه‌مدت را بررسی می‌کند.»"
+    },
+    {
+      "id": "notif-6",
+      "objectiveId": "notif-consistency",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "When is a notification's status usually updated to 'delivered' or 'failed'?",
+      "options": [
+        "Immediately when the request is submitted",
+        "Later, by an asynchronous callback from the provider",
+        "Never, status is fixed at creation",
+        "Only when the user opens the app"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"delivered and failed states usually updated later by an asynchronous callback from the provider rather than known at send time.\"",
+      "explanationPersian": "«حالت‌های تحویل‌داده‌شده و ناموفق معمولاً بعداً با یک بازخوانی ناهم‌زمان از ارائه‌دهنده به‌روزرسانی می‌شوند، نه اینکه در زمان ارسال معلوم باشند.»"
+    },
+    {
+      "id": "notif-7",
+      "objectiveId": "notif-reliability",
+      "type": "reading-comprehension",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 3,
+      "comprehensionKind": "main-idea",
+      "prompt": "In the failure scenario described, what happens to email and SMS when the push provider has an incident?",
+      "options": [
+        "They are also blocked until the push provider recovers",
+        "They are unaffected because their queues and workers are entirely separate",
+        "They are permanently cancelled",
+        "They switch to using the push provider instead"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"email and SMS channels are unaffected because their queues and workers are entirely separate.\"",
+      "explanationPersian": "«کانال‌های ایمیل و پیامک تحت تأثیر قرار نمی‌گیرند چون صف‌ها و کارگرهای آن‌ها کاملاً جدا هستند.»"
+    },
+    {
+      "id": "notif-8",
+      "objectiveId": "notif-reliability",
+      "type": "short-answer",
+      "skill": "reading",
+      "cefrLevel": "B2",
+      "difficulty": 4,
+      "comprehensionKind": "specific-information",
+      "prompt": "What does a circuit breaker do when a provider is clearly down, according to the passage?",
+      "acceptedAnswers": [
+        "it stops sending to that provider instead of retrying failures",
+        "stops calling the provider",
+        "stops sending to a provider that is clearly down"
+      ],
+      "explanation": "\"a circuit breaker that stops sending to a provider that is clearly down instead of queuing failures that will only need to be retried later anyway.\"",
+      "explanationPersian": "«یک مدارشکن که ارسال به ارائه‌دهنده‌ای که آشکارا از کار افتاده را متوقف می‌کند، به‌جای صف‌کردن خرابی‌هایی که در هر صورت فقط بعداً باید دوباره تلاش شوند.»"
+    }
+  ]
+}
