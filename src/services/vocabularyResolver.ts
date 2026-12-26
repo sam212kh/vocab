@@ -78,6 +78,14 @@ const IRREGULAR: Record<string, string> = {
     "hasn't": 'has', "haven't": 'have', "hadn't": 'had', "ain't": 'is',
     "shouldn't": 'should', "wouldn't": 'would', "couldn't": 'could',
     "mustn't": 'must', "needn't": 'need', "mightn't": 'might',
+    /* Pronoun + auxiliary contractions, and modal spellings absent from the dictionary as headwords. */
+    "i'm": 'be', "i've": 'have', "i'd": 'would', "i'll": 'will',
+    "he'd": 'would', "he'll": 'will', "she'd": 'would', "she'll": 'will', "it'll": 'will',
+    "we're": 'are', "we'd": 'would', "we'll": 'will', "we've": 'have',
+    "they're": 'are', "they'd": 'would', "they'll": 'will', "they've": 'have',
+    "you're": 'are', "you'd": 'would', "you'll": 'will', "you've": 'have',
+    "might've": 'might', "must've": 'must', "should've": 'should', "would've": 'would', "could've": 'could',
+    would: 'will', could: 'can',
 }
 
 export function normalizeLookupForm(value: string): string {
@@ -90,7 +98,12 @@ export function lemmaCandidates(surface: string): string[] {
     if (!word) return []
     const candidates = new Set<string>([word])
     const irregular = IRREGULAR[word]
-    if (irregular) candidates.add(irregular)
+    if (irregular) {
+        candidates.add(irregular)
+        /* Chains negation contractions through their target's own irregular form: aren't -> are -> be. */
+        const secondHop = IRREGULAR[irregular]
+        if (secondHop) candidates.add(secondHop)
+    }
 
     if (word.endsWith('ies') && word.length > 4) candidates.add(`${word.slice(0, -3)}y`)
     if (word.endsWith('ves') && word.length > 4) candidates.add(`${word.slice(0, -3)}f`)

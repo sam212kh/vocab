@@ -25,7 +25,7 @@
     "build:objectives": "node scripts/build-objective-index.mjs",
     "build:vocabulary-index": "node scripts/build-vocabulary-index.mjs",
     "build:persian-dictionary": "node scripts/build-persian-dictionary.mjs",
-    "check:content": "node scripts/validate-content.mjs && node scripts/build-objective-index.mjs --check && node scripts/build-vocabulary-index.mjs --check && node scripts/build-persian-dictionary.mjs --check",
+    "check:content": "node scripts/validate-content.mjs && node scripts/build-objective-index.mjs --check && node scripts/build-vocabulary-index.mjs --check && node scripts/build-persian-dictionary.mjs --check && node scripts/vocabulary-coverage-report.mjs --check",
     "verify:gateway": "node --env-file-if-exists=.env.ai.local ai-service/verify-gateway.mjs"
   },
   "dependencies": {

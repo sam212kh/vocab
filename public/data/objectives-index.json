@@ -1103,6 +1103,1101 @@
    }
   },
   {
+   "topic": "reading/ecommerce-platform",
+   "area": "reading",
+   "topicTitle": "System Design: E-commerce Platform",
+   "cefr": "B2",
+   "id": "ecom-requirements",
+   "text": "Identify functional and non-functional requirements of an e-commerce platform",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک پلتفرم فروشگاه اینترنتی را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/ecommerce-platform",
+   "area": "reading",
+   "topicTitle": "System Design: E-commerce Platform",
+   "cefr": "B2",
+   "id": "ecom-architecture",
+   "text": "Understand service decomposition and component responsibilities in an e-commerce architecture",
+   "textPersian": "تقسیم‌بندی سرویس‌ها و مسئولیت‌های اجزا را در معماری یک فروشگاه اینترنتی بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/ecommerce-platform",
+   "area": "reading",
+   "topicTitle": "System Design: E-commerce Platform",
+   "cefr": "B2",
+   "id": "ecom-consistency",
+   "text": "Reason about idempotency and consistency trade-offs in checkout and inventory",
+   "textPersian": "دربارهٔ ایدمپوتنسی و مصالحه‌های سازگاری در پرداخت نهایی و موجودی استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/ecommerce-platform",
+   "area": "reading",
+   "topicTitle": "System Design: E-commerce Platform",
+   "cefr": "B2",
+   "id": "ecom-reliability",
+   "text": "Understand failure handling and recovery in order processing",
+   "textPersian": "مدیریت خرابی و بازیابی را در پردازش سفارش بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/chat-application",
+   "area": "reading",
+   "topicTitle": "System Design: Chat Application",
+   "cefr": "B2",
+   "id": "chat-requirements",
+   "text": "Identify functional and non-functional requirements of a real-time chat application",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک برنامهٔ گفتگوی بلادرنگ را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/chat-application",
+   "area": "reading",
+   "topicTitle": "System Design: Chat Application",
+   "cefr": "B2",
+   "id": "chat-architecture",
+   "text": "Understand connection-server architecture and message delivery components",
+   "textPersian": "معماری سرور اتصال و اجزای تحویل پیام را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/chat-application",
+   "area": "reading",
+   "topicTitle": "System Design: Chat Application",
+   "cefr": "B2",
+   "id": "chat-consistency",
+   "text": "Reason about message ordering and fan-out strategies for groups",
+   "textPersian": "دربارهٔ ترتیب پیام و راهبردهای فن‌اوت برای گروه‌ها استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/chat-application",
+   "area": "reading",
+   "topicTitle": "System Design: Chat Application",
+   "cefr": "B2",
+   "id": "chat-reliability",
+   "text": "Understand reconnection, deduplication, and failure recovery",
+   "textPersian": "اتصال مجدد، حذف تکرار و بازیابی از خرابی را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/payment-processing",
+   "area": "reading",
+   "topicTitle": "System Design: Payment Processing",
+   "cefr": "B2",
+   "id": "pay-requirements",
+   "text": "Identify functional and non-functional requirements of a payment processing system",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سیستم پردازش پرداخت را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/payment-processing",
+   "area": "reading",
+   "topicTitle": "System Design: Payment Processing",
+   "cefr": "B2",
+   "id": "pay-flow",
+   "text": "Understand the authorization/capture flow and idempotent charge handling",
+   "textPersian": "جریان تأیید اعتبار/برداشت و مدیریت ایدمپوتنتِ شارژ را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/payment-processing",
+   "area": "reading",
+   "topicTitle": "System Design: Payment Processing",
+   "cefr": "B2",
+   "id": "pay-security",
+   "text": "Understand PCI scope reduction through tokenization",
+   "textPersian": "کاهش محدودهٔ PCI از طریق توکنایز کردن را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/payment-processing",
+   "area": "reading",
+   "topicTitle": "System Design: Payment Processing",
+   "cefr": "B2",
+   "id": "pay-reliability",
+   "text": "Understand reconciliation and failure handling around settlement",
+   "textPersian": "تطبیق حساب‌ها و مدیریت خرابی پیرامون تسویه را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/search-service",
+   "area": "reading",
+   "topicTitle": "System Design: Search Service",
+   "cefr": "B2",
+   "id": "search-requirements",
+   "text": "Identify functional and non-functional requirements of a search service",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس جستجو را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/search-service",
+   "area": "reading",
+   "topicTitle": "System Design: Search Service",
+   "cefr": "B2",
+   "id": "search-architecture",
+   "text": "Understand inverted-index architecture and the ingestion/query split",
+   "textPersian": "معماری ایندکس معکوس و تفکیک دریافت/پرسمان را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/search-service",
+   "area": "reading",
+   "topicTitle": "System Design: Search Service",
+   "cefr": "B2",
+   "id": "search-consistency",
+   "text": "Reason about index lag and its intersection with access control",
+   "textPersian": "دربارهٔ تأخیر ایندکس و تقاطع آن با کنترل دسترسی استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/search-service",
+   "area": "reading",
+   "topicTitle": "System Design: Search Service",
+   "cefr": "B2",
+   "id": "search-scalability",
+   "text": "Understand scatter-gather trade-offs and sharding for scale",
+   "textPersian": "مصالحه‌های پخش-و-جمع و شاردینگ برای مقیاس را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/analytics-platform",
+   "area": "reading",
+   "topicTitle": "System Design: Analytics Platform",
+   "cefr": "B2",
+   "id": "analytics-requirements",
+   "text": "Identify functional and non-functional requirements of an analytics platform",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک پلتفرم تحلیل داده را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/analytics-platform",
+   "area": "reading",
+   "topicTitle": "System Design: Analytics Platform",
+   "cefr": "B2",
+   "id": "analytics-architecture",
+   "text": "Understand the stream/batch split for event processing",
+   "textPersian": "تفکیک پردازش جریانی/دسته‌ای رویدادها را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/analytics-platform",
+   "area": "reading",
+   "topicTitle": "System Design: Analytics Platform",
+   "cefr": "B2",
+   "id": "analytics-consistency",
+   "text": "Reason about eventual accuracy and freshness guarantees",
+   "textPersian": "دربارهٔ دقت نهایی و تضمین‌های تازگی داده استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/analytics-platform",
+   "area": "reading",
+   "topicTitle": "System Design: Analytics Platform",
+   "cefr": "B2",
+   "id": "analytics-reliability",
+   "text": "Understand backpressure handling and idempotent aggregation",
+   "textPersian": "مدیریت فشار بازگشتی و تجمیع ایدمپوتنت را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/multi-tenant-saas",
+   "area": "reading",
+   "topicTitle": "System Design: Multi-tenant SaaS",
+   "cefr": "B2",
+   "id": "saas-requirements",
+   "text": "Identify functional and non-functional requirements of a multi-tenant SaaS platform",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک پلتفرم SaaS چندمستأجری را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/multi-tenant-saas",
+   "area": "reading",
+   "topicTitle": "System Design: Multi-tenant SaaS",
+   "cefr": "B2",
+   "id": "saas-isolation",
+   "text": "Understand tenant isolation strategies and their trade-offs",
+   "textPersian": "راهبردهای جداسازی مستأجر و مصالحه‌های آن‌ها را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/multi-tenant-saas",
+   "area": "reading",
+   "topicTitle": "System Design: Multi-tenant SaaS",
+   "cefr": "B2",
+   "id": "saas-architecture",
+   "text": "Understand pooled-model architecture and tenant-scoped data access",
+   "textPersian": "معماری مدل استخری و دسترسی دادهٔ محدوده‌بندی‌شده به مستأجر را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/multi-tenant-saas",
+   "area": "reading",
+   "topicTitle": "System Design: Multi-tenant SaaS",
+   "cefr": "B2",
+   "id": "saas-reliability",
+   "text": "Understand noisy-neighbor mitigation and blast-radius containment",
+   "textPersian": "کاهش اثر همسایهٔ پرسروصدا و مهار شعاع انفجار را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/event-driven-architecture",
+   "area": "reading",
+   "topicTitle": "System Design: Event-driven Architecture",
+   "cefr": "B2",
+   "id": "eda-requirements",
+   "text": "Identify functional and non-functional requirements of an event-driven architecture",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک معماری رویدادمحور را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/event-driven-architecture",
+   "area": "reading",
+   "topicTitle": "System Design: Event-driven Architecture",
+   "cefr": "B2",
+   "id": "eda-architecture",
+   "text": "Understand the outbox pattern and event-driven service decomposition",
+   "textPersian": "الگوی outbox و تجزیهٔ سرویس در معماری رویدادمحور را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 2
+   }
+  },
+  {
+   "topic": "reading/event-driven-architecture",
+   "area": "reading",
+   "topicTitle": "System Design: Event-driven Architecture",
+   "cefr": "B2",
+   "id": "eda-ordering",
+   "text": "Reason about event ordering guarantees across related event types",
+   "textPersian": "دربارهٔ تضمین‌های ترتیب رویداد میان انواع رویداد مرتبط استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/event-driven-architecture",
+   "area": "reading",
+   "topicTitle": "System Design: Event-driven Architecture",
+   "cefr": "B2",
+   "id": "eda-reliability",
+   "text": "Understand idempotent reprocessing and failure recovery in event pipelines",
+   "textPersian": "پردازش مجدد ایدمپوتنت و بازیابی از خرابی در خط لولهٔ رویداد را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/large-scale-caching",
+   "area": "reading",
+   "topicTitle": "System Design: Large-scale Caching",
+   "cefr": "B2",
+   "id": "lc-requirements",
+   "text": "Identify functional and non-functional requirements of a large-scale caching layer",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک لایهٔ کش در مقیاس بزرگ را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/large-scale-caching",
+   "area": "reading",
+   "topicTitle": "System Design: Large-scale Caching",
+   "cefr": "B2",
+   "id": "lc-architecture",
+   "text": "Understand consistent hashing and cache cluster architecture",
+   "textPersian": "هش سازگار (consistent hashing) و معماری خوشهٔ کش را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/large-scale-caching",
+   "area": "reading",
+   "topicTitle": "System Design: Large-scale Caching",
+   "cefr": "B2",
+   "id": "lc-invalidation",
+   "text": "Reason about TTL-based expiry versus explicit cache invalidation",
+   "textPersian": "دربارهٔ انقضای مبتنی بر TTL در مقابل ابطال صریح کش استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/large-scale-caching",
+   "area": "reading",
+   "topicTitle": "System Design: Large-scale Caching",
+   "cefr": "B2",
+   "id": "lc-stampede",
+   "text": "Understand cache stampede risk and mitigation strategies",
+   "textPersian": "ریسک cache stampede و راهبردهای کاهش آن را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/video-streaming",
+   "area": "reading",
+   "topicTitle": "System Design: Video Streaming",
+   "cefr": "B2",
+   "id": "vs-requirements",
+   "text": "Identify the metrics that matter most to viewers' actual streaming experience",
+   "textPersian": "معیارهایی که بیشترین اهمیت را برای تجربهٔ واقعی تماشاگران دارند را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/video-streaming",
+   "area": "reading",
+   "topicTitle": "System Design: Video Streaming",
+   "cefr": "B2",
+   "id": "vs-architecture",
+   "text": "Understand adaptive bitrate decisions during playback",
+   "textPersian": "تصمیم‌های bitrate تطبیقی در طول پخش را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/video-streaming",
+   "area": "reading",
+   "topicTitle": "System Design: Video Streaming",
+   "cefr": "B2",
+   "id": "vs-scale",
+   "text": "Reason about why video segments are especially easy to cache aggressively",
+   "textPersian": "دربارهٔ اینکه چرا بخش‌های ویدیو به‌ویژه برای کش تهاجمی مناسب‌اند استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/video-streaming",
+   "area": "reading",
+   "topicTitle": "System Design: Video Streaming",
+   "cefr": "B2",
+   "id": "vs-tradeoff",
+   "text": "Understand the core transcoding trade-off",
+   "textPersian": "مصالحهٔ اصلی transcoding را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/video-streaming",
+   "area": "reading",
+   "topicTitle": "System Design: Video Streaming",
+   "cefr": "B2",
+   "id": "vs-reliability",
+   "text": "Understand why a live-event origin failure doesn't cause a platform-wide outage",
+   "textPersian": "بفهم چرا خرابی origin یک رویداد زنده باعث قطعی سراسری پلتفرم نمی‌شود",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/distributed-messaging",
+   "area": "reading",
+   "topicTitle": "System Design: Distributed Messaging",
+   "cefr": "B2",
+   "id": "dm-requirements",
+   "text": "Identify the fundamental benefits of using a message queue over direct calls",
+   "textPersian": "مزایای بنیادین استفاده از صف پیام به‌جای فراخوانی مستقیم را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/distributed-messaging",
+   "area": "reading",
+   "topicTitle": "System Design: Distributed Messaging",
+   "cefr": "B2",
+   "id": "dm-architecture",
+   "text": "Understand consumer groups and partition-level read ownership",
+   "textPersian": "گروه‌های مصرف‌کننده و مالکیت خواندن در سطح پارتیشن را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/distributed-messaging",
+   "area": "reading",
+   "topicTitle": "System Design: Distributed Messaging",
+   "cefr": "B2",
+   "id": "dm-reliability",
+   "text": "Reason about acknowledgment levels and their reliability trade-offs",
+   "textPersian": "دربارهٔ سطوح تأیید (acknowledgment) و مصالحه‌های پایداری آن‌ها استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/distributed-messaging",
+   "area": "reading",
+   "topicTitle": "System Design: Distributed Messaging",
+   "cefr": "B2",
+   "id": "dm-tradeoff",
+   "text": "Understand what delivery semantics the system provides almost for free",
+   "textPersian": "معناشناسی تحویلی که سیستم تقریباً رایگان فراهم می‌کند را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/distributed-task-scheduling",
+   "area": "reading",
+   "topicTitle": "System Design: Distributed Task Scheduling",
+   "cefr": "B2",
+   "id": "dts-requirements",
+   "text": "Identify functional and non-functional requirements of a distributed task scheduler",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک زمان‌بند وظیفهٔ توزیع‌شده را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/distributed-task-scheduling",
+   "area": "reading",
+   "topicTitle": "System Design: Distributed Task Scheduling",
+   "cefr": "B2",
+   "id": "dts-architecture",
+   "text": "Understand lease-based dispatch versus permanent locks",
+   "textPersian": "ارسال مبتنی بر lease در مقابل قفل دائمی را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/distributed-task-scheduling",
+   "area": "reading",
+   "topicTitle": "System Design: Distributed Task Scheduling",
+   "cefr": "B2",
+   "id": "dts-clockskew",
+   "text": "Reason about clock skew as the real bottleneck in distributed scheduling",
+   "textPersian": "دربارهٔ انحراف ساعت (clock skew) به‌عنوان گلوگاه واقعی زمان‌بندی توزیع‌شده استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/distributed-task-scheduling",
+   "area": "reading",
+   "topicTitle": "System Design: Distributed Task Scheduling",
+   "cefr": "B2",
+   "id": "dts-reliability",
+   "text": "Understand failure handling when a dispatcher crashes mid-job",
+   "textPersian": "مدیریت خرابی وقتی dispatcher در میانهٔ یک job از کار می‌افتد را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/high-availability-services",
+   "area": "reading",
+   "topicTitle": "System Design: High-Availability Services",
+   "cefr": "B2",
+   "id": "ha-requirements",
+   "text": "Identify functional and non-functional requirements of a high-availability service",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس با دسترس‌پذیری بالا را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/high-availability-services",
+   "area": "reading",
+   "topicTitle": "System Design: High-Availability Services",
+   "cefr": "B2",
+   "id": "ha-architecture",
+   "text": "Understand failover controller quorum decisions",
+   "textPersian": "تصمیم‌های quorum کنترل‌کنندهٔ failover را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 0,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/high-availability-services",
+   "area": "reading",
+   "topicTitle": "System Design: High-Availability Services",
+   "cefr": "B2",
+   "id": "ha-splitbrain",
+   "text": "Reason about split-brain risk and quorum-based mitigation",
+   "textPersian": "دربارهٔ ریسک split-brain و کاهش آن با quorum استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/high-availability-services",
+   "area": "reading",
+   "topicTitle": "System Design: High-Availability Services",
+   "cefr": "B2",
+   "id": "ha-reliability",
+   "text": "Understand chaos testing and security trade-offs in failover design",
+   "textPersian": "آزمایش chaos و مصالحه‌های امنیتی در طراحی failover را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/global-api-infrastructure",
+   "area": "reading",
+   "topicTitle": "System Design: Global API Infrastructure",
+   "cefr": "B2",
+   "id": "gai-requirements",
+   "text": "Identify functional and non-functional requirements of global API infrastructure",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی زیرساخت API جهانی را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/global-api-infrastructure",
+   "area": "reading",
+   "topicTitle": "System Design: Global API Infrastructure",
+   "cefr": "B2",
+   "id": "gai-architecture",
+   "text": "Understand edge/regional architecture and the API gateway's responsibilities",
+   "textPersian": "معماری edge/منطقه‌ای و مسئولیت‌های API gateway را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/global-api-infrastructure",
+   "area": "reading",
+   "topicTitle": "System Design: Global API Infrastructure",
+   "cefr": "B2",
+   "id": "gai-ratelimit",
+   "text": "Reason about enforcing global rate limits consistently without a synchronous global counter",
+   "textPersian": "دربارهٔ اعمال محدودیت‌های نرخ جهانی بدون شمارندهٔ جهانی همزمان استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/global-api-infrastructure",
+   "area": "reading",
+   "topicTitle": "System Design: Global API Infrastructure",
+   "cefr": "B2",
+   "id": "gai-reliability",
+   "text": "Understand regional failure isolation and key-rotation security trade-offs",
+   "textPersian": "ایزوله‌سازی خرابی منطقه‌ای و مصالحه‌های امنیتی چرخش کلید را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/url-shortener",
+   "area": "reading",
+   "topicTitle": "System Design: URL Shortener",
+   "cefr": "B2",
+   "id": "url-requirements",
+   "text": "Identify functional and non-functional requirements of a URL shortening service",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس کوتاه‌کنندهٔ URL را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/url-shortener",
+   "area": "reading",
+   "topicTitle": "System Design: URL Shortener",
+   "cefr": "B2",
+   "id": "url-architecture",
+   "text": "Understand the write/read service split and short-code generation scheme",
+   "textPersian": "تقسیم سرویس نوشتن/خواندن و طرح تولید کد کوتاه را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/url-shortener",
+   "area": "reading",
+   "topicTitle": "System Design: URL Shortener",
+   "cefr": "B2",
+   "id": "url-consistency",
+   "text": "Reason about collision avoidance and idempotent link creation",
+   "textPersian": "دربارهٔ جلوگیری از برخورد و ساخت ایدمپوتنتِ لینک استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/url-shortener",
+   "area": "reading",
+   "topicTitle": "System Design: URL Shortener",
+   "cefr": "B2",
+   "id": "url-reliability",
+   "text": "Understand caching, hot-key handling, and fallback behavior during failures",
+   "textPersian": "کش‌کردن، مدیریت کلید داغ و رفتار جایگزین در هنگام خرابی را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/rate-limiter",
+   "area": "reading",
+   "topicTitle": "System Design: Rate Limiter",
+   "cefr": "B2",
+   "id": "ratelimit-requirements",
+   "text": "Identify functional and non-functional requirements of a rate limiting service",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس محدودکنندهٔ نرخ را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/rate-limiter",
+   "area": "reading",
+   "topicTitle": "System Design: Rate Limiter",
+   "cefr": "B2",
+   "id": "ratelimit-architecture",
+   "text": "Understand rate-limiting algorithms and where the limiter sits in the request path",
+   "textPersian": "الگوریتم‌های محدودیت نرخ و جایگاه محدودکننده در مسیر درخواست را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/rate-limiter",
+   "area": "reading",
+   "topicTitle": "System Design: Rate Limiter",
+   "cefr": "B2",
+   "id": "ratelimit-consistency",
+   "text": "Reason about distributed counting accuracy across multiple servers",
+   "textPersian": "دربارهٔ دقت شمارش توزیع‌شده در میان چند سرور استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/rate-limiter",
+   "area": "reading",
+   "topicTitle": "System Design: Rate Limiter",
+   "cefr": "B2",
+   "id": "ratelimit-reliability",
+   "text": "Understand fail-open versus fail-closed behavior during limiter outages",
+   "textPersian": "رفتار باز شکست‌خوردن در برابر بسته شکست‌خوردن در هنگام خرابی محدودکننده را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/notification-service",
+   "area": "reading",
+   "topicTitle": "System Design: Notification Service",
+   "cefr": "B2",
+   "id": "notif-requirements",
+   "text": "Identify functional and non-functional requirements of a multi-channel notification service",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس اعلان چندکاناله را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/notification-service",
+   "area": "reading",
+   "topicTitle": "System Design: Notification Service",
+   "cefr": "B2",
+   "id": "notif-architecture",
+   "text": "Understand the queue and per-channel worker architecture",
+   "textPersian": "معماری صف و کارگرهای به‌ازای هر کانال را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/notification-service",
+   "area": "reading",
+   "topicTitle": "System Design: Notification Service",
+   "cefr": "B2",
+   "id": "notif-consistency",
+   "text": "Reason about deduplication and idempotent delivery",
+   "textPersian": "دربارهٔ حذف تکرار و تحویل ایدمپوتنت استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/notification-service",
+   "area": "reading",
+   "topicTitle": "System Design: Notification Service",
+   "cefr": "B2",
+   "id": "notif-reliability",
+   "text": "Understand retries, dead-letter handling, and circuit breakers per provider",
+   "textPersian": "تلاش مجدد، مدیریت صف پیام‌مرده و مدارشکن به‌ازای هر ارائه‌دهنده را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/file-upload-service",
+   "area": "reading",
+   "topicTitle": "System Design: File Upload Service",
+   "cefr": "B2",
+   "id": "upload-requirements",
+   "text": "Identify functional and non-functional requirements of a file upload service",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سرویس بارگذاری فایل را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/file-upload-service",
+   "area": "reading",
+   "topicTitle": "System Design: File Upload Service",
+   "cefr": "B2",
+   "id": "upload-architecture",
+   "text": "Understand the direct-to-storage upload architecture",
+   "textPersian": "معماری بارگذاری مستقیم‌به‌ذخیره‌سازی را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/file-upload-service",
+   "area": "reading",
+   "topicTitle": "System Design: File Upload Service",
+   "cefr": "B2",
+   "id": "upload-consistency",
+   "text": "Reason about chunk integrity and idempotent upload initiation",
+   "textPersian": "دربارهٔ یکپارچگی تکه و آغاز ایدمپوتنتِ بارگذاری استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/file-upload-service",
+   "area": "reading",
+   "topicTitle": "System Design: File Upload Service",
+   "cefr": "B2",
+   "id": "upload-reliability",
+   "text": "Understand resumable uploads and cleanup of orphaned files",
+   "textPersian": "بارگذاری‌های قابل‌ازسرگیری و پاک‌سازی فایل‌های بی‌صاحب را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/background-job-processing",
+   "area": "reading",
+   "topicTitle": "System Design: Background Job Processing",
+   "cefr": "B2",
+   "id": "job-requirements",
+   "text": "Identify functional and non-functional requirements of a background job processing system",
+   "textPersian": "نیازمندی‌های عملکردی و غیرعملکردی یک سیستم پردازش کار پس‌زمینه را شناسایی کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/background-job-processing",
+   "area": "reading",
+   "topicTitle": "System Design: Background Job Processing",
+   "cefr": "B2",
+   "id": "job-architecture",
+   "text": "Understand the scheduler, queue, and worker-pool architecture",
+   "textPersian": "معماری زمان‌بند، صف و استخر کارگر را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 2,
+    "recall": 0,
+    "sentence": 0
+   }
+  },
+  {
+   "topic": "reading/background-job-processing",
+   "area": "reading",
+   "topicTitle": "System Design: Background Job Processing",
+   "cefr": "B2",
+   "id": "job-consistency",
+   "text": "Reason about at-least-once delivery and idempotent job handlers",
+   "textPersian": "دربارهٔ تحویل حداقل‌یک‌بار و هندلرهای ایدمپوتنتِ کار استدلال کن",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
+   "topic": "reading/background-job-processing",
+   "area": "reading",
+   "topicTitle": "System Design: Background Job Processing",
+   "cefr": "B2",
+   "id": "job-reliability",
+   "text": "Understand retries, dead-letter queues, and bulkheading between job types",
+   "textPersian": "تلاش مجدد، صف‌های پیام‌مرده و دیوارکشی میان انواع کار را بفهم",
+   "targets": [],
+   "exercises": {
+    "recognition": 1,
+    "recall": 0,
+    "sentence": 1
+   }
+  },
+  {
    "topic": "real-life/making-tea",
    "area": "real-life",
    "topicTitle": "Making Tea",

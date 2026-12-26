@@ -61,4 +61,16 @@ describe('lookupLocalDictionary', () => {
         vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, json: async () => ({}) }) as Response))
         expect(await lookupLocalDictionary('run')).toBeNull()
     })
+
+    it('falls through to the reviewed app-specific overrides when the main dictionary misses', async () => {
+        vi.stubGlobal('fetch', vi.fn(async (url: string) =>
+            jsonResponse(url.includes('app-overrides') ? { entries: { debug: ['اشکال‌زدایی'] } } : sample)))
+        expect(await lookupLocalDictionary('debug')).toEqual(['اشکال‌زدایی'])
+    })
+
+    it('still returns null when both the main dictionary and overrides miss', async () => {
+        vi.stubGlobal('fetch', vi.fn(async (url: string) =>
+            jsonResponse(url.includes('app-overrides') ? { entries: {} } : sample)))
+        expect(await lookupLocalDictionary('xenomorphism')).toBeNull()
+    })
 })
