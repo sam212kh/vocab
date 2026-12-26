@@ -41,3 +41,4 @@ ai-service/.assessment-state/
 .env
 .env.*
 !.env.example
+package-lock.json
