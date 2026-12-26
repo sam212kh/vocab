@@ -5,15 +5,18 @@ import {
     appendLearnerTurn,
     currentStep,
     evidenceForScenarioStep,
+    recordModelAnswer,
     revealHint,
     scenarioProgress,
     startScenario,
+    stepAssistance,
     stepTranscript,
     turnsInCurrentStep,
     turnsLeftInStep,
 } from './labSimulation'
 
 import type { LabScenario, LabTurn } from '../types/engineeringLab'
+import type { ModelAnswerHelp } from './aiClient'
 
 const scenario: LabScenario = {
     id: 'api-incident',
@@ -115,6 +118,22 @@ describe('scenario progression', () => {
 
         expect(outcome.state.metSteps).toEqual([])
         expect(outcome.stepIncomplete).toBe(false)
+    })
+
+    it('persists a recorded model answer onto the step, as the strongest assistance tier', () => {
+        const help: ModelAnswerHelp = {
+            schemaVersion: 'model-answer-v1',
+            modelAnswer: 'When did the slowdown start, and is it only the orders endpoint?',
+            modelAnswerPersian: '',
+            hint: '', hintPersian: '', opening: '', openingPersian: '',
+            vocabulary: [], patterns: [], grammarNote: '', grammarNotePersian: '',
+        }
+
+        const state = recordModelAnswer(startScenario(scenario, 0), 's1', help)
+
+        expect(state.stepModelAnswers?.s1).toEqual(help)
+        expect(state.modelAnsweredSteps).toEqual(['s1'])
+        expect(stepAssistance(state, 's1')).toBe('model')
     })
 
     it('gives the gateway only the current step transcript', () => {

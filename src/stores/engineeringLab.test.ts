@@ -95,6 +95,39 @@ describe('scenario transcripts', () => {
         expect(saved?.stepIndex).toBe(1)
     })
 
+    it('saves and resumes a persisted step model answer across reloads', () => {
+        const help = {
+            schemaVersion: 'model-answer-v1' as const,
+            modelAnswer: 'When did it start?', modelAnswerPersian: '',
+            hint: '', hintPersian: '', opening: '', openingPersian: '',
+            vocabulary: [], patterns: [], grammarNote: '', grammarNotePersian: '',
+        }
+
+        useEngineeringLabStore().saveScenario(state({ stepModelAnswers: { s1: help } }))
+        setActivePinia(createPinia())
+
+        expect(useEngineeringLabStore().scenarioState('api-incident')?.stepModelAnswers).toEqual({ s1: help })
+    })
+
+    it('drops a corrupt stepModelAnswers entry instead of surfacing a broken card', () => {
+        const migrated = migrateLabState({
+            scenarios: {
+                good: {
+                    scenarioId: 'good', stepIndex: 1, status: 'active', startedAt: 1, metSteps: [], turns: [],
+                    stepModelAnswers: { s1: { modelAnswer: 'ok' }, s2: 'not an object', s3: { modelAnswerPersian: 'missing modelAnswer' } },
+                },
+            },
+        })
+
+        expect(migrated.scenarios.good.stepModelAnswers).toEqual({
+            s1: {
+                schemaVersion: 'model-answer-v1', modelAnswer: 'ok', modelAnswerPersian: '',
+                hint: '', hintPersian: '', opening: '', openingPersian: '',
+                vocabulary: [], patterns: [], grammarNote: '', grammarNotePersian: '',
+            },
+        })
+    })
+
     it('forgets a scenario on request', () => {
         const lab = useEngineeringLabStore()
 

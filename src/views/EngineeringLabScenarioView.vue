@@ -75,6 +75,13 @@ async function load() {
 
         scenario.value = await loadScenario(entry)
         state.value = lab.scenarioState(scenarioId.value) ?? startScenario(scenario.value)
+
+        /* Restore the complete answer for the step the learner just finished, so a refresh
+         * or a later visit still shows it instead of only the ephemeral guidance ref. */
+        const lastEndedStep = scenario.value.steps[state.value.stepIndex - 1]
+        const savedAnswer = lastEndedStep && state.value.stepModelAnswers?.[lastEndedStep.id]
+        if (savedAnswer) guidance.value = { kind: 'example', help: savedAnswer }
+
         setActiveGlossary(
             (scenario.value.concepts ?? [])
                 .filter(concept => concept.termPersian)
@@ -266,7 +273,11 @@ async function send() {
             buildHelpRequest(taskForStep(activeScenario, activeStep), helpSettings.value, helpContext.value),
         )
 
-        if (helpResult.source === 'help') guidance.value = { kind: 'example', help: helpResult.help }
+        if (helpResult.source === 'help') {
+            guidance.value = { kind: 'example', help: helpResult.help }
+            state.value = recordModelAnswer(state.value, activeStep.id, helpResult.help)
+            lab.saveScenario(state.value)
+        }
 
         const learnerTurns = withLearner.turns.filter(turn => turn.role === 'learner' && turn.stepId === activeStep.id)
 
