@@ -234,10 +234,12 @@ export interface CoachHistoryMessage {
 }
 
 export function assistWithMessage(payload: {
-    kind: 'translate' | 'explain' | 'simplify' | 'correct' | 'coach'
+    kind: 'translate' | 'explain' | 'simplify' | 'correct' | 'coach' | 'word-in-context'
     text: string
     explanationLanguage: 'english' | 'persian' | 'bilingual'
     learnerContext?: string
+    /** word-in-context only: the sentence the word/phrase in `text` was selected from. */
+    sentence?: string
     /** Coach only: the recent turns before `text`. */
     history?: CoachHistoryMessage[]
     provider?: 'ollama' | 'cloud'

@@ -72,6 +72,12 @@ const IRREGULAR: Record<string, string> = {
     mice: 'mouse', men: 'man', women: 'woman', feet: 'foot',
     teeth: 'tooth', geese: 'goose', lives: 'life',
     wives: 'wife', knives: 'knife', people: 'person',
+    /* Negation contractions: spelled irregularly, so a generic suffix rule can't derive them. */
+    "can't": 'can', "won't": 'will', "don't": 'do', "doesn't": 'does', "didn't": 'did',
+    "isn't": 'is', "aren't": 'are', "wasn't": 'was', "weren't": 'were', "amn't": 'am',
+    "hasn't": 'has', "haven't": 'have', "hadn't": 'had', "ain't": 'is',
+    "shouldn't": 'should', "wouldn't": 'would', "couldn't": 'could',
+    "mustn't": 'must', "needn't": 'need', "mightn't": 'might',
 }
 
 export function normalizeLookupForm(value: string): string {
@@ -110,6 +116,11 @@ export function lemmaCandidates(surface: string): string[] {
     if (word.endsWith('ly') && word.length > 4) {
         candidates.add(word.slice(0, -2))
         candidates.add(`${word.slice(0, -2)}e`)
+    }
+    if (word.endsWith("'s") && word.length > 3) candidates.add(word.slice(0, -2))
+    if (word.endsWith("s'") && word.length > 3) {
+        candidates.add(word.slice(0, -1))
+        candidates.add(word.slice(0, -2))
     }
     return [...candidates]
 }

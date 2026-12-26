@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 
 import WordMeaningsBlock from '../learn/WordMeaningsBlock.vue'
 import HardWordButton from './HardWordButton.vue'
@@ -10,7 +10,7 @@ import { resolveVocabularyWord } from '../../services/vocabularyResolver'
 import { lookupActiveGlossary } from '../../services/activeGlossary'
 import { lookupLocalDictionary, warmLocalDictionary } from '../../services/localDictionary'
 import { recordMissingVocabulary } from '../../services/missingVocabulary'
-import { requestAssist } from '../../services/conversationService'
+import { requestAssist, requestContextualMeaning } from '../../services/conversationService'
 import { useLocale } from '../../services/locale'
 
 import type { Word } from '../../types/vocabulary'
@@ -30,9 +30,43 @@ let lookupSequence = 0
 const aiExplanation = ref('')
 const aiExplainLoading = ref(false)
 const aiExplainError = ref(false)
+/** The word's meaning as actually used in the selected sentence — prioritized over the
+ *  standalone dictionary gloss below it, which stays visible either way. */
+const contextualAiMeaning = ref('')
+const contextualAiLoading = ref(false)
+/** Authored (curated corpus) context match wins when both exist — zero-latency and reviewed. */
+const activeContextualMeaning = computed(() => contextualMeaning.value || contextualAiMeaning.value)
 
 const cachedLookups = new Map<string, Word | null>()
 const aiExplanationCache = new Map<string, string>()
+const contextualAiCache = new Map<string, string>()
+
+/** Best-effort, non-blocking: never delays the popup, and silently keeps the standalone
+ *  meaning as the fallback if the AI is unavailable or the sentence doesn't add anything. */
+async function fetchContextualMeaning(text: string, sentence: string) {
+    const trimmedSentence = sentence.trim()
+    if (!trimmedSentence || trimmedSentence.toLowerCase() === text.trim().toLowerCase()) return
+
+    const sequence = lookupSequence
+    const key = `${text.toLowerCase()}␟${trimmedSentence}`
+
+    if (contextualAiCache.has(key)) {
+        contextualAiMeaning.value = contextualAiCache.get(key) ?? ''
+        return
+    }
+
+    contextualAiLoading.value = true
+    try {
+        const reply = await requestContextualMeaning(text, trimmedSentence)
+        if (sequence !== lookupSequence) return
+        contextualAiCache.set(key, reply)
+        contextualAiMeaning.value = reply
+    } catch {
+        /* The standalone meaning is already shown; a failed refinement just leaves it as is. */
+    } finally {
+        if (sequence === lookupSequence) contextualAiLoading.value = false
+    }
+}
 
 async function explainWithAi() {
     const text = selected.value
@@ -147,6 +181,8 @@ async function inspectSelection(target?: EventTarget | null) {
     word.value = null
     baseForm.value = ''
     contextualMeaning.value = ''
+    contextualAiMeaning.value = ''
+    contextualAiLoading.value = false
     aiExplanation.value = ''
     aiExplainError.value = false
     open.value = true
@@ -182,6 +218,7 @@ async function inspectSelection(target?: EventTarget | null) {
         }
         loading.value = false
         if (!word.value) void explainWithAi()
+        else if (!contextualMeaning.value) void fetchContextualMeaning(text, context.value)
         return
     }
 
@@ -214,6 +251,8 @@ async function inspectSelection(target?: EventTarget | null) {
                 missingInformation: 'verified dictionary record and Persian meaning',
             })
             void explainWithAi()
+        } else if (!contextualMeaning.value) {
+            void fetchContextualMeaning(text, context.value)
         }
     } catch {
         if (sequence === lookupSequence) word.value = null
@@ -227,6 +266,7 @@ function close() {
     word.value = null
     baseForm.value = ''
     contextualMeaning.value = ''
+    contextualAiMeaning.value = ''
     aiExplanation.value = ''
     aiExplainError.value = false
     selected.value = ''
@@ -331,14 +371,15 @@ onUnmounted(() => {
                     :usage="word.usage"
                     :source="{ context, module: 'global-lookup', courseId: word.courseId, lessonId: word.lessonId }"
                 />
-                <p v-if="contextualMeaning" class="fa-text mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" lang="fa">معنی در این جمله: {{ contextualMeaning }}</p>
+                <p v-if="activeContextualMeaning" class="fa-text mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" lang="fa">معنی در این جمله: {{ activeContextualMeaning }}</p>
+                <p v-else-if="contextualAiLoading" class="mt-2 text-xs text-gray-500">{{ t('vocabulary.contextualMeaningLoading') }}</p>
             </div>
             <div v-if="context" class="mt-3 border-t border-gray-100 pt-3">
                 <p class="flex items-start gap-1.5 text-xs leading-5 text-gray-500" dir="ltr" lang="en">
                     <span class="flex-1">{{ context }}</span>
                     <SpeechButton :text="context" lang="en-US" />
                 </p>
-                <p v-if="!contextualMeaning" class="fa-text mt-1 text-xs text-gray-600" lang="fa">{{ word.word }}: {{ word.meaning }}</p>
+                <p v-if="!activeContextualMeaning" class="fa-text mt-1 text-xs text-gray-600" lang="fa">{{ word.word }}: {{ word.meaning }}</p>
             </div>
         </template>
         <template v-else>

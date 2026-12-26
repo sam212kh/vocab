@@ -177,6 +177,23 @@ export async function requestAssist(
     return response.reply
 }
 
+/** The Persian meaning of `word` as used in `sentence` — not a general dictionary gloss. */
+export async function requestContextualMeaning(word: string, sentence: string): Promise<string> {
+    const settings = useAISettingsStore().settings
+
+    const response = await assistWithMessage({
+        kind: 'word-in-context',
+        text: word,
+        sentence,
+        explanationLanguage: resolveExplanationLanguage(),
+        provider: settings.provider,
+        model: settings.model || undefined,
+        allowFallback: settings.allowFallback,
+    })
+
+    return response.reply.trim()
+}
+
 export async function requestCoachAnswer(
     question: string,
     history: CoachHistoryMessage[] = []

@@ -399,9 +399,10 @@ const ASSIST_INSTRUCTIONS = {
   simplify: 'Say the same thing as the given English text in simpler English that an elementary learner would understand.',
   correct: 'If the given English text has errors, show the corrected version and briefly explain the fix. If it is already correct, say so explicitly.',
   coach: 'Act as the learner\'s personal English coach. Use only the supplied evidence context. Answer the learner\'s question clearly and briefly, include one or two natural English examples when useful, and finish with one concrete practice suggestion. If the context has no evidence for a claim, say that it is not known yet. Never invent mistakes, progress, goals or personal facts.',
+  'word-in-context': 'The learner selected one English word or short phrase inside a sentence. Reply with ONLY its precise Persian (Farsi) meaning as actually used in that sentence — a short word or phrase, never a full sentence, never an explanation, never English.',
 }
 
-export function buildAssistPrompt({ kind, text, explanationLanguage, learnerContext, history }) {
+export function buildAssistPrompt({ kind, text, explanationLanguage, learnerContext, sentence, history }) {
   const transcript = (Array.isArray(history) ? history : [])
     .map(message => `${message.role === 'learner' ? 'Learner' : 'Coach'}: ${message.text}`)
     .join('\n')
@@ -412,7 +413,7 @@ export function buildAssistPrompt({ kind, text, explanationLanguage, learnerCont
     kind === 'coach' && transcript
       ? 'This is an ongoing coaching conversation: the transcript below is context, and the latest message is what you answer.'
       : '',
-    kind !== 'translate' && explanationLanguage !== 'english'
+    kind !== 'translate' && kind !== 'word-in-context' && explanationLanguage !== 'english'
       ? 'After the English answer, add a short Persian (Farsi) version of the explanation.'
       : '',
     kind === 'coach' && learnerContext
@@ -425,6 +426,14 @@ export function buildAssistPrompt({ kind, text, explanationLanguage, learnerCont
       system,
       user: `Conversation so far:\n${transcript}\n\nLearner's latest message: """${text}"""`,
       promptVersion: 'ai-coach-v2',
+    }
+  }
+
+  if (kind === 'word-in-context') {
+    return {
+      system,
+      user: `Sentence: """${sentence || text}"""\n\nWord or phrase selected within that sentence: """${text}"""`,
+      promptVersion: 'word-in-context-v1',
     }
   }
 

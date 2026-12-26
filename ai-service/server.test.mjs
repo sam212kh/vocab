@@ -482,6 +482,20 @@ test('assist validates kind and text and returns a reply', async () => {
   assert.equal(noText.status, 400)
 })
 
+test('assist word-in-context: sends the sentence and returns only the contextual meaning', async () => {
+  process.env.AI_TEST_RESPONSE = JSON.stringify({ reply: 'شاکی بودن' })
+
+  const res = await post('/api/ai/assist', {
+    kind: 'word-in-context',
+    text: 'complaining',
+    sentence: 'The orders list endpoint is crawling today — people are complaining.',
+  })
+  const body = await res.json()
+
+  assert.equal(res.status, 200)
+  assert.equal(body.reply, 'شاکی بودن')
+})
+
 test('express endpoint returns validated expression help; requires natural + Persian', async () => {
   process.env.AI_TEST_RESPONSE = JSON.stringify({
     literal: 'I am making tea.',

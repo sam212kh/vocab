@@ -621,7 +621,7 @@ export function validateExpressResponse(raw) {
   }
 }
 
-const ASSIST_KINDS = ['translate', 'explain', 'simplify', 'correct', 'coach']
+const ASSIST_KINDS = ['translate', 'explain', 'simplify', 'correct', 'coach', 'word-in-context']
 
 const ASSIST_HISTORY_LIMIT = 12
 
@@ -681,6 +681,7 @@ export function validateAssistRequest(body) {
         ? body.explanationLanguage
         : 'bilingual',
       learnerContext: typeof body.learnerContext === 'string' ? body.learnerContext.slice(0, 9000) : '',
+      sentence: typeof body.sentence === 'string' ? body.sentence.slice(0, 1000) : '',
       history: history.value,
       provider: body.provider,
       model: typeof body.model === 'string' && body.model.length <= 100 ? body.model : undefined,
