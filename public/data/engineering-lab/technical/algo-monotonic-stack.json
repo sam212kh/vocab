@@ -57,7 +57,9 @@
           "persian": "تا زمانی که بالای پشته از عنصر فعلی کوچک‌تر است pop می‌کنیم، چون آن عناصر pop‌شده همین الان عنصر بزرگ‌تر بعدی خود را پیدا کرده‌اند."
         }
       ],
-      "conceptIds": ["ms-next-greater"]
+      "conceptIds": [
+        "ms-next-greater"
+      ]
     },
     {
       "id": "ms2",
@@ -75,7 +77,9 @@
           "persian": "هر عنصر حداکثر یک‌بار push و یک‌بار pop می‌شود، پس کل کار O(n) است، نه O(n^2)."
         }
       ],
-      "conceptIds": ["ms-amortized"]
+      "conceptIds": [
+        "ms-amortized"
+      ]
     },
     {
       "id": "ms3",
@@ -93,7 +97,9 @@
           "persian": "یک حلقهٔ while می‌تواند در یک لحظه ده عنصر را pop کند، اما آن O(n) مستهلک است، حتی اگر یک گام بتواند خیلی pop کند."
         }
       ],
-      "conceptIds": ["ms-amortized"]
+      "conceptIds": [
+        "ms-amortized"
+      ]
     },
     {
       "id": "ms4",
@@ -111,7 +117,9 @@
           "persian": "پشته اندیس‌ها را ذخیره می‌کند، نه مقادیر را، تا بتوانیم فاصله‌ها را محاسبه کنیم — مثل اینکه چند روز تا دمای گرم‌تر باقی مانده."
         }
       ],
-      "conceptIds": ["ms-next-greater"]
+      "conceptIds": [
+        "ms-next-greater"
+      ]
     },
     {
       "id": "ms5",
@@ -129,7 +137,9 @@
           "persian": "وقتی یک میلهٔ کوتاه‌تر می‌رسد، میله‌های بلندتر روی پشته را حل می‌کنیم، و اندیس فعلی را به‌عنوان مرز راست برای هر یک استفاده می‌کنیم."
         }
       ],
-      "conceptIds": ["ms-next-greater"]
+      "conceptIds": [
+        "ms-next-greater"
+      ]
     },
     {
       "id": "ms6",
@@ -147,7 +157,9 @@
           "persian": "مجموع push و pop‌ها در کل اجرا به ۲n محدود است، و O(n) واقعاً از همین‌جا می‌آید."
         }
       ],
-      "conceptIds": ["ms-amortized"]
+      "conceptIds": [
+        "ms-amortized"
+      ]
     },
     {
       "id": "ms7",
@@ -165,7 +177,9 @@
           "persian": "همان استدلالی است که باعث می‌شود تغییر اندازهٔ آرایهٔ دینامیک O(1) مستهلک باشد — یک گام پرهزینه، اما هزینهٔ کل محدود."
         }
       ],
-      "conceptIds": ["ms-amortized"]
+      "conceptIds": [
+        "ms-amortized"
+      ]
     }
   ],
   "check": [
@@ -174,14 +188,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview reasoning: a monotonic stack algorithm's inner while loop can pop several elements in one outer iteration. Why is the total time still O(n)?",
+      "promptPersian": "استدلال مصاحبه: حلقهٔ while داخلیِ یک الگوریتمِ پشتهٔ یکنوا (monotonic stack) می‌تواند در یک تکرارِ بیرونی چند عنصر را pop کند. چرا زمان کل همچنان O(n) است؟",
       "options": [
         "Because each element can only ever be pushed once and popped once across the entire run, so total push/pop operations are bounded by 2n.",
         "Because the while loop never actually runs more than once per element.",
         "Because the array is always sorted before the algorithm starts.",
         "Because popping is an O(1) operation regardless of how many times it happens."
       ],
+      "optionsPersian": [
+        "چون هر عنصر در کلِ اجرا فقط یک‌بار push و یک‌بار pop می‌شود، پس مجموع عملیاتِ push/pop به 2n محدود است.",
+        "چون حلقهٔ while در واقع هیچ‌وقت بیش از یک‌بار به‌ازای هر عنصر اجرا نمی‌شود.",
+        "چون آرایه پیش از شروعِ الگوریتم همیشه مرتب است.",
+        "چون pop کردن صرف‌نظر از تعداد دفعات، یک عملیاتِ O(1) است."
+      ],
       "correctIndex": 0,
-      "targets": ["Each element is pushed and popped at most once", "The total pushes and pops are bounded by 2n"],
+      "targets": [
+        "Each element is pushed and popped at most once",
+        "The total pushes and pops are bounded by 2n"
+      ],
       "objectiveId": "ms-tradeoff",
       "explanation": "The correct argument bounds total operations across the whole run (2n), not the cost of a single iteration.",
       "explanationPersian": "استدلال درست کل عملیات را در سراسر اجرا (۲n) محدود می‌کند، نه هزینهٔ یک تکرار منفرد."
@@ -192,8 +216,14 @@
       "skill": "vocabulary",
       "before": "For 'next greater element', we pop while the top of the stack is ",
       "after": " than the current element.",
-      "acceptedAnswers": ["smaller", "less", "lower"],
-      "targets": ["We pop while the top is smaller than the current element"],
+      "acceptedAnswers": [
+        "smaller",
+        "less",
+        "lower"
+      ],
+      "targets": [
+        "We pop while the top is smaller than the current element"
+      ],
       "objectiveId": "ms-explain",
       "explanation": "Each popped element's next greater element is the current element, since it is the first larger value seen after it.",
       "explanationPersian": "عنصر بزرگ‌تر بعدیِ هر عنصر pop‌شده همان عنصر فعلی است، چون اولین مقدار بزرگ‌تری است که پس از آن دیده شده."
@@ -203,14 +233,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "In 'largest rectangle in histogram', what triggers popping bars off the monotonic stack?",
+      "promptPersian": "در مسئلهٔ «بزرگ‌ترین مستطیل در هیستوگرام»، چه‌چیزی باعثِ pop شدنِ میله‌ها از پشتهٔ یکنوا می‌شود؟",
       "options": [
         "Encountering a shorter bar, which means the taller bars on the stack can no longer extend their rectangle rightward.",
         "The stack reaching a fixed maximum size.",
         "Finding a bar of exactly the same height as the top.",
         "Reaching the midpoint of the array."
       ],
+      "optionsPersian": [
+        "رسیدن به یک میلهٔ کوتاه‌تر، که یعنی میله‌های بلندترِ داخلِ پشته دیگر نمی‌توانند مستطیلشان را به سمتِ راست گسترش دهند.",
+        "رسیدنِ پشته به یک اندازهٔ بیشینهٔ ثابت.",
+        "یافتنِ میله‌ای دقیقاً هم‌ارتفاع با بالای پشته.",
+        "رسیدن به نقطهٔ میانیِ آرایه."
+      ],
       "correctIndex": 0,
-      "targets": ["When a shorter bar comes along, we resolve the taller ones on the stack"],
+      "targets": [
+        "When a shorter bar comes along, we resolve the taller ones on the stack"
+      ],
       "objectiveId": "ms-explain",
       "explanation": "A shorter bar caps how far right any taller bar's rectangle could extend, so that rectangle's area must be finalized now.",
       "explanationPersian": "یک میلهٔ کوتاه‌تر تعیین می‌کند مستطیل هر میلهٔ بلندتر تا کجا می‌توانست به راست ادامه یابد، پس مساحت آن مستطیل باید همین الان نهایی شود."
@@ -220,14 +259,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "A junior engineer says 'this is O(n) amortized' about a monotonic stack but can't explain why when asked. What is the missing piece of a complete answer?",
+      "promptPersian": "یک مهندسِ تازه‌کار می‌گوید «این O(n) میانگین‌گیری‌شده (amortized) است» دربارهٔ یک پشتهٔ یکنوا، اما وقتی پرسیده می‌شود نمی‌تواند دلیلش را توضیح دهد. بخشِ ازقلم‌افتادهٔ یک پاسخِ کامل چیست؟",
       "options": [
         "Identifying that total pushes and pops across the entire algorithm are bounded (by 2n), not just describing one iteration's cost.",
         "Just restating that stacks are always fast.",
         "Pointing out that the array was sorted beforehand.",
         "Saying that amortized means 'usually fast, but not guaranteed'."
       ],
+      "optionsPersian": [
+        "مشخص‌کردنِ اینکه مجموعِ push و popها در کلِ الگوریتم محدود است (به 2n)، نه فقط توصیفِ هزینهٔ یک تکرار.",
+        "فقط تکرارِ این‌که پشته‌ها همیشه سریع‌اند.",
+        "اشاره به اینکه آرایه از قبل مرتب شده بود.",
+        "گفتنِ اینکه amortized یعنی «معمولاً سریع، اما بدونِ تضمین»."
+      ],
       "correctIndex": 0,
-      "targets": ["That's amortized O(n), even though one step can pop a lot", "It's the same argument as dynamic array resizing being O(1) amortized"],
+      "targets": [
+        "That's amortized O(n), even though one step can pop a lot",
+        "It's the same argument as dynamic array resizing being O(1) amortized"
+      ],
       "objectiveId": "ms-tradeoff",
       "explanation": "Amortized analysis requires bounding total cost over the whole sequence of operations, which is the aggregate method used here.",
       "explanationPersian": "تحلیل مستهلک نیازمند محدود کردن هزینهٔ کل در سراسر دنبالهٔ عملیات است، که همان روش تجمیعی است که اینجا استفاده شده."
@@ -238,8 +287,13 @@
       "skill": "vocabulary",
       "before": "The stack stores ",
       "after": ", not values, so distances like days-until-warmer can be computed from them.",
-      "acceptedAnswers": ["indices", "indexes"],
-      "targets": ["The stack stores indices, not values, so we can compute distances"],
+      "acceptedAnswers": [
+        "indices",
+        "indexes"
+      ],
+      "targets": [
+        "The stack stores indices, not values, so we can compute distances"
+      ],
       "objectiveId": "ms-explain",
       "explanation": "Storing indices lets the algorithm subtract positions to report a distance, which storing raw values would not allow.",
       "explanationPersian": "ذخیرهٔ اندیس‌ها اجازه می‌دهد الگوریتم با تفریق موقعیت‌ها فاصله را گزارش دهد، که ذخیرهٔ مقادیر خام این امکان را نمی‌دهد."
@@ -273,8 +327,13 @@
       "kind": "explain",
       "prompt": "In your own words, explain how a monotonic stack finds the next greater element for every position in O(n) total, including what triggers a pop.",
       "promptPersian": "با زبان خودتان توضیح دهید چگونه یک پشتهٔ یکنوا عنصر بزرگ‌تر بعدی را برای هر موقعیت در مجموع O(n) پیدا می‌کند، از جمله اینکه چه چیزی باعث pop می‌شود.",
-      "conceptIds": ["ms-next-greater"],
-      "targetExpressions": ["We pop while the top is smaller than the current element", "The stack stores indices, not values, so we can compute distances"],
+      "conceptIds": [
+        "ms-next-greater"
+      ],
+      "targetExpressions": [
+        "We pop while the top is smaller than the current element",
+        "The stack stores indices, not values, so we can compute distances"
+      ],
       "frame": "We pop when … and push when …"
     },
     {
@@ -282,8 +341,13 @@
       "kind": "explain",
       "prompt": "Explain why a monotonic stack algorithm is O(n) amortized even though a single while loop iteration can pop many elements. Be precise about what total is being bounded.",
       "promptPersian": "توضیح دهید چرا یک الگوریتم پشتهٔ یکنوا O(n) مستهلک است حتی اگر یک تکرار حلقهٔ while بتواند چند عنصر را pop کند. دقیق باشید که چه مجموعی محدود می‌شود.",
-      "conceptIds": ["ms-amortized"],
-      "targetExpressions": ["Each element is pushed and popped at most once", "The total pushes and pops are bounded by 2n"]
+      "conceptIds": [
+        "ms-amortized"
+      ],
+      "targetExpressions": [
+        "Each element is pushed and popped at most once",
+        "The total pushes and pops are bounded by 2n"
+      ]
     }
   ],
   "apply": [
@@ -292,16 +356,26 @@
       "kind": "role-play",
       "prompt": "A teammate is worried that a monotonic stack solution 'looks O(n^2) because of the nested while loop'. Walk them through why the total work is still bounded and linear.",
       "promptPersian": "یک هم‌تیمی نگران است که یک راه‌حل پشتهٔ یکنوا «به‌خاطر حلقهٔ while تودرتو شبیه O(n^2) است». توضیح دهید چرا کل کار همچنان محدود و خطی است.",
-      "conceptIds": ["ms-amortized"],
-      "targetExpressions": ["Each element is pushed and popped at most once", "That's amortized O(n), even though one step can pop a lot"]
+      "conceptIds": [
+        "ms-amortized"
+      ],
+      "targetExpressions": [
+        "Each element is pushed and popped at most once",
+        "That's amortized O(n), even though one step can pop a lot"
+      ]
     },
     {
       "id": "ms-a2",
       "kind": "role-play",
       "prompt": "An interviewer asks you to solve 'largest rectangle in histogram' and then asks why you chose a monotonic stack instead of checking every pair of bars. Defend the approach and its complexity.",
       "promptPersian": "یک مصاحبه‌گر از شما می‌خواهد «بزرگ‌ترین مستطیل در هیستوگرام» را حل کنید و سپس می‌پرسد چرا به‌جای بررسی هر جفت میله، پشتهٔ یکنوا را انتخاب کردید. از رویکرد و پیچیدگی آن دفاع کنید.",
-      "conceptIds": ["ms-next-greater"],
-      "targetExpressions": ["When a shorter bar comes along, we resolve the taller ones on the stack", "It's the same argument as dynamic array resizing being O(1) amortized"]
+      "conceptIds": [
+        "ms-next-greater"
+      ],
+      "targetExpressions": [
+        "When a shorter bar comes along, we resolve the taller ones on the stack",
+        "It's the same argument as dynamic array resizing being O(1) amortized"
+      ]
     }
   ]
 }

@@ -58,7 +58,9 @@
           "persian": "چند راه معتبر برای حل این وجود دارد، هرکدام با موازنهٔ متفاوتی میان زمان، فضا و سادگی."
         }
       ],
-      "conceptIds": ["tradeoff-problem"]
+      "conceptIds": [
+        "tradeoff-problem"
+      ]
     },
     {
       "id": "tr2",
@@ -76,7 +78,9 @@
           "persian": "مرتب‌سازی بر اساس فراوانی O(n log n) است؛ ساده‌ترین رویکرد از نظر مجانبی سریع‌ترین نیست، اما راحت‌ترین برای تأیید در بازبینی است."
         }
       ],
-      "conceptIds": ["tradeoff-criteria"]
+      "conceptIds": [
+        "tradeoff-criteria"
+      ]
     },
     {
       "id": "tr3",
@@ -94,7 +98,9 @@
           "persian": "به‌جای مرتب کردن همه چیز، یک min-heap به اندازهٔ K این را به n log K کاهش می‌دهد، چون فقط با K بهترین دیدهٔ تا کنون مقایسه می‌کنیم."
         }
       ],
-      "conceptIds": ["tradeoff-problem"]
+      "conceptIds": [
+        "tradeoff-problem"
+      ]
     },
     {
       "id": "tr4",
@@ -112,7 +118,9 @@
           "persian": "Bucket sort این را به زمان خطی می‌رساند، اما ترفند کمتر آشکاری است، چون اندیس bucket به طول آرایه محدود است، نه به‌طور بدیهی به خود فراوانی."
         }
       ],
-      "conceptIds": ["tradeoff-problem"]
+      "conceptIds": [
+        "tradeoff-problem"
+      ]
     },
     {
       "id": "tr5",
@@ -130,7 +138,9 @@
           "persian": "فقط Big-O تعیین نمی‌کند کدام را باید نهایی کرد؛ اگر n همیشه در تولید کوچک باشد، مرتب‌سازی O(n log n) ممکن است انتخاب مهندسی بهتری باشد."
         }
       ],
-      "conceptIds": ["tradeoff-criteria"]
+      "conceptIds": [
+        "tradeoff-criteria"
+      ]
     },
     {
       "id": "tr6",
@@ -148,7 +158,9 @@
           "persian": "وقتی K به n نزدیک می‌شود، مزیت رویکرد heap کوچک می‌شود، چون n log K در آن صورت به n log n نزدیک می‌شود."
         }
       ],
-      "conceptIds": ["tradeoff-problem"]
+      "conceptIds": [
+        "tradeoff-problem"
+      ]
     },
     {
       "id": "tr7",
@@ -166,7 +178,9 @@
           "persian": "در کنار پیچیدگی خام، قابلیت نگهداری را هم می‌سنجم، به‌خصوص اگر مهندس بعدی که این کد را دست می‌زند ترفند bucket sort را قبلاً ندیده باشد."
         }
       ],
-      "conceptIds": ["tradeoff-criteria"]
+      "conceptIds": [
+        "tradeoff-criteria"
+      ]
     },
     {
       "id": "tr8",
@@ -184,7 +198,9 @@
           "persian": "اگر عملکرد در مقیاس حیاتی باشد، رویکرد خطی پیچیدگی‌اش را توجیه می‌کند — ما میلیون‌ها عنصر در هر درخواست پردازش می‌کنیم."
         }
       ],
-      "conceptIds": ["tradeoff-criteria"]
+      "conceptIds": [
+        "tradeoff-criteria"
+      ]
     }
   ],
   "check": [
@@ -193,14 +209,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "For top-K frequent elements, what is the time complexity of sorting all distinct elements by frequency and taking the first K?",
+      "promptPersian": "برای مسئلهٔ K عنصرِ پرتکرار (top-K frequent elements)، پیچیدگیِ زمانیِ مرتب‌کردنِ همهٔ عناصرِ متمایز بر اساسِ فراوانی و برداشتنِ K تای اول چقدر است؟",
       "options": [
         "O(n log n), dominated by the sort.",
         "O(n), because sorting frequencies is always linear.",
         "O(K log n), because only K elements are kept.",
         "O(n^2), because every pair of elements must be compared."
       ],
+      "optionsPersian": [
+        "O(n log n)، که عمدتاً از مرتب‌سازی می‌آید.",
+        "O(n)، چون مرتب‌سازیِ فراوانی‌ها همیشه خطی است.",
+        "O(K log n)، چون فقط K عنصر نگه داشته می‌شود.",
+        "O(n^2)، چون هر جفت عنصر باید مقایسه شود."
+      ],
       "correctIndex": 0,
-      "targets": ["The simplest approach isn't the asymptotically fastest, but it's easiest to verify"],
+      "targets": [
+        "The simplest approach isn't the asymptotically fastest, but it's easiest to verify"
+      ],
       "objectiveId": "tradeoff-explain",
       "explanation": "Building the frequency map is O(n); sorting the distinct elements by frequency costs O(n log n) and dominates the total.",
       "explanationPersian": "ساخت نگاشت فراوانی O(n) است؛ مرتب‌سازی عناصر متمایز بر اساس فراوانی O(n log n) هزینه دارد و بر کل غالب است."
@@ -210,14 +235,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview reasoning: why does using a min-heap of size K reduce the time complexity to O(n log K) instead of O(n log n)?",
+      "promptPersian": "استدلال مصاحبه: چرا استفاده از یک مین‌هیپِ اندازهٔ K، پیچیدگیِ زمانی را به O(n log K) به‌جای O(n log n) کاهش می‌دهد؟",
       "options": [
         "Because each of the n elements is compared against a heap of only K items, so each heap operation costs O(log K) instead of O(log n).",
         "Because heaps are always faster than any sorting algorithm.",
         "Because K elements never need to be compared against each other.",
         "Because a min-heap of size K eliminates the need to build a frequency map."
       ],
+      "optionsPersian": [
+        "چون هر یک از n عنصر با هیپی فقط K‌تایی مقایسه می‌شود، پس هر عملیاتِ هیپ O(log K) هزینه دارد به‌جای O(log n).",
+        "چون هیپ‌ها همیشه از هر الگوریتمِ مرتب‌سازی سریع‌ترند.",
+        "چون K عنصر هیچ‌وقت نیازی به مقایسه با یکدیگر ندارند.",
+        "چون مین‌هیپِ اندازهٔ K نیاز به ساختِ نگاشتِ فراوانی را از بین می‌برد."
+      ],
       "correctIndex": 0,
-      "targets": ["A min-heap of size K keeps this down to n log K"],
+      "targets": [
+        "A min-heap of size K keeps this down to n log K"
+      ],
       "objectiveId": "tradeoff-explain",
       "explanation": "Keeping the heap's size fixed at K bounds the cost of each push/pop operation to O(log K), run across all n frequency entries.",
       "explanationPersian": "ثابت نگه داشتن اندازهٔ heap در K هزینهٔ هر عملیات push/pop را به O(log K) محدود می‌کند، که در تمام n ورودی فراوانی اجرا می‌شود."
@@ -228,8 +262,12 @@
       "skill": "vocabulary",
       "before": "Bucket sort by frequency finds the top K in O(n) time because frequency can only range from 1 to ",
       "after": ", making a direct bucket index possible.",
-      "acceptedAnswers": ["n"],
-      "targets": ["Bucket sort gets this to linear time, but it's a less obvious trick"],
+      "acceptedAnswers": [
+        "n"
+      ],
+      "targets": [
+        "Bucket sort gets this to linear time, but it's a less obvious trick"
+      ],
       "objectiveId": "tradeoff-explain",
       "explanation": "No element can occur more than n times in an array of length n, so an array of n buckets covers every possible frequency value.",
       "explanationPersian": "هیچ عنصری نمی‌تواند بیش از n بار در آرایه‌ای به طول n رخ دهد، پس آرایه‌ای از n سطل هر مقدار فراوانی ممکن را پوشش می‌دهد."
@@ -239,14 +277,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview-style reasoning: a reviewer says 'always use the bucket-sort approach, it's O(n) and that's strictly best.' What's the strongest counter-argument?",
+      "promptPersian": "استدلالِ شبه‌مصاحبه: یک داور می‌گوید «همیشه از روشِ bucket-sort استفاده کن، O(n) است و قطعاً بهترین است.» قوی‌ترین استدلالِ مخالف چیست؟",
       "options": [
         "Asymptotic complexity isn't the only factor — the bucket-sort trick is less obvious to readers, and if n is small or bounded in practice, the simpler O(n log n) sort may be just as fast and far easier to maintain.",
         "The bucket-sort approach is actually O(n^2), so the reviewer is simply wrong about its complexity.",
         "There is no valid counter-argument; O(n) is always the correct choice regardless of context.",
         "The heap-based approach is always faster than bucket sort, so that should be used instead."
       ],
+      "optionsPersian": [
+        "پیچیدگیِ مجانبی تنها عامل نیست — ترفندِ bucket-sort برای خواننده کمتر قابلِ‌فهم است، و اگر n در عمل کوچک یا محدود باشد، مرتب‌سازیِ سادهٔ O(n log n) می‌تواند به همان اندازه سریع و بسیار ساده‌تر برای نگه‌داری باشد.",
+        "روشِ bucket-sort در واقع O(n^2) است، پس داور دربارهٔ پیچیدگی‌اش کاملاً اشتباه می‌کند.",
+        "هیچ استدلالِ مخالفِ معتبری وجود ندارد؛ O(n) صرف‌نظر از زمینه همیشه انتخابِ درست است.",
+        "روشِ مبتنی‌بر هیپ همیشه از bucket sort سریع‌تر است، پس باید به‌جایش از آن استفاده کرد."
+      ],
       "correctIndex": 0,
-      "targets": ["Big-O alone doesn't settle which one to ship", "I'd weigh maintainability alongside raw complexity"],
+      "targets": [
+        "Big-O alone doesn't settle which one to ship",
+        "I'd weigh maintainability alongside raw complexity"
+      ],
       "objectiveId": "tradeoff-defend",
       "explanation": "Real engineering trade-offs weigh constant factors, input size in practice, and maintainability alongside Big-O, not Big-O alone.",
       "explanationPersian": "موازنه‌های واقعی مهندسی، ضرایب ثابت، اندازهٔ ورودی در عمل، و قابلیت نگهداری را در کنار Big-O می‌سنجند، نه فقط Big-O."
@@ -256,14 +304,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "When does the min-heap approach's advantage over plain sorting shrink the most?",
+      "promptPersian": "برتریِ روشِ مین‌هیپ نسبت به مرتب‌سازیِ ساده، چه زمانی بیشترین کاهش را دارد؟",
       "options": [
         "When K is close to n, since O(n log K) then approaches O(n log n), the same as sorting.",
         "When K is very small relative to n.",
         "When the array has no duplicate frequencies.",
         "When n itself is very small, regardless of K."
       ],
+      "optionsPersian": [
+        "وقتی K به n نزدیک باشد، چون در آن صورت O(n log K) به O(n log n) نزدیک می‌شود، یعنی همان مرتب‌سازیِ ساده.",
+        "وقتی K نسبت به n بسیار کوچک باشد.",
+        "وقتی آرایه هیچ فراوانیِ تکراری نداشته باشد.",
+        "وقتی خودِ n صرف‌نظر از K بسیار کوچک باشد."
+      ],
       "correctIndex": 0,
-      "targets": ["The heap approach's advantage shrinks as K approaches n"],
+      "targets": [
+        "The heap approach's advantage shrinks as K approaches n"
+      ],
       "objectiveId": "tradeoff-explain",
       "explanation": "The heap's benefit comes from keeping log K smaller than log n; as K grows toward n, that gap disappears.",
       "explanationPersian": "مزیت heap از کوچک‌تر نگه داشتن log K نسبت به log n می‌آید؛ وقتی K به سمت n رشد می‌کند، آن شکاف از بین می‌رود."
@@ -297,8 +354,13 @@
       "kind": "explain",
       "prompt": "In your own words, explain the three approaches to top-K frequent elements (sort, min-heap, bucket sort), their time and space complexities, and what each trades off against the others.",
       "promptPersian": "با زبان خودتان سه رویکرد برای k عنصر پرتکرار برتر (مرتب‌سازی، min-heap، bucket sort)، پیچیدگی زمانی و فضایی آن‌ها، و اینکه هرکدام چه چیزی را در برابر دیگری معاوضه می‌کند، توضیح دهید.",
-      "conceptIds": ["tradeoff-problem"],
-      "targetExpressions": ["There are a few valid ways to solve this, each with a different trade-off", "The heap approach's advantage shrinks as K approaches n"],
+      "conceptIds": [
+        "tradeoff-problem"
+      ],
+      "targetExpressions": [
+        "There are a few valid ways to solve this, each with a different trade-off",
+        "The heap approach's advantage shrinks as K approaches n"
+      ],
       "frame": "Approach 1 trades … for … Approach 2 trades …"
     },
     {
@@ -306,8 +368,13 @@
       "kind": "explain",
       "prompt": "Explain why the asymptotically fastest approach (bucket sort) isn't automatically the right engineering choice, and what factors besides Big-O should decide between it and the simpler sort-based approach.",
       "promptPersian": "توضیح دهید چرا سریع‌ترین رویکرد از نظر مجانبی (bucket sort) به‌طور خودکار انتخاب مهندسی درستی نیست، و چه عواملی غیر از Big-O باید میان آن و رویکرد ساده‌تر مبتنی بر مرتب‌سازی تصمیم بگیرند.",
-      "conceptIds": ["tradeoff-criteria"],
-      "targetExpressions": ["Big-O alone doesn't settle which one to ship", "I'd weigh maintainability alongside raw complexity"]
+      "conceptIds": [
+        "tradeoff-criteria"
+      ],
+      "targetExpressions": [
+        "Big-O alone doesn't settle which one to ship",
+        "I'd weigh maintainability alongside raw complexity"
+      ]
     }
   ],
   "apply": [
@@ -316,16 +383,26 @@
       "kind": "role-play",
       "prompt": "A reviewer insists you must rewrite your sort-based top-K solution to use bucket sort because 'O(n) is strictly better'. Push back and defend your current approach for this specific codebase's actual input sizes.",
       "promptPersian": "یک بازبین اصرار دارد باید راه‌حل مبتنی بر مرتب‌سازی شما برای k عنصر پرتکرار برتر را به bucket sort بازنویسی کنید چون «O(n) قطعاً بهتر است». مخالفت کنید و از رویکرد فعلی خود برای اندازه‌های ورودی واقعی این کدبیس دفاع کنید.",
-      "conceptIds": ["tradeoff-criteria"],
-      "targetExpressions": ["Big-O alone doesn't settle which one to ship", "The simplest approach isn't the asymptotically fastest, but it's easiest to verify"]
+      "conceptIds": [
+        "tradeoff-criteria"
+      ],
+      "targetExpressions": [
+        "Big-O alone doesn't settle which one to ship",
+        "The simplest approach isn't the asymptotically fastest, but it's easiest to verify"
+      ]
     },
     {
       "id": "tr-a2",
       "kind": "role-play",
       "prompt": "An interviewer asks you to solve top-K frequent elements, then asks a follow-up: 'what would you do differently if K were very close to n?' Walk through the trade-off and defend your adjusted choice.",
       "promptPersian": "یک مصاحبه‌گر از شما می‌خواهد k عنصر پرتکرار برتر را حل کنید، سپس سؤال تکمیلی می‌پرسد: «اگر K خیلی به n نزدیک بود چه کار متفاوتی انجام می‌دادید؟» موازنه را مرور کنید و از انتخاب تعدیل‌شدهٔ خود دفاع کنید.",
-      "conceptIds": ["tradeoff-problem"],
-      "targetExpressions": ["The heap approach's advantage shrinks as K approaches n", "If performance is critical at scale, the linear approach earns its complexity"]
+      "conceptIds": [
+        "tradeoff-problem"
+      ],
+      "targetExpressions": [
+        "The heap approach's advantage shrinks as K approaches n",
+        "If performance is critical at scale, the linear approach earns its complexity"
+      ]
     }
   ]
 }

@@ -122,11 +122,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Which sentence best states your area of expertise?",
+      "promptPersian": "کدام جمله حوزهٔ تخصص تو را بهتر بیان می‌کند؟",
       "options": [
         "I specialize in database performance.",
         "I specialize on database performance for.",
         "I am specialized database performance.",
         "I speciality is database performance."
+      ],
+      "optionsPersian": [
+        "من در کارایی پایگاه داده تخصص دارم.",
+        "من روی کارایی پایگاه داده برای تخصص دارم.",
+        "من پایگاه‌دادهٔ کارایی تخصص‌یافته هستم.",
+        "تخصص من کارایی پایگاه داده است."
       ],
       "correctIndex": 0,
       "targets": [
@@ -141,11 +148,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "You want to say what you are doing right now. Choose the best opening.",
+      "promptPersian": "می‌خواهی بگویی الان داری چه‌کاری انجام می‌دهی. بهترین شروع جمله را انتخاب کن.",
       "options": [
         "I'm currently working on",
         "I currently work to",
         "I'm currently work on",
         "I was currently working at"
+      ],
+      "optionsPersian": [
+        "من الان دارم روی ... کار می‌کنم",
+        "من الان کار می‌کنم به ...",
+        "من الان کارکردن روی ...",
+        "من الان داشتم کار می‌کردم در ..."
       ],
       "correctIndex": 0,
       "targets": [

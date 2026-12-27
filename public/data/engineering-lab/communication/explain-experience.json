@@ -123,11 +123,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Which sentence shows you drove a project?",
+      "promptPersian": "کدام جمله نشان می‌دهد که تو یک پروژه را هدایت/رهبری کرده‌ای؟",
       "options": [
         "I led the migration to PostgreSQL.",
         "I was lead the migration to PostgreSQL.",
         "I led the migrating on PostgreSQL.",
         "I lead migration PostgreSQL."
+      ],
+      "optionsPersian": [
+        "من مهاجرت به PostgreSQL را رهبری کردم.",
+        "من رهبری‌شدهٔ مهاجرت به PostgreSQL بودم.",
+        "من مهاجرت‌کردن روی PostgreSQL را رهبری کردم.",
+        "من مهاجرت PostgreSQL را رهبری می‌کنم."
       ],
       "correctIndex": 0,
       "targets": [
@@ -142,11 +149,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Which connector links an action to its outcome?",
+      "promptPersian": "کدام حرف ربط، یک اقدام را به نتیجه‌اش وصل می‌کند؟",
       "options": [
         "As a result,",
         "In spite of,",
         "Instead of,",
         "Such as,"
+      ],
+      "optionsPersian": [
+        "در نتیجه،",
+        "با وجود،",
+        "به‌جای،",
+        "مانند،"
       ],
       "correctIndex": 0,
       "targets": [

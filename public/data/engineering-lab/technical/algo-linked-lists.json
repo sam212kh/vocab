@@ -210,11 +210,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Why does getting the k-th element of a linked list take O(k) time instead of O(1) like an array?",
+      "promptPersian": "چرا گرفتنِ عنصرِ kاُمِ یک لیستِ پیوندی، O(k) زمان می‌برد، نه O(1) مثلِ آرایه؟",
       "options": [
         "Because there is no index access: you have to walk the list to get there, one node at a time.",
         "Because linked lists store elements in reverse order.",
         "Because each node is always the same size as an array element.",
         "Because linked lists are sorted internally."
+      ],
+      "optionsPersian": [
+        "چون دسترسیِ مستقیم با اندیس وجود ندارد: باید لیست را گره‌به‌گره طی کنی تا به آنجا برسی.",
+        "چون لیست‌های پیوندی عناصر را به‌ترتیبِ معکوس ذخیره می‌کنند.",
+        "چون هر گره همیشه هم‌اندازهٔ یک عنصرِ آرایه است.",
+        "چون لیست‌های پیوندی از درون مرتب‌اند."
       ],
       "correctIndex": 0,
       "targets": [
@@ -229,11 +236,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "You need a structure where you frequently insert at the front and rarely need to access by position. Would you prefer a linked list or an array here, and why?",
+      "promptPersian": "به ساختاری نیاز داری که زیاد در ابتدا عنصر اضافه کنی و به‌ندرت با موقعیت (position) به آن دسترسی داشته باشی. اینجا لیستِ پیوندی را ترجیح می‌دهی یا آرایه را، و چرا؟",
       "options": [
         "A linked list, because inserting at the head is cheap — O(1), just update a pointer — while an array would need to shift every element.",
         "An array, because array insertion is always faster than linked list insertion.",
         "A linked list, because it supports O(1) random access by index.",
         "Either is equally good, since both cost O(n) for front insertion."
+      ],
+      "optionsPersian": [
+        "لیستِ پیوندی، چون درج در ابتدا ارزان است — O(1)، فقط یک اشاره‌گر به‌روز می‌شود — درحالی‌که آرایه باید همهٔ عناصر را جابه‌جا کند.",
+        "آرایه، چون درج در آرایه همیشه از درج در لیستِ پیوندی سریع‌تر است.",
+        "لیستِ پیوندی، چون دسترسیِ تصادفیِ O(1) با اندیس را پشتیبانی می‌کند.",
+        "هر دو به یک اندازه خوب‌اند، چون درجِ در ابتدا برای هر دو O(n) است."
       ],
       "correctIndex": 0,
       "targets": [
@@ -283,11 +297,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "What is one cost a linked list pays in exchange for avoiding the resize-and-copy that a dynamic array occasionally needs?",
+      "promptPersian": "لیستِ پیوندی در ازایِ اجتنابِ از تغییرِاندازه-و-کپیِ (resize-and-copy) گاه‌به‌گاهِ آرایهٔ پویا، چه هزینه‌ای می‌پردازد؟",
       "options": [
         "Extra memory per element, since each node stores at least one pointer alongside its value.",
         "Slower insertion at the head compared to an array.",
         "The inability to store more than a fixed number of elements.",
         "Losing the ability to delete elements at all."
+      ],
+      "optionsPersian": [
+        "حافظهٔ اضافی به‌ازای هر عنصر، چون هر گره دست‌کم یک اشاره‌گر را کنار مقدارش نگه می‌دارد.",
+        "درجِ کندتر در ابتدا نسبت به آرایه.",
+        "ناتوانی در ذخیرهٔ بیش از تعدادِ ثابتی عنصر.",
+        "از دست‌دادنِ کاملِ توانایی حذف عناصر."
       ],
       "correctIndex": 0,
       "targets": [

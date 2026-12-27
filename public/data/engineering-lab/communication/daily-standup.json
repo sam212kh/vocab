@@ -122,11 +122,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Which sentence reports a blocker?",
+      "promptPersian": "کدام جمله، یک مانع (blocker) را به‌درستی گزارش می‌دهد؟",
       "options": [
         "I'm blocked by a missing API key.",
         "I'm blocking by a missing API key.",
         "I blocked from a missing API key.",
         "I'm block with a missing API key."
+      ],
+      "optionsPersian": [
+        "به‌خاطر نبودن یک کلید API، کارم متوقف شده است.",
+        "دارم به‌خاطر نبودن یک کلید API، [چیزی را] مسدود می‌کنم.",
+        "به‌خاطر نبودن یک کلید API، مسدود کردم.",
+        "با نبودن یک کلید API، مسدود هستم."
       ],
       "correctIndex": 0,
       "targets": [
@@ -141,11 +148,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Choose the best way to say you are on schedule.",
+      "promptPersian": "بهترین جمله برای گفتن اینکه طبق برنامه پیش می‌روی را انتخاب کن.",
       "options": [
         "I'm on track to finish the feature by Friday.",
         "I'm on tracking to finish the feature on Friday.",
         "I'm in track finishing the feature Friday.",
         "I'm on track finish the feature by Friday."
+      ],
+      "optionsPersian": [
+        "طبق برنامه پیش می‌روم تا این قابلیت را تا جمعه تمام کنم.",
+        "دارم روی مسیر برای تمام‌کردن این قابلیت در جمعه هستم.",
+        "در مسیر تمام‌کردن این قابلیت جمعه هستم.",
+        "طبق برنامه، تمام‌کردن این قابلیت را تا جمعه."
       ],
       "correctIndex": 0,
       "targets": [

@@ -230,11 +230,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Which statement correctly describes stack ordering?",
+      "promptPersian": "کدام گزاره، ترتیبِ پشته (stack) را درست توصیف می‌کند؟",
       "options": [
         "The last one in is the first one out — the most recently pushed element is popped first.",
         "The first one in is the first one out, same as a queue.",
         "Elements are removed in sorted order regardless of insertion.",
         "Only the element at the bottom can be removed."
+      ],
+      "optionsPersian": [
+        "آخرین‌ورودی، اولین‌خروجی است — عنصری که آخرین بار push شده، اول pop می‌شود.",
+        "اولین‌ورودی، اولین‌خروجی است، درست مثلِ صف.",
+        "عناصر صرف‌نظر از ترتیبِ درج، به‌صورتِ مرتب‌شده حذف می‌شوند.",
+        "فقط عنصرِ ته پشته قابلِ‌حذف است."
       ],
       "correctIndex": 0,
       "targets": [
@@ -249,11 +256,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "You are implementing a 'print jobs in the order they were submitted' feature. Which structure fits, and why?",
+      "promptPersian": "داری یک ویژگیِ «چاپ کارها به‌ترتیبِ ارسال» پیاده می‌کنی. کدام ساختار مناسب است و چرا؟",
       "options": [
         "A queue, because requests are processed in the order they arrive — FIFO matches submission order.",
         "A stack, because the last submitted job should print first.",
         "Either works identically for this case.",
         "Neither; this requires sorting by timestamp instead."
+      ],
+      "optionsPersian": [
+        "یک صف، چون درخواست‌ها به‌ترتیبِ رسیدن پردازش می‌شوند — FIFO با ترتیبِ ارسال همخوانی دارد.",
+        "یک پشته، چون آخرین کارِ ارسال‌شده باید اول چاپ شود.",
+        "برای این مورد، هر دو کاملاً یکسان عمل می‌کنند.",
+        "هیچ‌کدام؛ این مورد به‌جایش به مرتب‌سازی بر اساسِ زمان نیاز دارد."
       ],
       "correctIndex": 0,
       "targets": [
@@ -302,11 +316,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "An interviewer asks you to check whether a string's parentheses are balanced, e.g. '([{}])'. Which structure would you reach for, and why?",
+      "promptPersian": "مصاحبه‌کننده از تو می‌خواهد بررسی کنی آیا پرانتزهای یک رشته متوازن‌اند یا نه، مثلاً '([{}])'. کدام ساختار را انتخاب می‌کنی و چرا؟",
       "options": [
         "A stack: push each opening bracket, and pop and compare when a closing bracket appears, since the most recent open must match first — this is a natural fit for LIFO.",
         "A queue, because brackets must be matched in the order they were opened.",
         "A set, because we only need to check if each bracket type appears an even number of times.",
         "A linked list, because the string must be traversed in both directions."
+      ],
+      "optionsPersian": [
+        "یک پشته: هر پرانتزِ باز را push کن، و وقتی پرانتزِ بسته ظاهر شد pop کن و مقایسه کن، چون آخرین پرانتزِ بازشده باید اول بسته شود — این دقیقاً مناسبِ LIFO است.",
+        "یک صف، چون پرانتزها باید به‌ترتیبِ بازشدنشان جفت شوند.",
+        "یک مجموعه (set)، چون فقط باید بررسی کنیم هر نوعِ پرانتز به‌تعدادِ زوج ظاهر شده یا نه.",
+        "یک لیستِ پیوندی، چون رشته باید در هر دو جهت پیموده شود."
       ],
       "correctIndex": 0,
       "targets": [

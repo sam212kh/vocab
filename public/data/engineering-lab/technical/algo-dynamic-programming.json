@@ -58,7 +58,9 @@
           "persian": "این زیرساختار بهینه دارد: بهترین مسیر به گره k از بهترین مسیر به یکی از گره‌های پیش از آن استفاده می‌کند."
         }
       ],
-      "conceptIds": ["dp-optimal-substructure"]
+      "conceptIds": [
+        "dp-optimal-substructure"
+      ]
     },
     {
       "id": "dp2",
@@ -76,7 +78,9 @@
           "persian": "زیرمسئله‌ها اینجا هم‌پوشانی دارند، و دقیقاً به همین دلیل بازگشت ساده این‌قدر کند است."
         }
       ],
-      "conceptIds": ["dp-optimal-substructure"]
+      "conceptIds": [
+        "dp-optimal-substructure"
+      ]
     },
     {
       "id": "dp3",
@@ -94,7 +98,9 @@
           "persian": "برای جلوگیری از محاسبهٔ دوباره، این را memoize می‌کنم — الان fib(2) را هزاران بار دوباره محاسبه می‌کنیم."
         }
       ],
-      "conceptIds": ["dp-optimal-substructure"]
+      "conceptIds": [
+        "dp-optimal-substructure"
+      ]
     },
     {
       "id": "dp4",
@@ -112,7 +118,9 @@
           "persian": "بیایید این را از پایین به بالا بسازیم تا کاملاً از سربار بازگشت صرف‌نظر کنیم."
         }
       ],
-      "conceptIds": ["dp-optimal-substructure"]
+      "conceptIds": [
+        "dp-optimal-substructure"
+      ]
     },
     {
       "id": "dp5",
@@ -131,7 +139,9 @@
           "persian": "اینجا می‌توانیم زمان را با فضا معاوضه کنیم، با محاسبهٔ دوبارهٔ یک ردیف به‌جای ذخیرهٔ همهٔ آن‌ها."
         }
       ],
-      "conceptIds": ["dp-space-optimization"]
+      "conceptIds": [
+        "dp-space-optimization"
+      ]
     },
     {
       "id": "dp6",
@@ -149,7 +159,9 @@
           "persian": "بازگشت ساده نمایی است، تقریباً O(2^n)، چون هر فراخوانی به دو فراخوانی دیگر شاخه می‌زند."
         }
       ],
-      "conceptIds": ["dp-optimal-substructure"]
+      "conceptIds": [
+        "dp-optimal-substructure"
+      ]
     },
     {
       "id": "dp7",
@@ -167,7 +179,9 @@
           "persian": "فقط به ردیف قبلی نیاز داریم، پس می‌توانیم آرایه را به دو ردیف به‌جای n فشرده کنیم."
         }
       ],
-      "conceptIds": ["dp-space-optimization"]
+      "conceptIds": [
+        "dp-space-optimization"
+      ]
     },
     {
       "id": "dp8",
@@ -185,7 +199,9 @@
           "persian": "این شبه‌چندجمله‌ای است، نه واقعاً چندجمله‌ای، چون زمان اجرا به ظرفیت W وابسته است، نه فقط به تعداد اقلام."
         }
       ],
-      "conceptIds": ["dp-optimal-substructure"]
+      "conceptIds": [
+        "dp-optimal-substructure"
+      ]
     }
   ],
   "check": [
@@ -194,14 +210,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Which pair of properties justifies using dynamic programming instead of plain recursion?",
+      "promptPersian": "کدام جفت ویژگی، استفاده از برنامه‌نویسی پویا (dynamic programming) به‌جای بازگشت ساده را توجیه می‌کند؟",
       "options": [
         "Optimal substructure and overlapping subproblems.",
         "Sorted input and a single pass.",
         "A greedy choice property and no cycles.",
         "A stack-based traversal order."
       ],
+      "optionsPersian": [
+        "زیرساختار بهینه (optimal substructure) و زیرمسئله‌های هم‌پوشان (overlapping subproblems).",
+        "ورودی مرتب‌شده و یک پیمایشِ تک‌مرحله‌ای.",
+        "ویژگی انتخاب حریصانه (greedy) و نبودِ دور.",
+        "ترتیب پیمایش مبتنی بر پشته."
+      ],
       "correctIndex": 0,
-      "targets": ["This has optimal substructure", "The subproblems overlap here"],
+      "targets": [
+        "This has optimal substructure",
+        "The subproblems overlap here"
+      ],
       "objectiveId": "dp-explain",
       "explanation": "DP needs both: optimal substructure to build the answer from subproblem answers, and overlap so caching actually saves work.",
       "explanationPersian": "برنامه‌نویسی پویا به هر دو نیاز دارد: زیرساختار بهینه برای ساختن پاسخ از پاسخ زیرمسئله‌ها، و هم‌پوشانی تا کش کردن واقعاً در کار صرفه‌جویی کند."
@@ -211,14 +237,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "A recursive Fibonacci call tree computes fib(2) thousands of times without changing the recursion's structure. What fixes this?",
+      "promptPersian": "درخت فراخوانیِ بازگشتیِ فیبوناچی، fib(2) را هزاران بار بدون تغییر در ساختار بازگشت محاسبه می‌کند. چه‌چیزی این مشکل را حل می‌کند؟",
       "options": [
         "Memoization: cache each call's result the first time it is computed.",
         "Sorting the input before recursing.",
         "Switching to a greedy algorithm.",
         "Increasing the recursion depth limit."
       ],
+      "optionsPersian": [
+        "به‌خاطرسپاری (memoization): نتیجهٔ هر فراخوانی را همان بار اول که محاسبه شد، کش کن.",
+        "مرتب‌کردن ورودی پیش از بازگشت.",
+        "تغییر به یک الگوریتم حریصانه.",
+        "افزایش محدودیت عمق بازگشت."
+      ],
       "correctIndex": 0,
-      "targets": ["I'd memoize this to avoid recomputation"],
+      "targets": [
+        "I'd memoize this to avoid recomputation"
+      ],
       "objectiveId": "dp-explain",
       "explanation": "Memoization keeps the same recursive structure but caches results, turning exponential repeated work into linear work.",
       "explanationPersian": "memoization ساختار بازگشتی را حفظ می‌کند اما نتایج را کش می‌کند و کار تکراری نمایی را به کار خطی تبدیل می‌کند."
@@ -229,8 +264,13 @@
       "skill": "vocabulary",
       "before": "We can reduce the 2D table to a rolling array because the recurrence only depends on the previous ",
       "after": ".",
-      "acceptedAnswers": ["row", "rows"],
-      "targets": ["We only need the previous row, so we can roll the array"],
+      "acceptedAnswers": [
+        "row",
+        "rows"
+      ],
+      "targets": [
+        "We only need the previous row, so we can roll the array"
+      ],
       "objectiveId": "dp-tradeoff",
       "explanation": "A rolling array works only when each cell's computation depends on a bounded number of earlier rows.",
       "explanationPersian": "آرایهٔ چرخشی فقط وقتی کار می‌کند که محاسبهٔ هر خانه به تعداد محدودی از ردیف‌های پیشین وابسته باشد."
@@ -240,14 +280,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview question: why is the 0/1 knapsack DP solution called pseudo-polynomial?",
+      "promptPersian": "سوال مصاحبه: چرا راه‌حلِ DP برای کولهٔ پشتیِ ۰/۱ (0/1 knapsack) شبه‌چندجمله‌ای (pseudo-polynomial) نامیده می‌شود؟",
       "options": [
         "Because its O(n*W) runtime depends on the numeric capacity W, not just the number of items n.",
         "Because it uses recursion instead of a loop.",
         "Because it sorts the items first.",
         "Because W is always a power of two."
       ],
+      "optionsPersian": [
+        "چون زمان اجرای O(n*W) آن به ظرفیتِ عددیِ W بستگی دارد، نه فقط تعداد اقلام n.",
+        "چون به‌جای حلقه از بازگشت استفاده می‌کند.",
+        "چون اول اقلام را مرتب می‌کند.",
+        "چون W همیشه توانی از ۲ است."
+      ],
       "correctIndex": 0,
-      "targets": ["This is pseudo-polynomial, not truly polynomial"],
+      "targets": [
+        "This is pseudo-polynomial, not truly polynomial"
+      ],
       "objectiveId": "dp-tradeoff",
       "explanation": "Polynomial time is measured in the size of the input's encoding; W's magnitude, not its bit length, drives the runtime here.",
       "explanationPersian": "زمان چندجمله‌ای بر اساس اندازهٔ کدگذاری ورودی سنجیده می‌شود؛ اینجا بزرگی عددی W، نه طول بیتی آن، زمان اجرا را تعیین می‌کند."
@@ -258,8 +307,14 @@
       "skill": "vocabulary",
       "before": "Converting a top-down memoized solution to bottom-up tabulation removes ",
       "after": " overhead.",
-      "acceptedAnswers": ["recursion", "call stack", "function call"],
-      "targets": ["Let's build this bottom-up instead"],
+      "acceptedAnswers": [
+        "recursion",
+        "call stack",
+        "function call"
+      ],
+      "targets": [
+        "Let's build this bottom-up instead"
+      ],
       "objectiveId": "dp-tradeoff",
       "explanation": "Tabulation fills the table with simple loops, so there is no call stack to maintain.",
       "explanationPersian": "تابولیشن جدول را با حلقه‌های ساده پر می‌کند، پس نیازی به نگه‌داشتن پشتهٔ فراخوانی نیست."
@@ -269,14 +324,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "You space-optimized LCS down to two rows to save memory. A teammate now asks you to also return the actual matched subsequence, not just its length. What is the honest trade-off?",
+      "promptPersian": "فضای LCS را تا دو سطر بهینه کرده‌ای تا حافظه ذخیره کنی. حالا یک همکار می‌خواهد زیردنبالهٔ منطبق واقعی را هم برگردانی، نه فقط طولش را. بده‌بستان واقعی چیست؟",
       "options": [
         "You likely need to keep the full table or add a backtracking pass, giving back some of the space you saved.",
         "No trade-off: the two-row version already stores the full sequence.",
         "You must switch to a greedy algorithm instead.",
         "You must re-run the algorithm with sorted input."
       ],
+      "optionsPersian": [
+        "احتمالاً باید کل جدول را نگه داری یا یک مرحلهٔ بازگشت‌به‌عقب (backtracking) اضافه کنی، که بخشی از حافظهٔ ذخیره‌شده را پس می‌دهد.",
+        "بده‌بستانی وجود ندارد: نسخهٔ دو سطری از قبل کل دنباله را ذخیره می‌کند.",
+        "باید به‌جایش به یک الگوریتم حریصانه تغییر کنی.",
+        "باید الگوریتم را با ورودی مرتب‌شده دوباره اجرا کنی."
+      ],
       "correctIndex": 0,
-      "targets": ["We can trade time for space here"],
+      "targets": [
+        "We can trade time for space here"
+      ],
       "objectiveId": "dp-tradeoff",
       "explanation": "Reconstruction needs the choices that led to the optimum, which a collapsed table has already discarded.",
       "explanationPersian": "بازسازی به انتخاب‌هایی نیاز دارد که به مقدار بهینه رسیده‌اند، و جدول فشرده‌شده آن‌ها را از قبل دور ریخته است."
@@ -310,8 +374,13 @@
       "kind": "explain",
       "prompt": "In your own words, explain what optimal substructure and overlapping subproblems mean, and why a problem needs both for dynamic programming to help.",
       "promptPersian": "با زبان خودتان توضیح دهید زیرساختار بهینه و هم‌پوشانی زیرمسئله‌ها چه معنایی دارند و چرا یک مسئله برای کمک گرفتن از برنامه‌نویسی پویا به هر دو نیاز دارد.",
-      "conceptIds": ["dp-optimal-substructure"],
-      "targetExpressions": ["This has optimal substructure", "The subproblems overlap here"],
+      "conceptIds": [
+        "dp-optimal-substructure"
+      ],
+      "targetExpressions": [
+        "This has optimal substructure",
+        "The subproblems overlap here"
+      ],
       "frame": "A problem has optimal substructure when … It also needs overlapping subproblems because …"
     },
     {
@@ -319,8 +388,13 @@
       "kind": "explain",
       "prompt": "Explain the longest common subsequence (LCS) approach: its time complexity, and how you would space-optimize it. State the trade-off if you also need to reconstruct the actual subsequence.",
       "promptPersian": "رویکرد طولانی‌ترین زیردنبالهٔ مشترک (LCS) را توضیح دهید: پیچیدگی زمانی آن، و اینکه چگونه آن را از نظر فضا بهینه می‌کنید. اگر لازم باشد خود زیردنباله را هم بازسازی کنید، موازنه را بیان کنید.",
-      "conceptIds": ["dp-space-optimization"],
-      "targetExpressions": ["We can trade time for space here", "We only need the previous row, so we can roll the array"]
+      "conceptIds": [
+        "dp-space-optimization"
+      ],
+      "targetExpressions": [
+        "We can trade time for space here",
+        "We only need the previous row, so we can roll the array"
+      ]
     }
   ],
   "apply": [
@@ -329,16 +403,26 @@
       "kind": "role-play",
       "prompt": "A teammate wants to ship the naive recursive solution because 'it's simpler to read'. Push back professionally: explain why it's exponential, and propose memoization or tabulation as the fix.",
       "promptPersian": "یک هم‌تیمی می‌خواهد راه‌حل بازگشتی ساده را به این دلیل که «خواندنش ساده‌تر است» ارسال کند. محترمانه مخالفت کنید: توضیح دهید چرا نمایی است و memoization یا tabulation را به‌عنوان راه‌حل پیشنهاد دهید.",
-      "conceptIds": ["dp-optimal-substructure"],
-      "targetExpressions": ["The naive recursion is exponential", "I'd memoize this to avoid recomputation"]
+      "conceptIds": [
+        "dp-optimal-substructure"
+      ],
+      "targetExpressions": [
+        "The naive recursion is exponential",
+        "I'd memoize this to avoid recomputation"
+      ]
     },
     {
       "id": "dp-a2",
       "kind": "role-play",
       "prompt": "An interviewer asks you to reduce the memory usage of your knapsack DP solution, then follows up by asking what you would lose if they also needed the chosen items, not just the optimal value. Defend your trade-off.",
       "promptPersian": "یک مصاحبه‌گر از شما می‌خواهد مصرف حافظهٔ راه‌حل برنامه‌نویسی پویای کوله‌پشتی‌تان را کاهش دهید، سپس می‌پرسد اگر علاوه بر مقدار بهینه، به اقلام انتخاب‌شده هم نیاز داشته باشند چه چیزی را از دست می‌دهید. از موازنهٔ خود دفاع کنید.",
-      "conceptIds": ["dp-space-optimization"],
-      "targetExpressions": ["We can trade time for space here", "This is pseudo-polynomial, not truly polynomial"]
+      "conceptIds": [
+        "dp-space-optimization"
+      ],
+      "targetExpressions": [
+        "We can trade time for space here",
+        "This is pseudo-polynomial, not truly polynomial"
+      ]
     }
   ]
 }

@@ -210,11 +210,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Why does looking up a key in a hash map typically beat scanning an unsorted array for the same key?",
+      "promptPersian": "چرا جست‌وجوی یک کلید در هش‌مپ معمولاً از پیمایش یک آرایهٔ نامرتب برای همان کلید بهتر است؟",
       "options": [
         "Because this gives us average constant-time lookup: the hash function jumps straight to the right bucket instead of checking every element.",
         "Because hash maps are always sorted internally.",
         "Because arrays cannot store key-value pairs at all.",
         "Because hash maps use less memory than arrays."
+      ],
+      "optionsPersian": [
+        "چون این کار به‌طور میانگین جست‌وجوی زمانِ ثابت می‌دهد: تابع هش مستقیم به سطلِ (bucket) درست می‌پرد، به‌جای بررسیِ تک‌تکِ عناصر.",
+        "چون هش‌مپ‌ها همیشه از درون مرتب هستند.",
+        "چون آرایه‌ها اصلاً نمی‌توانند جفت کلید-مقدار ذخیره کنند.",
+        "چون هش‌مپ‌ها حافظهٔ کمتری از آرایه‌ها مصرف می‌کنند."
       ],
       "correctIndex": 0,
       "targets": [
@@ -229,11 +236,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "What happens when two keys collide in a hash map?",
+      "promptPersian": "وقتی دو کلید در یک هش‌مپ با هم برخورد (collision) می‌کنند، چه اتفاقی می‌افتد؟",
       "options": [
         "The map must handle it, commonly by chaining both into a small list at the same bucket or by probing for another slot.",
         "The second key silently overwrites the first key's bucket location, losing the entry entirely with no recovery.",
         "The hash map throws an error and stops working.",
         "Collisions cannot happen if the map is large enough."
+      ],
+      "optionsPersian": [
+        "نگاشت باید آن را مدیریت کند، معمولاً با زنجیره‌کردن (chaining) هر دو در یک فهرست کوچک در همان سطل، یا با کاوش (probing) برای یافتن جایگاه دیگر.",
+        "کلید دوم بی‌سروصدا جای سطلِ کلید اول را بازنویسی می‌کند و مدخل اول بدون هیچ راه بازیابی از بین می‌رود.",
+        "هش‌مپ خطا می‌دهد و از کار می‌افتد.",
+        "اگر نگاشت به‌اندازهٔ کافی بزرگ باشد، برخورد اصلاً رخ نمی‌دهد."
       ],
       "correctIndex": 0,
       "targets": [
@@ -248,11 +262,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "You need to check, millions of times, whether an item has already been processed. Which structure would you pick: an array you scan each time, or a set? Why?",
+      "promptPersian": "باید میلیون‌ها بار بررسی کنی که آیا یک آیتم قبلاً پردازش شده یا نه. کدام ساختار را انتخاب می‌کنی: آرایه‌ای که هر بار پیمایشش می‌کنی، یا یک مجموعه (set)؟ چرا؟",
       "options": [
         "A set, because we check membership in constant time on average instead of scanning the whole array each time.",
         "An array, because sets cannot store more than a few items.",
         "Either works the same, since both are O(n) for membership checks.",
         "An array, because order must be preserved for membership checks."
+      ],
+      "optionsPersian": [
+        "یک مجموعه (set)، چون عضویت را به‌طور میانگین در زمان ثابت بررسی می‌کنیم، به‌جای پیمایشِ کلِ آرایه در هر بار.",
+        "یک آرایه، چون مجموعه‌ها نمی‌توانند بیش از چند آیتم ذخیره کنند.",
+        "هر دو یکسان‌اند، چون هر دو برای بررسی عضویت O(n) هستند.",
+        "یک آرایه، چون برای بررسیِ عضویت باید ترتیب حفظ شود."
       ],
       "correctIndex": 0,
       "targets": [

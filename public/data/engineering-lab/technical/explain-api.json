@@ -202,11 +202,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "A mobile app already reads the field `total`. You rename it to `amount`. What is that?",
+      "promptPersian": "یک اپِ موبایل از قبل فیلدِ `total` را می‌خواند. این فیلد را به `amount` تغییر نام می‌دهی. این چه نوع تغییری است؟",
       "options": [
         "A breaking change, because existing clients stop working.",
         "A backward-compatible change, because the server still runs.",
         "A performance optimisation.",
         "A versioning strategy."
+      ],
+      "optionsPersian": [
+        "یک تغییرِ شکننده (breaking change)، چون کلاینت‌های موجود از کار می‌افتند.",
+        "یک تغییرِ سازگار‌با‌قبل (backward-compatible)، چون سرور همچنان اجرا می‌شود.",
+        "یک بهینه‌سازیِ کارایی.",
+        "یک استراتژیِ نسخه‌بندی."
       ],
       "correctIndex": 0,
       "targets": [
@@ -221,11 +228,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Which sentence correctly states a trade-off of cursor pagination?",
+      "promptPersian": "کدام جمله، بده‌بستانِ صفحه‌بندیِ مکان‌نما (cursor pagination) را درست بیان می‌کند؟",
       "options": [
         "It stays fast on deep pages, but you cannot jump to an arbitrary page number.",
         "It is faster in every way than offset pagination.",
         "It makes the API backward-compatible.",
         "It removes the need for a contract."
+      ],
+      "optionsPersian": [
+        "در صفحاتِ عمیق هم سریع می‌ماند، اما نمی‌توانی مستقیم به یک شمارهٔ صفحهٔ دلخواه بپری.",
+        "از هر نظر از صفحه‌بندیِ مبتنی‌بر آفست سریع‌تر است.",
+        "API را سازگار‌با‌قبل می‌کند.",
+        "نیاز به قرارداد (contract) را از بین می‌برد."
       ],
       "correctIndex": 0,
       "targets": [

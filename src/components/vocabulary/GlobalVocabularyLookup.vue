@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import WordMeaningsBlock from '../learn/WordMeaningsBlock.vue'
 import HardWordButton from './HardWordButton.vue'
@@ -25,7 +25,35 @@ const baseForm = ref('')
 const contextualMeaning = ref('')
 const context = ref('')
 const position = ref({ top: 0, left: 0 })
+const popupRef = ref<HTMLElement | null>(null)
+const anchorRect = ref({ top: 0, bottom: 0, left: 0 })
 let lookupSequence = 0
+
+/* Popup height is unknown until it renders (loading vs. resolved content differ a lot in
+ * height), and on mobile the visual viewport can be smaller than and offset from the layout
+ * viewport (on-screen keyboard, pinch-zoom) while `getBoundingClientRect()` stays layout-viewport-
+ * relative. Clamp against the visual viewport's own size and offset, and reposition once the
+ * popup's real height is known instead of guessing it up front. */
+function clampedPosition(height: number): { top: number; left: number } {
+    const viewport = window.visualViewport
+    const viewportWidth = viewport?.width ?? window.innerWidth
+    const viewportHeight = viewport?.height ?? window.innerHeight
+    const offsetLeft = viewport?.offsetLeft ?? 0
+    const offsetTop = viewport?.offsetTop ?? 0
+    const popupWidth = Math.min(352, viewportWidth - 16)
+    const preferredTop = anchorRect.value.bottom + 8
+    const fitsBelow = preferredTop + height + 8 <= offsetTop + viewportHeight
+    const top = fitsBelow ? preferredTop : Math.max(offsetTop + 8, anchorRect.value.top - height - 8)
+    return {
+        top: Math.min(top, offsetTop + viewportHeight - height - 8),
+        left: Math.min(Math.max(anchorRect.value.left, offsetLeft + 8), offsetLeft + viewportWidth - popupWidth - 8),
+    }
+}
+
+function reposition() {
+    const measuredHeight = popupRef.value?.getBoundingClientRect().height ?? 280
+    position.value = clampedPosition(measuredHeight)
+}
 
 const aiExplanation = ref('')
 const aiExplainLoading = ref(false)
@@ -189,16 +217,9 @@ async function inspectSelection(target?: EventTarget | null) {
     loading.value = true
 
     const rect = range.getBoundingClientRect()
-    const viewport = window.visualViewport
-    const viewportWidth = viewport?.width ?? window.innerWidth
-    const viewportHeight = viewport?.height ?? window.innerHeight
-    const popupWidth = Math.min(352, viewportWidth - 16)
-    const preferredTop = rect.bottom + 8
-    const top = preferredTop + 280 <= viewportHeight ? preferredTop : Math.max(8, rect.top - 288)
-    position.value = {
-        top,
-        left: Math.min(Math.max(rect.left, 8), viewportWidth - popupWidth - 8),
-    }
+    anchorRect.value = { top: rect.top, bottom: rect.bottom, left: rect.left }
+    reposition()
+    void nextTick(reposition)
 
     const key = text.toLowerCase()
     if (cachedLookups.has(key)) {
@@ -280,6 +301,12 @@ function handleViewportChange() {
     if (open.value) close()
 }
 
+/* Resolved content is much taller than the loading state; the popup can otherwise end up
+ * clipped or overlapping the selection once the real meaning renders in. */
+watch(loading, (isLoading) => {
+    if (!isLoading && open.value) void nextTick(reposition)
+})
+
 function handlePointerDown(event: PointerEvent) {
     if (open.value && !(event.target instanceof Element && event.target.closest('[data-global-lookup]'))) close()
 }
@@ -341,8 +368,9 @@ onUnmounted(() => {
 <template>
     <div
         v-if="open"
+        ref="popupRef"
         data-global-lookup
-        class="fixed z-[70] max-h-[calc(100dvh-1rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl"
+        class="fixed z-[70] max-h-[calc(100dvh-1rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl [margin-bottom:env(safe-area-inset-bottom)] [margin-left:env(safe-area-inset-left)] [margin-right:env(safe-area-inset-right)]"
         :style="{ top: `${position.top}px`, left: `${position.left}px` }"
         role="dialog"
         :aria-label="t('vocabulary.lookup')"

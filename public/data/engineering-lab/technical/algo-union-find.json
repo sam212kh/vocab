@@ -57,7 +57,9 @@
           "persian": "ما این هزینه را با فشرده کردن مسیر در هر find مستهلک می‌کنیم، پس جستجوهای بعدی روی همان گره‌ها تقریباً آنی هستند."
         }
       ],
-      "conceptIds": ["uf-core-ops"]
+      "conceptIds": [
+        "uf-core-ops"
+      ]
     },
     {
       "id": "uf2",
@@ -75,7 +77,9 @@
           "persian": "بدون union by rank، درخت می‌تواند به یک زنجیره تبدیل شود، که هزینهٔ find را در بدترین حالت O(n) می‌کند."
         }
       ],
-      "conceptIds": ["uf-core-ops"]
+      "conceptIds": [
+        "uf-core-ops"
+      ]
     },
     {
       "id": "uf3",
@@ -93,7 +97,9 @@
           "persian": "درخت کوچک‌تر را زیر ریشهٔ درخت بزرگ‌تر وصل می‌کنیم، که ارتفاع را لگاریتمی نگه می‌دارد."
         }
       ],
-      "conceptIds": ["uf-core-ops"]
+      "conceptIds": [
+        "uf-core-ops"
+      ]
     },
     {
       "id": "uf4",
@@ -111,7 +117,9 @@
           "persian": "در عمل این زمان تقریباً ثابت است، چون تابع آکرمان معکوس برای هر n واقع‌گرایانه زیر ۵ می‌ماند."
         }
       ],
-      "conceptIds": ["uf-inverse-ackermann"]
+      "conceptIds": [
+        "uf-inverse-ackermann"
+      ]
     },
     {
       "id": "uf5",
@@ -129,7 +137,9 @@
           "persian": "مستهلک است، نه تضمینی برای هر عملیات به‌تنهایی — یک find خاص هنوز هم می‌تواند پیش از فشرده شدن، مسیر طولانی‌تری را طی کند."
         }
       ],
-      "conceptIds": ["uf-inverse-ackermann"]
+      "conceptIds": [
+        "uf-inverse-ackermann"
+      ]
     },
     {
       "id": "uf6",
@@ -147,7 +157,9 @@
           "persian": "فشرده‌سازی مسیر به‌تنهایی O(log n) می‌دهد؛ برای رسیدن به آن کران تا O(α(n))، به هر دو بهینه‌سازی با هم نیاز دارید."
         }
       ],
-      "conceptIds": ["uf-inverse-ackermann"]
+      "conceptIds": [
+        "uf-inverse-ackermann"
+      ]
     },
     {
       "id": "uf7",
@@ -165,7 +177,9 @@
           "persian": "هر دو سر یال از قبل در یک مجموعه هستند، پس این یال را رد می‌کنیم چون باعث ایجاد یک حلقه می‌شود."
         }
       ],
-      "conceptIds": ["uf-core-ops"]
+      "conceptIds": [
+        "uf-core-ops"
+      ]
     },
     {
       "id": "uf8",
@@ -183,7 +197,9 @@
           "persian": "پس از آن فراخوانی find، اکنون هر گره روی مسیر مستقیماً به ریشه اشاره می‌کند، پس find بعدی از طریق آن‌ها O(1) است."
         }
       ],
-      "conceptIds": ["uf-core-ops"]
+      "conceptIds": [
+        "uf-core-ops"
+      ]
     }
   ],
   "check": [
@@ -192,14 +208,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "What does path compression actually change about the tree during a find operation?",
+      "promptPersian": "فشرده‌سازیِ مسیر (path compression) در طولِ یک عملیاتِ find، واقعاً چه چیزی را در درخت تغییر می‌دهد؟",
       "options": [
         "Every node visited on the way to the root is re-pointed to point directly at the root, flattening future lookups for those nodes.",
         "It sorts all elements in the set by value.",
         "It merges every set in the structure into one.",
         "It removes the smaller of two trees entirely."
       ],
+      "optionsPersian": [
+        "هر گرهی که در مسیرِ رسیدن به ریشه بازدید می‌شود، دوباره طوری اشاره‌گذاری می‌شود که مستقیماً به ریشه اشاره کند، که جست‌وجوهای آیندهٔ آن گره‌ها را مسطح می‌کند.",
+        "همهٔ عناصرِ مجموعه را بر اساسِ مقدار مرتب می‌کند.",
+        "همهٔ مجموعه‌های داخلِ ساختار را در یکی ادغام می‌کند.",
+        "کوچک‌ترِ دو درخت را به‌طورِ کامل حذف می‌کند."
+      ],
       "correctIndex": 0,
-      "targets": ["We amortize this cost by compressing the path on every find", "Every node on the path now points straight to the root"],
+      "targets": [
+        "We amortize this cost by compressing the path on every find",
+        "Every node on the path now points straight to the root"
+      ],
       "objectiveId": "uf-explain",
       "explanation": "Path compression is a side effect of find: it rewires visited nodes' parent pointers directly to the root.",
       "explanationPersian": "فشرده‌سازی مسیر یک اثر جانبی find است: اشاره‌گرهای والدِ گره‌های بازدیدشده را مستقیماً به ریشه دوباره سیم‌کشی می‌کند."
@@ -209,14 +235,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview reasoning: why can a naive union-find (no rank, no compression) degrade to O(n) per operation?",
+      "promptPersian": "استدلال مصاحبه: چرا یک union-find سادهٔ ساده‌لوح (بدونِ rank، بدونِ compression) می‌تواند به O(n) به‌ازای هر عملیات بدتر شود؟",
       "options": [
         "Repeated unions can chain elements into one long path, so the structure behaves like a linked list and find must walk the whole chain.",
         "Because find always visits every element in the whole structure by design.",
         "Because union-find cannot represent more than two sets.",
         "Because the inverse Ackermann function is undefined without optimizations."
       ],
+      "optionsPersian": [
+        "اتحادهای تکراری می‌توانند عناصر را به یک مسیرِ طولانیِ زنجیره‌ای تبدیل کنند، پس ساختار مثلِ یک لیستِ پیوندی رفتار می‌کند و find باید کلِ زنجیره را طی کند.",
+        "چون find طبق طراحی همیشه هر عنصرِ کلِ ساختار را بازدید می‌کند.",
+        "چون union-find نمی‌تواند بیش از دو مجموعه را نمایش دهد.",
+        "چون تابعِ معکوسِ آکرمان بدونِ بهینه‌سازی تعریف‌نشده است."
+      ],
       "correctIndex": 0,
-      "targets": ["Without union by rank, the tree can degenerate into a chain"],
+      "targets": [
+        "Without union by rank, the tree can degenerate into a chain"
+      ],
       "objectiveId": "uf-tradeoff",
       "explanation": "Without a rule for which root to attach under which, repeated unions can build a degenerate, chain-shaped tree.",
       "explanationPersian": "بدون قاعده‌ای برای اینکه کدام ریشه زیر کدام وصل شود، union‌های تکراری می‌توانند درختی به‌شکل زنجیره بسازند."
@@ -227,8 +262,14 @@
       "skill": "vocabulary",
       "before": "Union-find with both path compression and union by rank has an amortized complexity of O(α(n)), where α is the inverse ",
       "after": " function.",
-      "acceptedAnswers": ["Ackermann", "ackermann"],
-      "targets": ["This is effectively constant time in practice", "You need both optimizations together to get that bound"],
+      "acceptedAnswers": [
+        "Ackermann",
+        "ackermann"
+      ],
+      "targets": [
+        "This is effectively constant time in practice",
+        "You need both optimizations together to get that bound"
+      ],
       "objectiveId": "uf-tradeoff",
       "explanation": "The inverse Ackermann function grows so slowly it is below 5 for any n that could occur in practice, hence 'effectively constant'.",
       "explanationPersian": "تابع آکرمان معکوس آن‌قدر کند رشد می‌کند که برای هر n که در عمل ممکن است رخ دهد، زیر ۵ می‌ماند، از همین رو «تقریباً ثابت» نامیده می‌شود."
@@ -238,14 +279,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "A candidate says 'union-find is O(1) per operation'. What correction should you make, and why?",
+      "promptPersian": "یک داوطلب می‌گوید «union-find به‌ازای هر عملیات O(1) است». چه اصلاحی باید انجام دهی و چرا؟",
       "options": [
         "It should be stated as amortized O(α(n)), not a flat O(1) guarantee for every single operation; one individual find can still be slower before compression flattens things.",
         "No correction needed; O(1) is exactly accurate for every call.",
         "The correct bound is O(n) per operation, always.",
         "Union-find has no defined time complexity."
       ],
+      "optionsPersian": [
+        "باید به‌شکلِ O(α(n)) میانگین‌گیری‌شده (amortized) بیان شود، نه یک تضمینِ ثابتِ O(1) برای تک‌تکِ عملیات؛ یک find منفرد پیش از آنکه compression چیزها را مسطح کند، همچنان می‌تواند کندتر باشد.",
+        "نیازی به اصلاح نیست؛ O(1) برای هر فراخوانی دقیقاً درست است.",
+        "کرانِ درست همیشه O(n) به‌ازای هر عملیات است.",
+        "union-find هیچ پیچیدگیِ زمانیِ تعریف‌شده‌ای ندارد."
+      ],
       "correctIndex": 0,
-      "targets": ["It's amortized, not a per-operation guarantee"],
+      "targets": [
+        "It's amortized, not a per-operation guarantee"
+      ],
       "objectiveId": "uf-tradeoff",
       "explanation": "Precision matters here: the bound is amortized and inverse-Ackermann, not literally constant for every call.",
       "explanationPersian": "دقت اینجا اهمیت دارد: کران مستهلک و آکرمان معکوس است، نه واقعاً ثابت برای هر فراخوانی."
@@ -255,14 +305,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "In Kruskal's algorithm, why is an edge skipped when union-find reports its two endpoints are already in the same set?",
+      "promptPersian": "در الگوریتمِ کروسکال، چرا وقتی union-find گزارش می‌دهد دو سرِ یک یال از قبل در یک مجموعه‌اند، آن یال نادیده گرفته می‌شود؟",
       "options": [
         "Because adding that edge would connect two already-connected vertices, creating a cycle, which a spanning tree must never have.",
         "Because the edge's weight must be negative.",
         "Because the graph must be disconnected.",
         "Because that edge has already been added twice."
       ],
+      "optionsPersian": [
+        "چون اضافه‌کردنِ آن یال، دو رأسِ از قبل متصل را به هم وصل می‌کند و یک دور می‌سازد، که یک درختِ پوشا هرگز نباید داشته باشد.",
+        "چون وزنِ آن یال باید منفی باشد.",
+        "چون گراف باید ناهمبند باشد.",
+        "چون آن یال قبلاً دوبار اضافه شده است."
+      ],
       "correctIndex": 0,
-      "targets": ["We skip this edge because it would create a cycle"],
+      "targets": [
+        "We skip this edge because it would create a cycle"
+      ],
       "objectiveId": "uf-explain",
       "explanation": "A spanning tree is acyclic by definition, so Kruskal's algorithm uses union-find precisely to detect and reject cycle-forming edges.",
       "explanationPersian": "درخت پوشا طبق تعریف بدون حلقه است، پس الگوریتم کراسکال دقیقاً از اتحاد-یافتن برای تشخیص و رد یال‌های حلقه‌ساز استفاده می‌کند."
@@ -296,8 +355,13 @@
       "kind": "explain",
       "prompt": "In your own words, explain what union by rank and path compression each do, and why a naive union-find without them can degrade to O(n) per operation.",
       "promptPersian": "با زبان خودتان توضیح دهید union by rank و فشرده‌سازی مسیر هرکدام چه کاری می‌کنند و چرا یک اتحاد-یافتن ساده بدون آن‌ها می‌تواند به O(n) در هر عملیات تخریب شود.",
-      "conceptIds": ["uf-core-ops"],
-      "targetExpressions": ["Without union by rank, the tree can degenerate into a chain", "We attach the smaller tree under the larger one's root"],
+      "conceptIds": [
+        "uf-core-ops"
+      ],
+      "targetExpressions": [
+        "Without union by rank, the tree can degenerate into a chain",
+        "We attach the smaller tree under the larger one's root"
+      ],
       "frame": "Union by rank does … Path compression does …"
     },
     {
@@ -305,8 +369,13 @@
       "kind": "explain",
       "prompt": "Explain the amortized O(α(n)) complexity of union-find with both optimizations: what α(n) is, why it is called 'effectively constant', and why it is still not literally O(1).",
       "promptPersian": "پیچیدگی مستهلک O(α(n)) اتحاد-یافتن با هر دو بهینه‌سازی را توضیح دهید: α(n) چیست، چرا «تقریباً ثابت» نامیده می‌شود، و چرا هنوز واقعاً O(1) نیست.",
-      "conceptIds": ["uf-inverse-ackermann"],
-      "targetExpressions": ["This is effectively constant time in practice", "It's amortized, not a per-operation guarantee"]
+      "conceptIds": [
+        "uf-inverse-ackermann"
+      ],
+      "targetExpressions": [
+        "This is effectively constant time in practice",
+        "It's amortized, not a per-operation guarantee"
+      ]
     }
   ],
   "apply": [
@@ -315,16 +384,27 @@
       "kind": "role-play",
       "prompt": "A teammate claims 'union-find is just O(1), don't worry about it' while reviewing your Kruskal's algorithm implementation. Correct the claim precisely and explain what makes it fast in practice.",
       "promptPersian": "یک هم‌تیمی هنگام بازبینی پیاده‌سازی الگوریتم کراسکال شما ادعا می‌کند «اتحاد-یافتن فقط O(1) است، نگرانش نباش». این ادعا را دقیق اصلاح کنید و توضیح دهید چه چیزی در عمل آن را سریع می‌کند.",
-      "conceptIds": ["uf-inverse-ackermann"],
-      "targetExpressions": ["It's amortized, not a per-operation guarantee", "This is effectively constant time in practice"]
+      "conceptIds": [
+        "uf-inverse-ackermann"
+      ],
+      "targetExpressions": [
+        "It's amortized, not a per-operation guarantee",
+        "This is effectively constant time in practice"
+      ]
     },
     {
       "id": "uf-a2",
       "kind": "role-play",
       "prompt": "An interviewer asks you to implement cycle detection for Kruskal's algorithm using union-find, then asks why you added both union by rank and path compression instead of just one. Defend the combination.",
       "promptPersian": "یک مصاحبه‌گر از شما می‌خواهد تشخیص حلقه را برای الگوریتم کراسکال با اتحاد-یافتن پیاده‌سازی کنید، سپس می‌پرسد چرا به‌جای فقط یکی، هم union by rank و هم فشرده‌سازی مسیر را اضافه کردید. از این ترکیب دفاع کنید.",
-      "conceptIds": ["uf-core-ops", "uf-inverse-ackermann"],
-      "targetExpressions": ["We skip this edge because it would create a cycle", "You need both optimizations together to get that bound"]
+      "conceptIds": [
+        "uf-core-ops",
+        "uf-inverse-ackermann"
+      ],
+      "targetExpressions": [
+        "We skip this edge because it would create a cycle",
+        "You need both optimizations together to get that bound"
+      ]
     }
   ]
 }

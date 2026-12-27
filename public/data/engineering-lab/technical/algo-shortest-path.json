@@ -57,7 +57,9 @@
           "persian": "BFS اینجا کار می‌کند چون هر یال وزن یکسانی دارد، پس یال کمتر همیشه یعنی مسیر کوتاه‌تر."
         }
       ],
-      "conceptIds": ["sp-bfs-unweighted"]
+      "conceptIds": [
+        "sp-bfs-unweighted"
+      ]
     },
     {
       "id": "sp2",
@@ -75,7 +77,9 @@
           "persian": "روی یک گراف وزن‌دار، BFS پاسخ نادرستی می‌دهد چون آن تعداد پرش‌ها را می‌شمارد، نه وزن کل را."
         }
       ],
-      "conceptIds": ["sp-bfs-unweighted"]
+      "conceptIds": [
+        "sp-bfs-unweighted"
+      ]
     },
     {
       "id": "sp3",
@@ -93,7 +97,9 @@
           "persian": "در هر گام، دایکسترا به‌صورت حریصانه نزدیک‌ترین رأس بازدیدنشده را با استفاده از صف اولویت‌دار نهایی می‌کند."
         }
       ],
-      "conceptIds": ["sp-dijkstra-bellman-ford"]
+      "conceptIds": [
+        "sp-dijkstra-bellman-ford"
+      ]
     },
     {
       "id": "sp4",
@@ -111,7 +117,9 @@
           "persian": "دایکسترا با یال‌های منفی از کار می‌افتد، چون هرگز به رأسی که فاصله‌اش نهایی شده دوباره سر نمی‌زند."
         }
       ],
-      "conceptIds": ["sp-dijkstra-bellman-ford"]
+      "conceptIds": [
+        "sp-dijkstra-bellman-ford"
+      ]
     },
     {
       "id": "sp5",
@@ -129,7 +137,9 @@
           "persian": "یک یال منفی می‌تواند بعداً اجازه دهد یک مسیر طولانی‌تر به آن برسد، اما دایکسترا از قبل جلو رفته و دوباره بررسی نمی‌کند."
         }
       ],
-      "conceptIds": ["sp-dijkstra-bellman-ford"]
+      "conceptIds": [
+        "sp-dijkstra-bellman-ford"
+      ]
     },
     {
       "id": "sp6",
@@ -147,7 +157,9 @@
           "persian": "اگر وزن‌های منفی ممکن باشند، به بلمن-فورد نیاز داریم، حتی اگر در O(V*E) کندتر باشد."
         }
       ],
-      "conceptIds": ["sp-dijkstra-bellman-ford"]
+      "conceptIds": [
+        "sp-dijkstra-bellman-ford"
+      ]
     },
     {
       "id": "sp7",
@@ -165,7 +177,9 @@
           "persian": "آن هر یال را تا V منهای یک بار کاهش می‌دهد، که کوتاه‌ترین فاصله‌ها را در گرافی بدون حلقهٔ منفی تضمین می‌کند."
         }
       ],
-      "conceptIds": ["sp-dijkstra-bellman-ford"]
+      "conceptIds": [
+        "sp-dijkstra-bellman-ford"
+      ]
     },
     {
       "id": "sp8",
@@ -183,7 +197,9 @@
           "persian": "اگر یالی پس از آن هنوز بتواند کاهش یابد، یک حلقهٔ منفی وجود دارد، و کوتاه‌ترین مسیر دیگر حتی خوش‌تعریف نیست."
         }
       ],
-      "conceptIds": ["sp-dijkstra-bellman-ford"]
+      "conceptIds": [
+        "sp-dijkstra-bellman-ford"
+      ]
     }
   ],
   "check": [
@@ -192,14 +208,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview reasoning: why does BFS give the correct shortest path on an unweighted graph but the wrong one on a weighted graph?",
+      "promptPersian": "استدلال مصاحبه: چرا BFS روی گرافِ بدونِ وزن، کوتاه‌ترین مسیرِ درست می‌دهد اما روی گرافِ وزن‌دار جواب غلط می‌دهد؟",
       "options": [
         "BFS counts the number of edges on a path, not the sum of their weights, so on a weighted graph a path with more edges can still weigh less.",
         "BFS cannot be run on any graph with more than one component.",
         "BFS always runs slower than Dijkstra, regardless of weights.",
         "BFS requires the graph to be a tree."
       ],
+      "optionsPersian": [
+        "BFS تعدادِ یال‌های یک مسیر را می‌شمارد، نه مجموعِ وزن‌هایشان را، پس در گرافِ وزن‌دار، مسیری با یال‌های بیشتر می‌تواند وزنِ کمتری داشته باشد.",
+        "BFS روی هیچ گرافی با بیش از یک مؤلفه قابلِ‌اجرا نیست.",
+        "BFS صرف‌نظر از وزن‌ها، همیشه از دایجسترا کندتر اجرا می‌شود.",
+        "BFS نیاز دارد که گراف یک درخت باشد."
+      ],
       "correctIndex": 0,
-      "targets": ["It counts hops, not total weight", "BFS works here because every edge has the same weight"],
+      "targets": [
+        "It counts hops, not total weight",
+        "BFS works here because every edge has the same weight"
+      ],
       "objectiveId": "sp-explain",
       "explanation": "Equal edge weights make 'fewest edges' and 'lowest total weight' equivalent; unequal weights break that equivalence.",
       "explanationPersian": "وزن‌های یال برابر باعث می‌شود «کمترین تعداد یال» و «کمترین وزن کل» معادل باشند؛ وزن‌های نابرابر این معادل بودن را می‌شکند."
@@ -209,14 +235,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Why does Dijkstra's algorithm require non-negative edge weights?",
+      "promptPersian": "چرا الگوریتمِ دایجسترا به وزن‌های یالِ غیرمنفی نیاز دارد؟",
       "options": [
         "Because it finalizes each vertex's shortest distance greedily and never revisits it, so a later negative edge cannot correct an already-finalized (and wrongly too-large) distance.",
         "Because negative numbers cannot be stored in a priority queue.",
         "Because Dijkstra's algorithm only works on trees.",
         "Because non-negative weights are required to run BFS, not Dijkstra."
       ],
+      "optionsPersian": [
+        "چون فاصلهٔ کوتاه‌ترینِ هر رأس را حریصانه نهایی می‌کند و دیگر به آن برنمی‌گردد، پس یک یالِ منفیِ بعدی نمی‌تواند فاصلهٔ از قبل نهایی‌شده (و اشتباهاً خیلی بزرگ) را اصلاح کند.",
+        "چون اعدادِ منفی را نمی‌شود در یک صفِ اولویت‌دار ذخیره کرد.",
+        "چون الگوریتمِ دایجسترا فقط روی درخت‌ها کار می‌کند.",
+        "چون وزن‌های غیرمنفی برای اجرای BFS لازم‌اند، نه دایجسترا."
+      ],
       "correctIndex": 0,
-      "targets": ["Dijkstra breaks down with negative edges", "A negative edge could let a longer path catch up later"],
+      "targets": [
+        "Dijkstra breaks down with negative edges",
+        "A negative edge could let a longer path catch up later"
+      ],
       "objectiveId": "sp-explain",
       "explanation": "Dijkstra's correctness relies on the invariant that once a vertex is finalized, no shorter path to it can appear later — a guarantee negative edges break.",
       "explanationPersian": "درستی دایکسترا به این ناوردا وابسته است که وقتی رأسی نهایی شد، هیچ مسیر کوتاه‌تری به آن بعداً ظاهر نمی‌شود — تضمینی که یال‌های منفی آن را می‌شکنند."
@@ -227,8 +263,13 @@
       "skill": "vocabulary",
       "before": "Bellman-Ford relaxes every edge up to V minus one times; if an edge can still relax after that, there's a negative ",
       "after": ".",
-      "acceptedAnswers": ["cycle"],
-      "targets": ["It relaxes every edge up to V minus one times", "If an edge can still relax after that, there's a negative cycle"],
+      "acceptedAnswers": [
+        "cycle"
+      ],
+      "targets": [
+        "It relaxes every edge up to V minus one times",
+        "If an edge can still relax after that, there's a negative cycle"
+      ],
       "objectiveId": "sp-tradeoff",
       "explanation": "Any shortest path without a negative cycle has at most V-1 edges, so V-1 rounds of relaxation suffice; needing more signals a cycle that keeps improving.",
       "explanationPersian": "هر کوتاه‌ترین مسیر بدون حلقهٔ منفی حداکثر V-1 یال دارد، پس V-1 دور کاهش کافی است؛ نیاز به دورهای بیشتر نشانهٔ حلقه‌ای است که همچنان بهتر می‌شود."
@@ -238,14 +279,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "A graph has a mix of positive and negative edge weights, with no negative cycle. Which algorithm is correct, and what's the trade-off versus Dijkstra?",
+      "promptPersian": "یک گراف ترکیبی از وزن‌های مثبت و منفی دارد، بدونِ دورِ منفی. کدام الگوریتم درست است، و بده‌بستانش نسبت به دایجسترا چیست؟",
       "options": [
         "Bellman-Ford, correct with negative weights but O(V*E), slower than Dijkstra's O((V+E) log V).",
         "Dijkstra, because it is always correct regardless of edge weights.",
         "BFS, because it ignores weights entirely so negative weights don't matter.",
         "Neither works; negative weights make shortest path always undefined."
       ],
+      "optionsPersian": [
+        "بلمن-فورد (Bellman-Ford)، با وزن‌های منفی درست کار می‌کند اما O(V*E) است، کندتر از O((V+E) log V)ِ دایجسترا.",
+        "دایجسترا، چون صرف‌نظر از وزنِ یال‌ها همیشه درست است.",
+        "BFS، چون کاملاً وزن‌ها را نادیده می‌گیرد، پس وزنِ منفی اهمیتی ندارد.",
+        "هیچ‌کدام کار نمی‌کند؛ وزنِ منفی همیشه کوتاه‌ترین‌مسیر را نامعین می‌کند."
+      ],
       "correctIndex": 0,
-      "targets": ["We'd need Bellman-Ford if negative weights are possible"],
+      "targets": [
+        "We'd need Bellman-Ford if negative weights are possible"
+      ],
       "objectiveId": "sp-tradeoff",
       "explanation": "Bellman-Ford trades speed for correctness under negative weights, since Dijkstra's greedy finalization assumption no longer holds.",
       "explanationPersian": "بلمن-فورد سرعت را با درستی در حضور وزن‌های منفی معاوضه می‌کند، چون فرض نهایی‌سازی حریصانهٔ دایکسترا دیگر برقرار نیست."
@@ -255,14 +305,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Why is 'shortest path' undefined for a vertex reachable through a negative weight cycle?",
+      "promptPersian": "چرا «کوتاه‌ترین مسیر» برای رأسی که از طریقِ یک دورِ وزنِ‌منفی قابلِ‌دسترسی است، نامعین است؟",
       "options": [
         "Because you could traverse the cycle repeatedly, decreasing the total path weight without bound, so no minimum exists.",
         "Because negative cycles always make a graph disconnected.",
         "Because BFS cannot detect cycles of any kind.",
         "Because a negative cycle always has exactly one edge."
       ],
+      "optionsPersian": [
+        "چون می‌توانی آن دور را بارها طی کنی و وزنِ کلِ مسیر را بدونِ هیچ حدی کم کنی، پس هیچ کمینه‌ای وجود ندارد.",
+        "چون دورهای منفی همیشه گراف را ناهمبند می‌کنند.",
+        "چون BFS هیچ نوع دوری را نمی‌تواند تشخیص دهد.",
+        "چون یک دورِ منفی همیشه دقیقاً یک یال دارد."
+      ],
       "correctIndex": 0,
-      "targets": ["If an edge can still relax after that, there's a negative cycle"],
+      "targets": [
+        "If an edge can still relax after that, there's a negative cycle"
+      ],
       "objectiveId": "sp-tradeoff",
       "explanation": "A negative cycle has no lower bound on total weight achievable by looping through it more times, so the infimum is unreachable and the shortest path is undefined.",
       "explanationPersian": "یک حلقهٔ منفی هیچ کران پایینی برای وزن کل قابل‌دستیابی با چرخیدن بیشتر در آن ندارد، پس کران پایین دست‌نیافتنی است و کوتاه‌ترین مسیر تعریف‌نشده است."
@@ -296,8 +355,13 @@
       "kind": "explain",
       "prompt": "In your own words, explain why BFS correctly finds shortest paths on an unweighted graph but fails on a weighted one.",
       "promptPersian": "با زبان خودتان توضیح دهید چرا BFS روی گراف بدون وزن به‌درستی کوتاه‌ترین مسیر را پیدا می‌کند اما روی گراف وزن‌دار شکست می‌خورد.",
-      "conceptIds": ["sp-bfs-unweighted"],
-      "targetExpressions": ["BFS works here because every edge has the same weight", "It counts hops, not total weight"],
+      "conceptIds": [
+        "sp-bfs-unweighted"
+      ],
+      "targetExpressions": [
+        "BFS works here because every edge has the same weight",
+        "It counts hops, not total weight"
+      ],
       "frame": "BFS works when … It fails when …"
     },
     {
@@ -305,8 +369,14 @@
       "kind": "explain",
       "prompt": "Explain why Dijkstra's algorithm requires non-negative edge weights, what goes wrong with a negative edge, and why Bellman-Ford handles that case at a higher time cost.",
       "promptPersian": "توضیح دهید چرا الگوریتم دایکسترا به وزن‌های یال غیرمنفی نیاز دارد، با یک یال منفی چه اشتباه پیش می‌آید، و چرا بلمن-فورد این حالت را با هزینهٔ زمانی بالاتر مدیریت می‌کند.",
-      "conceptIds": ["sp-dijkstra-bellman-ford"],
-      "targetExpressions": ["Dijkstra breaks down with negative edges", "A negative edge could let a longer path catch up later", "We'd need Bellman-Ford if negative weights are possible"]
+      "conceptIds": [
+        "sp-dijkstra-bellman-ford"
+      ],
+      "targetExpressions": [
+        "Dijkstra breaks down with negative edges",
+        "A negative edge could let a longer path catch up later",
+        "We'd need Bellman-Ford if negative weights are possible"
+      ]
     }
   ],
   "apply": [
@@ -315,16 +385,26 @@
       "kind": "role-play",
       "prompt": "A teammate wants to use plain BFS on a graph where edges represent travel time (not uniform). Point out why that's wrong and propose the fix.",
       "promptPersian": "یک هم‌تیمی می‌خواهد از BFS ساده روی گرافی استفاده کند که یال‌هایش زمان سفر را نشان می‌دهند (غیریکنواخت). توضیح دهید چرا این اشتباه است و راه‌حل را پیشنهاد دهید.",
-      "conceptIds": ["sp-bfs-unweighted"],
-      "targetExpressions": ["It counts hops, not total weight", "BFS works here because every edge has the same weight"]
+      "conceptIds": [
+        "sp-bfs-unweighted"
+      ],
+      "targetExpressions": [
+        "It counts hops, not total weight",
+        "BFS works here because every edge has the same weight"
+      ]
     },
     {
       "id": "sp-a2",
       "kind": "role-play",
       "prompt": "An interviewer asks you to find shortest paths in a graph that may contain negative edges (but no negative cycle). You propose Bellman-Ford; they ask 'why not just use Dijkstra, it's faster?' Defend your choice.",
       "promptPersian": "یک مصاحبه‌گر از شما می‌خواهد کوتاه‌ترین مسیرها را در گرافی پیدا کنید که ممکن است یال‌های منفی داشته باشد (اما بدون حلقهٔ منفی). شما بلمن-فورد را پیشنهاد می‌دهید؛ آن‌ها می‌پرسند «چرا فقط از دایکسترا استفاده نمی‌کنید، سریع‌تر است؟» از انتخاب خود دفاع کنید.",
-      "conceptIds": ["sp-dijkstra-bellman-ford"],
-      "targetExpressions": ["Dijkstra breaks down with negative edges", "We'd need Bellman-Ford if negative weights are possible"]
+      "conceptIds": [
+        "sp-dijkstra-bellman-ford"
+      ],
+      "targetExpressions": [
+        "Dijkstra breaks down with negative edges",
+        "We'd need Bellman-Ford if negative weights are possible"
+      ]
     }
   ]
 }

@@ -48,7 +48,9 @@
       "context": "State the role of a base case in a recursive function.",
       "contextPersian": "بیان نقش حالت پایه در یک تابع بازگشتی.",
       "meaningSource": "authored",
-      "meanings": ["حالت پایه بازگشت را متوقف می‌کند"],
+      "meanings": [
+        "حالت پایه بازگشت را متوقف می‌کند"
+      ],
       "reviewed": true,
       "examples": [
         {
@@ -56,7 +58,9 @@
           "persian": "هر تابع بازگشتی به یک حالت پایه نیاز دارد؛ حالت پایه بازگشت را متوقف می‌کند."
         }
       ],
-      "conceptIds": ["recursion-basics"]
+      "conceptIds": [
+        "recursion-basics"
+      ]
     },
     {
       "id": "r2",
@@ -64,7 +68,9 @@
       "context": "Warn about missing or unreachable base cases.",
       "contextPersian": "هشدار دادن دربارهٔ نبود یا دست‌نیافتنی بودن حالت پایه.",
       "meaningSource": "authored",
-      "meanings": ["بدون آن، دچار سرریز پشته می‌شویم"],
+      "meanings": [
+        "بدون آن، دچار سرریز پشته می‌شویم"
+      ],
       "reviewed": true,
       "examples": [
         {
@@ -72,7 +78,9 @@
           "persian": "حالت پایه باید از هر فراخوانی قابل‌دسترسی باشد؛ بدون آن، دچار سرریز پشته می‌شویم."
         }
       ],
-      "conceptIds": ["recursion-basics"]
+      "conceptIds": [
+        "recursion-basics"
+      ]
     },
     {
       "id": "r3",
@@ -80,7 +88,9 @@
       "context": "Justify eliminating a branch in a backtracking search.",
       "contextPersian": "توجیه حذف یک شاخه در جستجوی بازگشت به عقب.",
       "meaningSource": "authored",
-      "meanings": ["می‌توانیم این شاخه را هرس کنیم چون"],
+      "meanings": [
+        "می‌توانیم این شاخه را هرس کنیم چون"
+      ],
       "reviewed": true,
       "examples": [
         {
@@ -88,7 +98,9 @@
           "persian": "دو وزیر از پیش به هم حمله می‌کنند، پس می‌توانیم این شاخه را هرس کنیم چون هیچ تکمیلی از آن معتبر نخواهد بود."
         }
       ],
-      "conceptIds": ["backtracking"]
+      "conceptIds": [
+        "backtracking"
+      ]
     },
     {
       "id": "r4",
@@ -96,7 +108,9 @@
       "context": "Describe retreating from a failed partial solution.",
       "contextPersian": "توصیف عقب‌نشینی از یک راه‌حل جزئی ناموفق.",
       "meaningSource": "authored",
-      "meanings": ["بازمی‌گردیم و گزینهٔ بعدی را امتحان می‌کنیم"],
+      "meanings": [
+        "بازمی‌گردیم و گزینهٔ بعدی را امتحان می‌کنیم"
+      ],
       "reviewed": true,
       "examples": [
         {
@@ -104,7 +118,9 @@
           "persian": "وقتی این قرارگیری ناموفق شود، بازمی‌گردیم و گزینهٔ بعدی را امتحان می‌کنیم."
         }
       ],
-      "conceptIds": ["backtracking"]
+      "conceptIds": [
+        "backtracking"
+      ]
     },
     {
       "id": "r5",
@@ -112,7 +128,9 @@
       "context": "Describe the effect of memoization.",
       "contextPersian": "توصیف اثر به‌خاطرسپاری.",
       "meaningSource": "authored",
-      "meanings": ["آن زمان نمایی را به زمان خطی تبدیل می‌کند"],
+      "meanings": [
+        "آن زمان نمایی را به زمان خطی تبدیل می‌کند"
+      ],
       "reviewed": true,
       "examples": [
         {
@@ -120,7 +138,9 @@
           "persian": "با ذخیرهٔ نتیجهٔ هر زیرمسئله، آن زمان نمایی را به زمان خطی تبدیل می‌کند."
         }
       ],
-      "conceptIds": ["recursion-basics"]
+      "conceptIds": [
+        "recursion-basics"
+      ]
     },
     {
       "id": "r6",
@@ -128,7 +148,9 @@
       "context": "Describe how backtracking structures its exploration.",
       "contextPersian": "توصیف نحوهٔ سازمان‌دهی اکتشاف در بازگشت به عقب.",
       "meaningSource": "authored",
-      "meanings": ["آن فضای جستجو را به‌صورت درختی از انتخاب‌ها کاوش می‌کند"],
+      "meanings": [
+        "آن فضای جستجو را به‌صورت درختی از انتخاب‌ها کاوش می‌کند"
+      ],
       "reviewed": true,
       "examples": [
         {
@@ -136,7 +158,9 @@
           "persian": "در هر گام یک گزینه را انتخاب می‌کنیم، پس آن فضای جستجو را به‌صورت درختی از انتخاب‌ها کاوش می‌کند."
         }
       ],
-      "conceptIds": ["backtracking"]
+      "conceptIds": [
+        "backtracking"
+      ]
     },
     {
       "id": "r7",
@@ -144,7 +168,9 @@
       "context": "Describe how backtracking differs from plain DFS.",
       "contextPersian": "توصیف تفاوت بازگشت به عقب با DFS ساده.",
       "meaningSource": "authored",
-      "meanings": ["آخرین انتخاب را واچین می‌کنیم پیش از امتحان دیگری"],
+      "meanings": [
+        "آخرین انتخاب را واچین می‌کنیم پیش از امتحان دیگری"
+      ],
       "reviewed": true,
       "examples": [
         {
@@ -152,7 +178,9 @@
           "persian": "برخلاف یک DFS یک‌طرفه، آخرین انتخاب را واچین می‌کنیم پیش از امتحان دیگری."
         }
       ],
-      "conceptIds": ["backtracking"]
+      "conceptIds": [
+        "backtracking"
+      ]
     },
     {
       "id": "r8",
@@ -160,7 +188,9 @@
       "context": "Clarify that pruning does not change the worst-case bound.",
       "contextPersian": "روشن کردن اینکه هرس کردن حد بدترین حالت را تغییر نمی‌دهد.",
       "meaningSource": "authored",
-      "meanings": ["در بدترین حالت، هنوز نمایی است"],
+      "meanings": [
+        "در بدترین حالت، هنوز نمایی است"
+      ],
       "reviewed": true,
       "examples": [
         {
@@ -168,7 +198,9 @@
           "persian": "هرس کردن در عمل کمک می‌کند، اما در بدترین حالت، هنوز نمایی است."
         }
       ],
-      "conceptIds": ["backtracking"]
+      "conceptIds": [
+        "backtracking"
+      ]
     }
   ],
   "check": [
@@ -177,14 +209,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interviewer: 'Your N-Queens solution checks every full board placement before validating it. How would backtracking improve this?' Which answer is best?",
+      "promptPersian": "مصاحبه‌کننده: «راه‌حلِ N-وزیر (N-Queens) تو هر چیدمانِ کاملِ صفحه را پیش از اعتبارسنجی بررسی می‌کند. backtracking چطور این را بهتر می‌کند؟» کدام پاسخ بهتر است؟",
       "options": [
         "Backtracking can't help; the problem is inherently exponential either way",
         "Backtracking prunes a partial placement as soon as two queens conflict, avoiding full exploration of invalid branches",
         "Backtracking replaces recursion with iteration, which alone makes it O(1) space",
         "Backtracking sorts the queens by position before placing them"
       ],
+      "optionsPersian": [
+        "backtracking کمکی نمی‌کند؛ این مسئله در هر صورت ذاتاً نمایی (exponential) است",
+        "backtracking به‌محضِ تعارضِ دو وزیر، یک چیدمانِ ناقص را هرس (prune) می‌کند و از کاوشِ کاملِ شاخه‌های نامعتبر جلوگیری می‌کند",
+        "backtracking بازگشت را با تکرار جایگزین می‌کند، که به‌تنهایی فضا را O(1) می‌کند",
+        "backtracking وزیرها را پیش از چیدن، بر اساسِ موقعیت مرتب می‌کند"
+      ],
       "correctIndex": 1,
-      "targets": ["we can prune this branch because"],
+      "targets": [
+        "we can prune this branch because"
+      ],
       "objectiveId": "backtracking-obj",
       "explanation": "Instead of completing a board and then checking it, backtracking checks constraints as it places each queen, pruning invalid branches immediately.",
       "explanationPersian": "به‌جای تکمیل تخته و سپس بررسی آن، بازگشت به عقب محدودیت‌ها را هنگام قرار دادن هر وزیر بررسی می‌کند و بلافاصله شاخه‌های نامعتبر را هرس می‌کند."
@@ -194,14 +235,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "What happens to naive recursive Fibonacci's time complexity when you add memoization?",
+      "promptPersian": "وقتی به فیبوناچیِ بازگشتیِ ساده memoization اضافه می‌کنی، پیچیدگیِ زمانی‌اش چه تغییری می‌کند؟",
       "options": [
         "It stays O(2^n)",
         "It improves from O(2^n) to O(n)",
         "It worsens to O(n^2)",
         "Memoization has no effect on recursive algorithms"
       ],
+      "optionsPersian": [
+        "همان O(2^n) می‌ماند",
+        "از O(2^n) به O(n) بهبود می‌یابد",
+        "به O(n^2) بدتر می‌شود",
+        "memoization هیچ تأثیری روی الگوریتم‌های بازگشتی ندارد"
+      ],
       "correctIndex": 1,
-      "targets": ["that turns exponential time into linear time"],
+      "targets": [
+        "that turns exponential time into linear time"
+      ],
       "objectiveId": "recursion-obj",
       "explanation": "Without memoization, naive Fibonacci recomputes overlapping subproblems exponentially many times; caching each result computes each subproblem once, giving O(n).",
       "explanationPersian": "بدون به‌خاطرسپاری، فیبوناچی ساده زیرمسئله‌های هم‌پوشان را به‌طور نمایی بارها دوباره محاسبه می‌کند؛ ذخیرهٔ هر نتیجه باعث می‌شود هر زیرمسئله فقط یک‌بار محاسبه شود، که O(n) می‌دهد."
@@ -212,8 +262,12 @@
       "skill": "vocabulary",
       "before": "Every recursive function needs at least one ",
       "after": " case, or it never stops.",
-      "acceptedAnswers": ["base"],
-      "targets": ["the base case stops the recursion"],
+      "acceptedAnswers": [
+        "base"
+      ],
+      "targets": [
+        "the base case stops the recursion"
+      ],
       "objectiveId": "recursion-obj",
       "explanation": "The base case is the condition under which a recursive function returns directly instead of calling itself again.",
       "explanationPersian": "حالت پایه شرطی است که در آن یک تابع بازگشتی مستقیماً بازمی‌گردد به‌جای اینکه دوباره خودش را فراخوانی کند."
@@ -223,14 +277,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Why does backtracking still have exponential worst-case time complexity despite pruning?",
+      "promptPersian": "چرا backtracking با وجودِ هرس‌کردن، همچنان پیچیدگیِ زمانیِ نمایی در بدترین حالت دارد؟",
       "options": [
         "Pruning is disabled whenever the worst case is reached",
         "The underlying search space is exponential; pruning reduces typical-case work, not the worst-case bound",
         "Backtracking doesn't use recursion, so complexity analysis doesn't apply",
         "Worst-case analysis only applies to sorting algorithms"
       ],
+      "optionsPersian": [
+        "هرس‌کردن هروقت به بدترین حالت برسیم، غیرفعال می‌شود",
+        "فضای جست‌وجوی زیربنایی نمایی است؛ هرس‌کردن کارِ حالتِ معمولی را کم می‌کند، نه کرانِ بدترین حالت را",
+        "backtracking از بازگشت استفاده نمی‌کند، پس تحلیلِ پیچیدگی اعمال نمی‌شود",
+        "تحلیلِ بدترین‌حالت فقط برای الگوریتم‌های مرتب‌سازی به‌کار می‌رود"
+      ],
       "correctIndex": 1,
-      "targets": ["in the worst case, it's still exponential"],
+      "targets": [
+        "in the worst case, it's still exponential"
+      ],
       "objectiveId": "backtracking-obj",
       "explanation": "Pruning cuts away invalid branches early, which helps in the typical and best case, but a worst-case input can still force exploration of an exponential number of valid-looking partial solutions.",
       "explanationPersian": "هرس کردن شاخه‌های نامعتبر را زودهنگام حذف می‌کند، که در حالت معمول و بهترین حالت کمک می‌کند، اما یک ورودی بدترین حالت همچنان می‌تواند کاوش تعداد نمایی از راه‌حل‌های جزئی به‌ظاهر معتبر را تحمیل کند."
@@ -241,8 +304,12 @@
       "skill": "vocabulary",
       "before": "A recursive function with call depth d uses O(d) ",
       "after": " space.",
-      "acceptedAnswers": ["stack"],
-      "targets": ["without that, we'd get a stack overflow"],
+      "acceptedAnswers": [
+        "stack"
+      ],
+      "targets": [
+        "without that, we'd get a stack overflow"
+      ],
       "objectiveId": "recursion-obj",
       "explanation": "Each nested call adds one frame to the call stack, so the deepest point of the recursion determines total stack usage.",
       "explanationPersian": "هر فراخوانی تودرتو یک قاب به پشتهٔ فراخوانی اضافه می‌کند، پس عمیق‌ترین نقطهٔ بازگشت مصرف کل پشته را تعیین می‌کند."
@@ -254,16 +321,26 @@
       "kind": "explain",
       "prompt": "In your own words, explain what a base case is, why every recursive function needs one, and what happens if it is missing or unreachable.",
       "promptPersian": "با زبان خودتان توضیح دهید حالت پایه چیست، چرا هر تابع بازگشتی به آن نیاز دارد و اگر نبود یا دست‌نیافتنی بود چه اتفاقی می‌افتد.",
-      "conceptIds": ["recursion-basics"],
-      "targetExpressions": ["the base case stops the recursion", "without that, we'd get a stack overflow"]
+      "conceptIds": [
+        "recursion-basics"
+      ],
+      "targetExpressions": [
+        "the base case stops the recursion",
+        "without that, we'd get a stack overflow"
+      ]
     },
     {
       "id": "r-p2",
       "kind": "explain",
       "prompt": "Explain what backtracking is and how pruning makes it faster than brute-force enumeration in practice, while its worst-case time complexity is still exponential.",
       "promptPersian": "توضیح دهید بازگشت به عقب چیست و چگونه هرس کردن آن را در عمل سریع‌تر از شمارش جبری می‌کند، در حالی که پیچیدگی زمانی بدترین حالت آن همچنان نمایی است.",
-      "conceptIds": ["backtracking"],
-      "targetExpressions": ["we can prune this branch because", "in the worst case, it's still exponential"]
+      "conceptIds": [
+        "backtracking"
+      ],
+      "targetExpressions": [
+        "we can prune this branch because",
+        "in the worst case, it's still exponential"
+      ]
     }
   ],
   "apply": [
@@ -272,8 +349,14 @@
       "kind": "role-play",
       "prompt": "In a code review, a teammate's recursive solution works fine on small test cases but crashes with a stack overflow on large input, because it lacks any pruning or memoization. Discuss the diagnosis with them and propose a fix.",
       "promptPersian": "در یک بازبینی کد، راه‌حل بازگشتی یک هم‌تیمی روی نمونه‌های کوچک خوب کار می‌کند اما روی ورودی بزرگ به‌دلیل نبود هرس یا به‌خاطرسپاری با سرریز پشته کرش می‌کند. تشخیص را با او مطرح کنید و یک راه‌حل پیشنهاد دهید.",
-      "conceptIds": ["recursion-basics", "backtracking"],
-      "targetExpressions": ["without that, we'd get a stack overflow", "that turns exponential time into linear time"]
+      "conceptIds": [
+        "recursion-basics",
+        "backtracking"
+      ],
+      "targetExpressions": [
+        "without that, we'd get a stack overflow",
+        "that turns exponential time into linear time"
+      ]
     }
   ]
 }

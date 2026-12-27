@@ -57,7 +57,9 @@
           "persian": "می‌توانیم پنجره را بلغزانیم به‌جای محاسبهٔ دوباره از صفر، پس هر گام فقط برای یک عنصر ورودی و یک عنصر خروجی تنظیم می‌شود."
         }
       ],
-      "conceptIds": ["sw-fixed-window"]
+      "conceptIds": [
+        "sw-fixed-window"
+      ]
     },
     {
       "id": "sw2",
@@ -75,7 +77,9 @@
           "persian": "این آن را از O(n*k) به O(n) کاهش می‌دهد، چون هرگز کل پنجره را دوباره پویش نمی‌کنیم."
         }
       ],
-      "conceptIds": ["sw-fixed-window"]
+      "conceptIds": [
+        "sw-fixed-window"
+      ]
     },
     {
       "id": "sw3",
@@ -93,7 +97,9 @@
           "persian": "اشاره‌گر چپ فقط به جلو حرکت می‌کند، و دقیقاً به همین دلیل کل کار O(n) باقی می‌ماند."
         }
       ],
-      "conceptIds": ["sw-variable-window"]
+      "conceptIds": [
+        "sw-variable-window"
+      ]
     },
     {
       "id": "sw4",
@@ -111,7 +117,9 @@
           "persian": "وقتی مجموع از هدف فراتر رود، پنجره را کوچک می‌کنیم تا محدودیت دوباره برقرار شود."
         }
       ],
-      "conceptIds": ["sw-variable-window"]
+      "conceptIds": [
+        "sw-variable-window"
+      ]
     },
     {
       "id": "sw5",
@@ -129,7 +137,9 @@
           "persian": "آن به یکنوا بودن شرط نسبت به اندازهٔ پنجره وابسته است — اگر کوچک شدن بتواند آن را به‌طور نامنظم عوض کند، این رویکرد می‌شکند."
         }
       ],
-      "conceptIds": ["sw-variable-window"]
+      "conceptIds": [
+        "sw-variable-window"
+      ]
     },
     {
       "id": "sw6",
@@ -147,7 +157,9 @@
           "persian": "یک مجموع در حال اجرا را نگه می‌داریم به‌جای محاسبهٔ دوبارهٔ آن، و آن را با عنصر ورودی و عنصر خروجی تنظیم می‌کنیم."
         }
       ],
-      "conceptIds": ["sw-fixed-window"]
+      "conceptIds": [
+        "sw-fixed-window"
+      ]
     },
     {
       "id": "sw7",
@@ -165,7 +177,9 @@
           "persian": "چون دقیقاً k عنصر متوالی خواسته شده، این یک مسئلهٔ پنجرهٔ با اندازهٔ ثابت است، نه متغیر."
         }
       ],
-      "conceptIds": ["sw-fixed-window"]
+      "conceptIds": [
+        "sw-fixed-window"
+      ]
     },
     {
       "id": "sw8",
@@ -183,7 +197,9 @@
           "persian": "اشاره‌گر راست گسترش می‌دهد، اشاره‌گر چپ جمع می‌کند، پس هر موقعیت حداکثر یک‌بار توسط هر اشاره‌گر بازدید می‌شود."
         }
       ],
-      "conceptIds": ["sw-variable-window"]
+      "conceptIds": [
+        "sw-variable-window"
+      ]
     }
   ],
   "check": [
@@ -192,14 +208,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Why does a fixed-size sliding window reduce 'max sum of any k consecutive elements' from O(n*k) to O(n)?",
+      "promptPersian": "چرا یک پنجرهٔ لغزانِ اندازهٔ‌ثابت (fixed-size sliding window)، مسئلهٔ «بیشینهٔ مجموعِ هر k عنصرِ متوالی» را از O(n*k) به O(n) کاهش می‌دهد؟",
       "options": [
         "It reuses the previous window's sum and only adjusts for the one element entering and the one leaving, instead of resumming all k elements each time.",
         "It sorts the array first, which makes summation faster.",
         "It uses recursion to cache every possible window.",
         "It only works when k equals 1."
       ],
+      "optionsPersian": [
+        "مجموعِ پنجرهٔ قبلی را دوباره استفاده می‌کند و فقط برای یک عنصرِ وارد‌شونده و یک عنصرِ خارج‌شونده آن را اصلاح می‌کند، به‌جای جمع‌زدنِ دوبارهٔ هر k عنصر در هر بار.",
+        "اول آرایه را مرتب می‌کند، که جمع‌زدن را سریع‌تر می‌کند.",
+        "از بازگشت برای کش‌کردنِ هر پنجرهٔ ممکن استفاده می‌کند.",
+        "فقط وقتی k برابرِ ۱ باشد کار می‌کند."
+      ],
       "correctIndex": 0,
-      "targets": ["We can slide the window instead of recomputing from scratch", "This brings it down from O(n*k) to O(n)"],
+      "targets": [
+        "We can slide the window instead of recomputing from scratch",
+        "This brings it down from O(n*k) to O(n)"
+      ],
       "objectiveId": "sw-explain",
       "explanation": "The saving comes from incremental maintenance of the window sum rather than full resummation at every position.",
       "explanationPersian": "صرفه‌جویی از نگه‌داری فزایندهٔ مجموع پنجره ناشی می‌شود، نه جمع دوبارهٔ کامل در هر موقعیت."
@@ -209,14 +235,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview reasoning: a problem asks for the length of the longest substring with at most k distinct characters. Why is a variable window, not a fixed window, the right tool?",
+      "promptPersian": "استدلال مصاحبه: یک مسئله طولِ بلندترین زیررشته با حداکثر k حرفِ متمایز را می‌خواهد. چرا پنجرهٔ متغیر، نه پنجرهٔ ثابت، ابزارِ درست است؟",
       "options": [
         "Because the valid window length is not known in advance and changes as the right pointer scans; the window must grow and shrink to maintain the 'at most k distinct' constraint.",
         "Because variable windows are always faster than fixed windows.",
         "Because the string must be sorted first.",
         "Because fixed windows cannot use two pointers."
       ],
+      "optionsPersian": [
+        "چون طولِ معتبرِ پنجره از قبل معلوم نیست و با پیش‌رفتنِ اشاره‌گرِ راست تغییر می‌کند؛ پنجره باید برای حفظِ محدودیتِ «حداکثر k حرفِ متمایز» بزرگ و کوچک شود.",
+        "چون پنجره‌های متغیر همیشه از پنجره‌های ثابت سریع‌ترند.",
+        "چون رشته باید اول مرتب شود.",
+        "چون پنجره‌های ثابت نمی‌توانند از دو اشاره‌گر استفاده کنند."
+      ],
       "correctIndex": 0,
-      "targets": ["This is a fixed-size window problem, not a variable one", "We shrink the window until the constraint holds again"],
+      "targets": [
+        "This is a fixed-size window problem, not a variable one",
+        "We shrink the window until the constraint holds again"
+      ],
       "objectiveId": "sw-tradeoff",
       "explanation": "A fixed window assumes a known target width; here the answer's width is exactly what you're searching for, so the window must adapt.",
       "explanationPersian": "پنجرهٔ ثابت عرض هدف را از پیش می‌داند؛ اینجا عرض پاسخ دقیقاً همان چیزی است که دنبالش هستیم، پس پنجره باید سازگار شود."
@@ -227,8 +263,13 @@
       "skill": "vocabulary",
       "before": "In a correct variable sliding window, the left pointer only moves ",
       "after": ", which is what keeps the total work linear.",
-      "acceptedAnswers": ["forward", "forwards"],
-      "targets": ["The left pointer only moves forward"],
+      "acceptedAnswers": [
+        "forward",
+        "forwards"
+      ],
+      "targets": [
+        "The left pointer only moves forward"
+      ],
       "objectiveId": "sw-explain",
       "explanation": "Because the left pointer never moves backward, each position is visited by it at most once across the whole scan, bounding total work to O(n).",
       "explanationPersian": "چون اشاره‌گر چپ هرگز به عقب حرکت نمی‌کند، هر موقعیت در کل پویش حداکثر یک‌بار توسط آن بازدید می‌شود، که کل کار را به O(n) محدود می‌کند."
@@ -238,14 +279,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "A teammate wants to use a simple two-pointer sliding window on a condition where shrinking the window can make it both pass and then fail again unpredictably as you keep shrinking. What's the issue?",
+      "promptPersian": "یک همکار می‌خواهد از یک پنجرهٔ لغزانِ دو‌اشاره‌گریِ ساده روی شرطی استفاده کند که با کوچک‌شدنِ پنجره، ممکن است به‌طورِ غیرقابل‌پیش‌بینی هم برقرار شود و هم دوباره نقض شود. مشکل چیست؟",
       "options": [
         "The condition isn't monotonic in window size, so the naive sliding window is not guaranteed correct.",
         "There is no issue; sliding windows always work regardless of monotonicity.",
         "The fix is simply to use a bigger array.",
         "The right pointer should move backward instead."
       ],
+      "optionsPersian": [
+        "شرط نسبت به اندازهٔ پنجره یکنوا (monotonic) نیست، پس پنجرهٔ لغزانِ ساده تضمینی برای درستی ندارد.",
+        "هیچ مشکلی نیست؛ پنجره‌های لغزان صرف‌نظر از یکنواختی همیشه کار می‌کنند.",
+        "راه‌حل فقط استفاده از یک آرایهٔ بزرگ‌تر است.",
+        "اشاره‌گرِ راست به‌جایش باید به عقب حرکت کند."
+      ],
       "correctIndex": 0,
-      "targets": ["That relies on the condition being monotonic in window size"],
+      "targets": [
+        "That relies on the condition being monotonic in window size"
+      ],
       "objectiveId": "sw-tradeoff",
       "explanation": "Sliding window correctness depends on monotonicity: once shrinking breaks the condition, shrinking more must not fix it, or the left pointer's one-directional movement is unsound.",
       "explanationPersian": "درستی پنجرهٔ لغزان به یکنوایی وابسته است: وقتی کوچک شدن شرط را می‌شکند، کوچک‌تر شدن نباید آن را دوباره درست کند، وگرنه حرکت یک‌جهتهٔ اشاره‌گر چپ نادرست است."
@@ -256,8 +306,12 @@
       "skill": "vocabulary",
       "before": "In a variable window, the ",
       "after": " pointer expands the window, and the left pointer contracts it.",
-      "acceptedAnswers": ["right"],
-      "targets": ["The right pointer expands, the left pointer contracts"],
+      "acceptedAnswers": [
+        "right"
+      ],
+      "targets": [
+        "The right pointer expands, the left pointer contracts"
+      ],
       "objectiveId": "sw-explain",
       "explanation": "The right pointer always advances to bring in new elements; the left pointer advances only to restore a broken constraint.",
       "explanationPersian": "اشاره‌گر راست همیشه برای آوردن عناصر جدید پیش می‌رود؛ اشاره‌گر چپ فقط برای بازگرداندن محدودیت شکسته‌شده پیش می‌رود."
@@ -291,8 +345,13 @@
       "kind": "explain",
       "prompt": "In your own words, explain how a fixed-size sliding window improves 'max sum of any k consecutive elements' from O(n*k) to O(n). Be specific about what work is reused between steps.",
       "promptPersian": "با زبان خودتان توضیح دهید چگونه یک پنجرهٔ لغزان با اندازهٔ ثابت مسئلهٔ «بیشینهٔ مجموع هر k عنصر متوالی» را از O(n*k) به O(n) بهبود می‌دهد. مشخص کنید چه کاری میان گام‌ها دوباره استفاده می‌شود.",
-      "conceptIds": ["sw-fixed-window"],
-      "targetExpressions": ["We can slide the window instead of recomputing from scratch", "This brings it down from O(n*k) to O(n)"],
+      "conceptIds": [
+        "sw-fixed-window"
+      ],
+      "targetExpressions": [
+        "We can slide the window instead of recomputing from scratch",
+        "This brings it down from O(n*k) to O(n)"
+      ],
       "frame": "A fixed sliding window reuses … because …"
     },
     {
@@ -300,8 +359,13 @@
       "kind": "explain",
       "prompt": "Explain the difference between a fixed-size and a variable-size sliding window, and describe one problem that needs each kind. Mention why monotonicity matters for the variable window.",
       "promptPersian": "تفاوت میان پنجرهٔ لغزان با اندازهٔ ثابت و اندازهٔ متغیر را توضیح دهید و یک مسئله که به هر کدام نیاز دارد را توصیف کنید. اشاره کنید چرا یکنوایی برای پنجرهٔ متغیر اهمیت دارد.",
-      "conceptIds": ["sw-variable-window"],
-      "targetExpressions": ["This is a fixed-size window problem, not a variable one", "That relies on the condition being monotonic in window size"]
+      "conceptIds": [
+        "sw-variable-window"
+      ],
+      "targetExpressions": [
+        "This is a fixed-size window problem, not a variable one",
+        "That relies on the condition being monotonic in window size"
+      ]
     }
   ],
   "apply": [
@@ -310,16 +374,26 @@
       "kind": "role-play",
       "prompt": "A teammate wrote a nested-loop O(n^2) solution for 'longest substring with at most 2 distinct characters' and asks for a review. Propose the sliding window fix, and explain in plain terms why the left pointer never needs to move backward.",
       "promptPersian": "یک هم‌تیمی راه‌حل حلقهٔ تودرتوی O(n^2) برای «طولانی‌ترین زیررشته با حداکثر ۲ کاراکتر متفاوت» نوشته و از شما بازبینی می‌خواهد. راه‌حل پنجرهٔ لغزان را پیشنهاد دهید و به زبان ساده توضیح دهید چرا اشاره‌گر چپ هرگز نیازی به حرکت به عقب ندارد.",
-      "conceptIds": ["sw-variable-window"],
-      "targetExpressions": ["The left pointer only moves forward", "The right pointer expands, the left pointer contracts"]
+      "conceptIds": [
+        "sw-variable-window"
+      ],
+      "targetExpressions": [
+        "The left pointer only moves forward",
+        "The right pointer expands, the left pointer contracts"
+      ]
     },
     {
       "id": "sw-a2",
       "kind": "role-play",
       "prompt": "An interviewer gives you a problem, and you propose a sliding window. They push back: 'how do you know shrinking the window is safe here?' Defend your approach or admit when it would not apply.",
       "promptPersian": "یک مصاحبه‌گر یک مسئله می‌دهد و شما پنجرهٔ لغزان پیشنهاد می‌دهید. او مخالفت می‌کند: «از کجا می‌دانید کوچک کردن پنجره اینجا امن است؟» از رویکرد خود دفاع کنید یا بپذیرید کِی قابل اعمال نیست.",
-      "conceptIds": ["sw-variable-window"],
-      "targetExpressions": ["That relies on the condition being monotonic in window size", "We shrink the window until the constraint holds again"]
+      "conceptIds": [
+        "sw-variable-window"
+      ],
+      "targetExpressions": [
+        "That relies on the condition being monotonic in window size",
+        "We shrink the window until the constraint holds again"
+      ]
     }
   ]
 }

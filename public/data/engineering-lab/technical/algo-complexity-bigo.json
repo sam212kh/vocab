@@ -231,11 +231,19 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "You replace two separate passes over an array (O(n) each) with a single combined pass. What do you say about the result?",
+      "promptPersian": "فرض کن قبلاً برای پردازش یک آرایه، دو بار جداگانه تمام عناصر آن را بررسی می‌کردی. هر بار بررسی، متناسب با تعداد عناصر آرایه زمان می‌برد.\n\nحالا این دو مرحله را با هم ترکیب کرده‌ای و فقط یک بار تمام عناصر آرایه را بررسی می‌کنی.\n\nاز نظر پیچیدگی زمانی، چه تغییری اتفاق می‌افتد؟",
+      "promptClarificationPersian": "مثلاً اگر آرایه ۱۰۰ عنصر داشته باشد، قبلاً دو بار روی آن حرکت می‌کردی، اما حالا فقط یک بار این کار را انجام می‌دهی. باید بررسی کنی که این تغییر، مرتبهٔ زمانی الگوریتم را عوض می‌کند یا فقط تعداد عملیات را کاهش می‌دهد.",
       "options": [
         "It still runs in O(n): we just dropped the constant factor of 2.",
         "It now runs in O(n squared).",
         "It now runs in O(log n).",
         "It no longer has a Big O, because there is only one loop."
+      ],
+      "optionsPersian": [
+        "همچنان O(n) اجرا می‌شود: فقط ضریب ثابتِ ۲ را حذف کردیم.",
+        "حالا با O(n^2) اجرا می‌شود.",
+        "حالا با O(log n) اجرا می‌شود.",
+        "دیگر Big O ندارد، چون فقط یک حلقه وجود دارد."
       ],
       "correctIndex": 0,
       "targets": [
@@ -250,11 +258,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "You need to search for one value in a sorted array of a million items, and you must pick one algorithm: linear scan or binary search. Which do you choose, and why?",
+      "promptPersian": "باید یک مقدار را در یک آرایهٔ مرتب‌شده با یک میلیون عنصر پیدا کنی و باید یکی از این دو الگوریتم را انتخاب کنی: جست‌وجوی خطی یا جست‌وجوی دودویی. کدام را انتخاب می‌کنی و چرا؟",
       "options": [
         "Binary search, because it halves the search space each step, giving O(log n) instead of O(n).",
         "Linear scan, because it is simpler to implement.",
         "Both are the same once the array is sorted.",
         "Binary search, because it uses less memory than linear scan."
+      ],
+      "optionsPersian": [
+        "جست‌وجوی دودویی، چون در هر گام فضای جست‌وجو را نصف می‌کند و به‌جای O(n)، به O(log n) می‌رسد.",
+        "جست‌وجوی خطی، چون پیاده‌سازی‌اش ساده‌تر است.",
+        "وقتی آرایه مرتب باشد، هر دو یکسان‌اند.",
+        "جست‌وجوی دودویی، چون حافظهٔ کمتری نسبت به جست‌وجوی خطی مصرف می‌کند."
       ],
       "correctIndex": 0,
       "targets": [
@@ -304,11 +319,18 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "An interviewer says: 'Algorithm A is O(n squared) with a small constant. Algorithm B is O(n log n) with a bigger constant. Which wins for n = 10 and which wins for n = 10 million?'",
+      "promptPersian": "یک مصاحبه‌کننده می‌گوید: «الگوریتم A با O(n^2) و ثابتِ کوچک، و الگوریتم B با O(n log n) و ثابتِ بزرگ‌تر. برای n = ۱۰ کدام برنده است و برای n = ۱۰ میلیون کدام؟»",
       "options": [
         "A can win for small n because of its smaller constant; B wins for large n because O(n log n) eventually outweighs the smaller constant of O(n squared).",
         "A always wins, because Big O comparisons do not apply to small inputs.",
         "B always wins at every input size, because O(n log n) is asymptotically better.",
         "Neither comparison is meaningful without knowing the exact hardware."
+      ],
+      "optionsPersian": [
+        "A می‌تواند برای n کوچک، به‌خاطر ثابتِ کوچک‌ترش برنده باشد؛ B برای n بزرگ برنده است چون O(n log n) سرانجام بر ثابتِ کوچک‌ترِ O(n^2) غلبه می‌کند.",
+        "A همیشه برنده است، چون مقایسه‌های Big O برای ورودی‌های کوچک صدق نمی‌کند.",
+        "B در هر اندازهٔ ورودی برنده است، چون O(n log n) به‌طور مجانبی بهتر است.",
+        "بدون دانستن سخت‌افزار دقیق، هیچ‌کدام از این مقایسه‌ها معنادار نیست."
       ],
       "correctIndex": 0,
       "targets": [

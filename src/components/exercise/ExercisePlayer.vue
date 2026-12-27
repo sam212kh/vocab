@@ -174,6 +174,11 @@ const choiceOptions = computed<string[]>(() => {
     return []
 })
 
+const choiceOptionsPersian = computed<string[] | undefined>(() => {
+    const exercise = props.exercise
+    return exercise.type === 'multiple-choice' ? exercise.optionsPersian : undefined
+})
+
 const correctChoiceIndex = computed<number>(() => {
     const exercise = props.exercise
 
@@ -345,9 +350,11 @@ function submitMatching() {
                 Type exactly what you hear.
             </p>
 
-            <p v-else-if="'prompt' in exercise" class="text-lg font-medium">
-                {{ exercise.prompt }}
-            </p>
+            <div v-else-if="'prompt' in exercise" class="text-lg font-medium">
+                <p>{{ exercise.prompt }}</p>
+                <p v-if="'promptPersian' in exercise && exercise.promptPersian" class="fa-text mt-2 text-sm font-normal text-gray-500" lang="fa">{{ exercise.promptPersian }}</p>
+                <p v-if="'promptClarificationPersian' in exercise && exercise.promptClarificationPersian" class="fa-text mt-2 rounded-xl bg-gray-50 p-3 text-sm font-normal text-gray-600" lang="fa">{{ exercise.promptClarificationPersian }}</p>
+            </div>
         </div>
 
         <!-- Choice options. A real <button> can never contain a selectable word (Chromium and
@@ -372,7 +379,8 @@ function submitMatching() {
                 @keydown.enter.prevent="optionClickGuard.click(index)"
                 @keydown.space.prevent="optionClickGuard.click(index)"
             >
-                {{ option }}
+                <p>{{ option }}</p>
+                <p v-if="choiceOptionsPersian?.[index]" class="fa-text mt-1 text-sm text-gray-500" lang="fa">{{ choiceOptionsPersian[index] }}</p>
             </div>
         </div>
 

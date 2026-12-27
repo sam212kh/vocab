@@ -81,7 +81,13 @@ export interface CommonError {
 export interface MultipleChoiceExercise extends ExerciseBase {
     type: 'multiple-choice'
     prompt: string
+    /** Natural (not literal) Persian translation of `prompt`, shown underneath by default. */
+    promptPersian?: string
+    /** Optional short clarification/example for a hard question. Must not reveal the correct option. */
+    promptClarificationPersian?: string
     options: string[]
+    /** Persian translation for each option, same order/length as `options`. */
+    optionsPersian?: string[]
     /** Index into options. */
     correctIndex: number
 }

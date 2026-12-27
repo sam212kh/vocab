@@ -57,7 +57,9 @@
           "persian": "چون آرایه مرتب است، می‌توانیم از هر دو انتها شروع کنیم و به سمت داخل پیش برویم به‌جای بررسی هر جفت."
         }
       ],
-      "conceptIds": ["tp-opposite-ends"]
+      "conceptIds": [
+        "tp-opposite-ends"
+      ]
     },
     {
       "id": "tp2",
@@ -75,7 +77,9 @@
           "persian": "آن فقط به این دلیل کار می‌کند که آرایه مرتب است — وگرنه عبور دادن یک اشاره‌گر از یک عنصر می‌تواند پاسخ واقعی را رد کند."
         }
       ],
-      "conceptIds": ["tp-opposite-ends"]
+      "conceptIds": [
+        "tp-opposite-ends"
+      ]
     },
     {
       "id": "tp3",
@@ -93,7 +97,9 @@
           "persian": "اگر لازم باشد اول مرتب کنیم، آن O(n log n) پیشاپیش هزینه دارد، پس گذر دو اشاره‌گری در واقع الگوریتم زمان خطی به ما نمی‌دهد."
         }
       ],
-      "conceptIds": ["tp-opposite-ends"]
+      "conceptIds": [
+        "tp-opposite-ends"
+      ]
     },
     {
       "id": "tp4",
@@ -111,7 +117,9 @@
           "persian": "بیایید از یک اشاره‌گر سریع و یک اشاره‌گر کند استفاده کنیم تا ببینیم این لیست پیوندی حلقه دارد یا نه."
         }
       ],
-      "conceptIds": ["tp-fast-slow"]
+      "conceptIds": [
+        "tp-fast-slow"
+      ]
     },
     {
       "id": "tp5",
@@ -129,7 +137,9 @@
           "persian": "اگر حلقه‌ای وجود داشته باشد، اشاره‌گر سریع سرانجام به اشاره‌گر کند می‌رسد، چون داخل حلقه از آن یک دور جلو می‌افتد."
         }
       ],
-      "conceptIds": ["tp-fast-slow"]
+      "conceptIds": [
+        "tp-fast-slow"
+      ]
     },
     {
       "id": "tp6",
@@ -147,7 +157,9 @@
           "persian": "این بدون شمردن طول از قبل، میانه را در یک گذر پیدا می‌کند، که یک پیمایش دوم لیست را صرفه‌جویی می‌کند."
         }
       ],
-      "conceptIds": ["tp-fast-slow"]
+      "conceptIds": [
+        "tp-fast-slow"
+      ]
     },
     {
       "id": "tp7",
@@ -165,7 +177,9 @@
           "persian": "برای یافتن n-امین گره از انتها، ابتدا یک اشاره‌گر را به‌اندازهٔ یک فاصلهٔ ثابت جلو می‌بریم، سپس هر دو را با هم حرکت می‌دهیم."
         }
       ],
-      "conceptIds": ["tp-fast-slow"]
+      "conceptIds": [
+        "tp-fast-slow"
+      ]
     },
     {
       "id": "tp8",
@@ -183,7 +197,9 @@
           "persian": "اینجا نیازی به مرتب‌سازی نیست، چون فقط به موقعیت بستگی دارد — مسئلهٔ ظرف با بیشترین آب روی آرایه همان‌طور که هست کار می‌کند."
         }
       ],
-      "conceptIds": ["tp-opposite-ends"]
+      "conceptIds": [
+        "tp-opposite-ends"
+      ]
     }
   ],
   "check": [
@@ -192,14 +208,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "For 'two sum on a sorted array', why does the opposite-ends two-pointer pattern give O(n) instead of the O(n^2) brute force?",
+      "promptPersian": "برای «جمعِ دو عدد در آرایهٔ مرتب‌شده» (two sum on sorted array)، چرا الگوی دو‌اشاره‌گرِ دو‌سرِ مخالف، به‌جای brute force با O(n^2)، نتیجهٔ O(n) می‌دهد؟",
       "options": [
         "Each pointer moves in only one direction and each position is visited at most once, so the total work across the whole scan is linear.",
         "It works because the array was never sorted.",
         "It works because it checks every pair, just faster per comparison.",
         "It only works for arrays of even length."
       ],
+      "optionsPersian": [
+        "هر اشاره‌گر فقط در یک جهت حرکت می‌کند و هر موقعیت حداکثر یک‌بار بازدید می‌شود، پس کلِ کارِ انجام‌شده در طولِ پیمایش خطی است.",
+        "به این دلیل کار می‌کند که آرایه اصلاً مرتب نبود.",
+        "به این دلیل کار می‌کند که هر جفت را بررسی می‌کند، فقط هر مقایسه سریع‌تر است.",
+        "فقط برای آرایه‌هایی با طولِ زوج کار می‌کند."
+      ],
       "correctIndex": 0,
-      "targets": ["We can start from both ends and work inward"],
+      "targets": [
+        "We can start from both ends and work inward"
+      ],
       "objectiveId": "tp-explain",
       "explanation": "The sum comparison lets you safely discard one end at each step without missing the answer, which bounds total movement to O(n).",
       "explanationPersian": "مقایسهٔ مجموع اجازه می‌دهد در هر گام یکی از دو انتها را بدون از دست دادن پاسخ، بی‌خطر کنار بگذارید، که کل حرکت را به O(n) محدود می‌کند."
@@ -209,14 +234,24 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview reasoning: your array is unsorted. You propose the opposite-ends two-pointer pattern for two-sum. What's the honest complexity, and why?",
+      "promptPersian": "استدلال مصاحبه: آرایه‌ات نامرتب است. الگوی دو‌اشاره‌گرِ دو‌سرِ مخالف را برای two-sum پیشنهاد می‌دهی. پیچیدگیِ واقعی چقدر است و چرا؟",
       "options": [
         "O(n log n) overall, because sorting first dominates the O(n) pointer pass.",
         "O(n), because the pointer pass is what counts and sorting is free.",
         "O(n^2), because sorting an array always costs that much.",
         "O(1), because two pointers always run in constant time."
       ],
+      "optionsPersian": [
+        "در کل O(n log n)، چون مرتب‌سازیِ اولیه بر پیمایشِ O(n)ِ اشاره‌گرها غلبه می‌کند.",
+        "O(n)، چون فقط پیمایشِ اشاره‌گرها اهمیت دارد و مرتب‌سازی رایگان است.",
+        "O(n^2)، چون مرتب‌کردنِ یک آرایه همیشه این‌قدر هزینه دارد.",
+        "O(1)، چون دو اشاره‌گر همیشه در زمانِ ثابت اجرا می‌شوند."
+      ],
       "correctIndex": 0,
-      "targets": ["If we need to sort first, that's O(n log n) up front", "That only works because the array is sorted"],
+      "targets": [
+        "If we need to sort first, that's O(n log n) up front",
+        "That only works because the array is sorted"
+      ],
       "objectiveId": "tp-tradeoff",
       "explanation": "The two-pointer scan itself is O(n), but the mandatory sort step costs O(n log n) and dominates the total.",
       "explanationPersian": "خود پویش دو اشاره‌گری O(n) است، اما گام اجباری مرتب‌سازی O(n log n) هزینه دارد و بر کل زمان غالب است."
@@ -227,8 +262,12 @@
       "skill": "vocabulary",
       "before": "Floyd's cycle detection uses a fast and a slow pointer; if there's a cycle, the fast pointer will eventually ",
       "after": " up to the slow one.",
-      "acceptedAnswers": ["catch"],
-      "targets": ["If there's a cycle, the fast pointer will eventually catch up"],
+      "acceptedAnswers": [
+        "catch"
+      ],
+      "targets": [
+        "If there's a cycle, the fast pointer will eventually catch up"
+      ],
       "objectiveId": "tp-explain",
       "explanation": "Because the fast pointer gains one extra step relative to the slow pointer each iteration, it laps the slow pointer inside any cycle.",
       "explanationPersian": "چون اشاره‌گر سریع در هر تکرار یک گام اضافه نسبت به اشاره‌گر کند به دست می‌آورد، داخل هر حلقه‌ای یک دور از اشاره‌گر کند جلو می‌افتد."
@@ -238,14 +277,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Why does the opposite-ends pattern work for 'container with most water' without needing a sort, unlike sorted two-sum?",
+      "promptPersian": "چرا الگوی دو‌سرِ مخالف برای «ظرفِ بیشترین آب» (container with most water) بدونِ نیاز به مرتب‌سازی کار می‌کند، برخلافِ two-sum مرتب‌شده؟",
       "options": [
         "Its pointer-movement decision depends only on the current container's height and position, not on the numeric ordering of values.",
         "Because the heights are always already sorted in that problem.",
         "Because that problem has only O(1) possible answers.",
         "Because fast-slow pointers are used instead of opposite-ends."
       ],
+      "optionsPersian": [
+        "تصمیمِ حرکتِ اشاره‌گر فقط به ارتفاع و موقعیتِ ظرفِ فعلی بستگی دارد، نه به ترتیبِ عددیِ مقادیر.",
+        "چون ارتفاع‌ها در این مسئله همیشه از قبل مرتب‌اند.",
+        "چون این مسئله فقط O(1) پاسخِ ممکن دارد.",
+        "چون به‌جای دو‌سرِ مخالف، از اشاره‌گرهای سریع-کند استفاده می‌شود."
+      ],
       "correctIndex": 0,
-      "targets": ["No sort needed here, since it only depends on position"],
+      "targets": [
+        "No sort needed here, since it only depends on position"
+      ],
       "objectiveId": "tp-tradeoff",
       "explanation": "Sorting is only required when the correctness of a pointer move depends on numeric order; container-with-most-water's move rule does not.",
       "explanationPersian": "مرتب‌سازی فقط وقتی لازم است که درستی حرکت اشاره‌گر به ترتیب عددی وابسته باشد؛ قاعدهٔ حرکت در مسئلهٔ ظرف با بیشترین آب این‌طور نیست."
@@ -256,8 +304,14 @@
       "skill": "vocabulary",
       "before": "To find the nth node from the end of a linked list in one pass, we advance one pointer by a fixed ",
       "after": " first, then move both pointers together.",
-      "acceptedAnswers": ["gap", "offset", "distance"],
-      "targets": ["We advance one pointer by a fixed gap first"],
+      "acceptedAnswers": [
+        "gap",
+        "offset",
+        "distance"
+      ],
+      "targets": [
+        "We advance one pointer by a fixed gap first"
+      ],
       "objectiveId": "tp-explain",
       "explanation": "The fixed gap guarantees that when the lead pointer reaches the end, the trailing pointer sits exactly n nodes behind it.",
       "explanationPersian": "فاصلهٔ ثابت تضمین می‌کند وقتی اشاره‌گر جلو به انتها می‌رسد، اشاره‌گر پشت‌سر دقیقاً n گره عقب‌تر است."
@@ -291,8 +345,13 @@
       "kind": "explain",
       "prompt": "In your own words, explain how the opposite-ends two-pointer pattern solves two-sum on a sorted array in O(n), and why sortedness matters.",
       "promptPersian": "با زبان خودتان توضیح دهید چگونه الگوی دو اشاره‌گر در جهت مخالف مسئلهٔ two-sum روی آرایهٔ مرتب را در O(n) حل می‌کند و چرا مرتب بودن اهمیت دارد.",
-      "conceptIds": ["tp-opposite-ends"],
-      "targetExpressions": ["We can start from both ends and work inward", "That only works because the array is sorted"],
+      "conceptIds": [
+        "tp-opposite-ends"
+      ],
+      "targetExpressions": [
+        "We can start from both ends and work inward",
+        "That only works because the array is sorted"
+      ],
       "frame": "Two pointers start at … They move because …"
     },
     {
@@ -300,8 +359,13 @@
       "kind": "explain",
       "prompt": "Explain Floyd's cycle detection using fast and slow pointers: why it is correct, its time and space complexity, and one other problem the same technique solves.",
       "promptPersian": "تشخیص حلقهٔ فلوید با استفاده از اشاره‌گر سریع و کند را توضیح دهید: چرا درست است، پیچیدگی زمانی و فضایی آن، و یک مسئلهٔ دیگر که همین تکنیک حل می‌کند.",
-      "conceptIds": ["tp-fast-slow"],
-      "targetExpressions": ["Let's use a fast and a slow pointer", "If there's a cycle, the fast pointer will eventually catch up"]
+      "conceptIds": [
+        "tp-fast-slow"
+      ],
+      "targetExpressions": [
+        "Let's use a fast and a slow pointer",
+        "If there's a cycle, the fast pointer will eventually catch up"
+      ]
     }
   ],
   "apply": [
@@ -310,16 +374,26 @@
       "kind": "role-play",
       "prompt": "A teammate proposes the opposite-ends two-pointer trick on an array they haven't confirmed is sorted. Point out the missing precondition and the real cost of fixing it.",
       "promptPersian": "یک هم‌تیمی ترفند دو اشاره‌گر در جهت مخالف را روی آرایه‌ای پیشنهاد می‌دهد که مطمئن نیست مرتب است. پیش‌شرط گمشده و هزینهٔ واقعی رفع آن را مطرح کنید.",
-      "conceptIds": ["tp-opposite-ends"],
-      "targetExpressions": ["That only works because the array is sorted", "If we need to sort first, that's O(n log n) up front"]
+      "conceptIds": [
+        "tp-opposite-ends"
+      ],
+      "targetExpressions": [
+        "That only works because the array is sorted",
+        "If we need to sort first, that's O(n log n) up front"
+      ]
     },
     {
       "id": "tp-a2",
       "kind": "role-play",
       "prompt": "An interviewer asks you to detect a cycle in a linked list using O(1) extra space. Propose fast and slow pointers, then answer their follow-up: 'how do you know they'll ever meet?'",
       "promptPersian": "یک مصاحبه‌گر از شما می‌خواهد یک حلقه در لیست پیوندی را با O(1) فضای اضافی تشخیص دهید. اشاره‌گر سریع و کند را پیشنهاد دهید، سپس به سؤال تکمیلی او پاسخ دهید: «از کجا می‌دانید روزی به هم می‌رسند؟»",
-      "conceptIds": ["tp-fast-slow"],
-      "targetExpressions": ["Let's use a fast and a slow pointer", "If there's a cycle, the fast pointer will eventually catch up"]
+      "conceptIds": [
+        "tp-fast-slow"
+      ],
+      "targetExpressions": [
+        "Let's use a fast and a slow pointer",
+        "If there's a cycle, the fast pointer will eventually catch up"
+      ]
     }
   ]
 }

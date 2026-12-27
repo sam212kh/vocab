@@ -57,7 +57,9 @@
           "persian": "این فقط به این دلیل کار می‌کند که گراف بدون حلقه است — اگر حلقه‌ای وجود داشته باشد، هیچ ترتیب معتبری نمی‌تواند وجود داشته باشد."
         }
       ],
-      "conceptIds": ["topo-dag-requirement"]
+      "conceptIds": [
+        "topo-dag-requirement"
+      ]
     },
     {
       "id": "topo2",
@@ -75,7 +77,9 @@
           "persian": "هر وابستگی باید پیش از چیزی که به آن وابسته است بیاید، که دقیقاً همان چیزی است که جهت یال رمزگذاری می‌کند."
         }
       ],
-      "conceptIds": ["topo-dag-requirement"]
+      "conceptIds": [
+        "topo-dag-requirement"
+      ]
     },
     {
       "id": "topo3",
@@ -93,7 +97,9 @@
           "persian": "اینجا ترتیب یکتایی وجود ندارد، چون این دو وظیفه هیچ وابستگی‌ای به یکدیگر در هیچ جهتی ندارند."
         }
       ],
-      "conceptIds": ["topo-dag-requirement"]
+      "conceptIds": [
+        "topo-dag-requirement"
+      ]
     },
     {
       "id": "topo4",
@@ -111,7 +117,9 @@
           "persian": "ما به‌طور مکرر گره‌هایی بدون یال ورودی باقی‌مانده را جدا می‌کنیم و آن‌ها را به ترتیب اضافه می‌کنیم."
         }
       ],
-      "conceptIds": ["topo-algorithms"]
+      "conceptIds": [
+        "topo-algorithms"
+      ]
     },
     {
       "id": "topo5",
@@ -129,7 +137,9 @@
           "persian": "اگر برخی گره‌ها هرگز پردازش نشوند، این یک حلقه را آشکار می‌کند، پس نیازی به یک گذر تشخیص جداگانه نداریم."
         }
       ],
-      "conceptIds": ["topo-algorithms"]
+      "conceptIds": [
+        "topo-algorithms"
+      ]
     },
     {
       "id": "topo6",
@@ -147,7 +157,9 @@
           "persian": "ما هر گره را وقتی فراخوانی DFS آن تمام می‌شود اضافه می‌کنیم، نه وقتی شروع می‌شود — همان پسانظمی است که ترتیب را درست می‌کند."
         }
       ],
-      "conceptIds": ["topo-algorithms"]
+      "conceptIds": [
+        "topo-algorithms"
+      ]
     },
     {
       "id": "topo7",
@@ -165,7 +177,9 @@
           "persian": "یک یال پسگرد به گره‌ای که هنوز روی پشتهٔ بازگشتی است، یعنی حلقه وجود دارد، چون داریم تلاش می‌کنیم به رأسی برسیم که پردازشش را تمام نکرده‌ایم."
         }
       ],
-      "conceptIds": ["topo-algorithms"]
+      "conceptIds": [
+        "topo-algorithms"
+      ]
     },
     {
       "id": "topo8",
@@ -183,7 +197,9 @@
           "persian": "هر دو در O(V + E) اجرا می‌شوند، پس انتخاب به نیازهای دیگر شما بستگی دارد — تشخیص حلقهٔ صریح، یا گروه‌بندی سطح‌به‌سطح."
         }
       ],
-      "conceptIds": ["topo-algorithms"]
+      "conceptIds": [
+        "topo-algorithms"
+      ]
     }
   ],
   "check": [
@@ -192,14 +208,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Interview reasoning: why does a topological sort exist if and only if the graph is a DAG?",
+      "promptPersian": "استدلال مصاحبه: چرا مرتب‌سازیِ توپولوژیک (topological sort) اگر و فقط اگر گراف یک DAG باشد، وجود دارد؟",
       "options": [
         "A cycle would force each vertex in it to come both before and after another vertex in the same cycle, which no linear ordering can satisfy.",
         "Because DAGs are always smaller than graphs with cycles.",
         "Because topological sort requires the graph to be undirected.",
         "Because a DAG always has exactly one valid ordering."
       ],
+      "optionsPersian": [
+        "یک دور (cycle) هر رأسِ داخلِ خودش را مجبور می‌کند هم پیش از و هم پس از رأسِ دیگری در همان دور بیاید، که هیچ ترتیبِ خطی نمی‌تواند این را برآورده کند.",
+        "چون DAGها همیشه از گراف‌های دارایِ دور کوچک‌ترند.",
+        "چون مرتب‌سازیِ توپولوژیک نیاز دارد گراف بدونِ‌جهت باشد.",
+        "چون یک DAG همیشه دقیقاً یک ترتیبِ معتبر دارد."
+      ],
       "correctIndex": 0,
-      "targets": ["This only works because the graph is acyclic"],
+      "targets": [
+        "This only works because the graph is acyclic"
+      ],
       "objectiveId": "topo-explain",
       "explanation": "A cycle creates a contradictory ordering requirement among its own vertices, which rules out any valid linear order.",
       "explanationPersian": "یک حلقه یک الزام ترتیبی متناقض میان رأس‌های خودش ایجاد می‌کند، که هر ترتیب خطی معتبری را منتفی می‌کند."
@@ -209,14 +234,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "Two tasks in a dependency graph have no directed path between them in either direction. What does this mean for the topological order?",
+      "promptPersian": "دو وظیفه در یک گرافِ وابستگی، در هیچ جهتی مسیرِ جهت‌داری بینشان نیست. این برای ترتیبِ توپولوژیک چه معنایی دارد؟",
       "options": [
         "There isn't a unique ordering: either relative order between them is valid.",
         "The graph must contain a cycle.",
         "One of the two tasks must be removed from the graph.",
         "Topological sort is impossible in this case."
       ],
+      "optionsPersian": [
+        "ترتیبِ یکتایی وجود ندارد: هرکدام از آن دو ترتیبِ نسبی معتبر است.",
+        "گراف باید دور داشته باشد.",
+        "یکی از آن دو وظیفه باید از گراف حذف شود.",
+        "در این حالت، مرتب‌سازیِ توپولوژیک ممکن نیست."
+      ],
       "correctIndex": 0,
-      "targets": ["There isn't a unique ordering here"],
+      "targets": [
+        "There isn't a unique ordering here"
+      ],
       "objectiveId": "topo-explain",
       "explanation": "Topological sort only constrains order between vertices connected by a directed path; unrelated pairs can appear in either order.",
       "explanationPersian": "مرتب‌سازی توپولوژیک فقط ترتیب میان رأس‌هایی را که با یک مسیر جهت‌دار به هم متصل‌اند محدود می‌کند؛ جفت‌های نامرتبط می‌توانند به هر ترتیبی ظاهر شوند."
@@ -227,8 +261,13 @@
       "skill": "vocabulary",
       "before": "Kahn's algorithm repeatedly peels off nodes with no remaining incoming edges; if some nodes are never processed, that reveals a ",
       "after": ".",
-      "acceptedAnswers": ["cycle"],
-      "targets": ["We repeatedly peel off nodes with no remaining incoming edges", "If some nodes never get processed, that reveals a cycle"],
+      "acceptedAnswers": [
+        "cycle"
+      ],
+      "targets": [
+        "We repeatedly peel off nodes with no remaining incoming edges",
+        "If some nodes never get processed, that reveals a cycle"
+      ],
       "objectiveId": "topo-tradeoff",
       "explanation": "If a cycle exists, every vertex in it always has at least one remaining incoming edge from another vertex in the cycle, so it can never reach in-degree zero.",
       "explanationPersian": "اگر حلقه‌ای وجود داشته باشد، هر رأس در آن همیشه حداقل یک یال ورودی باقی‌مانده از رأس دیگری در همان حلقه دارد، پس هرگز نمی‌تواند به درجهٔ ورودی صفر برسد."
@@ -238,14 +277,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "In the DFS-based topological sort, why is each vertex appended to the result when its DFS call finishes, rather than when it starts?",
+      "promptPersian": "در مرتب‌سازیِ توپولوژیکِ مبتنی‌بر DFS، چرا هر رأس زمانی به نتیجه اضافه می‌شود که فراخوانیِ DFSاش تمام می‌شود، نه زمانی که شروع می‌شود؟",
       "options": [
         "Because by the time a vertex's DFS call finishes, all of its descendants (everything it depends on being processed first, following edges) have already been fully explored and placed.",
         "Because finishing order is always the same as starting order.",
         "Because it is only a performance optimization with no correctness effect.",
         "Because the algorithm needs to know the total vertex count first."
       ],
+      "optionsPersian": [
+        "چون تا زمانی که فراخوانیِ DFSِ یک رأس تمام شود، همهٔ فرزندانش (هرچیزی که طبقِ یال‌ها باید زودتر از آن پردازش شود) از قبل کاملاً کاوش و جایگذاری شده‌اند.",
+        "چون ترتیبِ پایان همیشه با ترتیبِ شروع یکسان است.",
+        "چون این فقط یک بهینه‌سازیِ کارایی است و تأثیری در درستی ندارد.",
+        "چون الگوریتم اول باید تعدادِ کلِ رأس‌ها را بداند."
+      ],
       "correctIndex": 0,
-      "targets": ["We append each node when its DFS call finishes, not when it starts"],
+      "targets": [
+        "We append each node when its DFS call finishes, not when it starts"
+      ],
       "objectiveId": "topo-tradeoff",
       "explanation": "Post-order placement guarantees every vertex reachable from the current one is already in the result before the current one is added.",
       "explanationPersian": "جایگذاری پسانظمی تضمین می‌کند هر رأسی که از رأس فعلی قابل‌دسترس است، پیش از افزوده شدن رأس فعلی، از قبل در نتیجه قرار دارد."
@@ -255,14 +303,23 @@
       "type": "multiple-choice",
       "skill": "vocabulary",
       "prompt": "You need to detect a cycle up front before running your scheduler, and you want tasks grouped by dependency level processed together. Which approach fits better, and why?",
+      "promptPersian": "باید پیش از اجرای زمان‌بندت، یک دور را از قبل تشخیص دهی، و می‌خواهی وظایف بر اساسِ سطحِ وابستگی با هم گروه‌بندی و پردازش شوند. کدام رویکرد مناسب‌تر است و چرا؟",
       "options": [
         "Kahn's algorithm, because it naturally groups same-in-degree-zero vertices and reveals a cycle if some vertices are never processed.",
         "DFS-based sort, because it is always asymptotically faster.",
         "Neither works for cycle detection; a separate algorithm is required.",
         "Both are identical in every respect, so it doesn't matter."
       ],
+      "optionsPersian": [
+        "الگوریتمِ کان (Kahn)، چون به‌طورِ طبیعی رأس‌های هم‌درجهٔ‌ورودیِ-صفر را گروه‌بندی می‌کند و اگر برخی رأس‌ها هیچ‌وقت پردازش نشوند، وجودِ دور را آشکار می‌کند.",
+        "مرتب‌سازیِ مبتنی‌بر DFS، چون به‌طورِ مجانبی همیشه سریع‌تر است.",
+        "هیچ‌کدام برای تشخیصِ دور کار نمی‌کند؛ به یک الگوریتمِ جداگانه نیاز است.",
+        "هر دو از هر نظر یکسان‌اند، پس فرقی نمی‌کند."
+      ],
       "correctIndex": 0,
-      "targets": ["Both run in O(V + E), so the choice is about what else you need"],
+      "targets": [
+        "Both run in O(V + E), so the choice is about what else you need"
+      ],
       "objectiveId": "topo-tradeoff",
       "explanation": "Both algorithms share the same O(V+E) bound; the deciding factor is which extra property (level grouping, or explicit cycle signal) you need.",
       "explanationPersian": "هر دو الگوریتم کران یکسان O(V+E) دارند؛ عامل تعیین‌کننده این است که کدام ویژگی اضافی (گروه‌بندی سطحی، یا سیگنال صریح حلقه) را نیاز دارید."
@@ -296,8 +353,13 @@
       "kind": "explain",
       "prompt": "In your own words, explain what a topological order guarantees, why it requires the graph to be a DAG, and why some graphs have more than one valid topological order.",
       "promptPersian": "با زبان خودتان توضیح دهید یک ترتیب توپولوژیک چه چیزی را تضمین می‌کند، چرا به DAG بودن گراف نیاز دارد، و چرا برخی گراف‌ها بیش از یک ترتیب توپولوژیک معتبر دارند.",
-      "conceptIds": ["topo-dag-requirement"],
-      "targetExpressions": ["This only works because the graph is acyclic", "There isn't a unique ordering here"],
+      "conceptIds": [
+        "topo-dag-requirement"
+      ],
+      "targetExpressions": [
+        "This only works because the graph is acyclic",
+        "There isn't a unique ordering here"
+      ],
       "frame": "A topological order guarantees … It requires a DAG because …"
     },
     {
@@ -305,8 +367,13 @@
       "kind": "explain",
       "prompt": "Compare Kahn's algorithm and the DFS-based topological sort: describe how each works, their shared time complexity, and when you would pick one over the other.",
       "promptPersian": "الگوریتم کان و مرتب‌سازی توپولوژیک مبتنی بر DFS را مقایسه کنید: نحوهٔ کار هرکدام، پیچیدگی زمانی مشترکشان، و اینکه کِی هرکدام را بر دیگری ترجیح می‌دهید.",
-      "conceptIds": ["topo-algorithms"],
-      "targetExpressions": ["We repeatedly peel off nodes with no remaining incoming edges", "Both run in O(V + E), so the choice is about what else you need"]
+      "conceptIds": [
+        "topo-algorithms"
+      ],
+      "targetExpressions": [
+        "We repeatedly peel off nodes with no remaining incoming edges",
+        "Both run in O(V + E), so the choice is about what else you need"
+      ]
     }
   ],
   "apply": [
@@ -315,16 +382,26 @@
       "kind": "role-play",
       "prompt": "A teammate wants to topologically sort a dependency graph that you suspect has a cycle, and insists 'any graph can be sorted'. Disagree and explain why, then propose a way to confirm it.",
       "promptPersian": "یک هم‌تیمی می‌خواهد یک گراف وابستگی را که شک دارید حلقه دارد مرتب‌سازی توپولوژیک کند و اصرار دارد «هر گرافی قابل مرتب‌سازی است». مخالفت کنید و دلیل آن را توضیح دهید، سپس روشی برای تأیید پیشنهاد دهید.",
-      "conceptIds": ["topo-dag-requirement"],
-      "targetExpressions": ["This only works because the graph is acyclic", "If some nodes never get processed, that reveals a cycle"]
+      "conceptIds": [
+        "topo-dag-requirement"
+      ],
+      "targetExpressions": [
+        "This only works because the graph is acyclic",
+        "If some nodes never get processed, that reveals a cycle"
+      ]
     },
     {
       "id": "topo-a2",
       "kind": "role-play",
       "prompt": "An interviewer asks you to implement a course scheduler using topological sort, then asks a follow-up: 'why did you pick Kahn's algorithm over DFS?' Defend your choice.",
       "promptPersian": "یک مصاحبه‌گر از شما می‌خواهد یک زمان‌بند درس با استفاده از مرتب‌سازی توپولوژیک پیاده‌سازی کنید، سپس سؤال تکمیلی می‌پرسد: «چرا الگوریتم کان را به DFS ترجیح دادید؟» از انتخاب خود دفاع کنید.",
-      "conceptIds": ["topo-algorithms"],
-      "targetExpressions": ["Both run in O(V + E), so the choice is about what else you need", "If some nodes never get processed, that reveals a cycle"]
+      "conceptIds": [
+        "topo-algorithms"
+      ],
+      "targetExpressions": [
+        "Both run in O(V + E), so the choice is about what else you need",
+        "If some nodes never get processed, that reveals a cycle"
+      ]
     }
   ]
 }

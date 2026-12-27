@@ -1,17 +1,17 @@
 # Vocabulary Coverage Report
 
-Generated from 554 JSON content files under `public/data` at 2026-12-26T19:09:16.620Z.
+Generated from 554 JSON content files under `public/data` at 2026-12-26T23:16:45.969Z.
 
 | Metric | Count |
 | --- | ---: |
-| Unique English words found | 14473 |
+| Unique English words found | 14474 |
 | Unique lemmas identified | 14594 |
 | Words with complete Persian meaning and part of speech | 14265 |
 | — resolved via hard-word corpus | 7423 |
 | — resolved via item-authored glossary (reading/Lab) | 35 |
 | — resolved via offline local dictionary | 5049 |
 | — resolved via reviewed app-specific overrides | 1758 |
-| Excluded as proper nouns | 185 |
+| Excluded as proper nouns | 186 |
 | Excluded as non-word fragments | 23 |
 | Inflected forms resolved | 4977 |
 | Missing vocabulary entries | 0 |
