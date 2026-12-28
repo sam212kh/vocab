@@ -286,7 +286,12 @@
     "meaning": "بودجه",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "financial plan",
+        "برنامه مالی"
+      ]
+    ],
     "examples": [
       {
         "english": "She sets the annual budget.",

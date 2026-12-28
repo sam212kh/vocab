@@ -65,7 +65,12 @@
     "meaning": "تهدید",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "danger sign",
+        "نشانه خطر"
+      ]
+    ],
     "examples": [
       {
         "english": "Another company in the market could be a real threat.",

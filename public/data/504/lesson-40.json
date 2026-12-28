@@ -4,7 +4,12 @@
     "meaning": "چاقی مفرط",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "excessive fatness",
+        "فربهی بیش از حد"
+      ]
+    ],
     "examples": [
       [
         "Doctors warn that childhood obesity has increased significantly over the past two decades.",
@@ -26,7 +31,12 @@
     "meaning": "همه‌گیری",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "outbreak",
+        "شیوع بیماری"
+      ]
+    ],
     "examples": [
       [
         "The flu epidemic forced several schools in the city to close for two weeks.",
@@ -70,7 +80,12 @@
     "meaning": "تهویه کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "air out",
+        "هوادهی کردن"
+      ]
+    ],
     "examples": [
       [
         "Open the windows to ventilate the room after painting the walls.",
@@ -114,7 +129,12 @@
     "meaning": "بزرگ‌نمایی کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "enlarge the image of",
+        "بزرگ‌تر نشان دادن"
+      ]
+    ],
     "examples": [
       [
         "Scientists use a powerful microscope to magnify cells so they can study their structure.",
@@ -136,7 +156,12 @@
     "meaning": "مانع",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "barrier",
+        "سد راه"
+      ]
+    ],
     "examples": [
       [
         "A fallen tree became an unexpected obstacle on the hiking trail.",
@@ -158,7 +183,12 @@
     "meaning": "مستمری/بازنشستگی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "retirement fund",
+        "صندوق بازنشستگی"
+      ]
+    ],
     "examples": [
       [
         "After forty years at the company, he retired with a comfortable pension.",
@@ -180,7 +210,12 @@
     "meaning": "به خطر انداختن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "endanger",
+        "در معرض خطر قرار دادن"
+      ]
+    ],
     "examples": [
       [
         "One more mistake could jeopardize the entire project and cost the company its biggest client.",
@@ -202,7 +237,12 @@
     "meaning": "منفی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unfavorable",
+        "نامطلوب"
+      ]
+    ],
     "examples": [
       [
         "The test results came back negative, which relieved the whole family.",
@@ -224,7 +264,12 @@
     "meaning": "شهری",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "relating to a city government",
+        "مربوط به شهرداری"
+      ]
+    ],
     "examples": [
       [
         "The municipal government announced new recycling rules for all city residents.",
@@ -246,7 +291,12 @@
     "meaning": "حیاتی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "essential",
+        "ضروری"
+      ]
+    ],
     "examples": [
       [
         "Clean drinking water is vital for preventing disease in crowded refugee camps.",

@@ -68,6 +68,10 @@ const activeContextualMeaning = computed(() => contextualMeaning.value || contex
 const cachedLookups = new Map<string, Word | null>()
 const aiExplanationCache = new Map<string, string>()
 const contextualAiCache = new Map<string, string>()
+const sentenceTranslationCache = new Map<string, string>()
+const sentenceTranslation = ref('')
+const sentenceTranslationLoading = ref(false)
+const sentenceTranslationError = ref(false)
 
 /** Best-effort, non-blocking: never delays the popup, and silently keeps the standalone
  *  meaning as the fallback if the AI is unavailable or the sentence doesn't add anything. */
@@ -93,6 +97,32 @@ async function fetchContextualMeaning(text: string, sentence: string) {
         /* The standalone meaning is already shown; a failed refinement just leaves it as is. */
     } finally {
         if (sequence === lookupSequence) contextualAiLoading.value = false
+    }
+}
+
+/** On-demand, not auto-fetched: the popup already shows the word's contextual meaning
+ *  without AI latency — a full sentence translation is extra detail the learner asks for. */
+async function translateSentence() {
+    const sentence = context.value.trim()
+    if (!sentence) return
+
+    const sequence = lookupSequence
+    if (sentenceTranslationCache.has(sentence)) {
+        sentenceTranslation.value = sentenceTranslationCache.get(sentence) ?? ''
+        return
+    }
+
+    sentenceTranslationError.value = false
+    sentenceTranslationLoading.value = true
+    try {
+        const reply = await requestAssist('translate', sentence)
+        if (sequence !== lookupSequence) return
+        sentenceTranslationCache.set(sentence, reply)
+        sentenceTranslation.value = reply
+    } catch {
+        if (sequence === lookupSequence) sentenceTranslationError.value = true
+    } finally {
+        if (sequence === lookupSequence) sentenceTranslationLoading.value = false
     }
 }
 
@@ -213,6 +243,8 @@ async function inspectSelection(target?: EventTarget | null) {
     contextualAiLoading.value = false
     aiExplanation.value = ''
     aiExplainError.value = false
+    sentenceTranslation.value = ''
+    sentenceTranslationError.value = false
     open.value = true
     loading.value = true
 
@@ -290,6 +322,8 @@ function close() {
     contextualAiMeaning.value = ''
     aiExplanation.value = ''
     aiExplainError.value = false
+    sentenceTranslation.value = ''
+    sentenceTranslationError.value = false
     selected.value = ''
 }
 
@@ -408,6 +442,15 @@ onUnmounted(() => {
                     <SpeechButton :text="context" lang="en-US" />
                 </p>
                 <p v-if="!activeContextualMeaning" class="fa-text mt-1 text-xs text-gray-600" lang="fa">{{ word.word }}: {{ word.meaning }}</p>
+
+                <p v-if="sentenceTranslation" class="fa-text mt-2 text-xs text-gray-600" lang="fa">{{ sentenceTranslation }}</p>
+                <p v-else-if="sentenceTranslationLoading" class="mt-2 text-xs text-gray-500">{{ t('vocabulary.translateSentenceLoading') }}</p>
+                <template v-else>
+                    <p v-if="sentenceTranslationError" class="mt-2 text-xs text-red-600">{{ t('vocabulary.translateSentenceError') }}</p>
+                    <button type="button" class="mt-2 text-xs font-medium text-practice-700 hover:text-practice-600" @click="translateSentence">
+                        {{ t('vocabulary.translateSentence') }}
+                    </button>
+                </template>
             </div>
         </template>
         <template v-else>

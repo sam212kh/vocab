@@ -4,7 +4,12 @@
     "meaning": "انتقال دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "convey",
+        "منتقل کردن"
+      ]
+    ],
     "examples": [
       [
         "Mosquitoes can transmit several dangerous diseases to humans.",
@@ -26,7 +31,12 @@
     "meaning": "تأیید کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "corroborate",
+        "تأیید و تثبیت کردن"
+      ]
+    ],
     "examples": [
       [
         "Could you please confirm your appointment for tomorrow morning?",
@@ -48,7 +58,12 @@
     "meaning": "مسیر انحرافی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "alternate route",
+        "مسیر جایگزین"
+      ]
+    ],
     "examples": [
       [
         "We had to take a detour because the main road was closed for repairs.",
@@ -70,7 +85,12 @@
     "meaning": "خسته",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "exhausted",
+        "فرسوده"
+      ]
+    ],
     "examples": [
       [
         "After the long shift, the nurses looked weary but satisfied.",
@@ -114,7 +134,12 @@
     "meaning": "التماس/درخواست",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "appeal",
+        "درخواست رسمی"
+      ]
+    ],
     "examples": [
       [
         "The charity issued an urgent plea for donations after the flood.",
@@ -136,7 +161,12 @@
     "meaning": "برخورد کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "crash into",
+        "تصادف کردن با"
+      ]
+    ],
     "examples": [
       [
         "The two cars nearly collide at that corner every single day.",
@@ -158,7 +188,12 @@
     "meaning": "آرام/سبک کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "ease",
+        "تسکین دادن"
+      ]
+    ],
     "examples": [
       [
         "This medicine should relieve your headache within thirty minutes.",
@@ -180,7 +215,12 @@
     "meaning": "دوراهی دشوار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "tough choice",
+        "انتخاب دشوار"
+      ]
+    ],
     "examples": [
       [
         "She faced a difficult dilemma: accept the job abroad or stay close to her aging parents.",
@@ -202,7 +242,12 @@
     "meaning": "راستی‌آزمایی کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "confirm as true",
+        "تأیید صحت کردن"
+      ]
+    ],
     "examples": [
       [
         "Before publishing the article, the editor asked the reporter to verify every fact.",
@@ -224,7 +269,12 @@
     "meaning": "سردرگم کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "puzzle",
+        "گیج کردن"
+      ]
+    ],
     "examples": [
       [
         "The strange noise coming from the engine continued to baffle the mechanics.",
@@ -246,7 +296,12 @@
     "meaning": "پیش‌بینی/انتظار داشتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "expect",
+        "منتظر بودن"
+      ]
+    ],
     "examples": [
       [
         "Analysts anticipate a sharp rise in prices next year.",

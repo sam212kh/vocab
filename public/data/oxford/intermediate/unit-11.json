@@ -179,7 +179,12 @@
     "meaning": "منبع",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "origin",
+        "سرچشمه"
+      ]
+    ],
     "examples": [
       {
         "english": "The news came from a reliable source.",

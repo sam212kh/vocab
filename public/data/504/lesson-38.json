@@ -4,7 +4,12 @@
     "meaning": "آشوب و هیاهو",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "uproar",
+        "غوغا"
+      ]
+    ],
     "examples": [
       [
         "The announcement caused such a tumult that the meeting had to be paused.",
@@ -26,7 +31,12 @@
     "meaning": "دسته/انبوه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "throng",
+        "ازدحام"
+      ]
+    ],
     "examples": [
       [
         "A swarm of bees settled in the old tree near the garden fence.",
@@ -70,7 +80,12 @@
     "meaning": "زندگینامه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "life story",
+        "شرح حال زندگی"
+      ]
+    ],
     "examples": [
       [
         "She wrote a detailed biography of the scientist, based on his personal letters.",
@@ -136,7 +151,12 @@
     "meaning": "زانو زدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "go down on one's knees",
+        "روی زانو نشستن"
+      ]
+    ],
     "examples": [
       [
         "The knight had to kneel before the queen to receive his new title.",
@@ -180,7 +200,12 @@
     "meaning": "ستمگر",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "despot",
+        "حاکم مستبد"
+      ]
+    ],
     "examples": [
       [
         "The novel describes how a cruel tyrant ruled the kingdom for thirty years.",
@@ -202,7 +227,12 @@
     "meaning": "خیس کردن کامل",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "soak",
+        "خیس کردن سیر"
+      ]
+    ],
     "examples": [
       [
         "The sudden storm began to drench everyone standing at the bus stop.",
@@ -224,7 +254,12 @@
     "meaning": "تلوتلو خوردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "sway unsteadily",
+        "نامتعادل تکان خوردن"
+      ]
+    ],
     "examples": [
       [
         "The old table will wobble unless you tighten the loose screw underneath.",
@@ -246,7 +281,12 @@
     "meaning": "مطیع",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "compliant",
+        "فرمانبردار"
+      ]
+    ],
     "examples": [
       [
         "The dog was so obedient that it sat down the moment its owner gave the command.",

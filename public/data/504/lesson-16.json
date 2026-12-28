@@ -4,7 +4,12 @@
     "meaning": "سپاسگزار",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "thankful",
+        "قدردان"
+      ]
+    ],
     "examples": [
       [
         "I am extremely grateful to everyone who helped me move into my new apartment.",
@@ -26,7 +31,12 @@
     "meaning": "تردید",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "uncertainty",
+        "عدم اطمینان"
+      ]
+    ],
     "examples": [
       [
         "There is some doubt about whether the flight will leave on time due to the storm.",
@@ -70,7 +80,12 @@
     "meaning": "محتاط",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "careful",
+        "با احتیاط"
+      ]
+    ],
     "examples": [
       [
         "She remained cautious while crossing the icy sidewalk, taking small, careful steps.",
@@ -114,7 +129,12 @@
     "meaning": "نفوذ کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "permeate",
+        "رخنه کردن"
+      ]
+    ],
     "examples": [
       [
         "The bullet managed to penetrate the thick metal plate despite its heavy armor.",
@@ -158,7 +178,12 @@
     "meaning": "پیشی گرفتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "exceed",
+        "فراتر رفتن"
+      ]
+    ],
     "examples": [
       [
         "The young runner managed to surpass the previous record by nearly two seconds.",
@@ -180,7 +205,12 @@
     "meaning": "ظرفیت",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "volume",
+        "گنجایش"
+      ]
+    ],
     "examples": [
       [
         "The stadium has a seating capacity of over fifty thousand people.",
@@ -246,7 +276,12 @@
     "meaning": "سوراخ/نفوذ کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "puncture",
+        "سوراخ کردن"
+      ]
+    ],
     "examples": [
       [
         "She decided to pierce her ears before her thirteenth birthday party.",

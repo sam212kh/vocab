@@ -216,7 +216,12 @@
     "meaning": "قحطی",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "severe food shortage",
+        "کمبود شدید غذا"
+      ]
+    ],
     "examples": [
       {
         "english": "There is a real danger of famine in this part of Africa.",

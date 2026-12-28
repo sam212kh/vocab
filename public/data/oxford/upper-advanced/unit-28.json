@@ -311,7 +311,12 @@
     "meaning": "خشکسالی",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "dry spell",
+        "دوره خشکی"
+      ]
+    ],
     "examples": [
       {
         "english": "It will be a second year of drought, and that means serious water shortages.",

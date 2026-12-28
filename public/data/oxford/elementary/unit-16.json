@@ -276,7 +276,12 @@
     "meaning": "شخصیت",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "character",
+        "خصوصیات فردی"
+      ]
+    ],
     "examples": [
       {
         "english": "She has a kind personality.",
@@ -293,7 +298,12 @@
     "meaning": "رابطه",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bond",
+        "پیوند"
+      ]
+    ],
     "examples": [
       {
         "english": "They have a good relationship.",
@@ -310,7 +320,12 @@
     "meaning": "رمانتیک",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "loving and affectionate",
+        "عاشقانه"
+      ]
+    ],
     "examples": [
       {
         "english": "They had a romantic dinner.",

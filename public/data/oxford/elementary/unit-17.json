@@ -84,7 +84,12 @@
     "meaning": "بد",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unpleasant",
+        "ناخوشایند"
+      ]
+    ],
     "examples": [
       {
         "english": "That was a bad idea.",
@@ -118,7 +123,12 @@
     "meaning": "خوشحال",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "glad",
+        "شاد"
+      ]
+    ],
     "examples": [
       {
         "english": "She looks very happy today.",
@@ -135,7 +145,12 @@
     "meaning": "گرسنه",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "famished",
+        "خیلی گرسنه"
+      ]
+    ],
     "examples": [
       {
         "english": "I'm very hungry, let's eat.",
@@ -186,7 +201,12 @@
     "meaning": "عشق",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "affection",
+        "محبت"
+      ]
+    ],
     "examples": [
       {
         "english": "Their love is strong.",
@@ -242,7 +262,12 @@
     "meaning": "ناراحت",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unhappy",
+        "غمگین"
+      ]
+    ],
     "examples": [
       {
         "english": "She felt sad about the news.",
@@ -310,7 +335,12 @@
     "meaning": "تشنه",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "parched",
+        "بسیار تشنه"
+      ]
+    ],
     "examples": [
       {
         "english": "I'm very thirsty, can I have some water?",
@@ -327,7 +357,12 @@
     "meaning": "خسته",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "fatigued",
+        "فرسوده"
+      ]
+    ],
     "examples": [
       {
         "english": "I'm very tired today.",
@@ -383,7 +418,12 @@
     "meaning": "نگران",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "anxious",
+        "مضطرب"
+      ]
+    ],
     "examples": [
       {
         "english": "I'm worried about the exam.",

@@ -77,7 +77,12 @@
     "meaning": "خوش‌شانس",
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "lucky",
+        "خوش‌اقبال"
+      ]
+    ],
     "examples": [
       {
         "english": "They were fortunate that parts of it were well-preserved.",

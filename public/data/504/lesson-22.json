@@ -26,7 +26,12 @@
     "meaning": "مجازات کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "punish",
+        "تنبیه کردن"
+      ]
+    ],
     "examples": [
       [
         "The referee decided to penalize the team for a dangerous tackle.",
@@ -70,7 +75,12 @@
     "meaning": "قتل",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "killing of a person",
+        "کشتن یک انسان"
+      ]
+    ],
     "examples": [
       [
         "The detective was assigned to investigate the homicide that occurred downtown last night.",
@@ -92,7 +102,12 @@
     "meaning": "تأیید/پذیرفتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "admit",
+        "اعتراف کردن"
+      ]
+    ],
     "examples": [
       [
         "The company has to acknowledge the mistake publicly or risk losing customer trust.",
@@ -114,7 +129,12 @@
     "meaning": "رد کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "turn down",
+        "نپذیرفتن"
+      ]
+    ],
     "examples": [
       [
         "The committee decided to reject the proposal because of its high cost.",
@@ -136,7 +156,12 @@
     "meaning": "رئیس/نگهبان زندان",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "prison officer",
+        "افسر زندان"
+      ]
+    ],
     "examples": [
       [
         "The prison warden announced new rules about visiting hours.",
@@ -158,7 +183,12 @@
     "meaning": "همسر",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "marriage partner",
+        "شریک زندگی"
+      ]
+    ],
     "examples": [
       [
         "Each employee is allowed to add a spouse to the company health insurance plan.",
@@ -180,7 +210,12 @@
     "meaning": "ناپایدار",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "shaky",
+        "لرزان و بی‌ثبات"
+      ]
+    ],
     "examples": [
       [
         "The old bridge was declared unstable after the earthquake and closed to traffic.",
@@ -202,7 +237,12 @@
     "meaning": "محروم کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "strip of",
+        "محروم و بی‌بهره کردن"
+      ]
+    ],
     "examples": [
       [
         "The harsh sentence will deprive him of his freedom for the next ten years.",
@@ -224,7 +264,12 @@
     "meaning": "عدالت",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "fairness",
+        "انصاف"
+      ]
+    ],
     "examples": [
       [
         "The victim's family waited twenty years for justice to finally be served.",

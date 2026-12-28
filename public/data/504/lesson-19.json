@@ -26,7 +26,12 @@
     "meaning": "سهمیه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "allotted share",
+        "سهم تعیین‌شده"
+      ]
+    ],
     "examples": [
       [
         "Each salesperson must meet a monthly quota of fifty new customers.",
@@ -114,7 +119,12 @@
     "meaning": "برآورد کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "gauge",
+        "تخمین زدن"
+      ]
+    ],
     "examples": [
       [
         "Experts estimate that the renovation will cost about ten thousand dollars.",
@@ -202,7 +212,12 @@
     "meaning": "محاسبه کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "compute",
+        "حساب کردن"
+      ]
+    ],
     "examples": [
       [
         "Please calculate the total cost of the trip, including fuel and food.",
@@ -224,7 +239,12 @@
     "meaning": "لقمه/تکه کوچک",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "tidbit",
+        "ذره‌ای غذا"
+      ]
+    ],
     "examples": [
       [
         "The dog waited patiently for a morsel of food to fall from the table.",
@@ -246,7 +266,12 @@
     "meaning": "تهدید",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "danger sign",
+        "نشانه خطر"
+      ]
+    ],
     "examples": [
       [
         "The company received a threat from a former employee after the layoffs.",

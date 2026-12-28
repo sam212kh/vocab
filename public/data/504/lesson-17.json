@@ -4,7 +4,12 @@
     "meaning": "اجتناب کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "keep away from",
+        "دوری کردن از"
+      ]
+    ],
     "examples": [
       [
         "She tried to avoid eye contact with her ex-boyfriend at the party.",
@@ -26,7 +31,12 @@
     "meaning": "آگاه",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "conscious of",
+        "مطلع"
+      ]
+    ],
     "examples": [
       [
         "She wasn't aware that the meeting had been moved to a different room.",
@@ -48,7 +58,12 @@
     "meaning": "مقدار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "amount",
+        "میزان"
+      ]
+    ],
     "examples": [
       [
         "The recipe calls for a small quantity of salt, just half a teaspoon.",
@@ -158,7 +173,12 @@
     "meaning": "انتخاب کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "choose",
+        "برگزیدن"
+      ]
+    ],
     "examples": [
       [
         "Many students opt to study abroad for at least one semester during college.",
@@ -180,7 +200,12 @@
     "meaning": "محتاط و هوشیار",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "guarded",
+        "محتاطانه و هوشیار"
+      ]
+    ],
     "examples": [
       [
         "After being scammed once, she remained wary of any offer that seemed too good to be true.",
@@ -202,7 +227,12 @@
     "meaning": "بشکه کوچک",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "cask",
+        "بشکه"
+      ]
+    ],
     "examples": [
       [
         "They rolled a keg of beer into the backyard for the graduation party.",
@@ -224,7 +254,12 @@
     "meaning": "تغذیه کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "feed",
+        "غذا دادن"
+      ]
+    ],
     "examples": [
       [
         "A balanced diet helps nourish the body and keep the immune system strong.",

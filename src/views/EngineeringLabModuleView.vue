@@ -435,12 +435,28 @@ function finish() {
                     <details v-if="labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length" class="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm">
                         <summary class="cursor-pointer select-none font-medium text-gray-600">{{ t('lab.produce.previousAttempts', { count: labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length }) }}</summary>
                         <ul class="mt-2 space-y-2">
-                            <li v-for="attempt in labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`)" :key="attempt.id" class="border-t border-gray-200 pt-2 first:border-t-0 first:pt-0">
-                                <p class="text-xs text-gray-400">{{ new Date(attempt.submittedAt).toLocaleString(isPersian ? 'fa-IR-u-ca-gregory' : 'en-US') }} · {{ attempt.independent ? t('lab.produce.independent') : t('lab.produce.assisted') }}</p>
-                                <p class="text-gray-800" dir="ltr" lang="en">{{ attempt.text }}</p>
-                                <p v-if="attempt.evaluations.length" class="mt-0.5 text-xs font-medium" :class="attempt.evaluations[attempt.evaluations.length - 1].technical.verdict === 'correct' ? 'text-green-700' : attempt.evaluations[attempt.evaluations.length - 1].technical.verdict === 'incorrect' ? 'text-red-700' : 'text-amber-700'">
-                                    {{ t(`lab.fb.verdict.${attempt.evaluations[attempt.evaluations.length - 1].technical.verdict}`) }}
-                                </p>
+                            <li v-for="(attempt, attemptIndex) in labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`)" :key="attempt.id" class="border-t border-gray-200 pt-2 first:border-t-0 first:pt-0">
+                                <details>
+                                    <summary class="cursor-pointer select-none">
+                                        <span class="text-xs text-gray-400">{{ new Date(attempt.submittedAt).toLocaleString(isPersian ? 'fa-IR-u-ca-gregory' : 'en-US') }} · {{ attempt.independent ? t('lab.produce.independent') : t('lab.produce.assisted') }}</span>
+                                        <span v-if="attempt.evaluations.length" class="ms-2 text-xs font-medium" :class="attempt.evaluations[attempt.evaluations.length - 1].technical.verdict === 'correct' ? 'text-green-700' : attempt.evaluations[attempt.evaluations.length - 1].technical.verdict === 'incorrect' ? 'text-red-700' : 'text-amber-700'">
+                                            {{ t(`lab.fb.verdict.${attempt.evaluations[attempt.evaluations.length - 1].technical.verdict}`) }}
+                                        </span>
+                                    </summary>
+                                    <LabAnswerFeedback
+                                        v-if="attempt.evaluations.length"
+                                        :evaluation="attempt.evaluations[attempt.evaluations.length - 1]"
+                                        provider=""
+                                        model=""
+                                        :fallback-used="false"
+                                        :can-retry="false"
+                                        :report-content-id="`lab-answer:${moduleId}/${task.id}#${attempt.id}`"
+                                        :original-answer="attempt.text"
+                                        :submitted-at="attempt.submittedAt"
+                                        :attempt="attemptIndex + 1"
+                                    />
+                                    <p v-else class="mt-1 text-gray-800" dir="ltr" lang="en">{{ attempt.text }}</p>
+                                </details>
                             </li>
                         </ul>
                     </details>

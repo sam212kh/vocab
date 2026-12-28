@@ -6,7 +6,12 @@
     "meaning": "کیف، ساک",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "sack",
+        "کیسه"
+      ]
+    ],
     "examples": [
       {
         "english": "I put my books in my bag.",
@@ -40,7 +45,12 @@
     "meaning": "سی‌دی",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "compact disc",
+        "دیسک فشرده"
+      ]
+    ],
     "examples": [
       {
         "english": "I bought a new CD yesterday.",
@@ -57,7 +67,12 @@
     "meaning": "صندلی",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "seat",
+        "جای نشستن"
+      ]
+    ],
     "examples": [
       {
         "english": "Please sit on this chair.",
@@ -74,7 +89,12 @@
     "meaning": "دفترچه",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "exercise book",
+        "دفتر تمرین"
+      ]
+    ],
     "examples": [
       {
         "english": "I write in my notebook every day.",
@@ -91,7 +111,12 @@
     "meaning": "اعلامیه، اطلاعیه",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "announcement",
+        "آگهی"
+      ]
+    ],
     "examples": [
       {
         "english": "There is a notice on the board.",
@@ -108,7 +133,12 @@
     "meaning": "تابلوی اعلانات",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bulletin board",
+        "تابلوی اطلاعیه‌ها"
+      ]
+    ],
     "examples": [
       {
         "english": "The schedule is on the noticeboard.",

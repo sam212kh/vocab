@@ -211,7 +211,12 @@
     "meaning": "لغو کردن",
     "level": "Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "call off",
+        "باطل کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "My train is often cancelled without warning.",

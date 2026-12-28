@@ -130,7 +130,12 @@
     "meaning": "اکثریت",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "greater part",
+        "بخش بزرگ‌تر"
+      ]
+    ],
     "examples": [
       {
         "english": "There was a narrow majority for 'leave'.",

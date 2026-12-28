@@ -4,7 +4,12 @@
     "meaning": "نادیده گرفتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "disregard",
+        "بی‌توجهی کردن"
+      ]
+    ],
     "examples": [
       [
         "You can't just ignore the problem and hope it goes away on its own.",
@@ -48,7 +53,12 @@
     "meaning": "قرن",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "hundred years",
+        "صد سال"
+      ]
+    ],
     "examples": [
       [
         "The castle has stood on this hill for more than a century.",
@@ -92,7 +102,12 @@
     "meaning": "منبع",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "origin",
+        "سرچشمه"
+      ]
+    ],
     "examples": [
       [
         "Always check the source of information before sharing it online.",
@@ -114,7 +129,12 @@
     "meaning": "نتیجه‌گیری کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "deduce",
+        "استنباط کردن"
+      ]
+    ],
     "examples": [
       [
         "After reviewing all the evidence, the jury had to conclude that he was innocent.",
@@ -136,7 +156,12 @@
     "meaning": "انکارناپذیر",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "indisputable",
+        "غیرقابل‌تردید"
+      ]
+    ],
     "examples": [
       [
         "The evidence against him was undeniable, so the court quickly reached a verdict.",
@@ -158,7 +183,12 @@
     "meaning": "کمبود داشتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "be short of",
+        "فاقد بودن"
+      ]
+    ],
     "examples": [
       [
         "This recipe will lack flavor if you forget to add salt.",
@@ -180,7 +210,12 @@
     "meaning": "محدوده اطراف",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "neighborhood",
+        "نزدیکی"
+      ]
+    ],
     "examples": [
       [
         "There isn't a single coffee shop in the vicinity of the office.",
@@ -202,7 +237,12 @@
     "meaning": "خشم شدید",
     "level": "504",
     "pos": "noun / verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "fury",
+        "غضب"
+      ]
+    ],
     "examples": [
       [
         "He could barely control his rage after hearing the unfair decision.",
@@ -246,7 +286,12 @@
     "meaning": "مقاومت کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "withstand",
+        "تاب آوردن"
+      ]
+    ],
     "examples": [
       [
         "It's hard to resist fresh bread straight out of the oven.",

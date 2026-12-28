@@ -4,7 +4,12 @@
     "meaning": "روستایی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "country",
+        "مربوط به روستا"
+      ]
+    ],
     "examples": [
       [
         "She grew up in a rural area surrounded by farms and open fields.",
@@ -26,7 +31,12 @@
     "meaning": "محوطه دانشگاه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "university grounds",
+        "محوطه دانشگاهی"
+      ]
+    ],
     "examples": [
       [
         "Students gathered on the campus lawn to enjoy the warm spring weather.",
@@ -48,7 +58,12 @@
     "meaning": "اجتناب/فرار کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "dodge",
+        "طفره رفتن"
+      ]
+    ],
     "examples": [
       [
         "The suspect tried to evade the police by running through a crowded market.",
@@ -70,7 +85,12 @@
     "meaning": "اکثریت",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "greater part",
+        "بخش بزرگ‌تر"
+      ]
+    ],
     "examples": [
       [
         "The majority of voters supported the new education policy.",
@@ -114,7 +134,12 @@
     "meaning": "سنت",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "custom",
+        "رسم"
+      ]
+    ],
     "examples": [
       [
         "It's a family tradition to bake pies together every Thanksgiving.",
@@ -158,7 +183,12 @@
     "meaning": "کاوش کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "investigate",
+        "بررسی کردن"
+      ]
+    ],
     "examples": [
       [
         "The children loved to explore the old abandoned house at the edge of town.",
@@ -180,7 +210,12 @@
     "meaning": "اصلاح کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "improve",
+        "بهبود بخشیدن"
+      ]
+    ],
     "examples": [
       [
         "The new government promised to reform the outdated healthcare system.",
@@ -202,7 +237,12 @@
     "meaning": "موضوع",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "subject",
+        "مبحث"
+      ]
+    ],
     "examples": [
       [
         "Climate change was the main topic of discussion at the conference.",

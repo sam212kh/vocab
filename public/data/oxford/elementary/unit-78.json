@@ -255,7 +255,12 @@
     "meaning": "پیش‌بینی کردن",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "forecast",
+        "پیشگویی کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Nobody can predict the weather exactly.",

@@ -355,7 +355,12 @@
     "meaning": "جمعیت",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "inhabitants",
+        "ساکنان"
+      ]
+    ],
     "examples": [
       {
         "english": "The population of this city is growing.",

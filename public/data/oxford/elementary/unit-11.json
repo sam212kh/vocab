@@ -6,7 +6,12 @@
     "meaning": "جذاب",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "appealing",
+        "دلربا"
+      ]
+    ],
     "examples": [
       {
         "english": "She is a very attractive woman.",
@@ -135,7 +140,12 @@
     "meaning": "خوش‌تیپ (مرد)",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "dashing",
+        "خوش‌سیما"
+      ]
+    ],
     "examples": [
       {
         "english": "He is a handsome young man.",
@@ -271,7 +281,12 @@
     "meaning": "زیبا",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "charming",
+        "دلنشین"
+      ]
+    ],
     "examples": [
       {
         "english": "She has a pretty smile.",
@@ -441,7 +456,12 @@
     "meaning": "لاغر",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "slender",
+        "باریک‌اندام"
+      ]
+    ],
     "examples": [
       {
         "english": "He is tall and thin.",

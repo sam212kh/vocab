@@ -176,7 +176,12 @@
     "meaning": "حرف بزرگ",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "uppercase letter",
+        "حرف بزرگ انگلیسی"
+      ]
+    ],
     "examples": [
       {
         "english": "Every new sentence must begin with a capital letter.",

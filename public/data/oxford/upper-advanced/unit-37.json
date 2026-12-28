@@ -277,7 +277,12 @@
     "meaning": "هزینه",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "cost",
+        "مخارج"
+      ]
+    ],
     "examples": [
       {
         "english": "That's an extra expense. We'll take buses.",

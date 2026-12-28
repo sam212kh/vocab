@@ -4,7 +4,12 @@
     "meaning": "خوش‌شانس",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "lucky",
+        "خوش‌اقبال"
+      ]
+    ],
     "examples": [
       [
         "We were fortunate enough to find a parking spot right in front of the theater.",
@@ -26,7 +31,12 @@
     "meaning": "مقدس",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "holy",
+        "مقدس و متبرک"
+      ]
+    ],
     "examples": [
       [
         "The temple is considered a sacred place where visitors must remove their shoes before entering.",
@@ -48,7 +58,12 @@
     "meaning": "بازبینی/اصلاح کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "amend",
+        "تغییر و اصلاح دادن"
+      ]
+    ],
     "examples": [
       [
         "She had to revise her essay twice before her professor accepted the final version.",
@@ -70,7 +85,12 @@
     "meaning": "نوآورانه",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "inventive",
+        "خلاقانه"
+      ]
+    ],
     "examples": [
       [
         "The startup developed an innovative app that helps farmers track soil moisture remotely.",
@@ -92,7 +112,12 @@
     "meaning": "دنبال کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "chase",
+        "تعقیب کردن"
+      ]
+    ],
     "examples": [
       [
         "After college, she decided to pursue a career in environmental science.",
@@ -136,7 +161,12 @@
     "meaning": "متفق‌القول",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "in full agreement",
+        "با توافق کامل"
+      ]
+    ],
     "examples": [
       [
         "The jury reached a unanimous verdict after deliberating for less than two hours.",
@@ -202,7 +232,12 @@
     "meaning": "پیشگام",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "trailblazer",
+        "راه‌گشا"
+      ]
+    ],
     "examples": [
       [
         "She is considered a pioneer in the field of renewable energy research.",
@@ -246,7 +281,12 @@
     "meaning": "گسترش دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "enlarge",
+        "بزرگ کردن"
+      ]
+    ],
     "examples": [
       [
         "The company plans to expand its operations into three new countries next year.",

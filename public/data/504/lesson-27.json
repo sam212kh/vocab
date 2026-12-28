@@ -4,7 +4,12 @@
     "meaning": "ضعیف",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "frail",
+        "نحیف"
+      ]
+    ],
     "examples": [
       [
         "The feeble old man needed help climbing even a few stairs.",
@@ -26,7 +31,12 @@
     "meaning": "متوقف شدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "stop",
+        "باز ایستادن"
+      ]
+    ],
     "examples": [
       [
         "The factory had to cease production after the fire damaged the main building.",
@@ -92,7 +102,12 @@
     "meaning": "پادشاه/فرمانروا",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "sovereign ruler",
+        "حاکم مطلق"
+      ]
+    ],
     "examples": [
       [
         "The monarch addressed the nation on television after the coronation.",
@@ -114,7 +129,12 @@
     "meaning": "مختل کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "interrupt",
+        "قطع کردن"
+      ]
+    ],
     "examples": [
       [
         "Heavy snowstorms can disrupt flights across an entire region.",
@@ -136,7 +156,12 @@
     "meaning": "صرفه‌جو",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "frugal",
+        "مقتصد"
+      ]
+    ],
     "examples": [
       [
         "Her thrifty habits helped her save enough money to buy a house by thirty.",
@@ -158,7 +183,12 @@
     "meaning": "سریع",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "swift",
+        "تندرو"
+      ]
+    ],
     "examples": [
       [
         "The patient made a rapid recovery after the surgery.",
@@ -180,7 +210,12 @@
     "meaning": "شدت",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "intensity",
+        "حدت"
+      ]
+    ],
     "examples": [
       [
         "Doctors assessed the severity of her injuries before deciding on treatment.",
@@ -202,7 +237,12 @@
     "meaning": "متحد کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bring together",
+        "یکپارچه کردن"
+      ]
+    ],
     "examples": [
       [
         "The coach's speech helped unite the team before the championship game.",
@@ -224,7 +264,12 @@
     "meaning": "با وجود",
     "level": "504",
     "pos": "preposition",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "in spite of",
+        "علی‌رغم"
+      ]
+    ],
     "examples": [
       [
         "Despite the heavy rain, the match continued without any delay.",
@@ -246,7 +291,12 @@
     "meaning": "خسیس",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "stingy",
+        "تنگ‌نظر در خرج"
+      ]
+    ],
     "examples": [
       [
         "The miserly landlord refused to fix the broken heater even in winter.",

@@ -40,7 +40,12 @@
     "meaning": "منطقی",
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "rational",
+        "عقلانی"
+      ]
+    ],
     "examples": [
       {
         "english": "It would be logical to extend it to the whole of Wales.",

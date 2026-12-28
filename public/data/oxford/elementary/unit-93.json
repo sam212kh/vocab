@@ -181,7 +181,12 @@
     "meaning": "پاسخ دادن",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "reply",
+        "جواب دادن"
+      ]
+    ],
     "examples": [
       {
         "english": "Please respond as soon as possible.",

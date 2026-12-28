@@ -99,7 +99,12 @@
     "meaning": "عالی",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "excellent",
+        "فوق‌العاده"
+      ]
+    ],
     "examples": [
       {
         "english": "That's a great idea!",
@@ -150,7 +155,12 @@
     "meaning": "بهبود یافتن",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "get better",
+        "بهتر شدن"
+      ]
+    ],
     "examples": [
       {
         "english": "Your English has improved a lot.",
@@ -170,7 +180,12 @@
     "meaning": "بهبود",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "betterment",
+        "پیشرفت"
+      ]
+    ],
     "examples": [
       {
         "english": "There has been a big improvement in her work.",
@@ -204,7 +219,12 @@
     "meaning": "شغل",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "occupation",
+        "حرفه"
+      ]
+    ],
     "examples": [
       {
         "english": "She has a good job.",
@@ -323,7 +343,12 @@
     "meaning": "پیشرفت",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "advancement",
+        "ترقی"
+      ]
+    ],
     "examples": [
       {
         "english": "You are making good progress.",
@@ -374,7 +399,12 @@
     "meaning": "مجرد",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unmarried",
+        "ازدواج‌نکرده"
+      ]
+    ],
     "examples": [
       {
         "english": "My brother is still single.",

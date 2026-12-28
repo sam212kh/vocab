@@ -187,7 +187,12 @@
     "meaning": "منبع",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "origin",
+        "سرچشمه"
+      ]
+    ],
     "examples": [
       {
         "english": "The sun is a source of energy.",

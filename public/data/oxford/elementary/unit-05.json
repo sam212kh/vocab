@@ -62,7 +62,12 @@
     "meaning": "ماشین",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "automobile",
+        "خودرو"
+      ]
+    ],
     "examples": [
       {
         "english": "We went there by car.",
@@ -147,7 +152,12 @@
     "meaning": "تکلیف، مشق شب",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "assignment",
+        "کار درسی برای خانه"
+      ]
+    ],
     "examples": [
       {
         "english": "I have a lot of homework tonight.",
@@ -164,7 +174,12 @@
     "meaning": "اختراع کردن",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "create something new",
+        "چیزی نو خلق کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Who invented the telephone?",
@@ -184,7 +199,12 @@
     "meaning": "تمرین",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "exercise",
+        "تمرین عملی"
+      ]
+    ],
     "examples": [
       {
         "english": "Practice makes perfect.",
@@ -201,7 +221,12 @@
     "meaning": "تمرین کردن",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "do exercises",
+        "تمرین عملی انجام دادن"
+      ]
+    ],
     "examples": [
       {
         "english": "I practise English every day.",
@@ -235,7 +260,12 @@
     "meaning": "مرور کردن (درس)",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "go over study material",
+        "درس را دوباره خواندن"
+      ]
+    ],
     "examples": [
       {
         "english": "I need to revise for my exam.",

@@ -312,7 +312,12 @@
     "meaning": "اقدام احتیاطی",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "safety measure",
+        "تدبیر ایمنی"
+      ]
+    ],
     "examples": [
       {
         "english": "Police evacuated 27 people from nearby properties as a precaution.",

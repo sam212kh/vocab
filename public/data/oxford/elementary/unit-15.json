@@ -113,7 +113,12 @@
     "meaning": "سخت‌کوش",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "diligent",
+        "پرتلاش"
+      ]
+    ],
     "examples": [
       {
         "english": "She is a hardworking student.",
@@ -195,7 +200,12 @@
     "meaning": "تنبل",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "idle",
+        "بی‌حال و تنبل"
+      ]
+    ],
     "examples": [
       {
         "english": "Don't be lazy, do your homework.",
@@ -302,7 +312,12 @@
     "meaning": "صبور",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "tolerant",
+        "شکیبا"
+      ]
+    ],
     "examples": [
       {
         "english": "My teacher is very patient.",
@@ -421,7 +436,12 @@
     "meaning": "عجیب",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "peculiar",
+        "غریب"
+      ]
+    ],
     "examples": [
       {
         "english": "That's a strange noise.",
@@ -455,7 +475,12 @@
     "meaning": "مرتب",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "neat",
+        "منظم"
+      ]
+    ],
     "examples": [
       {
         "english": "Her room is always tidy.",
@@ -489,7 +514,12 @@
     "meaning": "نامرتب",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "messy",
+        "شلخته"
+      ]
+    ],
     "examples": [
       {
         "english": "His room is always untidy.",

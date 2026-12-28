@@ -162,7 +162,12 @@
     "meaning": "اخیراً",
     "level": "Elementary",
     "pos": "adverb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "lately",
+        "این اواخر"
+      ]
+    ],
     "examples": [
       {
         "english": "I haven't seen him recently.",

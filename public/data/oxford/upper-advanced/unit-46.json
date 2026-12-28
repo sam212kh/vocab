@@ -230,7 +230,12 @@
     "meaning": "سرمایه‌گذاری",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "putting money into something for profit",
+        "گذاشتن پول در چیزی برای سود"
+      ]
+    ],
     "examples": [
       {
         "english": "Do you think solar panels are a waste of money or a good investment?",

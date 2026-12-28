@@ -62,7 +62,12 @@
     "meaning": "رسمی",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "official and proper",
+        "رسمی و اداری"
+      ]
+    ],
     "examples": [
       {
         "english": "You need formal clothes for the interview.",
@@ -79,7 +84,12 @@
     "meaning": "غیررسمی",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "casual",
+        "خودمانی و راحت"
+      ]
+    ],
     "examples": [
       {
         "english": "This is an informal letter.",
@@ -113,7 +123,12 @@
     "meaning": "اشتباه",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "error",
+        "خطا"
+      ]
+    ],
     "examples": [
       {
         "english": "I made a mistake in my homework.",
@@ -147,7 +162,12 @@
     "meaning": "قرص (دارو)",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "tablet",
+        "قرص دارویی جامد"
+      ]
+    ],
     "examples": [
       {
         "english": "Take this pill after dinner.",
@@ -305,7 +325,12 @@
     "meaning": "علامت تیک",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "checkmark",
+        "علامت چک"
+      ]
+    ],
     "examples": [
       {
         "english": "Put a tick next to the correct answer.",

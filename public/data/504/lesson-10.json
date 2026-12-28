@@ -26,7 +26,12 @@
     "meaning": "رقابت کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "contend",
+        "به رقابت پرداختن"
+      ]
+    ],
     "examples": [
       [
         "Hundreds of runners will compete in the marathon this weekend.",
@@ -70,7 +75,12 @@
     "meaning": "مردانه",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "manly",
+        "مردانه‌وار"
+      ]
+    ],
     "examples": [
       [
         "He has a deep, masculine voice that fills the entire room when he speaks.",
@@ -92,7 +102,12 @@
     "meaning": "تهدید",
     "level": "504",
     "pos": "noun / verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "threat of harm",
+        "خطر"
+      ]
+    ],
     "examples": [
       [
         "Rising sea levels pose a growing menace to coastal communities.",
@@ -114,7 +129,12 @@
     "meaning": "گرایش",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "inclination",
+        "تمایل"
+      ]
+    ],
     "examples": [
       [
         "He has a tendency to arrive late to almost every meeting.",
@@ -136,7 +156,12 @@
     "meaning": "دست‌کم گرفتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "undervalue",
+        "کم‌ارزش دانستن"
+      ]
+    ],
     "examples": [
       [
         "Never underestimate how much preparation a marathon actually requires.",
@@ -158,7 +183,12 @@
     "meaning": "برتری داشتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "outperform",
+        "بهتر عمل کردن"
+      ]
+    ],
     "examples": [
       [
         "Students who excel in mathematics often enjoy solving logic puzzles too.",
@@ -180,7 +210,12 @@
     "meaning": "شل و بی‌قوام",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "saggy",
+        "افتاده و شل"
+      ]
+    ],
     "examples": [
       [
         "Without regular exercise, muscles can quickly become flabby and weak.",
@@ -224,7 +259,12 @@
     "meaning": "زنانه",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "womanly",
+        "زن‌وار"
+      ]
+    ],
     "examples": [
       [
         "The dress had a soft, feminine style with delicate lace along the sleeves.",
@@ -246,7 +286,12 @@
     "meaning": "پیروز",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "triumphant",
+        "ظفرمند"
+      ]
+    ],
     "examples": [
       [
         "The home team emerged victorious after a dramatic overtime goal.",

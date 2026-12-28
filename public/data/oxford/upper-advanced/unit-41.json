@@ -60,7 +60,12 @@
     "meaning": "حریف",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "adversary",
+        "مخالف"
+      ]
+    ],
     "examples": [
       {
         "english": "Man City's next opponents are Fulham, at home.",
@@ -191,7 +196,12 @@
     "meaning": "اولویت",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "importance ranking",
+        "رتبه اهمیت"
+      ]
+    ],
     "examples": [
       {
         "english": "After his injury, Brown's top priority now is to get back to full fitness.",

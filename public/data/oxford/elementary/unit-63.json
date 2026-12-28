@@ -159,7 +159,12 @@
     "meaning": "منفی",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unfavorable",
+        "نامطلوب"
+      ]
+    ],
     "examples": [
       {
         "english": "Try not to think negative thoughts.",
@@ -295,7 +300,12 @@
     "meaning": "سنت",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "custom",
+        "رسم"
+      ]
+    ],
     "examples": [
       {
         "english": "This is an old family tradition.",

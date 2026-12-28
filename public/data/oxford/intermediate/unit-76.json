@@ -106,7 +106,12 @@
     "meaning": "وام",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "borrowed money",
+        "پول قرض‌گرفته‌شده"
+      ]
+    ],
     "examples": [
       {
         "english": "Many students have to take out loans.",

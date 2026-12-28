@@ -74,7 +74,12 @@
     "meaning": "حرف بزرگ",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "uppercase letter",
+        "حرف بزرگ انگلیسی"
+      ]
+    ],
     "examples": [
       {
         "english": "Start the sentence with a capital letter.",
@@ -482,7 +487,12 @@
     "meaning": "خاص، ویژه",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "particular",
+        "مخصوص"
+      ]
+    ],
     "examples": [
       {
         "english": "Today is a special day for us.",

@@ -96,7 +96,12 @@
     "meaning": "فرم را پر کردن",
     "level": "Elementary",
     "pos": "phrase",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "complete a form",
+        "فرم را تکمیل کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Please fill in this form.",
@@ -113,7 +118,12 @@
     "meaning": "و نیم (ساعت)",
     "level": "Elementary",
     "pos": "phrase",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "thirty minutes past",
+        "سی دقیقه گذشته از ساعت"
+      ]
+    ],
     "examples": [
       {
         "english": "It's half past one.",
@@ -169,7 +179,12 @@
     "meaning": "نیمه‌شب",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "twelve a.m.",
+        "ساعت دوازده شب"
+      ]
+    ],
     "examples": [
       {
         "english": "The party ends at midnight.",
@@ -332,7 +347,12 @@
     "meaning": "ربع (ساعت)",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "fifteen minutes",
+        "پانزده دقیقه"
+      ]
+    ],
     "examples": [
       {
         "english": "It's a quarter past five.",

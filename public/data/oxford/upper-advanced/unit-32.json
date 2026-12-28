@@ -179,7 +179,12 @@
     "meaning": "نادیده گرفتن",
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "disregard",
+        "بی‌توجهی کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "My sister even ignores letters from her bank telling her she needs to withdraw money.",
@@ -257,6 +262,10 @@
       [
         "work sth out",
         "محاسبه کردن"
+      ],
+      [
+        "compute",
+        "حساب کردن"
       ]
     ],
     "examples": [

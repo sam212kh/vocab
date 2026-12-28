@@ -113,7 +113,12 @@
     "meaning": "قرن",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "hundred years",
+        "صد سال"
+      ]
+    ],
     "examples": [
       {
         "english": "This castle is from the twelfth century.",

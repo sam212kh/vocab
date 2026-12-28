@@ -104,7 +104,12 @@
     "meaning": "اقلیت",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "smaller part",
+        "بخش کوچک‌تر"
+      ]
+    ],
     "examples": [
       {
         "english": "Ethnic minorities make up 10% of the town's population.",

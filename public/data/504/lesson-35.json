@@ -4,7 +4,12 @@
     "meaning": "قرعه‌کشی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "raffle",
+        "بخت‌آزمایی"
+      ]
+    ],
     "examples": [
       [
         "She won a small prize in the national lottery last month.",
@@ -26,7 +31,12 @@
     "meaning": "به دست آوردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "acquire",
+        "کسب کردن"
+      ]
+    ],
     "examples": [
       [
         "You must obtain a permit before starting construction on the property.",
@@ -48,7 +58,12 @@
     "meaning": "سینما",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "movie theater",
+        "سالن نمایش فیلم"
+      ]
+    ],
     "examples": [
       [
         "We went to the cinema on Friday night to watch the new action film.",
@@ -70,7 +85,12 @@
     "meaning": "رویداد",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "occurrence",
+        "اتفاق"
+      ]
+    ],
     "examples": [
       [
         "The charity event raised thousands of dollars for the local hospital.",
@@ -92,7 +112,12 @@
     "meaning": "اوج گرفتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "ascend",
+        "بالا رفتن سریع"
+      ]
+    ],
     "examples": [
       [
         "Eagles can soar for hours on rising air currents without flapping their wings.",
@@ -114,7 +139,12 @@
     "meaning": "ثابت و بی‌حرکت",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "motionless",
+        "بی‌حرکت کامل"
+      ]
+    ],
     "examples": [
       [
         "The bus remained stationary for twenty minutes because of a traffic accident ahead.",
@@ -136,7 +166,12 @@
     "meaning": "بعدی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "following",
+        "پس از آن"
+      ]
+    ],
     "examples": [
       [
         "The first meeting went well, and subsequent meetings became even more productive.",
@@ -158,7 +193,12 @@
     "meaning": "دور انداختن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "throw away",
+        "پرت کردن"
+      ]
+    ],
     "examples": [
       [
         "Please discard any food that has passed its expiration date.",
@@ -202,7 +242,12 @@
     "meaning": "مبهم",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unclear",
+        "نامشخص"
+      ]
+    ],
     "examples": [
       [
         "His vague answer left us with more questions than before.",
@@ -246,7 +291,12 @@
     "meaning": "بالا بردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "raise",
+        "بلند کردن"
+      ]
+    ],
     "examples": [
       [
         "Doctors recommend you elevate your leg to reduce the swelling.",

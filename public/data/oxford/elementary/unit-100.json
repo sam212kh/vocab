@@ -170,7 +170,12 @@
     "meaning": "عجله کردن",
     "level": "Elementary",
     "pos": "phrase",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "rush",
+        "شتاب کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Hurry up, we're late!",
@@ -204,7 +209,12 @@
     "meaning": "به کسی خبر دادن",
     "level": "Elementary",
     "pos": "phrase",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "inform someone",
+        "کسی را مطلع کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Please let me know when you arrive.",
@@ -255,7 +265,12 @@
     "meaning": "بقیه",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "remainder",
+        "باقی‌مانده"
+      ]
+    ],
     "examples": [
       {
         "english": "I'll eat the rest of the cake tomorrow.",
@@ -328,7 +343,12 @@
     "meaning": "مراقبت کردن از کسی/چیزی",
     "level": "Elementary",
     "pos": "phrase",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "look after",
+        "نگهداری کردن از"
+      ]
+    ],
     "examples": [
       {
         "english": "She takes care of her little brother.",

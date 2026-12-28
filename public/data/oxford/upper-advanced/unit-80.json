@@ -23,7 +23,12 @@
     "meaning": "منحصربه‌فرد",
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "one of a kind",
+        "بی‌نظیر"
+      ]
+    ],
     "examples": [
       {
         "english": "An engineer turns this unique concept into a practical building.",
@@ -158,7 +163,12 @@
     "meaning": "بیش از حد",
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "too much",
+        "زیاده از حد"
+      ]
+    ],
     "examples": [
       {
         "english": "Results may indicate there is excessive movement.",

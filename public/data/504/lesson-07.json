@@ -4,7 +4,12 @@
     "meaning": "به تعویق انداختن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "delay",
+        "عقب انداختن"
+      ]
+    ],
     "examples": [
       [
         "We had to postpone the meeting because several managers were out sick this week.",
@@ -70,7 +75,12 @@
     "meaning": "کپسول",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "space capsule",
+        "کپسولِ فضاپیما"
+      ]
+    ],
     "examples": [
       [
         "The doctor told her to take one capsule after every meal for two weeks.",
@@ -92,7 +102,12 @@
     "meaning": "حفظ کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "maintain",
+        "نگه داشتن"
+      ]
+    ],
     "examples": [
       [
         "Local volunteers work every weekend to preserve the old forest from illegal logging.",
@@ -136,7 +151,12 @@
     "meaning": "منحصربه‌فرد",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "one of a kind",
+        "بی‌نظیر"
+      ]
+    ],
     "examples": [
       [
         "Every snowflake is unique, with its own tiny pattern of ice crystals.",
@@ -202,7 +222,12 @@
     "meaning": "آزار دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "harass",
+        "مزاحمت ایجاد کردن"
+      ]
+    ],
     "examples": [
       [
         "Please do not molest the animals in the sanctuary; observe them quietly from a distance.",
@@ -246,7 +271,12 @@
     "meaning": "پیش‌بینی‌نشده",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unexpected",
+        "غیرمنتظره"
+      ]
+    ],
     "examples": [
       [
         "Due to unforeseen circumstances, the concert has been moved to a different venue.",

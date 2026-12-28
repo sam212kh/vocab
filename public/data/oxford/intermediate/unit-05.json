@@ -57,7 +57,12 @@
     "meaning": "شکم، معده",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "belly",
+        "شکم (محاوره‌ای)"
+      ]
+    ],
     "examples": [
       {
         "english": "My stomach hurts after eating too much.",

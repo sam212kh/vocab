@@ -80,7 +80,12 @@
     "meaning": "امنیت",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "safety",
+        "ایمنی"
+      ]
+    ],
     "examples": [
       {
         "english": "This building is protected by security guards.",

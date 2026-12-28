@@ -26,7 +26,12 @@
     "meaning": "حداکثر",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "greatest possible",
+        "بیشترین مقدار ممکن"
+      ]
+    ],
     "examples": [
       [
         "The highway has a maximum speed of 120 kilometers per hour.",
@@ -48,7 +53,12 @@
     "meaning": "گریختن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "run away",
+        "فرار کردن"
+      ]
+    ],
     "examples": [
       [
         "Residents had to flee their homes when the wildfire spread quickly.",
@@ -70,7 +80,12 @@
     "meaning": "عذاب دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "torture",
+        "شکنجه دادن"
+      ]
+    ],
     "examples": [
       [
         "The older boys used to torment their younger brother with cruel jokes.",
@@ -92,7 +107,12 @@
     "meaning": "وفاداری",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "devotion",
+        "ارادت"
+      ]
+    ],
     "examples": [
       [
         "The old dog showed great loyalty, never leaving its owner's side.",
@@ -136,7 +156,12 @@
     "meaning": "همکار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "co-worker",
+        "هم‌قطار کاری"
+      ]
+    ],
     "examples": [
       [
         "I asked a colleague to cover my shift while I was sick.",
@@ -180,7 +205,12 @@
     "meaning": "ارجاع دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "direct to",
+        "راهنمایی کردن به"
+      ]
+    ],
     "examples": [
       [
         "If the pain continues, your doctor may refer you to a specialist.",
@@ -202,7 +232,12 @@
     "meaning": "کاهش دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "lessen",
+        "کم کردن"
+      ]
+    ],
     "examples": [
       [
         "Regular exercise can diminish the risk of heart disease.",
@@ -224,7 +259,12 @@
     "meaning": "اسطوره‌شناسی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "study of myths",
+        "مطالعه اسطوره‌ها"
+      ]
+    ],
     "examples": [
       [
         "Greek mythology is full of gods, heroes, and legendary monsters.",
@@ -246,7 +286,12 @@
     "meaning": "آسیب‌پذیر",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "exposed to harm",
+        "در معرض آسیب"
+      ]
+    ],
     "examples": [
       [
         "Newborn animals are especially vulnerable to predators in the wild.",

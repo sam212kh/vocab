@@ -26,7 +26,12 @@
     "meaning": "دندانه‌دار",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "serrated",
+        "اره‌ای شکل"
+      ]
+    ],
     "examples": [
       [
         "The hikers had to climb over jagged rocks near the summit.",
@@ -48,7 +53,12 @@
     "meaning": "اسیر",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "prisoner",
+        "زندانی"
+      ]
+    ],
     "examples": [
       [
         "The rebels took him captive during a raid on the outpost.",
@@ -70,7 +80,12 @@
     "meaning": "حیله‌گر",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "cunning",
+        "مکار"
+      ]
+    ],
     "examples": [
       [
         "The crafty fox tricked the farmer into opening the gate.",
@@ -180,7 +195,12 @@
     "meaning": "پدیدار شدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "come into view",
+        "نمایان شدن"
+      ]
+    ],
     "examples": [
       [
         "The butterfly will emerge from its cocoon after about two weeks.",
@@ -202,7 +222,12 @@
     "meaning": "با ولع خوردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "gobble up",
+        "با حرص خوردن"
+      ]
+    ],
     "examples": [
       [
         "The hungry wolves gathered to devour the carcass.",
@@ -224,7 +249,12 @@
     "meaning": "نیرو و نشاط",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "vitality",
+        "سرزندگی"
+      ]
+    ],
     "examples": [
       [
         "Despite his age, he still works with great vigor every morning.",
@@ -246,7 +276,12 @@
     "meaning": "شکننده",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "breakable",
+        "آسیب‌پذیر"
+      ]
+    ],
     "examples": [
       [
         "Please label the box as fragile before shipping the glass vases.",

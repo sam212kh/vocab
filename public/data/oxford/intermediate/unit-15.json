@@ -171,7 +171,12 @@
     "meaning": "فاجعه",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "catastrophe",
+        "مصیبت"
+      ]
+    ],
     "examples": [
       {
         "english": "It is one of the worst natural disasters in living memory.",
@@ -355,7 +360,12 @@
     "meaning": "خشکسالی",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "dry spell",
+        "دوره خشکی"
+      ]
+    ],
     "examples": [
       {
         "english": "The drought in Ethiopia is the worst for ten years.",

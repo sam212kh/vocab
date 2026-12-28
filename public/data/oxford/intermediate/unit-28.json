@@ -266,7 +266,12 @@
     "meaning": "جذب کردن",
     "level": "Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "draw in",
+        "به خود کشیدن"
+      ]
+    ],
     "examples": [
       {
         "english": "They're aiming to attract more consumers to their website.",

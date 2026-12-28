@@ -369,7 +369,12 @@
     "meaning": "ناپدید شدن",
     "level": "Upper-Intermediate/Advanced",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "disappear",
+        "محو شدن"
+      ]
+    ],
     "examples": [
       {
         "english": "They ran off and vanished into thin air.",

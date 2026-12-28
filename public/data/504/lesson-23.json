@@ -26,7 +26,12 @@
     "meaning": "ممنوع کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bar from doing",
+        "منع کردن"
+      ]
+    ],
     "examples": [
       [
         "House rules forbid guests from smoking inside the building.",
@@ -114,7 +119,12 @@
     "meaning": "منطقی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "rational",
+        "عقلانی"
+      ]
+    ],
     "examples": [
       [
         "Her argument was clear and logical, so the jury found it convincing.",
@@ -136,7 +146,12 @@
     "meaning": "به‌ندرت",
     "level": "504",
     "pos": "adverb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "hardly ever",
+        "خیلی کم"
+      ]
+    ],
     "examples": [
       [
         "He rarely eats breakfast before going to work.",
@@ -202,7 +217,12 @@
     "meaning": "اقدام احتیاطی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "safety measure",
+        "تدبیر ایمنی"
+      ]
+    ],
     "examples": [
       [
         "As a precaution, the school closed early because of the approaching storm.",
@@ -224,7 +244,12 @@
     "meaning": "دلیر",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "courageous",
+        "شجاعانه"
+      ]
+    ],
     "examples": [
       [
         "The soldiers made a valiant effort to defend the village despite being outnumbered.",
@@ -246,7 +271,12 @@
     "meaning": "استخراج کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "draw out",
+        "بیرون کشیدن"
+      ]
+    ],
     "examples": [
       [
         "The dentist had to extract the damaged tooth immediately.",

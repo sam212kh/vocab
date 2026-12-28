@@ -48,7 +48,12 @@
     "meaning": "پاسخ دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "reply",
+        "جواب دادن"
+      ]
+    ],
     "examples": [
       [
         "Please respond to the email as soon as you get a chance.",
@@ -70,7 +75,12 @@
     "meaning": "با اشاره فراخواندن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "gesture to come",
+        "با دست اشاره کردن برای آمدن"
+      ]
+    ],
     "examples": [
       [
         "She tried to beckon him over with a quick wave of her hand.",
@@ -92,7 +102,12 @@
     "meaning": "ماجراجویی/ریسک کردن",
     "level": "504",
     "pos": "verb / noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "risky undertaking",
+        "اقدام پرریسک"
+      ]
+    ],
     "examples": [
       [
         "Few hikers dare to venture into the forest after dark.",
@@ -114,7 +129,12 @@
     "meaning": "مجبور کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "force",
+        "وادار کردن"
+      ]
+    ],
     "examples": [
       [
         "The law will compel every driver to wear a seatbelt.",
@@ -136,7 +156,12 @@
     "meaning": "شگفت‌انگیز",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "amazing",
+        "حیرت‌انگیز"
+      ]
+    ],
     "examples": [
       [
         "The view from the mountain summit was absolutely awesome.",
@@ -158,7 +183,12 @@
     "meaning": "خیانت کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "be disloyal to",
+        "بی‌وفایی کردن"
+      ]
+    ],
     "examples": [
       [
         "He would never betray his best friend's trust by sharing that secret.",
@@ -180,7 +210,12 @@
     "meaning": "ممکن",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "feasible",
+        "شدنی"
+      ]
+    ],
     "examples": [
       [
         "It is possible to finish the project early if everyone cooperates.",
@@ -202,7 +237,12 @@
     "meaning": "آرام کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "soothe",
+        "آرام و قرار دادن"
+      ]
+    ],
     "examples": [
       [
         "The mother tried to pacify her crying baby by gently rocking him.",
@@ -224,7 +264,12 @@
     "meaning": "بر زبان آوردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "say aloud",
+        "با صدای بلند گفتن"
+      ]
+    ],
     "examples": [
       [
         "She was too frightened to utter a single word.",

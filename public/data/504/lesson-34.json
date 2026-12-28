@@ -4,7 +4,12 @@
     "meaning": "نامزد",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "applicant",
+        "داوطلب"
+      ]
+    ],
     "examples": [
       [
         "Every candidate running for mayor must file paperwork before the deadline.",
@@ -26,7 +31,12 @@
     "meaning": "پیش از چیزی آمدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "come before",
+        "قبل از چیزی اتفاق افتادن"
+      ]
+    ],
     "examples": [
       [
         "A loud clap of thunder can precede a heavy rainstorm by only a few minutes.",
@@ -70,7 +80,12 @@
     "meaning": "مختلط آموزشی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "co-ed",
+        "مدرسه مختلط دخترانه و پسرانه"
+      ]
+    ],
     "examples": [
       [
         "The school became coeducational in the 1970s, admitting both boys and girls.",
@@ -114,7 +129,12 @@
     "meaning": "خودجوش",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "impromptu",
+        "بدون برنامه‌ریزی قبلی"
+      ]
+    ],
     "examples": [
       [
         "They made a spontaneous decision to drive to the beach for the weekend.",
@@ -158,7 +178,12 @@
     "meaning": "واکسینه کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "immunize",
+        "ایمن‌سازی کردن"
+      ]
+    ],
     "examples": [
       [
         "Parents are advised to vaccinate their children against measles before school starts.",
@@ -180,7 +205,12 @@
     "meaning": "نامرتب",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "messy",
+        "شلخته"
+      ]
+    ],
     "examples": [
       [
         "His untidy desk was covered with papers, cups, and old notebooks.",
@@ -202,7 +232,12 @@
     "meaning": "ابزار/ظرف کاربردی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "tool",
+        "وسیله"
+      ]
+    ],
     "examples": [
       [
         "Each cooking utensil hung neatly on a hook above the stove.",
@@ -224,7 +259,12 @@
     "meaning": "حساس",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "easily affected",
+        "زودرنج"
+      ]
+    ],
     "examples": [
       [
         "Her skin is so sensitive that she can only use fragrance-free soap.",
@@ -246,7 +286,12 @@
     "meaning": "معتدل",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "mild",
+        "ملایم"
+      ]
+    ],
     "examples": [
       [
         "The region enjoys a temperate climate, with mild winters and cool summers.",

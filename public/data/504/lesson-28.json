@@ -4,7 +4,12 @@
     "meaning": "دچار سوءتغذیه",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "underfed",
+        "کم‌تغذیه"
+      ]
+    ],
     "examples": [
       [
         "Many children in the refugee camp were severely undernourished.",
@@ -26,7 +31,12 @@
     "meaning": "فاش کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "make known",
+        "آشکار ساختن"
+      ]
+    ],
     "examples": [
       [
         "The company refused to disclose how much money it had lost last year.",
@@ -48,7 +58,12 @@
     "meaning": "فاجعه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "catastrophe",
+        "مصیبت"
+      ]
+    ],
     "examples": [
       [
         "The earthquake was the worst natural disaster the region had seen in decades.",
@@ -92,7 +107,12 @@
     "meaning": "بیش از حد",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "too much",
+        "زیاده از حد"
+      ]
+    ],
     "examples": [
       [
         "The restaurant charged an excessive fee just for sitting outside.",
@@ -114,7 +134,12 @@
     "meaning": "مقصر",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "guilty party",
+        "فرد خاطی"
+      ]
+    ],
     "examples": [
       [
         "Police quickly identified the culprit behind the string of burglaries.",
@@ -136,7 +161,12 @@
     "meaning": "ترویج/ارتقا دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "advance",
+        "پیشرفت دادن"
+      ]
+    ],
     "examples": [
       [
         "The company decided to promote her to regional manager after only one year.",
@@ -180,7 +210,12 @@
     "meaning": "اصرار کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "demand firmly",
+        "قاطعانه خواستن"
+      ]
+    ],
     "examples": [
       [
         "She decided to insist on paying for dinner, even though it was his turn.",
@@ -202,7 +237,12 @@
     "meaning": "سانسور کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "ban from publication",
+        "از انتشار منع کردن"
+      ]
+    ],
     "examples": [
       [
         "The government tried to censor any news reports that criticized its policies.",

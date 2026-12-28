@@ -1,0 +1,330 @@
+PERSIAN PIPER TTS - DIRECT PRODUCTION INSTALL
+=============================================
+
+Run these commands directly on the production server.
+
+1. Install Piper and dependencies
+----------------------------------
+
+sudo apt update
+sudo apt install -y python3 python3-venv ffmpeg curl
+sudo mkdir -p /opt/piper/voices
+sudo python3 -m venv /opt/piper/venv
+sudo /opt/piper/venv/bin/pip install --upgrade pip
+sudo /opt/piper/venv/bin/pip install piper-tts
+
+2. Download the Persian model directly on the server
+-----------------------------------------------------
+
+sudo curl -fL --retry 3 \
+  -o /opt/piper/voices/fa_IR-mana-medium.onnx \
+  'https://huggingface.co/MahtaFetrat/Mana-Persian-Piper/resolve/main/fa_IR-mana-medium.onnx?download=true'
+
+sudo curl -fL --retry 3 \
+  -o /opt/piper/voices/fa_IR-mana-medium.onnx.json \
+  'https://huggingface.co/MahtaFetrat/Mana-Persian-Piper/resolve/main/fa_IR-mana-medium.onnx.json?download=true'
+
+3. Verify downloaded model files
+---------------------------------
+
+ls -lh /opt/piper/voices/fa_IR-mana-medium.onnx*
+
+4. Find the service user
+------------------------
+
+systemctl show english-upgrade-tts.service -p User --value
+
+If the output is english-tts, run:
+
+sudo chown root:english-tts /opt/piper/voices/fa_IR-mana-medium.onnx*
+sudo chmod 640 /opt/piper/voices/fa_IR-mana-medium.onnx*
+
+5. Test Piper directly
+----------------------
+
+printf '%s\n' 'این یک آزمایش صدای فارسی است.' | \
+sudo -u english-tts /opt/piper/venv/bin/piper \
+  --model /opt/piper/voices/fa_IR-mana-medium.onnx \
+  --output_file /tmp/fa-test.wav
+
+file /tmp/fa-test.wav
+
+6. Update the real systemd environment file
+--------------------------------------------
+
+sudo sed -i 's/^TTS_PROVIDER=.*/TTS_PROVIDER=piper/' \
+  /etc/english-upgrade-tts.env
+
+sudo sed -i 's|^TTS_PIPER_VOICES=.*|TTS_PIPER_VOICES=en_US-lessac-high=/opt/piper/voices/en_US-lessac-high.onnx,en_US-ryan-high=/opt/piper/voices/en_US-ryan-high.onnx,fa_IR-mana-medium=/opt/piper/voices/fa_IR-mana-medium.onnx|' \
+  /etc/english-upgrade-tts.env
+
+sudo grep -E 'TTS_PROVIDER|TTS_PIPER_VOICES|PIPER_BIN|FFMPEG_BIN' \
+  /etc/english-upgrade-tts.env
+
+Expected values:
+
+TTS_PROVIDER=piper
+PIPER_BIN=/opt/piper/venv/bin/piper
+FFMPEG_BIN=/usr/bin/ffmpeg
+TTS_PIPER_VOICES=...fa_IR-mana-medium=/opt/piper/voices/fa_IR-mana-medium.onnx
+
+7. Restart the service
+----------------------
+
+sudo systemctl daemon-reload
+sudo systemctl restart english-upgrade-tts.service
+sleep 2
+sudo systemctl status english-upgrade-tts.service --no-pager
+
+8. Check health and voices
+--------------------------
+
+curl http://127.0.0.1:8787/health
+curl http://127.0.0.1:8787/api/tts/voices
+
+Expected health:
+
+{"status":"ok","provider":"piper","neuralConfigured":true}
+
+Expected voices include:
+
+fa_IR-mana-medium
+
+9. Test Persian API audio
+------------------------
+
+curl -X POST http://127.0.0.1:8787/api/tts \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"این یک آزمایش فارسی است.","lang":"fa-IR","voice":"fa_IR-mana-medium","format":"mp3","rate":0.9}' \
+  --output /tmp/fa-api-test.mp3
+
+file /tmp/fa-api-test.mp3
+
+10. Test public HTTPS endpoint
+-----------------------------
+
+curl -X POST https://tts.tetrahost.ir/api/tts \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"این یک آزمایش فارسی است.","lang":"fa-IR","voice":"fa_IR-mana-medium","format":"mp3","rate":0.9}' \
+  --output /tmp/fa-public-test.mp3
+
+file /tmp/fa-public-test.mp3
+
+Troubleshooting
+---------------
+
+sudo journalctl -u english-upgrade-tts.service -n 100 --no-pager
+sudo systemctl cat english-upgrade-tts.service
+
+If health still says provider=google, the service is loading a different
+EnvironmentFile. Check the output of systemctl cat.
+
+If voices only contains en-US, the running server code is the Google version
+or the Piper voice configuration was not loaded. Restart after correcting the
+actual EnvironmentFile and deploy the updated tts-service/server.mjs.
+
+Model source:
+https://huggingface.co/MahtaFetrat/Mana-Persian-Piper
+
+
+SESSION PAGE PERSIAN PRONUNCIATION TROUBLESHOOTING
+==================================================
+
+1. Check the production TTS status
+----------------------------------
+
+curl https://tts.tetrahost.ir/health
+curl https://tts.tetrahost.ir/api/tts/voices
+
+Expected:
+
+{"status":"ok","provider":"piper","neuralConfigured":true}
+
+The voices response must include:
+
+fa_IR-mana-medium
+
+2. Fix the real systemd environment if provider is Google
+----------------------------------------------------------
+
+sudo sed -i 's/^TTS_PROVIDER=.*/TTS_PROVIDER=piper/' \
+  /etc/english-upgrade-tts.env
+
+sudo sed -i 's|^TTS_PIPER_VOICES=.*|TTS_PIPER_VOICES=en_US-lessac-high=/opt/piper/voices/en_US-lessac-high.onnx,en_US-ryan-high=/opt/piper/voices/en_US-ryan-high.onnx,fa_IR-mana-medium=/opt/piper/voices/fa_IR-mana-medium.onnx|' \
+  /etc/english-upgrade-tts.env
+
+sudo systemctl daemon-reload
+sudo systemctl restart english-upgrade-tts.service
+
+3. Test Persian Piper directly
+------------------------------
+
+printf '%s\n' 'این یک آزمایش فارسی است.' | \
+sudo -u english-tts /opt/piper/venv/bin/piper \
+  --model /opt/piper/voices/fa_IR-mana-medium.onnx \
+  --output_file /tmp/fa-session-test.wav
+
+file /tmp/fa-session-test.wav
+
+4. Test the public API
+----------------------
+
+curl -X POST https://tts.tetrahost.ir/api/tts \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"این یک آزمایش فارسی است.","lang":"fa-IR","voice":"fa_IR-mana-medium","format":"mp3","rate":0.9}' \
+  --output /tmp/fa-session-test.mp3
+
+file /tmp/fa-session-test.mp3
+
+5. Rebuild and deploy the frontend
+-----------------------------------
+
+cd /opt/english-upgrade
+npm run build
+
+Deploy the newly generated dist directory to the document root used by nginx.
+Then hard-refresh the browser with Ctrl+Shift+R.
+
+6. Check the browser request on /session
+-----------------------------------------
+
+Open DevTools > Network, then click the Persian pronunciation button.
+
+The request must be:
+
+POST /api/tts
+
+with a body containing:
+
+{"lang":"fa-IR","voice":"fa_IR-mana-medium"}
+
+If the browser requests /audio/fa/*.mp3, the production frontend bundle is old.
+Rebuild and deploy dist again.
+
+7. Read service logs
+--------------------
+
+sudo journalctl -u english-upgrade-tts.service -n 100 --no-pager
+
+Common results:
+
+- provider=google: the wrong environment file is loaded or TTS_PROVIDER is Google.
+- voices only contains en-US: Persian voice configuration was not loaded.
+- Unsupported voice: deploy the updated tts-service/server.mjs.
+- Piper provider unavailable: check PIPER_BIN, model path, and permissions.
+
+
+API TEST: APPROACH
+==================
+
+The TTS endpoint requires POST and a JSON body.
+
+English text sent to the Persian Piper voice:
+
+curl -X POST https://tts.tetrahost.ir/api/tts \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"approach","lang":"fa-IR","voice":"fa_IR-mana-medium","format":"mp3","rate":0.9}' \
+  --output /tmp/approach-fa.mp3
+
+file /tmp/approach-fa.mp3
+
+Persian translation sent to the Persian Piper voice:
+
+curl -X POST https://tts.tetrahost.ir/api/tts \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"رویکرد","lang":"fa-IR","voice":"fa_IR-mana-medium","format":"mp3","rate":0.9}' \
+  --output /tmp/approach-persian.mp3
+
+file /tmp/approach-persian.mp3
+
+
+SINGLE-WORD DEBUGGING
+=====================
+
+If a complete Persian sentence works but a single word does not, first check
+whether the saved output is actually an MP3 or an API error response.
+
+1. Show the HTTP response directly:
+
+curl -i -X POST https://tts.tetrahost.ir/api/tts \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"رویکرد","lang":"fa-IR","voice":"fa_IR-mana-medium","format":"mp3","rate":0.9}'
+
+2. Inspect the saved response:
+
+file /tmp/approach-persian.mp3
+head -c 300 /tmp/approach-persian.mp3
+
+3. Check the TTS service log:
+
+sudo journalctl -u english-upgrade-tts.service -n 50 --no-pager
+
+4. Test the Piper model without the HTTP service:
+
+printf '%s\n' 'رویکرد' | \
+sudo -u english-tts /opt/piper/venv/bin/piper \
+  --model /opt/piper/voices/fa_IR-mana-medium.onnx \
+  --output_file /tmp/approach-direct.wav
+
+file /tmp/approach-direct.wav
+
+5. Test the word with punctuation:
+
+curl -X POST https://tts.tetrahost.ir/api/tts \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"رویکرد.","lang":"fa-IR","voice":"fa_IR-mana-medium","format":"mp3","rate":0.9}' \
+  --output /tmp/approach-persian.mp3
+
+file /tmp/approach-persian.mp3
+
+Interpretation:
+
+- If direct Piper fails: the model or Persian phonemization is the problem.
+- If direct Piper works but HTTP fails: inspect server logs and API code.
+- If HTTP returns JSON instead of audio: the saved file contains an API error.
+- If adding punctuation works: use a sentence boundary for isolated Persian words.
+
+
+TEST ALL INSTALLED PERSIAN VOICES
+=================================
+
+The server has these Persian models installed:
+
+- fa_IR-mana-medium
+- fa_IR-amir-medium
+- fa_IR-gyro-medium
+
+Expose all three voices in the TTS service:
+
+sudo sed -i 's|^TTS_PIPER_VOICES=.*|TTS_PIPER_VOICES=en_US-lessac-high=/opt/piper/voices/en_US-lessac-high.onnx,en_US-ryan-high=/opt/piper/voices/en_US-ryan-high.onnx,fa_IR-mana-medium=/opt/piper/voices/fa_IR-mana-medium.onnx,fa_IR-amir-medium=/opt/piper/voices/fa_IR-amir-medium.onnx,fa_IR-gyro-medium=/opt/piper/voices/fa_IR-gyro-medium.onnx|' \
+  /etc/english-upgrade-tts.env
+
+sudo systemctl daemon-reload
+sudo systemctl restart english-upgrade-tts.service
+sleep 2
+
+curl http://127.0.0.1:8787/health
+curl http://127.0.0.1:8787/api/tts/voices
+
+Test each Persian model with the same word:
+
+for voice in fa_IR-mana-medium fa_IR-amir-medium fa_IR-gyro-medium; do
+  curl -sS -X POST https://tts.tetrahost.ir/api/tts \
+    -H 'Content-Type: application/json' \
+    -d "{\"text\":\"رویکرد\",\"lang\":\"fa-IR\",\"voice\":\"$voice\",\"format\":\"mp3\",\"rate\":0.9}" \
+    --output "/tmp/$voice.mp3"
+
+  echo "$voice:"
+  file "/tmp/$voice.mp3"
+done
+
+If amir or gyro sounds better, set the frontend default voice:
+
+VITE_TTS_PERSIAN_VOICE=fa_IR-gyro-medium
+
+Then rebuild and deploy the frontend:
+
+cd /opt/english-upgrade
+npm run build
+
+Hard-refresh the browser with Ctrl+Shift+R.

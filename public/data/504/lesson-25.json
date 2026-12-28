@@ -48,7 +48,12 @@
     "meaning": "فقیر تهیدست",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "destitute person",
+        "فرد بی‌چیز"
+      ]
+    ],
     "examples": [
       [
         "He died a pauper after losing his entire fortune in bad investments.",
@@ -114,7 +119,12 @@
     "meaning": "تعقیب قضایی کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bring to trial",
+        "به محاکمه کشاندن"
+      ]
+    ],
     "examples": [
       [
         "The district attorney decided to prosecute the suspect for fraud.",
@@ -136,7 +146,12 @@
     "meaning": "هدر دادن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "waste",
+        "اسراف کردن"
+      ]
+    ],
     "examples": [
       [
         "He managed to squander his entire inheritance on gambling within two years.",
@@ -158,7 +173,12 @@
     "meaning": "فراری",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "runaway",
+        "گریزان از قانون"
+      ]
+    ],
     "examples": [
       [
         "Police searched the forest for the fugitive who had escaped from prison.",
@@ -180,7 +200,12 @@
     "meaning": "دوهمسری غیرقانونی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "having two spouses illegally",
+        "داشتن همزمان دو همسر به‌طور غیرقانونی"
+      ]
+    ],
     "examples": [
       [
         "He was arrested for bigamy after marrying a second wife without divorcing the first.",
@@ -224,7 +249,12 @@
     "meaning": "حسادت",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "jealousy",
+        "رشک"
+      ]
+    ],
     "examples": [
       [
         "She couldn't help feeling envy when her coworker got the promotion she wanted.",
@@ -246,7 +276,12 @@
     "meaning": "ازدواج",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "marriage",
+        "پیوند زناشویی"
+      ]
+    ],
     "examples": [
       [
         "The couple entered into matrimony after a long engagement.",

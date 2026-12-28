@@ -258,7 +258,12 @@
     "meaning": "رد کردن",
     "level": "Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "turn down",
+        "نپذیرفتن"
+      ]
+    ],
     "examples": [
       {
         "english": "The first attempt at peace was rejected within days.",

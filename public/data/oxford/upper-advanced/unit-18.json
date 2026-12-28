@@ -271,7 +271,12 @@
     "meaning": "آسیب‌پذیر",
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "exposed to harm",
+        "در معرض آسیب"
+      ]
+    ],
     "examples": [
       {
         "english": "Revealing too much about yourself could make yourself rather vulnerable.",

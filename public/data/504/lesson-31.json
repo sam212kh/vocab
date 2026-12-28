@@ -48,7 +48,12 @@
     "meaning": "رفت‌وآمدکننده",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "daily traveler",
+        "مسافر روزانه"
+      ]
+    ],
     "examples": [
       [
         "Every morning, the commuter train is packed with people heading into the city.",
@@ -70,7 +75,12 @@
     "meaning": "دلاوری",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bravery",
+        "شجاعت"
+      ]
+    ],
     "examples": [
       [
         "The soldiers were honored for their valor during the battle.",
@@ -114,7 +124,12 @@
     "meaning": "بدون حادثه خاص",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unremarkable",
+        "بی‌حادثه و عادی"
+      ]
+    ],
     "examples": [
       [
         "The flight was completely uneventful, and we landed right on schedule.",
@@ -158,7 +173,12 @@
     "meaning": "شوخی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "joke",
+        "لطیفه"
+      ]
+    ],
     "examples": [
       [
         "He meant it as a jest, but she took the comment seriously.",
@@ -180,7 +200,12 @@
     "meaning": "محدود کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "restrict",
+        "محصور کردن"
+      ]
+    ],
     "examples": [
       [
         "Doctors told him to confine his activities to light walking for a month.",
@@ -202,7 +227,12 @@
     "meaning": "میهن‌دوستانه",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "loyal to one's country",
+        "وفادار به میهن"
+      ]
+    ],
     "examples": [
       [
         "People waved flags and sang patriotic songs during the parade.",
@@ -224,7 +254,12 @@
     "meaning": "حاصلخیز",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "productive",
+        "پربار"
+      ]
+    ],
     "examples": [
       [
         "The valley's fertile soil makes it ideal for growing wheat.",

@@ -315,7 +315,12 @@
     "meaning": "تنوع",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "diversity",
+        "گوناگونی"
+      ]
+    ],
     "examples": [
       {
         "english": "The shop sells a variety of fruit.",

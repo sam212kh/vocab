@@ -54,7 +54,12 @@
     "meaning": "حفظ کردن یا نگه داشتن فرد",
     "level": "Upper-Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "keep someone from leaving",
+        "از رفتن فرد جلوگیری کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "The company wants to retain experienced employees.",
@@ -78,7 +83,12 @@
     "meaning": "استعفا دادن",
     "level": "Upper-Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "quit a job",
+        "کار را ترک کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "She decided to resign after accepting another position.",
@@ -150,7 +160,12 @@
     "meaning": "اصلی و زیربنایی، پشتِ یک وضعیت",
     "level": "Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "fundamental",
+        "بنیادین"
+      ]
+    ],
     "examples": [
       {
         "english": "The salary increase did not solve the underlying problem.",
@@ -174,7 +189,12 @@
     "meaning": "دردسر یا مشکل آزاردهنده",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "source of trouble",
+        "منبع دردسر"
+      ]
+    ],
     "examples": [
       {
         "english": "Replacing an experienced employee can be a major headache.",
@@ -198,7 +218,12 @@
     "meaning": "افزایش قابل‌توجه، مخصوصاً حقوق یا قیمت",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "pay raise",
+        "افزایش حقوق"
+      ]
+    ],
     "examples": [
       {
         "english": "She received a significant salary hike this year.",
@@ -222,7 +247,12 @@
     "meaning": "نامزد یا فرد مورد بررسی برای یک موقعیت",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "job applicant",
+        "متقاضی شغل"
+      ]
+    ],
     "examples": [
       {
         "english": "Every candidate must complete a short coding assessment before the interview.",
@@ -270,7 +300,12 @@
     "meaning": "پاداش در برابر موفقیت یا عملکرد",
     "level": "Upper-Intermediate",
     "pos": "noun/verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "prize for achievement",
+        "جایزه موفقیت"
+      ]
+    ],
     "examples": [
       {
         "english": "The company offered a small reward for employees who referred successful candidates.",
@@ -294,7 +329,12 @@
     "meaning": "حقوق و مزایای دریافتی در برابر کار",
     "level": "Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "remuneration",
+        "مزد در ازای کار"
+      ]
+    ],
     "examples": [
       {
         "english": "The role offers competitive compensation.",
@@ -318,7 +358,12 @@
     "meaning": "ارزشمند و دارای اهمیت زیاد",
     "level": "Upper-Intermediate",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "precious",
+        "باارزش"
+      ]
+    ],
     "examples": [
       {
         "english": "Her experience is valuable to the organization.",
@@ -342,7 +387,12 @@
     "meaning": "فرد یا چیزی که جای دیگری را می‌گیرد",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "substitute",
+        "جایگزین"
+      ]
+    ],
     "examples": [
       {
         "english": "Finding a suitable replacement may take several weeks.",
@@ -366,7 +416,12 @@
     "meaning": "قانع‌کننده و باورپذیر",
     "level": "Upper-Intermediate",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "persuasive",
+        "اقناع‌کننده"
+      ]
+    ],
     "examples": [
       {
         "english": "Her explanation was convincing enough to change his mind.",
@@ -390,7 +445,12 @@
     "meaning": "شرایطی که بر یک تصمیم یا رویداد اثر می‌گذارد",
     "level": "Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "condition affecting events",
+        "وضعیت موجود"
+      ]
+    ],
     "examples": [
       {
         "english": "One particular circumstance made her reconsider the job offer entirely.",
@@ -438,7 +498,12 @@
     "meaning": "قابل‌توجه و مهم",
     "level": "Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "considerable",
+        "درخور توجه"
+      ]
+    ],
     "examples": [
       {
         "english": "The company made a significant change to its compensation policy.",
@@ -462,7 +527,12 @@
     "meaning": "قانع کردن فرد برای انجام یا پذیرش چیزی",
     "level": "Advanced",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "talk someone into something",
+        "کسی را به کاری راضی کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "The manager tried to persuade him to stay.",
@@ -486,7 +556,12 @@
     "meaning": "کمتر از مقدار یا اهمیت واقعی برآورد کردن",
     "level": "Upper-Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "fail to recognize true value",
+        "ارزش واقعی را تشخیص ندادن"
+      ]
+    ],
     "examples": [
       {
         "english": "Do not underestimate the effort required to find a new job.",
@@ -510,7 +585,12 @@
     "meaning": "فرصت مناسب برای انجام یا به‌دست‌آوردن چیزی",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "favorable chance",
+        "شانس مناسب"
+      ]
+    ],
     "examples": [
       {
         "english": "She saw the new role as a valuable opportunity.",
@@ -534,7 +614,12 @@
     "meaning": "انتظار یا چیزی که فرد تصور می‌کند باید اتفاق بیفتد",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "anticipated outcome",
+        "نتیجه پیش‌بینی‌شده"
+      ]
+    ],
     "examples": [
       {
         "english": "He set a clear expectation with his manager before starting the project.",
@@ -582,7 +667,12 @@
     "meaning": "به‌طور مداوم و پایدار",
     "level": "Advanced",
     "pos": "adverb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "steadily",
+        "به‌طور ثابت و پیوسته"
+      ]
+    ],
     "examples": [
       {
         "english": "He has consistently delivered strong results.",
@@ -606,7 +696,12 @@
     "meaning": "چیزی که نسبت به موارد دیگر اهمیت بیشتری دارد",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "top concern",
+        "دغدغه اصلی"
+      ]
+    ],
     "examples": [
       {
         "english": "Career growth became his main priority.",
@@ -630,7 +725,12 @@
     "meaning": "وضعیت یا شرایط موجود",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "state of affairs",
+        "اوضاع"
+      ]
+    ],
     "examples": [
       {
         "english": "He carefully evaluated the situation before responding.",
@@ -678,7 +778,12 @@
     "meaning": "در نظر گرفتن و با دقت بررسی کردن",
     "level": "Upper-Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "weigh up",
+        "سبک‌سنگین کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "You should consider the long-term consequences.",
@@ -702,7 +807,12 @@
     "meaning": "واقعی، صادقانه و غیرجعلی",
     "level": "Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "authentic",
+        "اصیل"
+      ]
+    ],
     "examples": [
       {
         "english": "She wanted a genuine conversation about her future.",

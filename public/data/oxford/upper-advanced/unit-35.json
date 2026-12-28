@@ -198,7 +198,12 @@
     "meaning": "روستایی",
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "country",
+        "مربوط به روستا"
+      ]
+    ],
     "examples": [
       {
         "english": "A feeling of peace and calm is one of the joys of rural life.",

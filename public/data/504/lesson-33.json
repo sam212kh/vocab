@@ -4,7 +4,12 @@
     "meaning": "زیرلب گفتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "mutter",
+        "با صدای نامفهوم گفتن"
+      ]
+    ],
     "examples": [
       [
         "He tends to mumble when he's nervous, so I often ask him to repeat himself.",
@@ -26,7 +31,12 @@
     "meaning": "دسته/گلوله فشرده",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bundle",
+        "بسته فشرده"
+      ]
+    ],
     "examples": [
       [
         "He pulled a thick wad of cash out of his pocket to pay the bill.",
@@ -48,7 +58,12 @@
     "meaning": "حفظ کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "keep",
+        "نگه داشتن"
+      ]
+    ],
     "examples": [
       [
         "Despite the renovations, the old house managed to retain its original charm.",
@@ -92,7 +107,12 @@
     "meaning": "شاد و سرحال",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "cheerful",
+        "بشاش"
+      ]
+    ],
     "examples": [
       [
         "The jolly old man handed out candy to every child at the fair.",
@@ -114,7 +134,12 @@
     "meaning": "پیش‌داوری",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bias",
+        "تعصب"
+      ]
+    ],
     "examples": [
       [
         "Growing up in a diverse neighborhood helped her overcome early prejudice against other cultures.",
@@ -136,7 +161,12 @@
     "meaning": "مانع شدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "impede",
+        "جلوگیری کردن"
+      ]
+    ],
     "examples": [
       [
         "Heavy rain can hinder the construction crew's progress on the new bridge.",
@@ -202,7 +232,12 @@
     "meaning": "زیر و گوش‌خراش",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "piercing",
+        "تیز و آزاردهنده"
+      ]
+    ],
     "examples": [
       [
         "The smoke alarm let out a shrill beep that woke the whole house.",
@@ -246,7 +281,12 @@
     "meaning": "شوخ‌طبع و زیرک",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "clever with words",
+        "بذله‌گو"
+      ]
+    ],
     "examples": [
       [
         "Her witty remarks had the entire room laughing within minutes.",

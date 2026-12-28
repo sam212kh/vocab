@@ -186,7 +186,12 @@
     "meaning": "کنار",
     "level": "Elementary",
     "pos": "preposition",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "beside",
+        "پهلوی"
+      ]
+    ],
     "examples": [
       {
         "english": "The bank is next to the shop.",

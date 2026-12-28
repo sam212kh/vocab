@@ -103,7 +103,12 @@
     "meaning": "دهه",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "ten years",
+        "ده سال"
+      ]
+    ],
     "examples": [
       {
         "english": "He developed the theory over a decade.",
@@ -165,7 +170,12 @@
     "meaning": "اختراع کردن",
     "level": "Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "create something new",
+        "چیزی نو خلق کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Charles Babbage invented the first mechanical computer.",

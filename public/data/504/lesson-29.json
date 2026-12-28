@@ -4,7 +4,12 @@
     "meaning": "معاف",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "excused",
+        "بخشوده"
+      ]
+    ],
     "examples": [
       [
         "Students with a valid medical reason are exempt from the swimming test.",
@@ -26,7 +31,12 @@
     "meaning": "تکرار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "recurrence",
+        "بازگشت دوباره"
+      ]
+    ],
     "examples": [
       [
         "Learning a new language requires a lot of repetition before it feels natural.",
@@ -48,7 +58,12 @@
     "meaning": "اشتباه فاحش",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "major mistake",
+        "خطای بزرگ"
+      ]
+    ],
     "examples": [
       [
         "Forgetting the client's name during the presentation was an embarrassing blunder.",
@@ -70,7 +85,12 @@
     "meaning": "درک کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "grasp",
+        "فهمیدن"
+      ]
+    ],
     "examples": [
       [
         "Young children often struggle to comprehend abstract concepts like time.",
@@ -92,7 +112,12 @@
     "meaning": "زحمت کشیدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "labor hard",
+        "سخت کار کردن"
+      ]
+    ],
     "examples": [
       [
         "Farmers toil in the fields from sunrise to sunset during harvest season.",
@@ -114,7 +139,12 @@
     "meaning": "ناقص/معلول کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "disable",
+        "از کار انداختن عضو بدن"
+      ]
+    ],
     "examples": [
       [
         "An explosion like that can maim soldiers for life.",
@@ -136,7 +166,12 @@
     "meaning": "تحسین کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "praise",
+        "ستایش کردن"
+      ]
+    ],
     "examples": [
       [
         "The principal plans to commend the students for their excellent behavior during the trip.",
@@ -158,7 +193,12 @@
     "meaning": "نهایی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "last",
+        "آخرین"
+      ]
+    ],
     "examples": [
       [
         "This is the final chance to submit your application before the deadline.",
@@ -180,7 +220,12 @@
     "meaning": "عزاداری",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "grieving",
+        "سوگواری"
+      ]
+    ],
     "examples": [
       [
         "The entire village was in mourning after the sudden loss of their beloved teacher.",
@@ -224,7 +269,12 @@
     "meaning": "فروکش کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "die down",
+        "کاهش یافتن و آرام شدن"
+      ]
+    ],
     "examples": [
       [
         "The flood waters began to subside after three days of clear skies.",
@@ -246,7 +296,12 @@
     "meaning": "حیرت و گیجی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "stupor",
+        "منگی"
+      ]
+    ],
     "examples": [
       [
         "After the car accident, she wandered around in a daze, unable to remember what happened.",

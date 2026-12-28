@@ -405,7 +405,12 @@
     "meaning": "خویشاوند",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "family member",
+        "عضو خانواده"
+      ]
+    ],
     "examples": [
       {
         "english": "We visited our relatives last weekend.",

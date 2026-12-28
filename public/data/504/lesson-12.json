@@ -4,7 +4,12 @@
     "meaning": "صریح",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "candid",
+        "رک و راست"
+      ]
+    ],
     "examples": [
       [
         "I'll be frank with you: the project is behind schedule and over budget.",
@@ -26,7 +31,12 @@
     "meaning": "قابل شنیدن",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "hearable",
+        "شنیدنی"
+      ]
+    ],
     "examples": [
       [
         "His whisper was barely audible over the noise of the crowd.",
@@ -48,7 +58,12 @@
     "meaning": "فوری",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "pressing",
+        "فوری و مهم"
+      ]
+    ],
     "examples": [
       [
         "She received an urgent message asking her to call the hospital immediately.",
@@ -70,7 +85,12 @@
     "meaning": "شهری",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "city-related",
+        "مربوط به شهر"
+      ]
+    ],
     "examples": [
       [
         "Urban areas tend to have higher rents than smaller towns nearby.",
@@ -114,7 +134,12 @@
     "meaning": "ممنوع کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "ban",
+        "قدغن کردن"
+      ]
+    ],
     "examples": [
       [
         "The new law will prohibit smoking in all public parks starting next month.",
@@ -136,7 +161,12 @@
     "meaning": "آلوده کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "contaminate",
+        "آلوده و ناپاک کردن"
+      ]
+    ],
     "examples": [
       [
         "Factories along the river continue to pollute the water with untreated waste.",
@@ -158,7 +188,12 @@
     "meaning": "کاهش دادن",
     "level": "504",
     "pos": "verb / noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "reduce",
+        "کم کردن"
+      ]
+    ],
     "examples": [
       [
         "Doctors advise patients to decrease their salt intake to lower blood pressure.",
@@ -202,7 +237,12 @@
     "meaning": "جمعیت",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "inhabitants",
+        "ساکنان"
+      ]
+    ],
     "examples": [
       [
         "The population of the small town has doubled in just ten years.",
@@ -224,7 +264,12 @@
     "meaning": "آشکار کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "expose",
+        "برملا کردن"
+      ]
+    ],
     "examples": [
       [
         "The magician refused to reveal how the trick was done.",

@@ -28,7 +28,12 @@
     "meaning": "کمک کردن",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "assist",
+        "یاری کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Can you help me with this bag?",
@@ -62,7 +67,12 @@
     "meaning": "سابقه چیزی را نگه داشتن",
     "level": "Elementary",
     "pos": "phrase",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "track something",
+        "چیزی را ثبت کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "I keep a record of my spending.",
@@ -79,7 +89,12 @@
     "meaning": "معنی دادن",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "signify",
+        "دلالت داشتن بر"
+      ]
+    ],
     "examples": [
       {
         "english": "What does this word mean?",
@@ -96,7 +111,12 @@
     "meaning": "معنی",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "sense",
+        "مفهوم"
+      ]
+    ],
     "examples": [
       {
         "english": "I don't know the meaning of this word.",
@@ -130,7 +150,12 @@
     "meaning": "با صدای بلند",
     "level": "Elementary",
     "pos": "adverb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "aloud",
+        "به صورت بلند و واضح"
+      ]
+    ],
     "examples": [
       {
         "english": "Please read the sentence out loud.",
@@ -164,7 +189,12 @@
     "meaning": "رکورد",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "best recorded achievement",
+        "بهترین نتیجه ثبت‌شده"
+      ]
+    ],
     "examples": [
       {
         "english": "She broke the world record.",
@@ -181,7 +211,12 @@
     "meaning": "به‌خاطر آوردن",
     "level": "Elementary",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "recall",
+        "دوباره به یاد آوردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Do you remember my name?",
@@ -232,7 +267,12 @@
     "meaning": "مطمئن",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "certain",
+        "یقین داشتن"
+      ]
+    ],
     "examples": [
       {
         "english": "Are you sure about the time?",
@@ -249,7 +289,12 @@
     "meaning": "چیز",
     "level": "Elementary",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "object",
+        "شیء"
+      ]
+    ],
     "examples": [
       {
         "english": "What is that thing on the table?",

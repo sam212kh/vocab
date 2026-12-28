@@ -6,7 +6,12 @@
     "meaning": "مسئولیت‌پذیری و مالکیت کار",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "accountability for a task",
+        "پاسخگویی در قبال یک کار"
+      ]
+    ],
     "examples": [
       {
         "english": "She took full ownership of the project after the previous lead left.",
@@ -54,7 +59,12 @@
     "meaning": "همکاری",
     "level": "Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "teamwork",
+        "کار گروهی"
+      ]
+    ],
     "examples": [
       {
         "english": "Good collaboration between design and engineering reduced the number of last-minute changes.",
@@ -102,7 +112,12 @@
     "meaning": "ارتباطات",
     "level": "Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "interaction",
+        "تعامل"
+      ]
+    ],
     "examples": [
       {
         "english": "Clear communication between the client and the team prevented several misunderstandings.",
@@ -150,7 +165,12 @@
     "meaning": "تصمیم",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "choice made",
+        "انتخاب نهایی"
+      ]
+    ],
     "examples": [
       {
         "english": "The final decision rested with the product manager, not the engineering team.",
@@ -174,7 +194,12 @@
     "meaning": "نیازمندی",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "necessary condition",
+        "شرط لازم"
+      ]
+    ],
     "examples": [
       {
         "english": "The client changed a key requirement halfway through the sprint.",
@@ -222,7 +247,12 @@
     "meaning": "حل مسئله",
     "level": "Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "troubleshooting",
+        "رفع اشکال"
+      ]
+    ],
     "examples": [
       {
         "english": "Problem solving is tested heavily during the technical interview.",
@@ -246,7 +276,12 @@
     "meaning": "تصمیم‌گیری",
     "level": "Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "choosing among options",
+        "انتخاب از میان گزینه‌ها"
+      ]
+    ],
     "examples": [
       {
         "english": "Decision-making became slower once every change required approval from three departments.",
@@ -294,7 +329,12 @@
     "meaning": "پیاده‌سازی",
     "level": "Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "execution",
+        "اجرا"
+      ]
+    ],
     "examples": [
       {
         "english": "The implementation took longer than expected because of an outdated library.",
@@ -318,7 +358,12 @@
     "meaning": "تحویل کار",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "output delivered",
+        "ارائه نتیجه کار"
+      ]
+    ],
     "examples": [
       {
         "english": "The team committed to a delivery date that proved unrealistic.",
@@ -342,7 +387,12 @@
     "meaning": "مهلت",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "due date",
+        "موعد نهایی"
+      ]
+    ],
     "examples": [
       {
         "english": "The team missed the deadline because the requirements changed too late.",
@@ -366,7 +416,12 @@
     "meaning": "اولویت",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "importance ranking",
+        "رتبه اهمیت"
+      ]
+    ],
     "examples": [
       {
         "english": "Fixing the security bug became the team's top priority.",
@@ -390,7 +445,12 @@
     "meaning": "چالش",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "difficulty to overcome",
+        "دشواری قابل غلبه"
+      ]
+    ],
     "examples": [
       {
         "english": "Migrating the legacy database was the biggest challenge of the project.",
@@ -414,7 +474,12 @@
     "meaning": "رخداد عملیاتی",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unexpected operational problem",
+        "مشکل غیرمنتظره عملیاتی"
+      ]
+    ],
     "examples": [
       {
         "english": "The on-call engineer was paged as soon as the incident was detected.",
@@ -438,7 +503,12 @@
     "meaning": "بهبود",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "betterment",
+        "پیشرفت"
+      ]
+    ],
     "examples": [
       {
         "english": "The new caching layer led to a noticeable improvement in page load time.",
@@ -462,7 +532,12 @@
     "meaning": "آزمایش",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "trial",
+        "تست"
+      ]
+    ],
     "examples": [
       {
         "english": "The growth team ran an experiment to test two different signup flows.",
@@ -486,7 +561,12 @@
     "meaning": "منتورینگ",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "guiding a less experienced person",
+        "راهنمایی فرد کم‌تجربه"
+      ]
+    ],
     "examples": [
       {
         "english": "Mentoring junior developers takes up a significant part of her week.",
@@ -510,7 +590,12 @@
     "meaning": "مربی‌گری",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "guidance and training",
+        "راهنمایی و آموزش"
+      ]
+    ],
     "examples": [
       {
         "english": "Good coaching helped the junior engineer gain confidence in code reviews.",
@@ -534,7 +619,12 @@
     "meaning": "رشد",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "development",
+        "توسعه"
+      ]
+    ],
     "examples": [
       {
         "english": "She left her previous job because it offered no room for growth.",
@@ -558,7 +648,12 @@
     "meaning": "کنجکاوی",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "eagerness to learn",
+        "اشتیاق برای دانستن"
+      ]
+    ],
     "examples": [
       {
         "english": "Her curiosity about how the system worked led her to read the entire codebase.",
@@ -582,7 +677,12 @@
     "meaning": "ابتکار عمل",
     "level": "Upper-Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "proactive action",
+        "اقدام پیشگیرانه و خودجوش"
+      ]
+    ],
     "examples": [
       {
         "english": "She took the initiative to fix the broken build without being asked.",
@@ -654,7 +754,12 @@
     "meaning": "چابک و کم‌هزینه از نظر فرایند",
     "level": "Upper-Intermediate",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "efficient with minimal waste",
+        "کارآمد با کمترین اتلاف"
+      ]
+    ],
     "examples": [
       {
         "english": "The startup followed a lean approach, testing ideas before building full features.",
@@ -678,7 +783,12 @@
     "meaning": "مدیریت ذره‌بینی",
     "level": "Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "excessive control over details",
+        "کنترل بیش از حد جزئیات"
+      ]
+    ],
     "examples": [
       {
         "english": "Micromanagement made the senior developers feel like they weren't trusted.",
@@ -702,7 +812,12 @@
     "meaning": "توزیع‌شده",
     "level": "Upper-Intermediate",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "spread across locations",
+        "پخش‌شده در مکان‌های مختلف"
+      ]
+    ],
     "examples": [
       {
         "english": "The company operates with a distributed team spread across five countries.",
@@ -750,7 +865,12 @@
     "meaning": "فراگیر",
     "level": "Upper-Intermediate",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "welcoming to everyone",
+        "پذیرای همه"
+      ]
+    ],
     "examples": [
       {
         "english": "The manager tried to run inclusive meetings where everyone had a chance to speak.",
@@ -774,7 +894,12 @@
     "meaning": "به‌صورت مشارکتی",
     "level": "Upper-Intermediate",
     "pos": "adverb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "jointly",
+        "به‌طور مشترک"
+      ]
+    ],
     "examples": [
       {
         "english": "The design and engineering teams worked collaboratively to fix the usability issue.",
@@ -798,7 +923,12 @@
     "meaning": "به‌صورت مؤثر",
     "level": "Upper-Intermediate",
     "pos": "adverb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "efficiently",
+        "به‌طور کارآمد"
+      ]
+    ],
     "examples": [
       {
         "english": "He communicated the delay effectively, so no client was surprised later.",
@@ -822,7 +952,12 @@
     "meaning": "به‌صورت پیوسته",
     "level": "Upper-Intermediate",
     "pos": "adverb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "constantly",
+        "به‌طور مداوم"
+      ]
+    ],
     "examples": [
       {
         "english": "The monitoring system checks server health continuously, not just once an hour.",

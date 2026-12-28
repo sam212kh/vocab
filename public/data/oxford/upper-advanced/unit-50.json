@@ -204,7 +204,12 @@
     "meaning": "ثروت",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "riches",
+        "دارایی هنگفت"
+      ]
+    ],
     "examples": [
       {
         "english": "I believe in the equal distribution of wealth.",

@@ -26,7 +26,12 @@
     "meaning": "زنبور نیش‌دار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "hornet-like insect",
+        "حشره‌ای شبیه زنبور درشت"
+      ]
+    ],
     "examples": [
       [
         "A wasp stung him on the arm while he was eating outside.",
@@ -48,7 +53,12 @@
     "meaning": "بازپروری/بازسازی کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "restore to good condition",
+        "به حالت خوب بازگرداندن"
+      ]
+    ],
     "examples": [
       [
         "The hospital program aims to rehabilitate patients after serious injuries so they can walk again.",
@@ -70,7 +80,12 @@
     "meaning": "آزادی مشروط",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "conditional release",
+        "رهایی مشروط از زندان"
+      ]
+    ],
     "examples": [
       [
         "After serving ten years, he was released on parole for good behavior.",
@@ -92,7 +107,12 @@
     "meaning": "عمودی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "upright",
+        "راست و قائم"
+      ]
+    ],
     "examples": [
       [
         "The climber scaled a nearly vertical cliff without any safety rope.",
@@ -114,7 +134,12 @@
     "meaning": "تعداد بسیار زیاد",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "a great many",
+        "شمار زیاد"
+      ]
+    ],
     "examples": [
       [
         "A multitude of people gathered in the square to watch the fireworks.",
@@ -136,7 +161,12 @@
     "meaning": "نامزد کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "propose as a candidate",
+        "پیشنهاد کردن به‌عنوان نامزد"
+      ]
+    ],
     "examples": [
       [
         "The committee decided to nominate her for the award because of her years of volunteer work.",
@@ -158,7 +188,12 @@
     "meaning": "بالقوه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "capability",
+        "توانایی نهفته"
+      ]
+    ],
     "examples": [
       [
         "The coach saw great potential in the young player and offered him a spot on the team.",
@@ -202,7 +237,12 @@
     "meaning": "ذهن‌مشغول",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "distracted by worry",
+        "درگیر فکر و نگرانی"
+      ]
+    ],
     "examples": [
       [
         "She seemed preoccupied during dinner and barely spoke a word.",
@@ -246,7 +286,12 @@
     "meaning": "بی‌تفاوتی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "apathy",
+        "بی‌اعتنایی"
+      ]
+    ],
     "examples": [
       [
         "His indifference to the team's complaints eventually caused several players to quit.",

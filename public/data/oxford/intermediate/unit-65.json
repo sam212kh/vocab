@@ -150,7 +150,12 @@
     "meaning": "زندگینامه",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "life story",
+        "شرح حال زندگی"
+      ]
+    ],
     "examples": [
       {
         "english": "He wrote a famous biography of Winston Churchill.",

@@ -96,7 +96,12 @@
     "meaning": "صبور",
     "level": "Intermediate",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "tolerant",
+        "شکیبا"
+      ]
+    ],
     "examples": [
       {
         "english": "You have to be patient with young children.",

@@ -4,7 +4,12 @@
     "meaning": "وارث",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "inheritor",
+        "ارث‌بر"
+      ]
+    ],
     "examples": [
       [
         "The young prince was the sole heir to the throne after his father's death.",
@@ -26,7 +31,12 @@
     "meaning": "کم و کمتر شدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "shrink gradually",
+        "به‌تدریج کوچک شدن"
+      ]
+    ],
     "examples": [
       [
         "Our supplies will dwindle quickly if we don't ration the food carefully.",
@@ -70,7 +80,12 @@
     "meaning": "مازاد",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "excess",
+        "اضافی"
+      ]
+    ],
     "examples": [
       [
         "The farm produced a surplus of wheat this year, more than the region could use.",
@@ -92,7 +107,12 @@
     "meaning": "توجه کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "pay attention to",
+        "گوش به حرف دادن"
+      ]
+    ],
     "examples": [
       [
         "You should heed your doctor's advice and rest until the fever is gone.",
@@ -114,7 +134,12 @@
     "meaning": "یکپارچه کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "consolidate",
+        "ادغام کردن"
+      ]
+    ],
     "examples": [
       [
         "The new leader hoped to unify the divided political parties around a single goal.",
@@ -136,7 +161,12 @@
     "meaning": "خرابکار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "destroyer of property",
+        "ویرانگر اموال"
+      ]
+    ],
     "examples": [
       [
         "A vandal spray-painted the school walls overnight, and the principal called the police.",
@@ -180,7 +210,12 @@
     "meaning": "خشکسالی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "dry spell",
+        "دوره خشکی"
+      ]
+    ],
     "examples": [
       [
         "The region suffered its worst drought in fifty years, leaving the reservoirs almost empty.",
@@ -224,7 +259,12 @@
     "meaning": "خائن",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "betrayer",
+        "خیانتکار"
+      ]
+    ],
     "examples": [
       [
         "History remembers him as a traitor who sold military secrets to the enemy.",
@@ -246,7 +286,12 @@
     "meaning": "باشکوه",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "grand",
+        "پرشکوه"
+      ]
+    ],
     "examples": [
       [
         "The mountains looked majestic against the orange sky at sunset.",

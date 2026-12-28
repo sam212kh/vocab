@@ -26,7 +26,12 @@
     "meaning": "عجولانه",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "rushed",
+        "شتاب‌زده"
+      ]
+    ],
     "examples": [
       [
         "He made a hasty decision to quit his job without thinking it through.",
@@ -70,7 +75,12 @@
     "meaning": "طوفان شدید",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "violent storm",
+        "توفان خشمگین"
+      ]
+    ],
     "examples": [
       [
         "The sailors feared the tempest would sink their small fishing boat.",
@@ -92,7 +102,12 @@
     "meaning": "آرام کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "calm",
+        "تسکین بخشیدن"
+      ]
+    ],
     "examples": [
       [
         "The mother sang softly to soothe her crying baby.",
@@ -114,7 +129,12 @@
     "meaning": "همدل",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "compassionate",
+        "دلسوز"
+      ]
+    ],
     "examples": [
       [
         "The nurse was sympathetic toward the frightened patient and explained everything slowly.",
@@ -136,7 +156,12 @@
     "meaning": "جبران/بازخرید کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "make up for",
+        "جبران کردن از نو"
+      ]
+    ],
     "examples": [
       [
         "He hopes the final match will redeem his team's disappointing season.",
@@ -158,7 +183,12 @@
     "meaning": "از سر گرفتن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "continue again",
+        "دوباره ادامه دادن"
+      ]
+    ],
     "examples": [
       [
         "Classes will resume on Monday after the winter break ends.",
@@ -180,7 +210,12 @@
     "meaning": "هماهنگی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "accord",
+        "توافق و هم‌آهنگی"
+      ]
+    ],
     "examples": [
       [
         "The choir sang in perfect harmony, blending every voice smoothly together.",
@@ -202,7 +237,12 @@
     "meaning": "خودداری کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "abstain",
+        "پرهیز کردن"
+      ]
+    ],
     "examples": [
       [
         "Passengers are asked to refrain from using their phones during takeoff.",
@@ -224,7 +264,12 @@
     "meaning": "غیرقانونی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "unlawful",
+        "خلاف قانون"
+      ]
+    ],
     "examples": [
       [
         "It is illegal to park in front of a fire hydrant.",
@@ -246,7 +291,12 @@
     "meaning": "ماده مخدر",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "drug",
+        "مخدر"
+      ]
+    ],
     "examples": [
       [
         "Doctors must follow strict rules when prescribing a narcotic for pain relief.",

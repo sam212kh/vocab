@@ -4,7 +4,12 @@
     "meaning": "جسد",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "dead body",
+        "جنازه"
+      ]
+    ],
     "examples": [
       [
         "Detectives found a corpse hidden in the abandoned warehouse.",
@@ -26,7 +31,12 @@
     "meaning": "پنهان کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "hide",
+        "مخفی کردن"
+      ]
+    ],
     "examples": [
       [
         "She tried to conceal her disappointment behind a polite smile.",
@@ -48,7 +58,12 @@
     "meaning": "تیره و غم‌انگیز",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "gloomy",
+        "دلگیر و افسرده"
+      ]
+    ],
     "examples": [
       [
         "The weather was dismal all week, with gray skies and constant drizzle.",
@@ -70,7 +85,12 @@
     "meaning": "بسیار سرد",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "icy",
+        "یخ‌زده"
+      ]
+    ],
     "examples": [
       [
         "The explorers had to survive frigid temperatures that dropped well below freezing.",
@@ -92,7 +112,12 @@
     "meaning": "ساکن بودن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "reside in",
+        "زندگی کردن در"
+      ]
+    ],
     "examples": [
       [
         "Thousands of species inhabit the rainforest, many of them still undiscovered.",
@@ -114,7 +139,12 @@
     "meaning": "بی‌حس",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "deadened",
+        "کرخت"
+      ]
+    ],
     "examples": [
       [
         "After standing in the snow for an hour, her fingers felt completely numb.",
@@ -136,7 +166,12 @@
     "meaning": "خطر",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "hazard",
+        "مخاطره"
+      ]
+    ],
     "examples": [
       [
         "The sailors faced great peril when the storm suddenly intensified.",
@@ -180,7 +215,12 @@
     "meaning": "جیغ کشیدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "scream",
+        "فریاد کشیدن"
+      ]
+    ],
     "examples": [
       [
         "She let out a shriek when the spider dropped onto her desk.",
@@ -224,7 +264,12 @@
     "meaning": "وسوسه کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "entice",
+        "اغوا کردن"
+      ]
+    ],
     "examples": [
       [
         "The smell of fresh cookies began to tempt her away from her diet.",
@@ -246,7 +291,12 @@
     "meaning": "شرط‌بندی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bet",
+        "شرط"
+      ]
+    ],
     "examples": [
       [
         "He placed a wager on his favorite team to win the championship.",

@@ -224,7 +224,12 @@
     "meaning": "اخیر",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "latest",
+        "تازه"
+      ]
+    ],
     "examples": [
       {
         "english": "This is a recent photo of us.",

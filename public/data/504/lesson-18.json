@@ -4,7 +4,12 @@
     "meaning": "بی‌پروا",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "careless and daring",
+        "بی‌احتیاط و جسور"
+      ]
+    ],
     "examples": [
       [
         "The reckless driver sped through a red light and nearly caused an accident.",
@@ -26,7 +31,12 @@
     "meaning": "خلاق و مبتکر",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "clever and inventive",
+        "زیرک و نوآور"
+      ]
+    ],
     "examples": [
       [
         "The engineer came up with an ingenious solution to fix the leak without replacing the entire pipe.",
@@ -70,7 +80,12 @@
     "meaning": "با شور زیاد تعریف کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "praise enthusiastically",
+        "با اشتیاق ستودن"
+      ]
+    ],
     "examples": [
       [
         "Everyone who tried the new restaurant seemed to rave about its homemade pasta.",
@@ -92,7 +107,12 @@
     "meaning": "نگاه کوتاه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "brief look",
+        "نگاه زودگذر"
+      ]
+    ],
     "examples": [
       [
         "She gave a quick glance at her watch before hurrying out the door.",
@@ -114,7 +134,12 @@
     "meaning": "بودجه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "financial plan",
+        "برنامه مالی"
+      ]
+    ],
     "examples": [
       [
         "The family created a monthly budget to keep track of their spending on groceries and bills.",
@@ -136,7 +161,12 @@
     "meaning": "دستکاری کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "control cunningly",
+        "زیرکانه کنترل کردن"
+      ]
+    ],
     "examples": [
       [
         "The scientist used special tools to manipulate the tiny components under the microscope.",
@@ -158,7 +188,12 @@
     "meaning": "روغن‌کاری کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "grease",
+        "چرب‌کاری کردن"
+      ]
+    ],
     "examples": [
       [
         "Mechanics regularly lubricate the engine's moving parts to prevent them from wearing out too quickly.",
@@ -202,7 +237,12 @@
     "meaning": "وحشتناک",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "dreadful",
+        "هولناک"
+      ]
+    ],
     "examples": [
       [
         "The soup had a horrid taste because someone accidentally used salt instead of sugar.",
@@ -224,7 +264,12 @@
     "meaning": "عابر پیاده",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "person on foot",
+        "رهگذر پیاده"
+      ]
+    ],
     "examples": [
       [
         "The driver slowed down to let the pedestrian cross safely at the crosswalk.",
@@ -246,7 +291,12 @@
     "meaning": "چابک",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "agile",
+        "زبر و زرنگ"
+      ]
+    ],
     "examples": [
       [
         "The nimble gymnast flipped effortlessly across the balance beam without a single wobble.",

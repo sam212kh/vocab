@@ -26,7 +26,12 @@
     "meaning": "حداقل",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "lowest amount",
+        "کمترین مقدار"
+      ]
+    ],
     "examples": [
       [
         "The job requires a minimum of three years of experience.",
@@ -48,7 +53,12 @@
     "meaning": "کمیاب",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "rare",
+        "نادر"
+      ]
+    ],
     "examples": [
       [
         "Clean water became scarce during the long drought.",
@@ -92,7 +102,12 @@
     "meaning": "متقاعد کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "convince",
+        "قانع کردن"
+      ]
+    ],
     "examples": [
       [
         "She tried to persuade her parents to let her study abroad.",
@@ -158,7 +173,12 @@
     "meaning": "قابل مشاهده",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "noticeable",
+        "مشهود"
+      ]
+    ],
     "examples": [
       [
         "The mountain peak was clearly visible from our hotel window.",
@@ -180,7 +200,12 @@
     "meaning": "گران",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "costly",
+        "پرهزینه"
+      ]
+    ],
     "examples": [
       [
         "The watch was too expensive for him to afford on his current salary.",
@@ -202,7 +227,12 @@
     "meaning": "استعداد",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "aptitude",
+        "توانایی ذاتی"
+      ]
+    ],
     "examples": [
       [
         "She has a natural talent for painting that her teachers noticed early on.",
@@ -224,7 +254,12 @@
     "meaning": "طراحی/ابداع کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "invent",
+        "اختراع کردن"
+      ]
+    ],
     "examples": [
       [
         "The engineers had to devise a new method to fix the leaking pipe.",
@@ -246,7 +281,12 @@
     "meaning": "عمده‌فروشی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "in bulk",
+        "به‌صورت عمده"
+      ]
+    ],
     "examples": [
       [
         "The store buys its clothing at wholesale prices and sells it to customers at a markup.",

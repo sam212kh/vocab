@@ -4,7 +4,12 @@
     "meaning": "دهه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "ten years",
+        "ده سال"
+      ]
+    ],
     "examples": [
       [
         "The neighborhood has changed completely over the past decade.",
@@ -48,7 +53,12 @@
     "meaning": "اقلیت",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "smaller part",
+        "بخش کوچک‌تر"
+      ]
+    ],
     "examples": [
       [
         "Only a small minority of students failed the final exam this semester.",
@@ -70,7 +80,12 @@
     "meaning": "نگاهی کوتاه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "quick look",
+        "نگاه گذرا"
+      ]
+    ],
     "examples": [
       [
         "Tourists lined the street, hoping to catch a glimpse of the royal procession.",
@@ -114,7 +129,12 @@
     "meaning": "مکرر",
     "level": "504",
     "pos": "adjective / verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "recurring",
+        "تکرارشونده"
+      ]
+    ],
     "examples": [
       [
         "Frequent travelers often know which airlines offer the most comfortable seats.",
@@ -136,7 +156,12 @@
     "meaning": "مکث/تردید کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "waver",
+        "دودل بودن"
+      ]
+    ],
     "examples": [
       [
         "Please don't hesitate to call me if you need anything during the trip.",
@@ -202,7 +227,12 @@
     "meaning": "اخیر",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "latest",
+        "تازه"
+      ]
+    ],
     "examples": [
       [
         "A recent study found that most adults don't get enough sleep.",
@@ -246,7 +276,12 @@
     "meaning": "داستان تخیلی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "fictional story",
+        "داستان ساختگی"
+      ]
+    ],
     "examples": [
       [
         "She prefers reading fiction over nonfiction because she loves getting lost in a story.",

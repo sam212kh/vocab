@@ -4,7 +4,12 @@
     "meaning": "ترک کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "leave",
+        "حرکت کردن و رفتن"
+      ]
+    ],
     "examples": [
       [
         "The train will depart from platform six at exactly nine o'clock.",
@@ -26,7 +31,12 @@
     "meaning": "لغو کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "call off",
+        "باطل کردن"
+      ]
+    ],
     "examples": [
       [
         "Organizers had to cancel the outdoor concert because of the heavy storm.",
@@ -48,7 +58,12 @@
     "meaning": "اعلان/پوستر",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "sign board",
+        "تابلوی اعلان"
+      ]
+    ],
     "examples": [
       [
         "Protesters carried a placard that read, 'Clean Water for Everyone.'",
@@ -70,7 +85,12 @@
     "meaning": "واگیردار",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "infectious",
+        "مسری"
+      ]
+    ],
     "examples": [
       [
         "The doctor confirmed that the illness was highly contagious and advised staying home.",
@@ -114,7 +134,12 @@
     "meaning": "مرسوم",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "conventional",
+        "معمول و رایج"
+      ]
+    ],
     "examples": [
       [
         "It is customary to remove your shoes before entering a traditional Japanese home.",
@@ -136,7 +161,12 @@
     "meaning": "سوزاندن با مایع داغ",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "burn with hot liquid",
+        "سوختگی با آب جوش"
+      ]
+    ],
     "examples": [
       [
         "Be careful not to scald yourself when you pour the boiling water into the cup.",
@@ -158,7 +188,12 @@
     "meaning": "شفاف",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "clear",
+        "زلال و روشن"
+      ]
+    ],
     "examples": [
       [
         "The bottle is made of transparent glass so customers can see the liquid inside.",
@@ -180,7 +215,12 @@
     "meaning": "خوانا",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "readable",
+        "قابل خواندن"
+      ]
+    ],
     "examples": [
       [
         "Please make sure your handwriting is legible before submitting the application form.",
@@ -202,7 +242,12 @@
     "meaning": "روحانیون",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "religious leaders",
+        "رهبران دینی"
+      ]
+    ],
     "examples": [
       [
         "Members of the clergy gathered at the cathedral for the annual ceremony.",
@@ -224,7 +269,12 @@
     "meaning": "بدهکار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "one who owes money",
+        "مدیون"
+      ]
+    ],
     "examples": [
       [
         "The bank sent a reminder letter to every debtor who had missed a payment.",
@@ -246,7 +296,12 @@
     "meaning": "همزمان/منطبق شدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "happen together",
+        "هم‌زمان رخ دادن"
+      ]
+    ],
     "examples": [
       [
         "Her birthday happens to coincide with the national holiday this year.",

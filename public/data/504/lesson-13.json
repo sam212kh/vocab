@@ -4,7 +4,12 @@
     "meaning": "آغاز کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "begin",
+        "شروع کردن"
+      ]
+    ],
     "examples": [
       [
         "The ceremony will commence at exactly nine o'clock, so guests should arrive early.",
@@ -26,7 +31,12 @@
     "meaning": "مهاجرت کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "relocate",
+        "جابه‌جا شدن"
+      ]
+    ],
     "examples": [
       [
         "Every autumn, thousands of birds migrate south to escape the cold winter.",
@@ -70,7 +80,12 @@
     "meaning": "قحطی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "severe food shortage",
+        "کمبود شدید غذا"
+      ]
+    ],
     "examples": [
       [
         "The severe famine forced thousands of families to leave their farms and search for food elsewhere.",
@@ -114,7 +129,12 @@
     "meaning": "شناسایی کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "recognize",
+        "تشخیص دادن"
+      ]
+    ],
     "examples": [
       [
         "Police asked witnesses to identify the suspect from a lineup of photographs.",
@@ -136,7 +156,12 @@
     "meaning": "دقیق و نکته‌سنج",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "perceptive",
+        "تیزبین"
+      ]
+    ],
     "examples": [
       [
         "An observant shopper quickly noticed that the price tag didn't match the receipt.",
@@ -158,7 +183,12 @@
     "meaning": "ویراستار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "text reviser",
+        "بازبین متن"
+      ]
+    ],
     "examples": [
       [
         "The editor spent hours correcting grammar mistakes before approving the final draft.",
@@ -180,7 +210,12 @@
     "meaning": "احیا کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "resuscitate",
+        "زنده کردن دوباره"
+      ]
+    ],
     "examples": [
       [
         "Paramedics worked quickly to revive the man after his heart stopped beating.",
@@ -246,7 +281,12 @@
     "meaning": "روزنامه‌نگار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "reporter",
+        "خبرنگار"
+      ]
+    ],
     "examples": [
       [
         "The journalist interviewed several witnesses before writing her report on the accident.",

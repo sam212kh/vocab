@@ -168,7 +168,12 @@
     "meaning": "رشد",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "development",
+        "توسعه"
+      ]
+    ],
     "examples": [
       {
         "english": "They've had good growth in the last five years.",

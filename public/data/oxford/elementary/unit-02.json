@@ -62,7 +62,12 @@
     "meaning": "بی‌قاعده",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "non-standard",
+        "خلاف قاعده"
+      ]
+    ],
     "examples": [
       {
         "english": "'Go' is an irregular verb.",

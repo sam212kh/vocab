@@ -113,7 +113,12 @@
     "meaning": "ممکن",
     "level": "Elementary",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "feasible",
+        "شدنی"
+      ]
+    ],
     "examples": [
       {
         "english": "Is it possible to change the date?",

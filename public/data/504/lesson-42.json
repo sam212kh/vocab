@@ -26,7 +26,12 @@
     "meaning": "خشم شدید",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "intense anger",
+        "عصبانیت شدید"
+      ]
+    ],
     "examples": [
       [
         "The villagers feared the king's wrath if they failed to pay their taxes on time.",
@@ -48,7 +53,12 @@
     "meaning": "با دقت فکر کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "think deeply",
+        "عمیق اندیشیدن"
+      ]
+    ],
     "examples": [
       [
         "She sat by the window for an hour to ponder her next career move.",
@@ -92,7 +102,12 @@
     "meaning": "تحمل کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "bear",
+        "تاب آوردن"
+      ]
+    ],
     "examples": [
       [
         "Soldiers had to endure freezing temperatures during the long winter campaign.",
@@ -158,7 +173,12 @@
     "meaning": "برگه رأی",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "voting slip",
+        "برگه انتخاباتی"
+      ]
+    ],
     "examples": [
       [
         "Each voter received a ballot listing all the candidates running for mayor.",
@@ -180,7 +200,12 @@
     "meaning": "اسکله",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "dock",
+        "بارانداز کشتی"
+      ]
+    ],
     "examples": [
       [
         "Fishermen unloaded their catch onto the wharf early in the morning.",
@@ -246,7 +271,12 @@
     "meaning": "شدید و اساسی",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "extreme",
+        "افراطی"
+      ]
+    ],
     "examples": [
       [
         "The company took drastic measures to cut costs, including closing two factories.",

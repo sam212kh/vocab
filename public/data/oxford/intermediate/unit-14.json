@@ -214,7 +214,12 @@
     "meaning": "کاوش کردن",
     "level": "Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "investigate",
+        "بررسی کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "They went to explore the countryside.",
@@ -248,7 +253,12 @@
     "meaning": "آزمایش",
     "level": "Intermediate",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "trial",
+        "تست"
+      ]
+    ],
     "examples": [
       {
         "english": "There was an experiment to test sugar levels in the blood.",
@@ -319,7 +329,12 @@
     "meaning": "اختراع کردن",
     "level": "Intermediate",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "create something new",
+        "چیزی نو خلق کردن"
+      ]
+    ],
     "examples": [
       {
         "english": "Who invented the telescope?",

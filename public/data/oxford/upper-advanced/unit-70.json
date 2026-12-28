@@ -153,7 +153,12 @@
     "meaning": "سرمایه‌گذاری",
     "level": "Upper-Intermediate/Advanced",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "putting money into something for profit",
+        "گذاشتن پول در چیزی برای سود"
+      ]
+    ],
     "examples": [
       {
         "english": "For that he needed investment.",
@@ -210,7 +215,12 @@
     "meaning": "نوآورانه",
     "level": "Upper-Intermediate/Advanced",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "inventive",
+        "خلاقانه"
+      ]
+    ],
     "examples": [
       {
         "english": "A good relationship with the bank is crucial for an innovative product.",
@@ -299,6 +309,10 @@
       [
         "competitor",
         "رقیب"
+      ],
+      [
+        "competitor",
+        "رقیب در زمینه‌ای خاص"
       ]
     ],
     "examples": [

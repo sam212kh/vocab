@@ -4,7 +4,12 @@
     "meaning": "مرطوب",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "moist",
+        "نم‌دار"
+      ]
+    ],
     "examples": [
       [
         "Summers in that coastal city are hot and humid, making the air feel heavy.",
@@ -26,7 +31,12 @@
     "meaning": "ناپدید شدن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "disappear",
+        "محو شدن"
+      ]
+    ],
     "examples": [
       [
         "The magician made the coin vanish right in front of the audience's eyes.",
@@ -48,7 +58,12 @@
     "meaning": "متراکم",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "compact",
+        "فشرده"
+      ]
+    ],
     "examples": [
       [
         "The hikers got lost in the dense forest after sunset.",
@@ -70,7 +85,12 @@
     "meaning": "پیش‌بینی کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "forecast",
+        "پیشگویی کردن"
+      ]
+    ],
     "examples": [
       [
         "Meteorologists predict heavy rain for the weekend across the region.",
@@ -92,7 +112,12 @@
     "meaning": "شخصیت شرور",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "scoundrel",
+        "آدم پست و رذل"
+      ]
+    ],
     "examples": [
       [
         "In the movie, the villain plots to take over the entire city.",
@@ -114,7 +139,12 @@
     "meaning": "بخار",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "steam",
+        "بخار آب"
+      ]
+    ],
     "examples": [
       [
         "Vapor rose from the hot cup of tea on the cold morning.",
@@ -136,7 +166,12 @@
     "meaning": "بسیار بزرگ",
     "level": "504",
     "pos": "adjective",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "huge",
+        "عظیم"
+      ]
+    ],
     "examples": [
       [
         "The whale they spotted from the boat was absolutely enormous.",
@@ -158,7 +193,12 @@
     "meaning": "نظریه",
     "level": "504",
     "pos": "noun",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "hypothesis",
+        "فرضیه"
+      ]
+    ],
     "examples": [
       [
         "Scientists developed a new theory to explain how the universe began.",
@@ -180,7 +220,12 @@
     "meaning": "استفاده کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "make use of",
+        "به‌کار بردن"
+      ]
+    ],
     "examples": [
       [
         "The farmers utilize rainwater to irrigate their crops during the dry season.",
@@ -224,7 +269,12 @@
     "meaning": "حذف کردن",
     "level": "504",
     "pos": "verb",
-    "synonyms": [],
+    "synonyms": [
+      [
+        "remove",
+        "از بین بردن"
+      ]
+    ],
     "examples": [
       [
         "The coach decided to eliminate unnecessary drills from the team's practice schedule.",
