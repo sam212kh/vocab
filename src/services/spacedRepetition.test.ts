@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { calculateNextReview, createFreshFsrsState, normalizeStoredFsrsState } from './spacedRepetition'
+import {
+    calculateNextReview,
+    createFreshFsrsState,
+    normalizeStoredFsrsState,
+    previewFsrsReview,
+} from './spacedRepetition'
 
 import type { WordProgress } from '../types/vocabulary'
 
@@ -110,5 +115,37 @@ describe('FSRS migration "expand" stage (not yet scheduled from)', () => {
         seeded.stability = 12.3
 
         expect(normalizeStoredFsrsState(seeded)).toEqual(seeded)
+    })
+})
+
+describe('FSRS migration "verify" stage (shadow schedule, still not applied)', () => {
+    it('grades a wrong answer as Again: due soonest of the three, no change to reps/lapses semantics', () => {
+        const now = Date.now()
+        const fresh = createFreshFsrsState(now)
+
+        const wrong = previewFsrsReview(fresh, false, {}, now)
+        const assisted = previewFsrsReview(fresh, true, { assisted: true }, now)
+        const confident = previewFsrsReview(fresh, true, {}, now)
+
+        expect(wrong.state.due).toBeLessThan(assisted.state.due)
+        expect(assisted.state.due).toBeLessThan(confident.state.due)
+    })
+
+    it('every graded answer advances reps by one, regardless of grade', () => {
+        const fresh = createFreshFsrsState()
+
+        expect(previewFsrsReview(fresh, false).state.reps).toBe(1)
+        expect(previewFsrsReview(fresh, true, { assisted: true }).state.reps).toBe(1)
+        expect(previewFsrsReview(fresh, true).state.reps).toBe(1)
+    })
+
+    it('chains across repeated answers the same way calculateNextReview does (feeds its own prior state back in)', () => {
+        const now = Date.now()
+        let state = createFreshFsrsState(now)
+
+        state = previewFsrsReview(state, true, {}, now).state
+        state = previewFsrsReview(state, true, {}, state.due).state
+
+        expect(state.reps).toBe(2)
     })
 })

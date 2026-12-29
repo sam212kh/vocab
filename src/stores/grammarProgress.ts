@@ -5,6 +5,7 @@ import {
     calculateNextReview,
     createFreshFsrsState,
     normalizeStoredFsrsState,
+    previewFsrsReview,
     type StoredFsrsState,
 } from '../services/spacedRepetition'
 import { createVersionedRepository } from '../persistence/versionedStorage'
@@ -92,6 +93,7 @@ export const useGrammarProgressStore = defineStore('grammarProgress', () => {
         const item = getTopicProgress(topicId)
 
         const schedule = calculateNextReview(toSm2Shape(item), passed)
+        const fsrsPreview = previewFsrsReview(item.fsrs ?? createFreshFsrsState(), passed)
 
         item.correctAnswers += correctCount
         item.wrongAnswers += wrongCount
@@ -99,6 +101,7 @@ export const useGrammarProgressStore = defineStore('grammarProgress', () => {
         item.easeFactor = schedule.easeFactor
         item.intervalDays = schedule.intervalDays
         item.nextReviewAt = schedule.nextReviewAt
+        item.fsrs = fsrsPreview.state
 
         if (passed) {
             item.streak++

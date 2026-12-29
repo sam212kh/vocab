@@ -5,6 +5,7 @@ import {
     calculateNextReview,
     createFreshFsrsState,
     normalizeStoredFsrsState,
+    previewFsrsReview,
 } from '../services/spacedRepetition'
 
 import {
@@ -222,6 +223,12 @@ export const useWordProgressStore =
                         { assisted: evidence?.independent === false }
                     )
 
+                const fsrsPreview = previewFsrsReview(
+                    item.fsrs ?? createFreshFsrsState(),
+                    true,
+                    { assisted: evidence?.independent === false }
+                )
+
                 item.correctAnswers++
 
                 item.streak++
@@ -266,6 +273,9 @@ export const useWordProgressStore =
                 item.nextReviewAt =
                     schedule.nextReviewAt
 
+                item.fsrs =
+                    fsrsPreview.state
+
                 writeEvidence(word, item.courseId || courseId, true, evidence)
 
                 save()
@@ -290,6 +300,11 @@ export const useWordProgressStore =
                         false
                     )
 
+                const fsrsPreview = previewFsrsReview(
+                    item.fsrs ?? createFreshFsrsState(),
+                    false
+                )
+
                 item.wrongAnswers++
 
                 item.streak = 0
@@ -310,6 +325,9 @@ export const useWordProgressStore =
 
                 item.nextReviewAt =
                     schedule.nextReviewAt
+
+                item.fsrs =
+                    fsrsPreview.state
 
                 writeEvidence(word, item.courseId || courseId, false, evidence)
 

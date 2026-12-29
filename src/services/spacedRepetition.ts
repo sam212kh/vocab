@@ -1,14 +1,15 @@
-import { createEmptyCard } from 'ts-fsrs'
+import { createEmptyCard, fsrs, Rating } from 'ts-fsrs'
 
+import type { Card, CardInput, Grade } from 'ts-fsrs'
 import type { WordProgress } from '../types/vocabulary'
 
 /**
  * Serializable mirror of ts-fsrs's `Card` (which uses `Date` objects, unsafe
- * to JSON-stringify into localStorage directly). This is the FSRS migration's
- * "expand" stage: the field exists and is backfilled for every word/topic,
- * but nothing reads it yet — `calculateNextReview` above is still what
- * schedules reviews. See the migration plan for the later stages that will
- * compute it on every answer (shadow mode) and eventually schedule from it.
+ * to JSON-stringify into localStorage directly). `calculateNextReview` below
+ * is still the only thing that schedules reviews; `previewFsrsReview` keeps
+ * this field advancing in parallel on every answer (the migration's "verify"
+ * / shadow-mode stage) so FSRS's predictions can be compared against the
+ * real SM-2 schedule before anything switches over to reading it.
  */
 export interface StoredFsrsState {
     due: number
@@ -79,6 +80,72 @@ export function normalizeStoredFsrsState(value: unknown): StoredFsrsState {
     }
 
     return createFreshFsrsState()
+}
+
+function toFsrsCardInput(stored: StoredFsrsState): CardInput {
+    return {
+        due: stored.due,
+        stability: stored.stability,
+        difficulty: stored.difficulty,
+        elapsed_days: 0, // recomputed by the scheduler from due/last_review/now
+        scheduled_days: stored.scheduledDays,
+        learning_steps: stored.learningSteps,
+        reps: stored.reps,
+        lapses: stored.lapses,
+        state: stored.state,
+        last_review: stored.lastReview,
+    }
+}
+
+function fromFsrsCard(card: Card): StoredFsrsState {
+    return {
+        due: card.due.getTime(),
+        stability: card.stability,
+        difficulty: card.difficulty,
+        scheduledDays: card.scheduled_days,
+        learningSteps: card.learning_steps,
+        reps: card.reps,
+        lapses: card.lapses,
+        state: card.state,
+        lastReview: card.last_review ? card.last_review.getTime() : null,
+    }
+}
+
+/** Lazily constructed: a stateless scheduler, safe to share across calls. */
+let fsrsScheduler: ReturnType<typeof fsrs> | null = null
+
+function getFsrsScheduler() {
+    return (fsrsScheduler ??= fsrs())
+}
+
+export interface FsrsPreview {
+    state: StoredFsrsState
+    intervalDays: number
+}
+
+/**
+ * Shadow-mode sibling of calculateNextReview: computes what FSRS would have
+ * scheduled for the same answer. Callers advance the stored `fsrs` field
+ * with the result so it keeps pace with real answers, but nothing reads
+ * `intervalDays`/`state.due` here to actually schedule a review yet.
+ *
+ * Grade mapping: wrong -> Again, hint-assisted correct -> Hard, confident
+ * correct -> Good. Nothing in the app signals "trivially easy" yet, so
+ * Rating.Easy is never produced — a known gap, not a migration bug.
+ */
+export function previewFsrsReview(
+    stored: StoredFsrsState,
+    correct: boolean,
+    options?: { assisted?: boolean },
+    now: number = Date.now()
+): FsrsPreview {
+    const grade: Grade = !correct ? Rating.Again : options?.assisted ? Rating.Hard : Rating.Good
+    const { card } = getFsrsScheduler().next(toFsrsCardInput(stored), now, grade)
+
+    return {
+        state: fromFsrsCard(card),
+        intervalDays: card.scheduled_days,
+    }
 }
 
 const DAY =

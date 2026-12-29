@@ -179,6 +179,22 @@ describe('wordProgress store', () => {
         })
     })
 
+    it('recordCorrect/recordWrong advance the shadow fsrs state, leaving the real SM-2 schedule exactly as before', () => {
+        const store = useWordProgressStore()
+
+        store.recordWrong('word')
+        const afterWrong = store.getProgress('word')
+        expect(afterWrong.fsrs?.reps).toBe(1)
+        // Untouched SM-2 contract: a wrong answer resets interval/ease, same as pre-FSRS behavior.
+        expect(afterWrong.intervalDays).toBe(0)
+        expect(afterWrong.easeFactor).toBeCloseTo(2.3, 5)
+
+        store.recordCorrect('word')
+        const afterCorrect = store.getProgress('word')
+        expect(afterCorrect.fsrs?.reps).toBe(2)
+        expect(afterCorrect.intervalDays).toBe(1)
+    })
+
     it('drops duplicate legacy entries for the same word, keeping the first', () => {
         localStorage.setItem(
             STORAGE_KEY,
