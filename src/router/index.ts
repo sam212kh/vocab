@@ -7,6 +7,7 @@ const DashboardView = () => import('../views/DashboardView.vue')
 const NotFoundView = () => import('../views/NotFoundView.vue')
 const ProgressView = () => import('../views/ProgressView.vue')
 const LearningHistoryView = () => import('../views/LearningHistoryView.vue')
+const SrsCompareView = () => import('../views/SrsCompareView.vue')
 const PracticeView = () => import('../views/PracticeView.vue')
 const MeaningRecallView = () => import('../views/MeaningRecallView.vue')
 const ClozeView = () => import('../views/ClozeView.vue')
@@ -302,6 +303,12 @@ const router = createRouter({
             path: '/progress/history',
             name: 'learning-history',
             component: LearningHistoryView,
+        },
+        {
+            /* Internal diagnostic, not linked from any nav — reached by URL only. */
+            path: '/srs-compare',
+            name: 'srs-compare',
+            component: SrsCompareView,
         },
         {
             path: '/:pathMatch(.*)*',

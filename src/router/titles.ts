@@ -42,6 +42,7 @@ const TITLES: Record<string, string> = {
     placement: 'Placement Test',
     'learning-path': 'Learning Path',
     'not-found': 'Page not found',
+    'srs-compare': 'SM-2 vs FSRS Comparison',
 }
 
 export const APP_NAME = 'English Upgrade'
