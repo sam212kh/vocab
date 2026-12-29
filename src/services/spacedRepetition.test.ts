@@ -74,4 +74,14 @@ describe('calculateNextReview', () => {
 
         expect(confident.intervalDays).toBeGreaterThan(recovering.intervalDays)
     })
+
+    it('a hint-assisted correct answer is scheduled like a bare pass, never a confident one, even on a streak', () => {
+        const progress = makeProgress({ streak: 4, intervalDays: 6, easeFactor: 2.5 })
+
+        const assisted = calculateNextReview(progress, true, { assisted: true })
+        const unassisted = calculateNextReview(progress, true)
+
+        expect(assisted.intervalDays).toBeLessThan(unassisted.intervalDays)
+        expect(assisted.easeFactor).toBeLessThan(unassisted.easeFactor)
+    })
 })

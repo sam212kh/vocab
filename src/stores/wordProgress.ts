@@ -46,7 +46,8 @@ const repository = createVersionedRepository<WordProgress[]>({
  * Optional description of HOW an SRS answer was produced. When supplied, the
  * attempt is also written to the learning-evidence ledger. Without it nothing is
  * recorded there (speech read-aloud and self-rated buttons are not evidence).
- * The SM-2 scheduling below is unaffected either way.
+ * `independent: false` also caps the SM-2 quality at a bare pass in recordCorrect,
+ * so a hint-assisted answer never schedules like a confident one.
  */
 export interface SrsEvidence {
     mode: Exclude<EvidenceMode, 'view'>
@@ -212,7 +213,8 @@ export const useWordProgressStore =
                 const schedule =
                     calculateNextReview(
                         item,
-                        true
+                        true,
+                        { assisted: evidence?.independent === false }
                     )
 
                 item.correctAnswers++
