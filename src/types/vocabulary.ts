@@ -1,3 +1,5 @@
+import type { StoredFsrsState } from '../services/spacedRepetition'
+
 export interface Example {
     english: string
     persian: string
@@ -61,6 +63,8 @@ export interface WordProgress {
     intervalDays: number
     /** Mistake-driven recovery state, persisted with the existing SRS record. */
     recovery?: VocabularyRecovery
+    /** FSRS migration "expand" stage: present once stored, not yet scheduled from. */
+    fsrs?: StoredFsrsState
 }
 
 export type VocabularyRecoveryStatus =

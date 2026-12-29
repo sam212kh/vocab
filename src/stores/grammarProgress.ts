@@ -1,14 +1,20 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
-import { calculateNextReview } from '../services/spacedRepetition'
+import {
+    calculateNextReview,
+    createFreshFsrsState,
+    normalizeStoredFsrsState,
+    type StoredFsrsState,
+} from '../services/spacedRepetition'
 import { createVersionedRepository } from '../persistence/versionedStorage'
 
 import type { WordProgress } from '../types/vocabulary'
 
 const STORAGE_KEY = 'english-upgrade-grammar-progress'
 
-const STORAGE_VERSION = 1
+/** v2 adds `fsrs` (FSRS migration "expand" stage, see spacedRepetition.ts). */
+const STORAGE_VERSION = 2
 
 export type GrammarTopicStatus = 'new' | 'learning' | 'reviewing' | 'mastered'
 
@@ -22,6 +28,8 @@ export interface GrammarTopicProgress {
     nextReviewAt: number | null
     easeFactor: number
     intervalDays: number
+    /** FSRS migration "expand" stage: present once stored, not yet scheduled from. */
+    fsrs?: StoredFsrsState
 }
 
 const repository = createVersionedRepository<GrammarTopicProgress[]>({
@@ -61,6 +69,7 @@ export const useGrammarProgressStore = defineStore('grammarProgress', () => {
             nextReviewAt: null,
             easeFactor: 2.5,
             intervalDays: 0,
+            fsrs: createFreshFsrsState(),
         }
 
         progress.value.push(created)
@@ -182,6 +191,7 @@ function migrateStored(raw: unknown, _storedVersion: number | null): GrammarTopi
                 typeof item.intervalDays === 'number' && Number.isFinite(item.intervalDays)
                     ? Math.max(0, item.intervalDays)
                     : 0,
+            fsrs: normalizeStoredFsrsState(item.fsrs),
         }))
 }
 

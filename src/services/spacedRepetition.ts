@@ -1,4 +1,85 @@
+import { createEmptyCard } from 'ts-fsrs'
+
 import type { WordProgress } from '../types/vocabulary'
+
+/**
+ * Serializable mirror of ts-fsrs's `Card` (which uses `Date` objects, unsafe
+ * to JSON-stringify into localStorage directly). This is the FSRS migration's
+ * "expand" stage: the field exists and is backfilled for every word/topic,
+ * but nothing reads it yet — `calculateNextReview` above is still what
+ * schedules reviews. See the migration plan for the later stages that will
+ * compute it on every answer (shadow mode) and eventually schedule from it.
+ */
+export interface StoredFsrsState {
+    due: number
+    stability: number
+    difficulty: number
+    scheduledDays: number
+    learningSteps: number
+    reps: number
+    lapses: number
+    /** ts-fsrs `State` enum value: 0 New, 1 Learning, 2 Review, 3 Relearning. */
+    state: number
+    lastReview: number | null
+}
+
+/** Fresh-start seed: treated as if reviewed for the first time at `now`. */
+export function createFreshFsrsState(now: number = Date.now()): StoredFsrsState {
+    const card = createEmptyCard(new Date(now))
+
+    return {
+        due: card.due.getTime(),
+        stability: card.stability,
+        difficulty: card.difficulty,
+        scheduledDays: card.scheduled_days,
+        learningSteps: card.learning_steps,
+        reps: card.reps,
+        lapses: card.lapses,
+        state: card.state,
+        lastReview: card.last_review ? card.last_review.getTime() : null,
+    }
+}
+
+const isFiniteNumber = (value: unknown): value is number =>
+    typeof value === 'number' && Number.isFinite(value)
+
+/**
+ * Defensive parse for a stored `fsrs` field: keeps it as-is when it already
+ * has the right shape (so re-running migration on an already-migrated record
+ * is a no-op, not a reset), otherwise backfills a fresh seed.
+ */
+export function normalizeStoredFsrsState(value: unknown): StoredFsrsState {
+    if (!value || typeof value !== 'object') {
+        return createFreshFsrsState()
+    }
+
+    const item = value as Partial<StoredFsrsState>
+
+    if (
+        isFiniteNumber(item.due) &&
+        isFiniteNumber(item.stability) &&
+        isFiniteNumber(item.difficulty) &&
+        isFiniteNumber(item.scheduledDays) &&
+        isFiniteNumber(item.learningSteps) &&
+        isFiniteNumber(item.reps) &&
+        isFiniteNumber(item.lapses) &&
+        isFiniteNumber(item.state)
+    ) {
+        return {
+            due: item.due,
+            stability: item.stability,
+            difficulty: item.difficulty,
+            scheduledDays: item.scheduledDays,
+            learningSteps: item.learningSteps,
+            reps: item.reps,
+            lapses: item.lapses,
+            state: item.state,
+            lastReview: isFiniteNumber(item.lastReview) ? item.lastReview : null,
+        }
+    }
+
+    return createFreshFsrsState()
+}
 
 const DAY =
     24 * 60 * 60 * 1000

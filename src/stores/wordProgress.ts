@@ -3,6 +3,8 @@ import { defineStore } from 'pinia'
 
 import {
     calculateNextReview,
+    createFreshFsrsState,
+    normalizeStoredFsrsState,
 } from '../services/spacedRepetition'
 
 import {
@@ -26,7 +28,8 @@ import type {
 const STORAGE_KEY =
     'english-upgrade-word-progress'
 
-const STORAGE_VERSION = 2
+/** v3 adds `fsrs` (FSRS migration "expand" stage, see spacedRepetition.ts). */
+const STORAGE_VERSION = 3
 
 const VALID_STATUSES: WordStatus[] = [
     'new',
@@ -179,6 +182,8 @@ export const useWordProgressStore =
                     easeFactor: 2.5,
 
                     intervalDays: 0,
+
+                    fsrs: createFreshFsrsState(),
                 }
 
                 progress.value.push(
@@ -725,6 +730,8 @@ function normalizeStoredProgress(
             )
                 ? Math.max(0, value.intervalDays)
                 : 0,
+
+        fsrs: normalizeStoredFsrsState(value.fsrs),
 
         ...(normalizeRecovery(value.recovery)),
     }

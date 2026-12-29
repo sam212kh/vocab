@@ -99,6 +99,86 @@ describe('wordProgress store', () => {
         expect(toastStore.toasts.some(t => t.message.includes('migrated'))).toBe(true)
     })
 
+    it('backfills a fresh fsrs state for legacy records that predate it (FSRS migration expand stage)', () => {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify([
+                {
+                    wordId: 'pre-fsrs-word',
+                    courseId: '',
+                    lessonId: '',
+                    status: 'learning',
+                    level: 0,
+                    pos: '',
+                    correctAnswers: 1,
+                    wrongAnswers: 0,
+                    streak: 1,
+                    lastReviewedAt: 1000,
+                    nextReviewAt: 2000,
+                    practicePriority: 0,
+                    easeFactor: 2.5,
+                    intervalDays: 1,
+                    // no `fsrs` field at all — this is the pre-migration shape
+                },
+            ])
+        )
+
+        const store = useWordProgressStore()
+
+        expect(store.progress[0].fsrs).toBeDefined()
+        expect(store.progress[0].fsrs?.state).toBe(0)
+        expect(store.progress[0].fsrs?.reps).toBe(0)
+    })
+
+    it('does not reset an already-migrated fsrs state on a later load (idempotent)', () => {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify([
+                {
+                    wordId: 'already-migrated-word',
+                    courseId: '',
+                    lessonId: '',
+                    status: 'reviewing',
+                    level: 0,
+                    pos: '',
+                    correctAnswers: 5,
+                    wrongAnswers: 0,
+                    streak: 5,
+                    lastReviewedAt: 1000,
+                    nextReviewAt: 2000,
+                    practicePriority: 0,
+                    easeFactor: 2.6,
+                    intervalDays: 12,
+                    fsrs: {
+                        due: 2000,
+                        stability: 8.4,
+                        difficulty: 3.2,
+                        scheduledDays: 12,
+                        learningSteps: 0,
+                        reps: 5,
+                        lapses: 0,
+                        state: 2,
+                        lastReview: 1000,
+                    },
+                },
+            ])
+        )
+
+        const store = useWordProgressStore()
+
+        expect(store.progress[0].fsrs).toEqual({
+            due: 2000,
+            stability: 8.4,
+            difficulty: 3.2,
+            scheduledDays: 12,
+            learningSteps: 0,
+            reps: 5,
+            lapses: 0,
+            state: 2,
+            lastReview: 1000,
+        })
+    })
+
     it('drops duplicate legacy entries for the same word, keeping the first', () => {
         localStorage.setItem(
             STORAGE_KEY,

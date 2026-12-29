@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { calculateNextReview } from './spacedRepetition'
+import { calculateNextReview, createFreshFsrsState, normalizeStoredFsrsState } from './spacedRepetition'
 
 import type { WordProgress } from '../types/vocabulary'
 
@@ -83,5 +83,32 @@ describe('calculateNextReview', () => {
 
         expect(assisted.intervalDays).toBeLessThan(unassisted.intervalDays)
         expect(assisted.easeFactor).toBeLessThan(unassisted.easeFactor)
+    })
+})
+
+describe('FSRS migration "expand" stage (not yet scheduled from)', () => {
+    it('createFreshFsrsState seeds a brand-new, due-now card', () => {
+        const now = Date.now()
+        const state = createFreshFsrsState(now)
+
+        expect(state.state).toBe(0) // State.New
+        expect(state.reps).toBe(0)
+        expect(state.lapses).toBe(0)
+        expect(state.lastReview).toBeNull()
+        expect(state.due).toBe(now)
+    })
+
+    it('normalizeStoredFsrsState backfills a fresh seed for anything that is not already a valid card', () => {
+        expect(normalizeStoredFsrsState(undefined).state).toBe(0)
+        expect(normalizeStoredFsrsState(null).state).toBe(0)
+        expect(normalizeStoredFsrsState({ due: 123 }).state).toBe(0) // partial/corrupt shape
+    })
+
+    it('normalizeStoredFsrsState is a no-op (idempotent) on an already-valid stored card', () => {
+        const seeded = createFreshFsrsState(1_700_000_000_000)
+        seeded.reps = 4
+        seeded.stability = 12.3
+
+        expect(normalizeStoredFsrsState(seeded)).toEqual(seeded)
     })
 })

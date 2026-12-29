@@ -90,4 +90,76 @@ describe('grammarProgress store', () => {
 
         expect(second.getTopicProgress('articles').correctAnswers).toBe(4)
     })
+
+    it('backfills a fresh fsrs state for legacy records that predate it (FSRS migration expand stage)', () => {
+        localStorage.setItem(
+            'english-upgrade-grammar-progress',
+            JSON.stringify([
+                {
+                    topicId: 'pre-fsrs-topic',
+                    status: 'learning',
+                    correctAnswers: 2,
+                    wrongAnswers: 0,
+                    streak: 1,
+                    lastPracticedAt: 1000,
+                    nextReviewAt: 2000,
+                    easeFactor: 2.5,
+                    intervalDays: 1,
+                    // no `fsrs` field at all — this is the pre-migration shape
+                },
+            ])
+        )
+
+        const store = useGrammarProgressStore()
+        const topic = store.getTopicProgress('pre-fsrs-topic')
+
+        expect(topic.fsrs).toBeDefined()
+        expect(topic.fsrs?.state).toBe(0)
+        expect(topic.fsrs?.reps).toBe(0)
+    })
+
+    it('does not reset an already-migrated fsrs state on a later load (idempotent)', () => {
+        localStorage.setItem(
+            'english-upgrade-grammar-progress',
+            JSON.stringify([
+                {
+                    topicId: 'already-migrated-topic',
+                    status: 'reviewing',
+                    correctAnswers: 5,
+                    wrongAnswers: 0,
+                    streak: 5,
+                    lastPracticedAt: 1000,
+                    nextReviewAt: 2000,
+                    easeFactor: 2.6,
+                    intervalDays: 12,
+                    fsrs: {
+                        due: 2000,
+                        stability: 8.4,
+                        difficulty: 3.2,
+                        scheduledDays: 12,
+                        learningSteps: 0,
+                        reps: 5,
+                        lapses: 0,
+                        state: 2,
+                        lastReview: 1000,
+                    },
+                },
+            ])
+        )
+
+        const store = useGrammarProgressStore()
+        const topic = store.getTopicProgress('already-migrated-topic')
+
+        expect(topic.fsrs).toEqual({
+            due: 2000,
+            stability: 8.4,
+            difficulty: 3.2,
+            scheduledDays: 12,
+            learningSteps: 0,
+            reps: 5,
+            lapses: 0,
+            state: 2,
+            lastReview: 1000,
+        })
+    })
 })
