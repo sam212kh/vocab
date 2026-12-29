@@ -461,82 +461,88 @@ function finish() {
                         </ul>
                     </details>
 
-                    <div class="mt-3 flex flex-wrap items-center gap-2">
-                        <button
-                            v-if="voiceSupported"
-                            type="button"
-                            class="btn-secondary inline-flex items-center gap-2"
-                            :disabled="stateFor(task).listening || stateFor(task).phase === 'evaluating' || stateFor(task).phase === 'feedback'"
-                            @click="listen(task)"
-                        >
-                            <AppIcon name="mic" :size="16" />
-                            {{ stateFor(task).listening ? t('lab.voice.listening') : t('lab.voice.start') }}
-                        </button>
-                        <span v-if="stateFor(task).mode === 'voice'" class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-ink">{{ t('lab.produce.mode.voice') }}</span>
-                    </div>
+                    <!-- compose tools: one visually distinct block, set apart from the read-only prompt above and the result below -->
+                    <div class="mt-5 rounded-xl bg-gray-50/70 p-3 sm:p-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button
+                                v-if="voiceSupported"
+                                type="button"
+                                class="btn-secondary inline-flex items-center gap-2"
+                                :disabled="stateFor(task).listening || stateFor(task).phase === 'evaluating' || stateFor(task).phase === 'feedback'"
+                                @click="listen(task)"
+                            >
+                                <AppIcon name="mic" :size="16" />
+                                {{ stateFor(task).listening ? t('lab.voice.listening') : t('lab.voice.start') }}
+                            </button>
+                            <span v-if="stateFor(task).mode === 'voice'" class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-ink">{{ t('lab.produce.mode.voice') }}</span>
+                        </div>
 
-                    <p v-if="!voiceSupported" class="mt-2 text-xs text-gray-500">{{ t('lab.voice.unsupported') }}</p>
-                    <p v-if="stateFor(task).voiceMessage" class="mt-2 text-xs text-amber-700" role="status">{{ stateFor(task).voiceMessage }}</p>
-                    <p v-else-if="stateFor(task).mode === 'voice'" class="mt-2 text-xs text-gray-500">{{ t('lab.voice.transcript') }}</p>
+                        <p v-if="!voiceSupported" class="mt-2 text-xs text-gray-500">{{ t('lab.voice.unsupported') }}</p>
+                        <p v-if="stateFor(task).voiceMessage" class="mt-2 text-xs text-amber-700" role="status">{{ stateFor(task).voiceMessage }}</p>
+                        <p v-else-if="stateFor(task).mode === 'voice'" class="mt-2 text-xs text-gray-500">{{ t('lab.voice.transcript') }}</p>
 
-                    <textarea
-                        :value="stateFor(task).text"
-                        rows="4"
-                        maxlength="600"
-                        dir="auto"
-                        :aria-label="task.prompt"
-                        :placeholder="t('lab.produce.placeholder')"
-                        :disabled="stateFor(task).phase === 'evaluating' || stateFor(task).phase === 'feedback'"
-                        class="field mt-2 w-full"
-                        @input="onInput(task, ($event.target as HTMLTextAreaElement).value)"
-                    />
-
-                    <p v-if="stateFor(task).attempt > 1 && stateFor(task).phase === 'writing'" class="mt-2 text-xs text-gray-500">{{ t('lab.produce.attempt', { n: n(stateFor(task).attempt) }) }}</p>
-
-                    <!-- "I don't know" / "Give me a hint" / "Show an example" -->
-                    <div v-if="aiSettings.settings.enabled && stateFor(task).phase === 'writing'" class="mt-3" :data-testid="`lab-help-${task.id}`">
-                        <HelpPanel
-                            :task="helpTaskFor(task)"
-                            :settings="helpSettings"
-                            @helped="onHelped(task, $event)"
-                            @gave-up="onGaveUp(task)"
+                        <textarea
+                            :value="stateFor(task).text"
+                            rows="4"
+                            maxlength="600"
+                            dir="auto"
+                            :aria-label="task.prompt"
+                            :placeholder="t('lab.produce.placeholder')"
+                            :disabled="stateFor(task).phase === 'evaluating' || stateFor(task).phase === 'feedback'"
+                            class="field mt-2 w-full"
+                            @input="onInput(task, ($event.target as HTMLTextAreaElement).value)"
                         />
+
+                        <p v-if="stateFor(task).attempt > 1 && stateFor(task).phase === 'writing'" class="mt-2 text-xs text-gray-500">{{ t('lab.produce.attempt', { n: n(stateFor(task).attempt) }) }}</p>
+
+                        <!-- "I don't know" / "Give me a hint" / "Show an example" -->
+                        <div v-if="aiSettings.settings.enabled && stateFor(task).phase === 'writing'" class="mt-3" :data-testid="`lab-help-${task.id}`">
+                            <HelpPanel
+                                :task="helpTaskFor(task)"
+                                :settings="helpSettings"
+                                @helped="onHelped(task, $event)"
+                                @gave-up="onGaveUp(task)"
+                            />
+                        </div>
+
+                        <template v-if="task.frame">
+                            <button v-if="!stateFor(task).frameShown" type="button" class="mt-2 inline-flex min-h-11 items-center text-sm text-gray-600 hover:text-gray-900" @click="stateFor(task).frameShown = true">{{ t('lab.produce.frame') }}</button>
+                            <p v-else class="mt-2 flex items-start gap-1.5 text-sm text-amber-800">
+                                <span class="flex-1"><span dir="ltr" lang="en">{{ task.frame }}</span> <span class="text-xs text-gray-500">({{ t('lab.produce.frameNote') }})</span></span>
+                                <SpeechButton :text="task.frame" lang="en-US" />
+                            </p>
+                        </template>
                     </div>
 
-                    <template v-if="task.frame">
-                        <button v-if="!stateFor(task).frameShown" type="button" class="mt-2 inline-flex min-h-11 items-center text-sm text-gray-600 hover:text-gray-900" @click="stateFor(task).frameShown = true">{{ t('lab.produce.frame') }}</button>
-                        <p v-else class="mt-2 flex items-start gap-1.5 text-sm text-amber-800">
-                            <span class="flex-1"><span dir="ltr" lang="en">{{ task.frame }}</span> <span class="text-xs text-gray-500">({{ t('lab.produce.frameNote') }})</span></span>
-                            <SpeechButton :text="task.frame" lang="en-US" />
-                        </p>
-                    </template>
+                    <!-- result: separated from the tools above by real space, not just a border -->
+                    <div class="mt-5">
+                        <template v-if="stateFor(task).phase === 'writing'">
+                            <button type="button" class="btn-primary btn-lg w-full" :disabled="!stateFor(task).text.trim() || !aiSettings.settings.enabled" @click="submit(task)">{{ t('lab.produce.submit') }}</button>
+                        </template>
 
-                    <template v-if="stateFor(task).phase === 'writing'">
-                        <button type="button" class="btn-primary btn-lg mt-3 w-full" :disabled="!stateFor(task).text.trim() || !aiSettings.settings.enabled" @click="submit(task)">{{ t('lab.produce.submit') }}</button>
-                    </template>
+                        <p v-else-if="stateFor(task).phase === 'evaluating'" class="text-center text-sm text-gray-500" role="status" aria-live="polite">{{ t('lab.produce.checking') }}</p>
 
-                    <p v-else-if="stateFor(task).phase === 'evaluating'" class="mt-3 text-center text-sm text-gray-500" role="status" aria-live="polite">{{ t('lab.produce.checking') }}</p>
+                        <div v-else-if="stateFor(task).phase === 'unavailable'" class="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm" role="alert">
+                            <p class="text-amber-800">{{ stateFor(task).message }}</p>
+                            <p class="text-xs text-amber-700">{{ t('lab.produce.unavailable') }}</p>
+                            <button type="button" class="btn-primary btn-lg w-full" @click="submit(task)">{{ t('lab.produce.retry') }}</button>
+                        </div>
 
-                    <div v-else-if="stateFor(task).phase === 'unavailable'" class="mt-3 space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm" role="alert">
-                        <p class="text-amber-800">{{ stateFor(task).message }}</p>
-                        <p class="text-xs text-amber-700">{{ t('lab.produce.unavailable') }}</p>
-                        <button type="button" class="btn-primary btn-lg w-full" @click="submit(task)">{{ t('lab.produce.retry') }}</button>
+                        <template v-else-if="stateFor(task).evaluation">
+                            <LabAnswerFeedback
+                                :evaluation="stateFor(task).evaluation!"
+                                :provider="stateFor(task).info.provider"
+                                :model="stateFor(task).info.model"
+                                :fallback-used="stateFor(task).info.fallbackUsed"
+                                :can-retry="stateFor(task).attempt < MAX_ATTEMPTS"
+                                :report-content-id="`lab-answer:${moduleId}/${task.id}`"
+                                :original-answer="stateFor(task).text"
+                                :submitted-at="stateFor(task).submittedAt || undefined"
+                                :attempt="labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length"
+                                @retry="retry(task)"
+                            />
+                        </template>
                     </div>
-
-                    <template v-else-if="stateFor(task).evaluation">
-                        <LabAnswerFeedback
-                            :evaluation="stateFor(task).evaluation!"
-                            :provider="stateFor(task).info.provider"
-                            :model="stateFor(task).info.model"
-                            :fallback-used="stateFor(task).info.fallbackUsed"
-                            :can-retry="stateFor(task).attempt < MAX_ATTEMPTS"
-                            :report-content-id="`lab-answer:${moduleId}/${task.id}`"
-                            :original-answer="stateFor(task).text"
-                            :submitted-at="stateFor(task).submittedAt || undefined"
-                            :attempt="labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length"
-                            @retry="retry(task)"
-                        />
-                    </template>
                 </article>
 
                 <div v-if="finished" class="surface p-5" role="status">

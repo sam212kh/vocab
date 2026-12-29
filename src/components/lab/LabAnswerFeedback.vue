@@ -54,6 +54,13 @@ const verdictTone = computed(() => ({
     'cannot-judge': 'bg-gray-50 text-gray-700 border-gray-200',
 }[verdict.value]))
 
+/** One actionable line next to the verdict, so the learner doesn't have to open the
+ * full breakdown just to find out what to fix first. */
+const takeaway = computed(() => {
+    if (verdict.value === 'correct' || verdict.value === 'cannot-judge') return ''
+    return props.evaluation.technical.wrong[0]?.why ?? props.evaluation.technical.missing[0] ?? ''
+})
+
 const statusTone = (status: LabStatus | 'not-applicable') => ({
     ok: 'text-emerald-700',
     minor: 'text-amber-700',
@@ -120,6 +127,12 @@ async function copyCompleteAnswer() {
 
 <template>
     <div class="mt-4 space-y-4" role="status" aria-live="polite">
+        <!-- Verdict, up front — never buried under the complete answer below it -->
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border px-2.5 py-0.5 text-sm font-semibold" :class="verdictTone">{{ t(`lab.fb.verdict.${verdict}`) }}</span>
+            <span v-if="takeaway" class="flex-1 text-sm text-gray-700" dir="ltr" lang="en">{{ takeaway }}</span>
+        </div>
+
         <!-- A. پاسخ شما — the learner's own answer, untouched -->
         <section v-if="originalAnswer" class="rounded-2xl border border-gray-200 bg-white p-4" :aria-label="t('lab.fb.original')">
             <div class="flex flex-wrap items-center gap-2">
@@ -161,85 +174,86 @@ async function copyCompleteAnswer() {
 
         <!-- C. بررسی و اصلاح پاسخ — verdict + corrections, each with why -->
         <section class="rounded-2xl border p-4" :class="verdictTone" :aria-label="t('lab.fb.corrections')">
-            <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-sm font-semibold uppercase tracking-wide">{{ t('lab.fb.corrections') }}</h3>
-                <span class="rounded-full bg-white/70 px-2.5 py-0.5 text-sm font-medium">{{ t(`lab.fb.verdict.${verdict}`) }}</span>
-            </div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide">{{ t('lab.fb.corrections') }}</h3>
 
             <p v-if="verdict === 'cannot-judge'" class="mt-2 text-sm">{{ t('lab.fb.cannotJudgeWhy') }}</p>
 
-            <ul v-if="evaluation.technical.accurate.length" class="mt-2 space-y-1 text-sm">
-                <li v-for="point in evaluation.technical.accurate" :key="point" class="flex gap-2">
-                    <AppIcon name="check" :size="16" class="mt-0.5 shrink-0" />
-                    <span dir="ltr" lang="en">{{ point }}</span>
+            <!-- quick-scan status, always visible; the detail behind it is one tap away -->
+            <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <li v-for="dimension in languageDimensions" :key="dimension.key" :class="statusTone(dimension.status)">
+                    {{ t(`lab.fb.dim.${dimension.key}`) }}: {{ t(`lab.fb.status.${dimension.status}`) }}
+                </li>
+            </ul>
+            <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <li v-for="dimension in communicationDimensions" :key="dimension.key" :class="statusTone(dimension.status)">
+                    {{ t(`lab.fb.dim.${dimension.key}`) }}: {{ t(`lab.fb.status.${dimension.status}`) }}
                 </li>
             </ul>
 
-            <div v-if="evaluation.technical.wrong.length" class="mt-3 space-y-2">
-                <p class="text-xs font-semibold uppercase tracking-wide">{{ t('lab.fb.wrong') }}</p>
-                <div v-for="item in evaluation.technical.wrong" :key="item.claim" class="rounded-xl bg-white/70 p-3 text-sm">
-                    <p class="flex items-start gap-1.5 font-medium" dir="ltr" lang="en">
-                        <span class="flex-1">“{{ item.claim }}”</span>
-                        <SpeechButton :text="item.claim" lang="en-US" />
-                    </p>
-                    <p class="mt-1 flex items-start gap-1.5" dir="ltr" lang="en">
-                        <span class="flex-1">{{ item.why }}</span>
-                        <SpeechButton :text="item.why" lang="en-US" />
-                    </p>
-                    <p v-if="item.whyPersian" class="fa-text mt-1 text-gray-600" lang="fa">{{ item.whyPersian }}</p>
-                </div>
-            </div>
+            <details class="mt-3 border-t border-black/10 pt-3" :open="verdict !== 'correct'">
+                <summary class="cursor-pointer select-none text-xs font-semibold uppercase tracking-wide">{{ t('lab.fb.detailsToggle') }}</summary>
 
-            <div v-if="evaluation.technical.missing.length" class="mt-3">
-                <p class="text-xs font-semibold uppercase tracking-wide">{{ t('lab.fb.missing') }}</p>
-                <ul class="mt-1 list-disc space-y-1 ps-5 text-sm" dir="ltr" lang="en">
-                    <li v-for="point in evaluation.technical.missing" :key="point">{{ point }}</li>
-                </ul>
-            </div>
+                <div class="mt-3 space-y-3">
+                    <ul v-if="evaluation.technical.accurate.length" class="space-y-1 text-sm">
+                        <li v-for="point in evaluation.technical.accurate" :key="point" class="flex gap-2">
+                            <AppIcon name="check" :size="16" class="mt-0.5 shrink-0" />
+                            <span dir="ltr" lang="en">{{ point }}</span>
+                        </li>
+                    </ul>
 
-            <p v-if="evaluation.technical.needsHumanCheck && verdict !== 'cannot-judge'" class="mt-3 text-xs">{{ t('lab.fb.lowConfidence') }}</p>
-
-            <!-- English corrections: original → improved, with the reason in English and Persian -->
-            <div class="mt-4 border-t border-black/5 pt-3">
-                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                    <li v-for="dimension in languageDimensions" :key="dimension.key" :class="statusTone(dimension.status)">
-                        {{ t(`lab.fb.dim.${dimension.key}`) }}: {{ t(`lab.fb.status.${dimension.status}`) }}
-                    </li>
-                </ul>
-
-                <p v-if="!languageIssues.length" class="mt-2 text-sm text-emerald-700">{{ t('lab.fb.noLanguageIssues') }}</p>
-
-                <ul v-else class="mt-3 space-y-2">
-                    <li v-for="issue in languageIssues" :key="issue.original" class="rounded-xl bg-white/70 p-3 text-sm">
-                        <div class="flex flex-wrap items-baseline gap-x-2">
-                            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.youWrote') }}</span>
-                            <s class="text-rose-700" dir="ltr" lang="en">{{ issue.original }}</s>
-                            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500" dir="ltr">→</span>
-                            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.better') }}</span>
-                            <b class="text-emerald-800" dir="ltr" lang="en">{{ issue.corrected }}</b>
-                            <SpeechButton :text="issue.corrected" lang="en-US" />
+                    <div v-if="evaluation.technical.wrong.length" class="space-y-2">
+                        <p class="text-xs font-semibold uppercase tracking-wide">{{ t('lab.fb.wrong') }}</p>
+                        <div v-for="item in evaluation.technical.wrong" :key="item.claim" class="rounded-xl bg-white/70 p-3 text-sm">
+                            <p class="flex items-start gap-1.5 font-medium" dir="ltr" lang="en">
+                                <span class="flex-1">“{{ item.claim }}”</span>
+                                <SpeechButton :text="item.claim" lang="en-US" />
+                            </p>
+                            <p class="mt-1 flex items-start gap-1.5" dir="ltr" lang="en">
+                                <span class="flex-1">{{ item.why }}</span>
+                                <SpeechButton :text="item.why" lang="en-US" />
+                            </p>
+                            <p v-if="item.whyPersian" class="fa-text mt-1 text-gray-600" lang="fa">{{ item.whyPersian }}</p>
                         </div>
-                        <p class="mt-1 flex items-start gap-1.5 text-gray-700" dir="ltr" lang="en">
-                            <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.why') }}:</span>
-                            <span class="flex-1">{{ issue.explanation }}</span>
-                        </p>
-                        <p v-if="issue.explanationPersian" class="fa-text mt-1 text-gray-600" lang="fa">{{ issue.explanationPersian }}</p>
-                    </li>
-                </ul>
-            </div>
+                    </div>
 
-            <!-- how the point was communicated -->
-            <div class="mt-4 border-t border-black/5 pt-3">
-                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                    <li v-for="dimension in communicationDimensions" :key="dimension.key" :class="statusTone(dimension.status)">
-                        {{ t(`lab.fb.dim.${dimension.key}`) }}: {{ t(`lab.fb.status.${dimension.status}`) }}
-                    </li>
-                </ul>
+                    <div v-if="evaluation.technical.missing.length">
+                        <p class="text-xs font-semibold uppercase tracking-wide">{{ t('lab.fb.missing') }}</p>
+                        <ul class="mt-1 list-disc space-y-1 ps-5 text-sm" dir="ltr" lang="en">
+                            <li v-for="point in evaluation.technical.missing" :key="point">{{ point }}</li>
+                        </ul>
+                    </div>
 
-                <ul v-if="evaluation.communication.notes.length" class="mt-2 list-disc space-y-1 ps-5 text-sm text-gray-700" dir="ltr" lang="en">
-                    <li v-for="note in evaluation.communication.notes" :key="note">{{ note }}</li>
-                </ul>
-            </div>
+                    <p v-if="evaluation.technical.needsHumanCheck && verdict !== 'cannot-judge'" class="text-xs">{{ t('lab.fb.lowConfidence') }}</p>
+
+                    <!-- English corrections: original → improved, with the reason in English and Persian -->
+                    <div class="border-t border-black/5 pt-3">
+                        <p v-if="!languageIssues.length" class="text-sm text-emerald-700">{{ t('lab.fb.noLanguageIssues') }}</p>
+
+                        <ul v-else class="space-y-2">
+                            <li v-for="issue in languageIssues" :key="issue.original" class="rounded-xl bg-white/70 p-3 text-sm">
+                                <div class="flex flex-wrap items-baseline gap-x-2">
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.youWrote') }}</span>
+                                    <s class="text-rose-700" dir="ltr" lang="en">{{ issue.original }}</s>
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-gray-500" dir="ltr">→</span>
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.better') }}</span>
+                                    <b class="text-emerald-800" dir="ltr" lang="en">{{ issue.corrected }}</b>
+                                    <SpeechButton :text="issue.corrected" lang="en-US" />
+                                </div>
+                                <p class="mt-1 flex items-start gap-1.5 text-gray-700" dir="ltr" lang="en">
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.why') }}:</span>
+                                    <span class="flex-1">{{ issue.explanation }}</span>
+                                </p>
+                                <p v-if="issue.explanationPersian" class="fa-text mt-1 text-gray-600" lang="fa">{{ issue.explanationPersian }}</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- how the point was communicated -->
+                    <ul v-if="evaluation.communication.notes.length" class="list-disc space-y-1 border-t border-black/5 pt-3 ps-5 text-sm text-gray-700" dir="ltr" lang="en">
+                        <li v-for="note in evaluation.communication.notes" :key="note">{{ note }}</li>
+                    </ul>
+                </div>
+            </details>
         </section>
 
         <!-- D. توضیح فنی و آموزشی — Persian explanation of the correct answer, expandable -->

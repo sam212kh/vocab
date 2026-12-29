@@ -403,17 +403,9 @@ function restart() {
                 </div>
             </section>
 
-            <!-- composer -->
-            <section v-else class="sticky bottom-0 -mx-4 border-t border-gray-200 bg-surface px-4 pb-[env(safe-area-inset-bottom)] pt-3 sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
-                <div class="flex flex-wrap items-center gap-2">
-                    <button v-if="voiceSupported" type="button" class="btn-secondary inline-flex items-center gap-2" :disabled="listening || sending" @click="listen">
-                        <AppIcon name="mic" :size="16" />
-                        {{ listening ? t('lab.voice.listening') : t('lab.voice.start') }}
-                    </button>
-                </div>
-
-                <!-- "I don't know" / "Give me a hint" / "Show an example": the role-play continues afterwards. -->
-                <div v-if="aiSettings.settings.enabled" class="mt-2" data-testid="scenario-help">
+            <template v-else>
+                <!-- help tools: scroll with the conversation so the composer below stays a fixed, short height on small screens -->
+                <div v-if="aiSettings.settings.enabled" data-testid="scenario-help">
                     <HelpPanel
                         v-if="helpTask"
                         compact
@@ -427,7 +419,7 @@ function restart() {
                 </div>
 
                 <!-- What to say next. A hint is a nudge; "I don't know" shows the full line, then the learner says it. -->
-                <div v-if="guidance" class="mt-2 rounded-xl border border-accent/30 bg-accent-soft/40 p-3" role="region" :aria-label="t('help.modelTitle')" data-testid="scenario-help-card">
+                <div v-if="guidance" class="rounded-xl border border-accent/30 bg-accent-soft/40 p-3" role="region" :aria-label="t('help.modelTitle')" data-testid="scenario-help-card">
                     <template v-if="guidance.kind === 'hint'">
                         <p class="eyebrow text-accent-ink">{{ t('help.hintTitle') }}</p>
                         <p v-if="guidance.help.hint" class="mt-1 text-sm text-gray-900" dir="ltr" lang="en">{{ guidance.help.hint }}</p>
@@ -445,28 +437,38 @@ function restart() {
                     </template>
                 </div>
 
-                <p v-if="hintShown && step?.hint" class="mt-2 text-sm text-amber-800">
+                <p v-if="hintShown && step?.hint" class="text-sm text-amber-800">
                     <span class="inline-flex items-start gap-1"><span dir="ltr" lang="en">{{ step.hint }}</span><SpeechButton :text="step.hint" :label="step.hint" /></span>
                     <span class="fa-text block text-xs" lang="fa">{{ step.hintPersian }}</span>
                     <span class="block text-xs text-gray-500">{{ t('lab.sc.hintNote') }}</span>
                 </p>
 
-                <div class="mt-2 flex items-end gap-2">
-                    <textarea
-                        :value="draft"
-                        rows="2"
-                        maxlength="2000"
-                        dir="auto"
-                        :disabled="sending || !aiSettings.settings.enabled"
-                        :placeholder="t('lab.sc.placeholder')"
-                        :aria-label="step?.objective"
-                        class="field min-h-12 flex-1"
-                        @input="onDraftInput(($event.target as HTMLTextAreaElement).value)"
-                        @keydown.enter.exact.prevent="send"
-                    />
-                    <button type="button" class="btn-primary btn-lg" :disabled="!draft.trim() || sending || !aiSettings.settings.enabled" @click="send">{{ t('lab.sc.send') }}</button>
-                </div>
-            </section>
+                <!-- composer: kept to just voice + input + send, so it never grows to cover the conversation on small screens -->
+                <section class="sticky bottom-0 -mx-4 border-t border-gray-200 bg-surface px-4 pb-[env(safe-area-inset-bottom)] pt-3 sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button v-if="voiceSupported" type="button" class="btn-secondary inline-flex items-center gap-2" :disabled="listening || sending" @click="listen">
+                            <AppIcon name="mic" :size="16" />
+                            {{ listening ? t('lab.voice.listening') : t('lab.voice.start') }}
+                        </button>
+                    </div>
+
+                    <div class="mt-2 flex items-end gap-2">
+                        <textarea
+                            :value="draft"
+                            rows="2"
+                            maxlength="2000"
+                            dir="auto"
+                            :disabled="sending || !aiSettings.settings.enabled"
+                            :placeholder="t('lab.sc.placeholder')"
+                            :aria-label="step?.objective"
+                            class="field min-h-12 flex-1"
+                            @input="onDraftInput(($event.target as HTMLTextAreaElement).value)"
+                            @keydown.enter.exact.prevent="send"
+                        />
+                        <button type="button" class="btn-primary btn-lg" :disabled="!draft.trim() || sending || !aiSettings.settings.enabled" @click="send">{{ t('lab.sc.send') }}</button>
+                    </div>
+                </section>
+            </template>
         </template>
     </div>
 </template>
