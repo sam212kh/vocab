@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatMeaningsInline, getMeanings, glossedSynonyms, pickReviewPrompt, primaryMeaning, splitPrimarySenses } from './vocabularyMeanings'
+import { formatMeaningsInline, getMeanings, glossedSynonyms, pickReviewPrompt, primaryMeaning, splitPrimarySenses, splitSynonymSenses } from './vocabularyMeanings'
 import type { Word } from '../types/vocabulary'
 
 const word = (over: Partial<Word> = {}): Word => ({
@@ -31,6 +31,36 @@ describe('splitPrimarySenses', () => {
 
     it('dedupes case-insensitively and drops empty segments', () => {
         expect(splitPrimarySenses('کافی؛ کافی؛ ؛مناسب')).toEqual(['کافی', 'مناسب'])
+    })
+})
+
+describe('splitSynonymSenses', () => {
+    it('splits a synonym gloss on the Persian comma used for alternate phrasings', () => {
+        expect(splitSynonymSenses('اختصاص دادن، تخصیص دادن')).toEqual(['اختصاص دادن', 'تخصیص دادن'])
+    })
+
+    it('still splits on semicolons, like primary senses', () => {
+        expect(splitSynonymSenses('کافی؛ مناسب')).toEqual(['کافی', 'مناسب'])
+    })
+
+    it('leaves a single-phrase gloss untouched', () => {
+        expect(splitSynonymSenses('روش')).toEqual(['روش'])
+    })
+})
+
+describe('getMeanings — a synonym gloss with alternate phrasings is not merged into one blob (real "revise" data)', () => {
+    it('splits each synonym\'s comma-separated phrasings into their own deduped entries', () => {
+        const entries = getMeanings(word({
+            word: 'revise',
+            meaning: 'بازبینی کردن',
+            synonyms: [
+                { word: 'edit', meaning: 'ویرایش کردن، بازبینی کردن' },
+                { word: 'amend', meaning: 'اصلاح کردن، بازبینی کردن' },
+            ],
+        }))
+
+        expect(entries.map(entry => entry.text)).toEqual(['بازبینی کردن', 'ویرایش کردن', 'اصلاح کردن'])
+        expect(formatMeaningsInline(entries)).toBe('بازبینی کردن، ویرایش کردن، اصلاح کردن')
     })
 })
 

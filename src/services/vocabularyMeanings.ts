@@ -20,12 +20,23 @@ import type { Example, SynonymSense, Word } from '../types/vocabulary'
 
 const SENSE_SEPARATORS = /[؛;]/
 
-/** Splits the raw `meaning` field into its individual senses, trimmed, deduped, non-empty. */
-export function splitPrimarySenses(meaning: string): string[] {
+/**
+ * Synonym glosses additionally use "،" (Persian comma) to list alternate
+ * phrasings of that one synonym (e.g. "اختصاص دادن، تخصیص دادن" for
+ * "assign") — never splitting on it merged every alternate phrasing of
+ * every synonym into one unreadable, duplicate-laden blob (see getMeanings).
+ * The primary `meaning` field deliberately keeps the narrower separator set:
+ * it also uses "،" for ordinary descriptive punctuation within one sense
+ * (e.g. "افزایش قابل‌توجه، مخصوصاً حقوق یا قیمت"), so splitting it on comma
+ * would fabricate nonsense fragments.
+ */
+const SYNONYM_SENSE_SEPARATORS = /[؛;،]/
+
+function splitSenses(value: string, separators: RegExp): string[] {
     const seen = new Set<string>()
     const senses: string[] = []
 
-    for (const raw of meaning.split(SENSE_SEPARATORS)) {
+    for (const raw of value.split(separators)) {
         const sense = raw.trim()
         const key = sense.toLowerCase()
 
@@ -36,6 +47,16 @@ export function splitPrimarySenses(meaning: string): string[] {
     }
 
     return senses
+}
+
+/** Splits the raw `meaning` field into its individual senses, trimmed, deduped, non-empty. */
+export function splitPrimarySenses(meaning: string): string[] {
+    return splitSenses(meaning, SENSE_SEPARATORS)
+}
+
+/** Splits one synonym's `meaning` gloss into its individual alternate phrasings, trimmed, deduped, non-empty. */
+export function splitSynonymSenses(meaning: string): string[] {
+    return splitSenses(meaning, SYNONYM_SENSE_SEPARATORS)
 }
 
 export interface MeaningEntry {
@@ -84,17 +105,15 @@ export function getMeanings(
     }
 
     for (const synonym of word.synonyms) {
-        const sense = synonym.meaning.trim()
+        for (const sense of splitSynonymSenses(synonym.meaning)) {
+            const key = meaningKey(sense)
 
-        if (!sense) continue
+            if (seen.has(key)) continue
+            seen.add(key)
+            entries.push({ text: sense, source: 'synonym' })
 
-        const key = meaningKey(sense)
-
-        if (seen.has(key)) continue
-        seen.add(key)
-        entries.push({ text: sense, source: 'synonym' })
-
-        if (entries.length >= max) return entries
+            if (entries.length >= max) return entries
+        }
     }
 
     return entries

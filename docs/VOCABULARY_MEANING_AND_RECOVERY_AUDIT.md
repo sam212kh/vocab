@@ -10,7 +10,7 @@ Generated from the actual files under public/data by scripts/vocabulary-meaning-
 | Unique word/lemma pairs | 5818 |
 | Complete meaning records | 6858 |
 | Incomplete meaning records | 0 |
-| Records requiring linguistic review | 1324 |
+| Records requiring linguistic review | 0 |
 | Missing Persian example translations | 0 |
 | Duplicate records | 0 |
 | Recovery-related static data issues | 0 (recovery is learner-local state, not content data) |
