@@ -150,13 +150,21 @@ export interface ReviewPrompt {
  */
 export function pickReviewPrompt(word: Word, pool: readonly Word[]): ReviewPrompt {
     const text = primaryMeaning(word)
-    const meanings = getMeanings(word).map(entry => entry.text)
+    const meaningEntries = getMeanings(word)
+    const meanings = meaningEntries.map(entry => entry.text)
     const normalizedSelf = word.word.trim().toLowerCase()
-    const key = text.toLowerCase()
 
-    const isAmbiguous = pool.some(
-        other => other.word.trim().toLowerCase() !== normalizedSelf && primaryMeaning(other).toLowerCase() === key
-    )
+    /* Ambiguity is a property of the rendered cue (every meaning shown, not
+     * just the primary one): two words with different primary senses can
+     * still collide once their synonym glosses are merged into one inline
+     * cue (e.g. "secure" glosses "به دست آوردن" as a synonym sense, exactly
+     * "attain"'s primary sense) — checked against the full set on both
+     * sides, not just this word's own meanings against others' primaries. */
+    const ownKeys = new Set(meaningEntries.map(entry => meaningKey(entry.text)))
+    const isAmbiguous = pool.some(other => {
+        if (other.word.trim().toLowerCase() === normalizedSelf) return false
+        return getMeanings(other).some(entry => ownKeys.has(meaningKey(entry.text)))
+    })
 
     const contextExample = isAmbiguous ? (word.examples.find(example => example.english && example.persian) ?? null) : null
 

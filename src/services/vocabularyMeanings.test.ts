@@ -176,6 +176,25 @@ describe('pickReviewPrompt — contextual prompts disambiguate similar words', (
 
         expect(pickReviewPrompt(a, [a, b]).contextExample).toBeNull()
     })
+
+    it('flags ambiguity from a synonym-level collision, not just matching primary senses (real "secure"/"attain" data)', () => {
+        // "secure"'s own primary sense ("تامین کردن") is unique in the pool, but its
+        // rendered cue also carries "به دست آوردن" — "attain"'s primary sense — via a
+        // synonym gloss. The learner sees the same Persian text on both cards, so
+        // this must count as ambiguous even though the *primary* senses differ.
+        const secure = word({
+            word: 'secure',
+            meaning: 'تامین کردن؛ به دست آوردن',
+            synonyms: [{ word: 'obtain', meaning: 'به دست آوردن، کسب کردن' }, { word: 'protect', meaning: 'محافظت کردن' }],
+            examples: [{ english: 'They secured funding.', persian: 'آنها تامین مالی را به دست آوردند.' }],
+        })
+        const attain = word({ word: 'attain', meaning: 'به دست آوردن' })
+
+        const prompt = pickReviewPrompt(secure, [secure, attain])
+
+        expect(prompt.isAmbiguous).toBe(true)
+        expect(prompt.contextExample).toEqual(secure.examples[0])
+    })
 })
 
 describe('formatMeaningsInline — multiple meanings render inline, never as a list', () => {
