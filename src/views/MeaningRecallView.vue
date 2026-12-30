@@ -13,11 +13,13 @@ import { decideRecallAttempt } from '../services/recallAttempt'
 import { useWordProgressStore } from '../stores/wordProgress'
 import { useLocale } from '../services/locale'
 import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
+import { useKeyboardViewport } from '../composables/useKeyboardViewport'
 
 import type { CourseManifest, LessonManifest, Word } from '../types/vocabulary'
 
 const progressStore = useWordProgressStore()
 const evidenceRecorder = useEvidenceRecorder()
+const { viewportHeight, keyboardOpen } = useKeyboardViewport()
 const route = useRoute()
 const { t, isPersian } = useLocale()
 
@@ -64,6 +66,10 @@ const selectedLesson = computed<LessonManifest | null>(
 const currentWord = computed(() => words.value[index.value] ?? null)
 const finished = computed(() => started.value && index.value >= words.value.length)
 const score = computed(() => results.value.filter(item => item === 'correct').length)
+/* Mirrors PracticeView.vue: the confirmation retype typed correctly must read as good
+   in the feedback banner even though the original attempt (preserved as result==='wrong'
+   for history/SRS) stayed wrong. */
+const confirmedGood = computed(() => result.value === 'correct' || finalRecallCorrect.value === true)
 
 const lessonLink = computed(() =>
     selectedLesson.value ? `/courses/${selectedCourseId.value}/lessons/${selectedLessonId.value}` : '/lessons'
@@ -273,7 +279,11 @@ onMounted(async () => {
         </section>
 
         <!-- ============ SESSION / RESULT ============ -->
-        <section v-else class="mx-auto flex min-h-[calc(100svh-5.5rem)] max-w-xl flex-col md:min-h-[calc(100svh-4rem)]">
+        <section
+            v-else
+            class="mx-auto flex min-h-[calc(100svh-5.5rem)] max-w-xl flex-col md:min-h-[calc(100svh-4rem)]"
+            :style="keyboardOpen && viewportHeight ? { minHeight: `${viewportHeight}px` } : undefined"
+        >
             <h1 class="sr-only">{{ t('meaningRecall.heading') }}{{ selectedLesson ? `: ${selectedLesson.title}` : '' }}</h1>
             <header class="flex items-center gap-3">
                 <RouterLink
@@ -322,18 +332,22 @@ onMounted(async () => {
 
             <!-- Task -->
             <template v-else-if="currentWord && target">
-                <div class="flex flex-1 flex-col justify-center py-8">
+                <div class="flex flex-1 flex-col" :class="keyboardOpen ? 'justify-start py-2' : 'justify-center py-8'">
                     <p class="text-center text-xs font-semibold uppercase tracking-[0.12em] text-practice-700">
                         {{ index + 1 }} / {{ words.length }}
                         <span v-if="currentWord.pos" class="ml-1 rounded-full bg-practice-100 px-2 py-0.5 normal-case tracking-normal">{{ currentWord.pos }}</span>
                     </p>
 
-                    <h2 class="mt-3 flex items-center justify-center gap-2 wrap-anywhere text-center text-4xl font-bold text-ink" dir="ltr" lang="en">
+                    <h2
+                        class="flex items-center justify-center gap-2 wrap-anywhere text-center font-bold text-ink"
+                        :class="keyboardOpen ? 'mt-1 text-2xl' : 'mt-3 text-4xl'"
+                        dir="ltr" lang="en"
+                    >
                         {{ currentWord.word }}
                         <SpeechButton :text="currentWord.word" lang="en-US" />
                     </h2>
 
-                    <p class="fa-text mt-4 text-center text-sm text-ink-soft" lang="fa">
+                    <p v-if="!keyboardOpen" class="fa-text mt-4 text-center text-sm text-ink-soft" lang="fa">
                         {{ t('meaningRecall.promptOne') }}
                     </p>
 
@@ -341,7 +355,7 @@ onMounted(async () => {
                         {{ hintText }}
                     </p>
 
-                    <form class="mt-6 space-y-3" @submit.prevent="revealed ? next() : inputs.some(v => v.trim()) && checkAnswer()">
+                    <form :class="keyboardOpen ? 'mt-3 space-y-2' : 'mt-6 space-y-3'" @submit.prevent="revealed ? next() : inputs.some(v => v.trim()) && checkAnswer()">
                         <input
                             v-for="(_, boxIndex) in inputs"
                             :key="boxIndex"
@@ -367,9 +381,10 @@ onMounted(async () => {
                     </form>
 
                     <!-- Attempts exhausted (or gave up): the answer is revealed, but the learner must still type it once more rather than just reading it. -->
-                    <div v-if="awaitingFinalRecall && !revealed" class="mt-4 rounded-2xl border border-practice-500/25 bg-practice-50 p-4 text-left">
+                    <div v-if="awaitingFinalRecall && !revealed" class="rounded-2xl border border-practice-500/25 bg-practice-50 text-left" :class="keyboardOpen ? 'mt-2 p-3' : 'mt-4 p-4'">
                         <p class="fa-text text-sm font-medium text-practice-700" lang="fa">{{ t('meaningRecall.confirmPrompt') }}</p>
                         <WordMeaningsBlock
+                            v-if="!keyboardOpen"
                             :word="currentWord.word"
                             :meaning="currentWord.meaning"
                             :pos="currentWord.pos"
@@ -381,17 +396,20 @@ onMounted(async () => {
                 </div>
 
                 <!-- Feedback + actions, anchored to the thumb zone -->
-                <div class="sticky bottom-0 -mx-4 bg-gradient-to-t from-work from-75% to-transparent px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-6 md:mx-0 md:px-0">
+                <div
+                    class="sticky bottom-0 -mx-4 bg-gradient-to-t from-work from-75% to-transparent px-4 md:mx-0 md:px-0"
+                    :class="keyboardOpen ? 'pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2' : 'pb-[calc(1rem+env(safe-area-inset-bottom))] pt-6'"
+                >
                     <div
                         v-if="revealed"
-                        class="mb-3 rounded-2xl border p-4"
-                        :class="result === 'correct' ? 'border-good-600/25 bg-good-50' : 'border-bad-600/25 bg-bad-50'"
+                        class="mb-3 rounded-2xl border"
+                        :class="[confirmedGood ? 'border-good-600/25 bg-good-50' : 'border-bad-600/25 bg-bad-50', keyboardOpen ? 'p-2' : 'p-4']"
                         role="status"
                         data-testid="feedback"
                     >
-                        <p class="flex items-center gap-2 font-semibold" :class="result === 'correct' ? 'text-good-600' : 'text-bad-600'">
-                            <AppIcon :name="result === 'correct' ? 'check' : 'close'" :size="18" />
-                            {{ result === 'correct' ? t('meaningRecall.correct') : gaveUp ? t('meaningRecall.gaveUp') : t('meaningRecall.notQuite') }}
+                        <p class="flex items-center gap-2 font-semibold" :class="confirmedGood ? 'text-good-600' : 'text-bad-600'">
+                            <AppIcon :name="confirmedGood ? 'check' : 'close'" :size="18" />
+                            {{ result === 'correct' ? t('meaningRecall.correct') : finalRecallCorrect === true ? t('meaningRecall.confirmed') : gaveUp ? t('meaningRecall.gaveUp') : t('meaningRecall.notQuite') }}
                         </p>
 
                         <p v-if="result === 'wrong'" class="mt-2 text-sm" :class="finalRecallCorrect ? 'text-good-600' : 'text-ink-soft'">
@@ -400,7 +418,7 @@ onMounted(async () => {
 
                         <p v-if="hintUsed" class="fa-text mt-1 text-xs text-ink-faint" lang="fa">{{ t('meaningRecall.hintNote') }}</p>
 
-                        <div class="mt-3 border-t pt-3" :class="result === 'correct' ? 'border-good-600/15' : 'border-bad-600/15'">
+                        <div v-if="!keyboardOpen" class="mt-3 border-t pt-3" :class="confirmedGood ? 'border-good-600/15' : 'border-bad-600/15'">
                             <p class="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">{{ t('meaningRecall.verifiedMeanings') }}</p>
                             <div class="mt-2">
                                 <WordMeaningsBlock
@@ -446,7 +464,7 @@ onMounted(async () => {
                             ref="continueButton"
                             type="button"
                             class="min-h-12 flex-1 rounded-2xl px-4 font-semibold text-white transition focus-visible:outline-none focus-visible:ring-4"
-                            :class="result === 'correct' ? 'bg-good-600 hover:bg-good-600/90 focus-visible:ring-good-600/40' : 'bg-practice-600 hover:bg-practice-700 focus-visible:ring-practice-500/40'"
+                            :class="confirmedGood ? 'bg-good-600 hover:bg-good-600/90 focus-visible:ring-good-600/40' : 'bg-practice-600 hover:bg-practice-700 focus-visible:ring-practice-500/40'"
                             @click="next"
                         >
                             {{ index >= words.length - 1 ? t('meaningRecall.seeResults') : t('meaningRecall.continue') }}

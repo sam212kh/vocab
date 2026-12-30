@@ -55,6 +55,8 @@ export const staticTranslations: Record<string, string> = {
     'No activity yet': 'هنوز فعالیتی وجود ندارد',
     'Finish an exercise and it shows up here.': 'یک تمرین را تمام کنید تا اینجا نمایش داده شود.',
     'Correct': 'درست',
+    'Confirmed': 'تأیید شد',
+    "You said you didn't know": 'گفتید نمی‌دانید',
     'Needs review': 'نیازمند مرور',
     'Quick access': 'دسترسی سریع',
     'Hard words': 'واژه‌های دشوار',

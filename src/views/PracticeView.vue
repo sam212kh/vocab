@@ -13,11 +13,13 @@ import { answersMatch } from '../services/textMatch'
 import { decideRecallAttempt } from '../services/recallAttempt'
 import { useWordProgressStore } from '../stores/wordProgress'
 import { useEvidenceRecorder } from '../composables/useEvidenceRecorder'
+import { useKeyboardViewport } from '../composables/useKeyboardViewport'
 
 import type { CourseManifest, LessonManifest, Word } from '../types/vocabulary'
 
 const progressStore = useWordProgressStore()
 const evidenceRecorder = useEvidenceRecorder()
+const { viewportHeight, keyboardOpen } = useKeyboardViewport()
 const route = useRoute()
 
 const courses = ref<CourseManifest[]>([])
@@ -33,6 +35,9 @@ const error = ref('')
 const started = ref(false)
 const results = ref<('correct' | 'wrong')[]>([])
 const missed = ref<{ word: Word; answer: string }[]>([])
+/* "I don't know" is its own outcome, not a submitted wrong guess — tracked
+   separately so the feedback banner doesn't call it a wrong answer. */
+const gaveUp = ref(false)
 
 /* Active recall correction: a wrong answer must be retried, not just shown.
    See services/recallAttempt.ts for the actual decision logic. */
@@ -54,6 +59,12 @@ const selectedLesson = computed<LessonManifest | null>(
 const currentWord = computed(() => words.value[index.value] ?? null)
 const finished = computed(() => started.value && index.value >= words.value.length)
 const score = computed(() => results.value.filter(item => item === 'correct').length)
+/* The feedback banner's headline/colour: a confirmation retype typed
+   correctly (finalRecallCorrect) must read as good even though the original
+   attempt — preserved below as `result === 'wrong'` for history/SRS — stays
+   wrong. Without this, the banner kept saying "Not quite" after the learner
+   had just typed the word correctly. */
+const confirmedGood = computed(() => result.value === 'correct' || finalRecallCorrect.value === true)
 
 const lessonLink = computed(() =>
     selectedLesson.value ? `/courses/${selectedCourseId.value}/lessons/${selectedLessonId.value}` : '/lessons'
@@ -82,6 +93,7 @@ async function startPractice() {
     awaitingFinalRecall.value = false
     finalRecallCorrect.value = null
     retryMessage.value = false
+    gaveUp.value = false
 
     try {
         words.value = await loadLesson(selectedLesson.value)
@@ -140,17 +152,32 @@ async function checkAnswer() {
         return
     }
 
-    /* finalize-wrong-then-reveal: SRS/evidence fire exactly once here, via recordWrong's
-       own writeEvidence — the forced final recall below is purely pedagogical, never a
-       second SRS write. */
+    await finalizeWrong(word, answer.value.trim())
+}
+
+/* finalize-wrong-then-reveal: SRS/evidence fire exactly once here, via recordWrong's
+   own writeEvidence — the forced final recall below is purely pedagogical, never a
+   second SRS write. Shared by checkAnswer's exhausted-retries path and giveUp(), which
+   skips straight here without spending a retry attempt. */
+async function finalizeWrong(word: Word, submittedAnswer: string) {
     result.value = 'wrong'
     results.value.push('wrong')
-    missed.value.push({ word, answer: answer.value.trim() })
+    missed.value.push({ word, answer: submittedAnswer })
     progressStore.recordWrong(word.word, word.courseId, word.lessonId, { mode: 'recall', ctx: 'practice' })
 
     awaitingFinalRecall.value = true
     answer.value = ''
     await focusAnswer()
+}
+
+/* "I don't know" bypasses the retry loop entirely — it's a deliberate give-up,
+   not another guess, so it goes straight to reveal-and-confirm without
+   touching attemptsUsed or showing the "Not quite — try again." retry copy. */
+async function giveUp() {
+    if (!currentWord.value || revealed.value || awaitingFinalRecall.value) return
+    gaveUp.value = true
+    retryMessage.value = false
+    await finalizeWrong(currentWord.value, '')
 }
 
 async function next() {
@@ -164,6 +191,7 @@ async function next() {
     awaitingFinalRecall.value = false
     finalRecallCorrect.value = null
     retryMessage.value = false
+    gaveUp.value = false
 
     if (index.value < words.value.length) await focusAnswer()
 }
@@ -240,7 +268,11 @@ onMounted(async () => {
         </section>
 
         <!-- ============ SESSION / RESULT ============ -->
-        <section v-else class="mx-auto flex min-h-[calc(100svh-5.5rem)] max-w-xl flex-col md:min-h-[calc(100svh-4rem)]">
+        <section
+            v-else
+            class="mx-auto flex min-h-[calc(100svh-5.5rem)] max-w-xl flex-col md:min-h-[calc(100svh-4rem)]"
+            :style="keyboardOpen && viewportHeight ? { minHeight: `${viewportHeight}px` } : undefined"
+        >
             <h1 class="sr-only">Practice{{ selectedLesson ? `: ${selectedLesson.title}` : '' }}</h1>
             <header class="flex items-center gap-3">
                 <RouterLink
@@ -302,17 +334,18 @@ onMounted(async () => {
 
             <!-- Task -->
             <template v-else-if="currentWord">
-                <div class="flex flex-1 flex-col justify-center py-8">
+                <div class="flex flex-1 flex-col" :class="keyboardOpen ? 'justify-start py-2' : 'justify-center py-8'">
                     <p class="text-center text-xs font-semibold uppercase tracking-[0.12em] text-practice-700">
                         Recall · {{ index + 1 }} of {{ words.length }}
                         <span v-if="currentWord.pos" class="ml-1 rounded-full bg-practice-100 px-2 py-0.5 normal-case tracking-normal">{{ currentWord.pos }}</span>
                     </p>
 
-                    <p class="mt-5 text-center text-sm text-ink-soft">How do you say this in English?</p>
+                    <p class="text-center text-sm text-ink-soft" :class="keyboardOpen ? 'mt-1' : 'mt-5'">How do you say this in English?</p>
                     <WordRecallPrompt
                         :word="currentWord"
                         :pool="words"
-                        class="fa-text wrap-anywhere mt-2 text-center text-[1.9rem] font-semibold leading-snug text-ink sm:text-4xl"
+                        class="fa-text wrap-anywhere mt-2 text-center font-semibold leading-snug text-ink"
+                        :class="keyboardOpen ? 'text-xl' : 'text-[1.9rem] sm:text-4xl'"
                     />
 
                     <p v-if="retryMessage" class="mt-4 text-center text-sm font-medium text-bad-600" role="status">
@@ -320,9 +353,10 @@ onMounted(async () => {
                     </p>
 
                     <!-- Attempts exhausted: the answer is revealed, but the learner must still type it once more rather than just reading it. -->
-                    <div v-if="awaitingFinalRecall && !revealed" class="mt-4 rounded-2xl border border-practice-500/25 bg-practice-50 p-4 text-left">
+                    <div v-if="awaitingFinalRecall && !revealed" class="rounded-2xl border border-practice-500/25 bg-practice-50 text-left" :class="keyboardOpen ? 'mt-2 p-3' : 'mt-4 p-4'">
                         <p class="text-sm font-medium text-practice-700">Here it is — type it once more to lock it in.</p>
                         <WordMeaningsBlock
+                            v-if="!keyboardOpen"
                             :word="currentWord.word"
                             :meaning="currentWord.meaning"
                             :pos="currentWord.pos"
@@ -332,7 +366,7 @@ onMounted(async () => {
                         />
                     </div>
 
-                    <form class="mt-8" @submit.prevent="revealed ? next() : answer.trim() && checkAnswer()">
+                    <form :class="keyboardOpen ? 'mt-3' : 'mt-8'" @submit.prevent="revealed ? next() : answer.trim() && checkAnswer()">
                         <input
                             ref="answerInput"
                             v-model="answer"
@@ -348,7 +382,7 @@ onMounted(async () => {
                             :placeholder="awaitingFinalRecall ? 'Type it once more…' : 'Type the English…'"
                             class="w-full rounded-2xl border bg-white px-4 py-4 text-center text-xl outline-none transition focus:ring-4"
                             :class="revealed
-                                ? result === 'correct'
+                                ? confirmedGood
                                     ? 'border-good-600 bg-good-50 text-good-600'
                                     : 'border-bad-600 bg-bad-50 text-bad-600'
                                 : 'border-work-line focus:border-practice-500 focus:ring-practice-500/20'"
@@ -357,17 +391,20 @@ onMounted(async () => {
                 </div>
 
                 <!-- Feedback + actions, anchored to the thumb zone -->
-                <div class="sticky bottom-0 -mx-4 bg-gradient-to-t from-work from-75% to-transparent px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-6 md:mx-0 md:px-0">
+                <div
+                    class="sticky bottom-0 -mx-4 bg-gradient-to-t from-work from-75% to-transparent px-4 md:mx-0 md:px-0"
+                    :class="keyboardOpen ? 'pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2' : 'pb-[calc(1rem+env(safe-area-inset-bottom))] pt-6'"
+                >
                     <div
                         v-if="revealed"
-                        class="mb-3 rounded-2xl border p-4"
-                        :class="result === 'correct' ? 'border-good-600/25 bg-good-50' : 'border-bad-600/25 bg-bad-50'"
+                        class="mb-3 rounded-2xl border"
+                        :class="[confirmedGood ? 'border-good-600/25 bg-good-50' : 'border-bad-600/25 bg-bad-50', keyboardOpen ? 'p-2' : 'p-4']"
                         role="status"
                         data-testid="feedback"
                     >
-                        <p class="flex items-center gap-2 font-semibold" :class="result === 'correct' ? 'text-good-600' : 'text-bad-600'">
-                            <AppIcon :name="result === 'correct' ? 'check' : 'close'" :size="18" />
-                            {{ result === 'correct' ? 'Correct' : 'Not quite' }}
+                        <p class="flex items-center gap-2 font-semibold" :class="confirmedGood ? 'text-good-600' : 'text-bad-600'">
+                            <AppIcon :name="confirmedGood ? 'check' : 'close'" :size="18" />
+                            {{ result === 'correct' ? 'Correct' : confirmedGood ? 'Confirmed' : gaveUp ? "You said you didn't know" : 'Not quite' }}
                         </p>
                         <div v-if="result === 'wrong'" class="mt-2">
                             <div class="flex items-center justify-between gap-3">
@@ -382,7 +419,7 @@ onMounted(async () => {
                                 {{ finalRecallCorrect ? 'You typed it correctly that time.' : "That's okay — it'll come back for review." }}
                             </p>
 
-                            <div class="mt-3 border-t border-bad-600/15 pt-3">
+                            <div v-if="!keyboardOpen" class="mt-3 border-t pt-3" :class="confirmedGood ? 'border-good-600/15' : 'border-bad-600/15'">
                                 <WordMeaningsBlock
                                     :word="currentWord.word"
                                     :meaning="currentWord.meaning"
@@ -400,7 +437,7 @@ onMounted(async () => {
                             v-if="!revealed && !awaitingFinalRecall"
                             type="button"
                             class="min-h-12 rounded-2xl border border-work-line bg-white px-4 text-sm font-medium text-ink-soft hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-practice-500/30"
-                            @click="checkAnswer"
+                            @click="giveUp"
                         >
                             I don't know
                         </button>
@@ -418,7 +455,7 @@ onMounted(async () => {
                             ref="continueButton"
                             type="button"
                             class="min-h-12 flex-1 rounded-2xl px-4 font-semibold text-white transition focus-visible:outline-none focus-visible:ring-4"
-                            :class="result === 'correct' ? 'bg-good-600 hover:bg-good-600/90 focus-visible:ring-good-600/40' : 'bg-practice-600 hover:bg-practice-700 focus-visible:ring-practice-500/40'"
+                            :class="confirmedGood ? 'bg-good-600 hover:bg-good-600/90 focus-visible:ring-good-600/40' : 'bg-practice-600 hover:bg-practice-700 focus-visible:ring-practice-500/40'"
                             @click="next"
                         >
                             {{ index >= words.length - 1 ? 'See results' : 'Continue' }}
