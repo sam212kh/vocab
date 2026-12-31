@@ -4,6 +4,8 @@ import { computed, ref } from 'vue'
 import AppIcon from '../ui/AppIcon.vue'
 import SpeechButton from '../ui/SpeechButton.vue'
 import ReportMistakeButton from '../report/ReportMistakeButton.vue'
+import CorrectionDiff from '../shared/CorrectionDiff.vue'
+import { diffCorrection } from '../../services/answerDiff'
 import { labNumber } from '../../services/labLocale'
 import { useLocale } from '../../services/locale'
 
@@ -126,7 +128,7 @@ async function copyCompleteAnswer() {
 </script>
 
 <template>
-    <div class="mt-4 space-y-4" role="status" aria-live="polite">
+    <div class="mt-4 space-y-3 sm:space-y-4" role="status" aria-live="polite">
         <!-- Verdict, up front — never buried under the complete answer below it -->
         <div class="flex flex-wrap items-center gap-2">
             <span class="rounded-full border px-2.5 py-0.5 text-sm font-semibold" :class="verdictTone">{{ t(`lab.fb.verdict.${verdict}`) }}</span>
@@ -134,7 +136,7 @@ async function copyCompleteAnswer() {
         </div>
 
         <!-- A. پاسخ شما — the learner's own answer, untouched -->
-        <section v-if="originalAnswer" class="rounded-2xl border border-gray-200 bg-white p-4" :aria-label="t('lab.fb.original')">
+        <section v-if="originalAnswer" class="rounded-2xl border border-gray-200 bg-white p-3" :aria-label="t('lab.fb.original')">
             <div class="flex flex-wrap items-center gap-2">
                 <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.original') }}</h3>
                 <span v-if="attemptLabel" class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600">{{ attemptLabel }}</span>
@@ -201,9 +203,9 @@ async function copyCompleteAnswer() {
                         </li>
                     </ul>
 
-                    <div v-if="evaluation.technical.wrong.length" class="space-y-2">
+                    <div v-if="evaluation.technical.wrong.length" class="space-y-2.5">
                         <p class="text-xs font-semibold uppercase tracking-wide">{{ t('lab.fb.wrong') }}</p>
-                        <div v-for="item in evaluation.technical.wrong" :key="item.claim" class="rounded-xl bg-white/70 p-3 text-sm">
+                        <div v-for="(item, index) in evaluation.technical.wrong" :key="item.claim" class="text-sm" :class="index > 0 ? 'border-t border-black/5 pt-2.5' : ''">
                             <p class="flex items-start gap-1.5 font-medium" dir="ltr" lang="en">
                                 <span class="flex-1">“{{ item.claim }}”</span>
                                 <SpeechButton :text="item.claim" lang="en-US" />
@@ -229,12 +231,13 @@ async function copyCompleteAnswer() {
                     <div class="border-t border-black/5 pt-3">
                         <p v-if="!languageIssues.length" class="text-sm text-emerald-700">{{ t('lab.fb.noLanguageIssues') }}</p>
 
-                        <ul v-else class="space-y-2">
-                            <li v-for="issue in languageIssues" :key="issue.original" class="rounded-xl bg-white/70 p-3 text-sm">
+                        <ul v-else class="space-y-2.5">
+                            <li v-for="(issue, index) in languageIssues" :key="issue.original" class="text-sm" :class="index > 0 ? 'border-t border-black/5 pt-2.5' : ''">
                                 <div class="flex flex-wrap items-baseline gap-x-2">
                                     <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.youWrote') }}</span>
-                                    <s class="text-rose-700" dir="ltr" lang="en">{{ issue.original }}</s>
-                                    <span class="text-xs font-semibold uppercase tracking-wide text-gray-500" dir="ltr">→</span>
+                                    <CorrectionDiff :ops="diffCorrection(issue.original, issue.corrected)" />
+                                </div>
+                                <div class="mt-1 flex flex-wrap items-baseline gap-x-2">
                                     <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.correction.better') }}</span>
                                     <b class="text-emerald-800" dir="ltr" lang="en">{{ issue.corrected }}</b>
                                     <SpeechButton :text="issue.corrected" lang="en-US" />
@@ -265,9 +268,9 @@ async function copyCompleteAnswer() {
             <p class="fa-text mt-3 whitespace-pre-line text-sm leading-7 text-gray-800" dir="rtl" lang="fa">{{ technicalExplanation }}</p>
         </details>
 
-        <!-- E. واژگان و اصطلاحات — technical terms with Persian meanings -->
-        <section v-if="vocabulary.length" class="surface p-4" :aria-label="t('lab.fb.vocabulary')">
-            <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.vocabulary') }}</h3>
+        <!-- E. واژگان و اصطلاحات — technical terms with Persian meanings, closed by default -->
+        <details v-if="vocabulary.length" class="surface p-3" :aria-label="t('lab.fb.vocabulary')">
+            <summary class="cursor-pointer select-none text-sm font-semibold uppercase tracking-wide text-gray-500">{{ t('lab.fb.vocabulary') }} ({{ vocabulary.length }})</summary>
             <ul class="mt-3 space-y-3">
                 <li v-for="term in vocabulary" :key="term.term" class="rounded-xl border border-gray-100 bg-gray-50/60 p-3">
                     <div class="flex items-start gap-2">
@@ -283,7 +286,7 @@ async function copyCompleteAnswer() {
                     </p>
                 </li>
             </ul>
-        </section>
+        </details>
 
         <!-- the learner's own content, said more naturally — secondary to the complete answer -->
         <details class="surface p-4">

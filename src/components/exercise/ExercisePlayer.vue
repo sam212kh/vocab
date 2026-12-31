@@ -4,8 +4,10 @@ import { computed, ref, watch } from 'vue'
 import { shuffle, validateAnswer } from '../../services/exerciseEngine'
 import { annotateNumbers } from '../../services/numbers'
 import { analyzeTextAnswer } from '../../services/answerDiff'
+import { decideCorrectionFlow } from '../../services/correctionFlow'
 import AppIcon from '../ui/AppIcon.vue'
 import AudioPlayer from '../learn/AudioPlayer.vue'
+import CorrectionDiff from '../shared/CorrectionDiff.vue'
 import HelpPanel from '../help/HelpPanel.vue'
 import { assistanceFor } from '../../services/guidedHelp'
 import { useAISettingsStore } from '../../stores/aiSettings'
@@ -44,8 +46,20 @@ const learnerProfile = useLearnerProfileStore()
 
 /** Which help the learner has used for the answer now being typed. Cleared with the exercise. */
 const assistance = ref<EvidenceAssistance | null>(null)
-/** Set when "I don't know" ended the attempt: the answer is revealed, then the learner may try again. */
+/** Set when "I don't know" ended the attempt: the answer is revealed, then the learner must retype it. */
 const noAnswerShown = ref(false)
+
+/*
+ * Mandatory correction (services/correctionFlow): a wrong text-type answer stops being
+ * just "shown and clicked past" — the learner must retype the correct answer before the
+ * result is emitted (and so before the parent's Continue button can appear). The ORIGINAL
+ * wrong `result` is untouched and is what gets emitted/scored; the retype is purely a
+ * production exercise, never a second graded attempt.
+ */
+const correctionStage = ref<'answering' | 'correcting'>('answering')
+const correctionAttemptsUsed = ref(0)
+const correctionText = ref('')
+const correctionWrong = ref(false)
 
 const helpEnabled = computed(() => aiSettings.settings.enabled && isTextType.value)
 
@@ -94,13 +108,27 @@ function giveUp() {
     submit({ kind: 'text', text: '' })
 }
 
-/** Try again after "I don't know": the correct answer stays visible as the model to work from. */
-function tryAgain() {
-    result.value = null
-    textAnswer.value = ''
-    noAnswerShown.value = false
+/** The retype demanded after a wrong (or no-)answer. Checked the same way the original was. */
+function submitCorrection() {
+    if (correctionStage.value !== 'correcting' || !result.value) return
+
+    const check = validateAnswer(props.exercise, { kind: 'text', text: correctionText.value })
+    const decision = decideCorrectionFlow(check.correct, {
+        stage: 'correcting',
+        correctionAttemptsUsed: correctionAttemptsUsed.value,
+    })
+
+    if (decision.action === 'accept') {
+        emit('result', { ...result.value, correctionAttempts: correctionAttemptsUsed.value + 1 })
+        return
+    }
+
+    correctionAttemptsUsed.value++
+    correctionWrong.value = true
+    correctionText.value = ''
 }
 
+/** Try again after "I don't know": the correct answer stays visible as the model to work from. */
 /* sentence-ordering state: display order is shuffled; pickedPositions holds
  * indexes into the ORIGINAL segments array, in the order the learner clicked. */
 const shuffledSegmentIndexes = ref<number[]>([])
@@ -123,6 +151,10 @@ function resetState() {
     hintShown.value = false
     assistance.value = null
     noAnswerShown.value = false
+    correctionStage.value = 'answering'
+    correctionAttemptsUsed.value = 0
+    correctionText.value = ''
+    correctionWrong.value = false
     pickedPositions.value = []
 
     if (props.exercise.type === 'sentence-ordering') {
@@ -204,6 +236,15 @@ function submit(answer: ExerciseAnswer) {
     }
 
     result.value = validation
+
+    /* A wrong text-type answer demands a mandatory retype before it's emitted (and so
+     * before the parent can show Continue) — see services/correctionFlow. Everything
+     * else (choices, matching, ordering) emits immediately as before: forcing a retype
+     * makes no sense there. */
+    if (isTextType.value && !validation.correct) {
+        correctionStage.value = 'correcting'
+        return
+    }
 
     emit('result', validation)
 }
@@ -554,27 +595,7 @@ function submitMatching() {
                         {{ answerAnalysis.corrections.length === 1 ? 'word' : 'words' }} —
                         the rest of your sentence matches):
                     </p>
-                    <div class="mt-1 flex flex-wrap gap-1.5">
-                        <span
-                            v-for="(op, index) in answerAnalysis.corrections"
-                            :key="index"
-                            class="rounded-lg bg-white/70 px-2 py-1"
-                        >
-                            <template v-if="op.type === 'replace'">
-                                <span class="text-red-600 line-through">{{ op.learner }}</span>
-                                <span class="mx-1 text-gray-400">→</span>
-                                <span class="font-medium text-green-700">{{ op.expected }}</span>
-                            </template>
-                            <template v-else-if="op.type === 'missing'">
-                                <span class="text-gray-400">add </span>
-                                <span class="font-medium text-green-700">{{ op.expected }}</span>
-                            </template>
-                            <template v-else-if="op.type === 'extra'">
-                                <span class="text-gray-400">remove </span>
-                                <span class="text-red-600 line-through">{{ op.learner }}</span>
-                            </template>
-                        </span>
-                    </div>
+                    <CorrectionDiff :ops="answerAnalysis.corrections" class="mt-1" />
                 </div>
             </div>
 
@@ -591,17 +612,6 @@ function submitMatching() {
 
             <p v-if="result!.hintUsed && !result!.noAnswer" class="mt-2 text-xs text-gray-500">{{ t('help.hintNote') }}</p>
 
-            <!-- After "I don't know" the correct answer above is the model: hand the turn back. -->
-            <button
-                v-if="result!.noAnswer"
-                type="button"
-                class="mt-3 inline-flex min-h-11 items-center rounded-xl border border-accent/30 bg-white px-3 py-2 text-sm font-medium text-accent-ink hover:bg-accent-soft"
-                data-testid="try-after-model"
-                @click="tryAgain"
-            >
-                {{ t('help.tryTitle') }}
-            </button>
-
             <p v-if="result!.feedback" class="mt-2 text-sm text-gray-600">
                 <span v-if="answerAnalysis" class="text-xs text-gray-500">Topic note: </span>{{ result!.feedback }}
             </p>
@@ -613,6 +623,34 @@ function submitMatching() {
             >
                 {{ exercise.explanationPersian }}
             </p>
+
+            <!-- Mandatory correction: must retype the correct answer before Continue can appear. -->
+            <form
+                v-if="correctionStage === 'correcting'"
+                class="mt-4 border-t pt-3"
+                :class="result!.correct ? 'border-good-600/15' : 'border-bad-600/15'"
+                @submit.prevent="submitCorrection"
+                data-testid="correction-form"
+            >
+                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('exercise.correction.prompt') }}</p>
+                <input
+                    v-model="correctionText"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    :placeholder="t('exercise.correction.placeholder')"
+                    class="field mt-1.5 w-full border-work-line text-center focus:border-practice-500 focus:ring-practice-500/20"
+                    data-testid="correction-input"
+                />
+                <p v-if="correctionWrong" class="mt-1.5 text-sm text-bad-600" data-testid="correction-wrong">
+                    {{ t('exercise.correction.wrong') }}
+                </p>
+                <button type="submit" class="mt-2 w-full min-h-11 rounded-xl bg-practice-600 px-4 font-semibold text-white hover:bg-practice-700">
+                    {{ t('exercise.correction.submit') }}
+                </button>
+            </form>
         </div>
 
         <!-- Number learning assistance (dictation) -->

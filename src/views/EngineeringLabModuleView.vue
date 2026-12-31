@@ -21,6 +21,7 @@ import { isLabPreviewEnabled, visibleModules } from '../services/labExpressions'
 import { labNumber } from '../services/labLocale'
 import { useLocale } from '../services/locale'
 import { buildLabAnswerRequest, outcomeFromEvaluation, requestLabAnswerEvaluation } from '../services/labAnswerEvaluation'
+import { decideCorrectionFlow } from '../services/correctionFlow'
 import { classifyAssistance } from '../services/sentenceEvaluation'
 import { isSpeechRecognitionSupported, recognizeSpeech } from '../services/speechRecognition'
 import { useAISettingsStore } from '../stores/aiSettings'
@@ -338,7 +339,32 @@ function retry(task: LabTask) {
     state.phase = 'writing'
 }
 
-const allTasksAttempted = computed(() => !!lesson.value && lesson.value.produce.every(task => tasks[task.id]?.phase === 'feedback'))
+/*
+ * Mandatory correction: a wrong/partial verdict no longer lets the learner move on just by
+ * seeing the model answer — retry() must actually be used until the verdict improves, or
+ * MAX_ATTEMPTS is reached (capped so a strict AI grader can't stall them forever). See
+ * services/correctionFlow for the same shape used by text exercises; this one is re-graded
+ * by AI each retry (a fresh submission via labAnswerHistory, never overwriting the original),
+ * so it goes through decideCorrectionFlow with a cap instead of the uncapped text-exercise path.
+ */
+function taskResolved(task: LabTask): boolean {
+    const state = tasks[task.id]
+    if (!state || state.phase !== 'feedback') return false
+
+    const verdict = state.evaluation?.technical.verdict
+    const decision = decideCorrectionFlow(verdict === 'correct' || verdict === 'cannot-judge', {
+        stage: 'correcting',
+        correctionAttemptsUsed: state.attempt - 1,
+    }, { capped: MAX_ATTEMPTS - 1 })
+
+    return decision.action === 'accept' || decision.action === 'release-after-cap'
+}
+
+const allTasksAttempted = computed(() => !!lesson.value && lesson.value.produce.every(task => taskResolved(task)))
+/** True once something was actually submitted and flagged, so the "must correct" note never shows before any attempt. */
+const hasUnresolvedAttempt = computed(() =>
+    !!lesson.value && lesson.value.produce.some(task => tasks[task.id]?.phase === 'feedback' && !taskResolved(task))
+)
 const finished = computed(() => lab.stepsDone(moduleId.value).includes('produce'))
 
 function finish() {
@@ -429,10 +455,10 @@ function finish() {
                         <p class="flex-1 text-gray-900" dir="ltr" lang="en">{{ task.prompt }}</p>
                         <AudioPlayer :text="task.prompt" size="sm" :label="task.prompt" />
                     </div>
-                    <p class="fa-text mt-1 rounded-xl bg-gray-50 p-3 text-sm text-gray-600" lang="fa">{{ task.promptPersian }}</p>
-                    <p v-if="task.targetExpressions?.length" class="mt-3 text-xs text-gray-500">{{ t('lab.produce.useTargets') }}: <b dir="ltr">{{ task.targetExpressions.join(', ') }}</b></p>
+                    <p class="fa-text mt-1.5 text-sm text-gray-600" lang="fa">{{ task.promptPersian }}</p>
+                    <p v-if="task.targetExpressions?.length" class="mt-2 text-xs text-gray-500">{{ t('lab.produce.useTargets') }}: <b dir="ltr">{{ task.targetExpressions.join(', ') }}</b></p>
 
-                    <details v-if="labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length" class="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm">
+                    <details v-if="labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length" class="mt-3 border-t border-gray-100 pt-3 text-sm">
                         <summary class="cursor-pointer select-none font-medium text-gray-600">{{ t('lab.produce.previousAttempts', { count: labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`).length }) }}</summary>
                         <ul class="mt-2 space-y-2">
                             <li v-for="(attempt, attemptIndex) in labAnswerHistory.getSubmissionsForTask(`${moduleId}/${task.id}`)" :key="attempt.id" class="border-t border-gray-200 pt-2 first:border-t-0 first:pt-0">
@@ -461,8 +487,8 @@ function finish() {
                         </ul>
                     </details>
 
-                    <!-- compose tools: one visually distinct block, set apart from the read-only prompt above and the result below -->
-                    <div class="mt-5 rounded-xl bg-gray-50/70 p-3 sm:p-4">
+                    <!-- compose tools: set apart from the read-only prompt above with a divider, not another card -->
+                    <div class="mt-4 border-t border-gray-100 pt-4">
                         <div class="flex flex-wrap items-center gap-2">
                             <button
                                 v-if="voiceSupported"
@@ -549,7 +575,10 @@ function finish() {
                     <p class="text-sm text-gray-700">{{ t('lab.produce.finished') }}</p>
                     <RouterLink to="/engineering-lab" class="btn-secondary btn-lg mt-3 inline-flex">{{ t('lab.back') }}</RouterLink>
                 </div>
-                <button v-else type="button" class="btn-primary btn-lg w-full" :disabled="!allTasksAttempted" @click="finish">{{ t('lab.produce.finish') }}</button>
+                <template v-else>
+                    <p v-if="!allTasksAttempted && hasUnresolvedAttempt" class="mb-2 text-center text-sm text-gray-500">{{ t('lab.produce.mustCorrect') }}</p>
+                    <button type="button" class="btn-primary btn-lg w-full" :disabled="!allTasksAttempted" @click="finish">{{ t('lab.produce.finish') }}</button>
+                </template>
             </section>
         </template>
     </div>

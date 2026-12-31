@@ -229,4 +229,10 @@ export interface ExerciseResult {
     /** What the learner's answer looked like, normalized for display. */
     received: string
     feedback?: string
+    /**
+     * Number of mandatory-correction retypes it took to reach this result, when the first
+     * answer was wrong — see services/correctionFlow. Absent when correct on the first try.
+     * The learner's original `received` above is never overwritten by the retype.
+     */
+    correctionAttempts?: number
 }

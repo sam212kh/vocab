@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { analyzeTextAnswer } from './answerDiff'
+import { analyzeTextAnswer, diffCorrection } from './answerDiff'
 import { validateAnswer } from './exerciseEngine'
 
 import type { TranslationExercise } from '../types/exercise'
@@ -117,5 +117,28 @@ describe('analyzeTextAnswer mechanics', () => {
 
     it('returns null when there are no accepted answers', () => {
         expect(analyzeTextAnswer([], 'anything')).toBeNull()
+    })
+})
+
+describe('diffCorrection', () => {
+    it('only marks the words that actually changed, not the whole sentence', () => {
+        const original = "I have 10 years of experience in PHP and Laravel, I'm currently working on WHM integration."
+        const corrected = "I have 10 years of experience in PHP and Laravel. I'm currently working on WHM integration."
+
+        const ops = diffCorrection(original, corrected)
+        const changed = ops.filter(op => op.type !== 'keep')
+
+        expect(changed.length).toBeLessThan(ops.length)
+        expect(ops.filter(op => op.type === 'keep').some(op => op.text === 'experience')).toBe(true)
+    })
+
+    it('a pure word swap produces one replace op, not a full rewrite', () => {
+        const ops = diffCorrection('go trough sth', 'go through sth')
+
+        expect(ops).toEqual([
+            { type: 'keep', text: 'go' },
+            { type: 'replace', learner: 'trough', expected: 'through' },
+            { type: 'keep', text: 'sth' },
+        ])
     })
 })

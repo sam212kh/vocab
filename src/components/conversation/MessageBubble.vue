@@ -8,6 +8,8 @@ import { useConversationsStore } from '../../stores/conversations'
 import { useLocale } from '../../services/locale'
 import SpeechButton from '../ui/SpeechButton.vue'
 import ReportMistakeButton from '../report/ReportMistakeButton.vue'
+import CorrectionDiff from '../shared/CorrectionDiff.vue'
+import { diffCorrection } from '../../services/answerDiff'
 
 import type { ConversationMessage } from '../../types/conversation'
 
@@ -158,7 +160,9 @@ function saveExpression() {
                             <span class="text-gray-400">{{ correction.category }}</span>
                         </div>
 
-                        <p class="mt-1.5 text-gray-500 line-through decoration-red-300">{{ correction.original }}</p>
+                        <p class="mt-1.5 text-gray-700">
+                            <CorrectionDiff :ops="diffCorrection(correction.original, correction.corrected)" />
+                        </p>
                         <p class="flex items-center gap-1.5 font-medium text-gray-900">
                             <span dir="ltr">{{ correction.corrected }}</span>
                             <SpeechButton :text="correction.corrected" lang="en-US" />

@@ -92,6 +92,21 @@ function editDistance(expected: string[], learner: string[]): number {
     return alignTokens(expected, learner).filter(op => op.type !== 'keep').length
 }
 
+/**
+ * Word-level diff between an original (wrong) string and its corrected
+ * version — for surfaces that get an (original, corrected) STRING PAIR from
+ * an AI grader (Conversation Tutor, Writing, Engineering Lab) rather than a
+ * fixed list of accepted answers. Shares the same alignment as
+ * analyzeTextAnswer so "only the changed words are highlighted" behaves
+ * identically everywhere.
+ *
+ * Tokenizes on raw whitespace (not normalizeAnswer) to preserve the original
+ * casing/punctuation for display — this is for rendering, not for scoring.
+ */
+export function diffCorrection(original: string, corrected: string): TokenOp[] {
+    return alignTokens(tokens(corrected), tokens(original))
+}
+
 export function analyzeTextAnswer(
     acceptedAnswers: string[],
     learnerAnswer: string

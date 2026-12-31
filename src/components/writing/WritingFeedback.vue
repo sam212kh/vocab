@@ -4,6 +4,8 @@ import { computed, ref } from 'vue'
 import ExercisePlayer from '../exercise/ExercisePlayer.vue'
 import { useToastStore } from '../../stores/toast'
 import ReportMistakeButton from '../report/ReportMistakeButton.vue'
+import CorrectionDiff from '../shared/CorrectionDiff.vue'
+import { diffCorrection } from '../../services/answerDiff'
 import { useLocale } from '../../services/locale'
 
 import type { Exercise } from '../../types/exercise'
@@ -161,7 +163,9 @@ const practiceExercises = computed(() =>
                     <span class="text-gray-400">{{ sentence.category }}</span>
                 </div>
 
-                <p class="mt-3 text-gray-500 line-through decoration-red-300">{{ sentence.original }}</p>
+                <p class="mt-3 text-gray-700">
+                    <CorrectionDiff :ops="diffCorrection(sentence.original, sentence.corrected)" />
+                </p>
                 <p class="mt-1 font-medium text-gray-900">{{ sentence.corrected }}</p>
 
                 <p class="mt-3 text-sm text-gray-600">{{ sentence.explanation }}</p>
